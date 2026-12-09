@@ -1,0 +1,130 @@
+{
+  "enabled": true,
+  "seed": 1,
+  "selection_rounds": [
+    1,
+    10,
+    20
+  ],
+  "offers_per_selection": 3,
+  "symbols_per_card": [
+    2,
+    3
+  ],
+  "auto_pick_seconds": 12,
+  "starters": {
+    "rounds": [
+      1
+    ],
+    "count": 3,
+    "candidates": [
+      "pikachu",
+      "charmander",
+      "squirtle",
+      "geodude",
+      "machop",
+      "bulbasaur",
+      "abra",
+      "gastly",
+      "eevee",
+      "magikarp"
+    ],
+    "take_from_pool": true
+  },
+  "regional_bonus": {
+    "copy_multiplier": 2
+  },
+  "areas": [
+    {
+      "id": "magma_cavern3",
+      "name": "Magma Cavern",
+      "background": "res://assets/backgrounds/magma_cavern3.png",
+      "preview": "res://assets/backgrounds/previews/magma_cavern3.png",
+      "synergies": [
+        "FIRE",
+        "DRAGON",
+        "MONSTER"
+      ],
+      "tint": "#ffdddd"
+    },
+    {
+      "id": "tiny_woods",
+      "name": "Tiny Woods",
+      "background": "res://assets/backgrounds/tiny_woods.png",
+      "preview": "res://assets/backgrounds/previews/tiny_woods.png",
+      "synergies": [
+        "BUG",
+        "BABY",
+        "NORMAL"
+      ]
+    },
+    {
+      "id": "amp_plains",
+      "name": "Amp Plains",
+      "background": "res://assets/backgrounds/amp_plains.png",
+      "preview": "res://assets/backgrounds/previews/amp_plains.png",
+      "synergies": [
+        "ELECTRIC",
+        "FIELD",
+        "SOUND"
+      ]
+    },
+    {
+      "id": "mt_travail",
+      "name": "Mt. Travail",
+      "background": "res://assets/backgrounds/mt_travail.png",
+      "preview": "res://assets/backgrounds/previews/mt_travail.png",
+      "synergies": [
+        "FIGHTING",
+        "HUMAN",
+        "FOSSIL"
+      ]
+    },
+    {
+      "id": "grass_maze",
+      "name": "Grass Maze",
+      "background": "res://assets/backgrounds/grass_maze.png",
+      "preview": "res://assets/backgrounds/previews/grass_maze.png",
+      "synergies": [
+        "GRASS",
+        "FIELD",
+        "NORMAL"
+      ]
+    },
+    {
+      "id": "northwind_field",
+      "name": "Northwind Field",
+      "background": "res://assets/backgrounds/northwind_field.png",
+      "preview": "res://assets/backgrounds/previews/northwind_field.png",
+      "synergies": [
+        "WATER",
+        "FIELD",
+        "SOUND"
+      ]
+    },
+    {
+      "id": "barren_valley",
+      "name": "Barren Valley",
+      "background": "res://assets/backgrounds/barren_valley.png",
+      "preview": "res://assets/backgrounds/previews/barren_valley.png",
+      "synergies": [
+        "ROCK",
+        "FIGHTING",
+        "GHOST"
+      ],
+      "tint": "#dddddd"
+    },
+    {
+      "id": "crystal_cave1",
+      "name": "Crystal Cave",
+      "background": "res://assets/backgrounds/crystal_cave1.png",
+      "preview": "res://assets/backgrounds/previews/crystal_cave1.png",
+      "synergies": [
+        "PSYCHIC",
+        "SOUND",
+        "FAIRY"
+      ],
+      "tint": "#ffeeff"
+    }
+  ]
+}

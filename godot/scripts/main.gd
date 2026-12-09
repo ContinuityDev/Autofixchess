@@ -14,6 +14,10 @@ var shop_view: ShopView
 var _result_recorded := false
 var player_life := 100
 var synergy_config: Dictionary = {}
+# Tests or alternate modes can opt out before the scene enters the tree.
+var area_selection_enabled := true
+var area: AreaModel
+var area_picker: AreaPickerView
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -44,6 +48,7 @@ func _ready() -> void:
 		shop_view.z_index = 4
 		add_child(shop_view)
 	board.board_changed.connect(_refresh_hud)
+	_setup_areas()
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -58,6 +63,9 @@ func _on_shop_bought(_unit_id: String) -> void:
 	_refresh_hud()
 
 func _on_phase_changed(_value: String) -> void:
+	# Modal user interaction is blocked; start_fight() remains a public test API.
+	if area != null and area.is_open():
+		return
 	if board.model.phase == BoardModel.PHASE_PICK:
 		start_fight()
 	else:
@@ -101,6 +109,8 @@ func end_fight() -> void:
 	combat_view.model = null
 	combat = null
 	fight_accumulator = 0.0
+	if completed and economy != null:
+		_maybe_begin_area(economy.round_number)
 	_refresh_hud()
 
 func is_fight_running() -> bool:
@@ -123,6 +133,8 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	if area != null and area.is_open():
+		area.advance_timer(delta)
 	if is_fight_running():
 		fight_accumulator += delta*1000.0
 		while fight_accumulator >= 20.0 and is_fight_running():
@@ -143,3 +155,44 @@ func _refresh_hud() -> void:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
 	if shop_view != null:
 		shop_view.refresh()
+
+func _setup_areas() -> void:
+	area = AreaModel.new(-1, {}, shop, synergy_config)
+	area_selection_enabled = area_selection_enabled and area.enabled()
+	area_picker = AreaPickerView.new()
+	area_picker.name = "AreaPickerView"
+	add_child(area_picker)
+	area_picker.area_chosen.connect(_on_area_chosen)
+	area_picker.starter_chosen.connect(_on_starter_chosen)
+	area.area_picked.connect(_apply_area)
+	area.state_changed.connect(_sync_area_view)
+	area.timer_changed.connect(_sync_area_timer)
+	if economy != null:
+		_maybe_begin_area(economy.round_number)
+
+func _maybe_begin_area(round_number: int) -> void:
+	if area_selection_enabled and area != null and area.is_selection_round(round_number):
+		board.cancel_drag()
+		area.begin_selection(round_number)
+
+func _on_area_chosen(index: int) -> void:
+	area.pick_offer(index)
+
+func _on_starter_chosen(index: int) -> void:
+	area.pick_starter(index)
+
+func _apply_area(_area_id: String) -> void:
+	var picked := area.current_area()
+	var background := $Background as TextureRect
+	var texture := load(str(picked.background)) as Texture2D
+	if texture != null:
+		background.texture = texture
+	if shop != null:
+		shop.set_regional(area.regional_species(true), float(area.config.regional_bonus.copy_multiplier))
+
+func _sync_area_view() -> void:
+	area_picker.render(area)
+	_refresh_hud()
+
+func _sync_area_timer() -> void:
+	area_picker.update_timer(area)

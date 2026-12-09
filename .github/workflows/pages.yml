@@ -105,6 +105,7 @@ jobs:
           run_test res://tests/test_shop.gd test_shop
           run_test res://tests/test_synergy.gd test_synergy
           run_test res://tests/test_layout.gd test_layout
+          run_test res://tests/test_area.gd test_area
 
       - name: Export Web build
         run: |

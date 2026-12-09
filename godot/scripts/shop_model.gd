@@ -10,6 +10,8 @@ var slots: Array[String] = [] # Empty string denotes an empty offer.
 var locked := false
 var rng := RandomNumberGenerator.new()
 var _species_by_tier: Dictionary = {}
+var regional_species: Dictionary = {}
+var regional_multiplier := 1.0
 
 func _init(p_board: BoardModel, seed: int = 1, p_config: Dictionary = {}) -> void:
 	board = p_board
@@ -72,6 +74,10 @@ func _roll_one() -> String:
 		var total := _pool_total(tier)
 		if total == 0:
 			continue
+		if not regional_species.is_empty() and regional_multiplier != 1.0:
+			return _roll_weighted(tier)
+		# Keep this original integer-ticket path (including RNG consumption)
+		# exactly as before when no regional bonus is active.
 		var ticket := rng.randi_range(1, total)
 		for id in _species_by_tier[tier]:
 			ticket -= int(pool[id])
@@ -79,6 +85,36 @@ func _roll_one() -> String:
 				pool[id] = int(pool[id]) - 1
 				return id
 	return ""
+
+func set_regional(species: Array, multiplier: float) -> void:
+	regional_species.clear()
+	regional_multiplier = maxf(1.0, multiplier)
+	for id in species:
+		if pool.has(id):
+			regional_species[id] = true
+
+func _weight(id: String) -> float:
+	return float(pool[id]) * (regional_multiplier if regional_species.has(id) else 1.0)
+
+func _roll_weighted(tier: String) -> String:
+	var total_weight := 0.0
+	for id in _species_by_tier[tier]:
+		total_weight += _weight(id)
+	var ticket := rng.randf() * total_weight
+	var last := ""
+	for id in _species_by_tier[tier]:
+		var weight := _weight(id)
+		if weight <= 0.0:
+			continue
+		last = id
+		if ticket < weight:
+			pool[id] = int(pool[id]) - 1
+			return id
+		ticket -= weight
+	# randf can equal 1.0; the last nonempty species owns that endpoint.
+	if not last.is_empty():
+		pool[last] = int(pool[last]) - 1
+	return last
 
 func _return_offers() -> void:
 	for i in range(slots.size()):
@@ -121,22 +157,42 @@ func can_buy(index: int) -> bool:
 		and slots[index] != "" and board.gold >= cost_of(slots[index])
 		and bench_slot() >= 0)
 
-func buy(index: int) -> bool:
-	if not can_buy(index):
-		return false
-	var species := slots[index]
+func _insert_unit(species: String) -> String:
+	var x := bench_slot()
+	if x < 0 or not config.unit_tiers.has(species):
+		return ""
 	var id := species
 	var suffix := 1
 	while board.units.has(id):
 		id = "%s#%d" % [species, suffix]
 		suffix += 1
-	var unit := UnitData.new(id, species.capitalize(), tier_of(species), 1, bench_slot(), 0)
-	if not board.add_unit(unit):
+	var unit := UnitData.new(id, species.capitalize(), tier_of(species), 1, x, 0)
+	return id if board.add_unit(unit) else ""
+
+func buy(index: int) -> bool:
+	if not can_buy(index):
+		return false
+	var species := slots[index]
+	var id := _insert_unit(species)
+	if id.is_empty():
 		return false
 	board.gold -= cost_of(species)
 	slots[index] = ""
 	unit_bought.emit(id)
 	return true
+
+# Free starter: no gold or offer changes. Only a newly granted shop
+# species consumes an unreserved copy, when configured to do so.
+func grant_unit(species: String, take_from_pool: bool = true) -> String:
+	if take_from_pool and pool.has(species) and int(pool[species]) <= 0:
+		return ""
+	var id := _insert_unit(species)
+	if id.is_empty():
+		return ""
+	if take_from_pool and pool.has(species):
+		pool[species] = int(pool[species]) - 1
+	unit_bought.emit(id)
+	return id
 
 func return_sold_unit(unit: UnitData) -> void:
 	var species: String = unit.id.split("#")[0]
