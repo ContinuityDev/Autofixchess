@@ -248,7 +248,7 @@ func _test_main() -> void:
 	var economy: EconomyModel = main.economy
 	check(board.gold == 5 and board.phase == "PICK" and board.level == 2 and shop.slots.size() == 6 and not shop.slots.has(""), "Main starts PICK with initial shop, gold and level")
 	check(board.units.size() == 6 and _total(shop.pool) == 170, "Six demo units do not consume pool; only six offers do")
-	check(main.shop_view.cards.size() == 6 and main.shop_view.position.y >= 955, "Shop view has six bottom cards")
+	check(main.shop_view.cards.size() == 6 and main.shop_view.position.y >= 881, "Shop view has six bottom cards")
 	check(main.board.place_unit("pikachu", 2, 3), "Place unit for integration fight")
 	var offers := shop.slots.duplicate()
 	var pool := shop.pool.duplicate()

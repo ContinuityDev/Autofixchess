@@ -1,0 +1,996 @@
+{
+  "species_types": {
+    "pikachu": [
+      "ELECTRIC",
+      "FAIRY"
+    ],
+    "bulbasaur": [
+      "GRASS",
+      "POISON",
+      "FLORA"
+    ],
+    "charmander": [
+      "DRAGON",
+      "FIRE"
+    ],
+    "squirtle": [
+      "WATER",
+      "FIELD"
+    ],
+    "geodude": [
+      "GROUND",
+      "ROCK"
+    ],
+    "abra": [
+      "PSYCHIC",
+      "HUMAN"
+    ],
+    "machop": [
+      "FIGHTING",
+      "HUMAN"
+    ],
+    "gastly": [
+      "GHOST",
+      "POISON",
+      "AMORPHOUS"
+    ],
+    "eevee": [
+      "NORMAL",
+      "FIELD"
+    ],
+    "magikarp": [
+      "WATER"
+    ],
+    "egg": [],
+    "nest": []
+  },
+  "types": {
+    "NORMAL": {
+      "thresholds": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Normal 1",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 15,
+              "radius": 1
+            }
+          ]
+        },
+        {
+          "name": "Normal 2",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 20,
+              "radius": 1
+            }
+          ]
+        },
+        {
+          "name": "Normal 3",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 25,
+              "radius": 1
+            }
+          ]
+        },
+        {
+          "name": "Normal 4",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 30,
+              "radius": 1
+            }
+          ]
+        }
+      ]
+    },
+    "GRASS": {
+      "thresholds": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Sprout",
+          "effects": [
+            {
+              "op": "heal_interval",
+              "amount": 5,
+              "interval_ms": 2000,
+              "overheal_ratio": 0.4
+            }
+          ]
+        },
+        {
+          "name": "Growth",
+          "effects": [
+            {
+              "op": "heal_interval",
+              "amount": 15,
+              "interval_ms": 2000,
+              "overheal_ratio": 0.4
+            }
+          ]
+        },
+        {
+          "name": "Canopy",
+          "effects": [
+            {
+              "op": "heal_interval",
+              "amount": 25,
+              "interval_ms": 2000,
+              "overheal_ratio": 0.4
+            }
+          ]
+        },
+        {
+          "name": "Bloom",
+          "effects": [
+            {
+              "op": "heal_interval",
+              "amount": 25,
+              "interval_ms": 2000,
+              "overheal_ratio": 0.4
+            },
+            {
+              "op": "ap",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    },
+    "FIRE": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Fire 1",
+          "effects": [
+            {
+              "op": "on_hit_burn",
+              "chance": 0.3,
+              "duration_ms": 3000
+            }
+          ]
+        },
+        {
+          "name": "Fire 2",
+          "effects": [
+            {
+              "op": "on_hit_burn",
+              "chance": 0.3,
+              "duration_ms": 3000
+            },
+            {
+              "op": "atk_per_attack",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "Fire 3",
+          "effects": [
+            {
+              "op": "on_hit_burn",
+              "chance": 0.3,
+              "duration_ms": 3000
+            },
+            {
+              "op": "atk_per_attack",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Fire 4",
+          "effects": [
+            {
+              "op": "on_hit_burn",
+              "chance": 0.3,
+              "duration_ms": 3000
+            },
+            {
+              "op": "atk_per_attack",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "WATER": {
+      "thresholds": [
+        3,
+        6,
+        9
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Water 1",
+          "effects": [
+            {
+              "op": "pp_per_sec",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "name": "Water 2",
+          "effects": [
+            {
+              "op": "pp_per_sec",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "name": "Water 3",
+          "effects": [
+            {
+              "op": "pp_per_sec",
+              "amount": 12
+            }
+          ]
+        }
+      ]
+    },
+    "ELECTRIC": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Electric 1",
+          "effects": [
+            {
+              "op": "triple_attack",
+              "every": 4,
+              "extra_attacks": 2,
+              "drain_pp": 0
+            }
+          ]
+        },
+        {
+          "name": "Electric 2",
+          "effects": [
+            {
+              "op": "triple_attack",
+              "every": 3,
+              "extra_attacks": 2,
+              "drain_pp": 0
+            }
+          ]
+        },
+        {
+          "name": "Electric 3",
+          "effects": [
+            {
+              "op": "triple_attack",
+              "every": 3,
+              "extra_attacks": 2,
+              "drain_pp": 10
+            }
+          ]
+        }
+      ]
+    },
+    "FIGHTING": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Fighting 1",
+          "effects": [
+            {
+              "op": "damage_block",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "name": "Fighting 2",
+          "effects": [
+            {
+              "op": "damage_block",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "name": "Fighting 3",
+          "effects": [
+            {
+              "op": "damage_block",
+              "amount": 9
+            }
+          ]
+        },
+        {
+          "name": "Fighting 4",
+          "effects": [
+            {
+              "op": "damage_block",
+              "amount": 12
+            }
+          ]
+        }
+      ]
+    },
+    "PSYCHIC": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Psychic 1",
+          "effects": [
+            {
+              "op": "ap",
+              "amount": 50
+            }
+          ]
+        },
+        {
+          "name": "Psychic 2",
+          "effects": [
+            {
+              "op": "ap",
+              "amount": 100
+            }
+          ]
+        },
+        {
+          "name": "Psychic 3",
+          "effects": [
+            {
+              "op": "ap",
+              "amount": 150
+            }
+          ]
+        }
+      ]
+    },
+    "GROUND": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Ground 1",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 1,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "spedef_flat",
+              "amount": 1,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "atk_flat",
+              "amount": 3,
+              "min_depth": 5
+            }
+          ]
+        },
+        {
+          "name": "Ground 2",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 2,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "spedef_flat",
+              "amount": 2,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "atk_flat",
+              "amount": 5,
+              "min_depth": 5
+            }
+          ]
+        },
+        {
+          "name": "Ground 3",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 3,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "spedef_flat",
+              "amount": 3,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "atk_flat",
+              "amount": 8,
+              "min_depth": 5
+            }
+          ]
+        },
+        {
+          "name": "Ground 4",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 3,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "spedef_flat",
+              "amount": 3,
+              "scale": "ground_depth"
+            },
+            {
+              "op": "atk_flat",
+              "amount": 8,
+              "min_depth": 5
+            },
+            {
+              "op": "def_flat",
+              "amount": 15
+            },
+            {
+              "op": "atk_flat",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    "POISON": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Poison 1",
+          "effects": [
+            {
+              "op": "on_hit_poison",
+              "chance": 0.3,
+              "duration_ms": 4000,
+              "max_stacks": 3
+            }
+          ]
+        },
+        {
+          "name": "Poison 2",
+          "effects": [
+            {
+              "op": "on_hit_poison",
+              "chance": 0.6,
+              "duration_ms": 4000,
+              "max_stacks": 4
+            }
+          ]
+        },
+        {
+          "name": "Poison 3",
+          "effects": [
+            {
+              "op": "on_hit_poison",
+              "chance": 1,
+              "duration_ms": 4000,
+              "max_stacks": 5
+            }
+          ]
+        }
+      ]
+    },
+    "DRAGON": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Dragon 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Dragon 2",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 5,
+              "radius": 0,
+              "scale": "dragon_stars"
+            }
+          ]
+        },
+        {
+          "name": "Dragon 3",
+          "effects": [
+            {
+              "op": "shield_adjacent",
+              "amount": 5,
+              "radius": 0,
+              "scale": "dragon_stars"
+            },
+            {
+              "op": "ap",
+              "amount": 1,
+              "scale": "dragon_stars"
+            },
+            {
+              "op": "speed_flat",
+              "amount": 1,
+              "scale": "dragon_stars"
+            }
+          ]
+        }
+      ]
+    },
+    "FIELD": {
+      "thresholds": [
+        3,
+        6,
+        9
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Field 1",
+          "effects": [
+            {
+              "op": "ally_death_field",
+              "heal": 30,
+              "speed": 15
+            }
+          ]
+        },
+        {
+          "name": "Field 2",
+          "effects": [
+            {
+              "op": "ally_death_field",
+              "heal": 40,
+              "speed": 20
+            }
+          ]
+        },
+        {
+          "name": "Field 3",
+          "effects": [
+            {
+              "op": "ally_death_field",
+              "heal": 50,
+              "speed": 25
+            }
+          ]
+        }
+      ]
+    },
+    "HUMAN": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Human 1",
+          "effects": [
+            {
+              "op": "lifesteal",
+              "ratio": 0.25
+            }
+          ]
+        },
+        {
+          "name": "Human 2",
+          "effects": [
+            {
+              "op": "lifesteal",
+              "ratio": 0.35
+            }
+          ]
+        },
+        {
+          "name": "Human 3",
+          "effects": [
+            {
+              "op": "lifesteal",
+              "ratio": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "FLORA": {
+      "thresholds": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Flora 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flora 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flora 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flora 4",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "ROCK": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Rock 1",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 10
+            },
+            {
+              "op": "crit_reduction",
+              "ratio": 0.3
+            }
+          ]
+        },
+        {
+          "name": "Rock 2",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 25
+            },
+            {
+              "op": "crit_reduction",
+              "ratio": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Rock 3",
+          "effects": [
+            {
+              "op": "def_flat",
+              "amount": 50
+            },
+            {
+              "op": "crit_reduction",
+              "ratio": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    "GHOST": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Ghost 1",
+          "effects": [
+            {
+              "op": "dodge",
+              "chance": 0.15
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "defense",
+              "def_delta": -5,
+              "spedef_delta": -5
+            }
+          ]
+        },
+        {
+          "name": "Ghost 2",
+          "effects": [
+            {
+              "op": "dodge",
+              "chance": 0.15
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "defense",
+              "def_delta": -5,
+              "spedef_delta": -5
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "atk",
+              "atk_ratio": 0.8,
+              "paralysis_ms": 30000
+            }
+          ]
+        },
+        {
+          "name": "Ghost 3",
+          "effects": [
+            {
+              "op": "dodge",
+              "chance": 0.15
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "defense",
+              "def_delta": -5,
+              "spedef_delta": -5
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "atk",
+              "atk_ratio": 0.8,
+              "paralysis_ms": 30000
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "ap",
+              "ap_delta": -30,
+              "fatigue_ms": 30000
+            }
+          ]
+        },
+        {
+          "name": "Ghost 4",
+          "effects": [
+            {
+              "op": "dodge",
+              "chance": 0.15
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "defense",
+              "def_delta": -5,
+              "spedef_delta": -5
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "atk",
+              "atk_ratio": 0.8,
+              "paralysis_ms": 30000
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "ap",
+              "ap_delta": -30,
+              "fatigue_ms": 30000
+            },
+            {
+              "op": "enemy_curse",
+              "scope": "enemy",
+              "criterion": "buy_cost",
+              "death_at_ms": 8000
+            }
+          ]
+        }
+      ]
+    },
+    "FAIRY": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Fairy 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Fairy 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Fairy 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Fairy 4",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "AMORPHOUS": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "team",
+      "tiers": [
+        {
+          "name": "Amorphous 1",
+          "effects": [
+            {
+              "op": "speed_flat",
+              "amount": 1,
+              "scale": "active_types"
+            },
+            {
+              "op": "max_hp_flat",
+              "amount": 3,
+              "scale": "active_types"
+            }
+          ]
+        },
+        {
+          "name": "Amorphous 2",
+          "effects": [
+            {
+              "op": "speed_flat",
+              "amount": 3,
+              "scale": "active_types"
+            },
+            {
+              "op": "max_hp_flat",
+              "amount": 6,
+              "scale": "active_types"
+            }
+          ]
+        },
+        {
+          "name": "Amorphous 3",
+          "effects": [
+            {
+              "op": "speed_flat",
+              "amount": 5,
+              "scale": "active_types"
+            },
+            {
+              "op": "max_hp_flat",
+              "amount": 10,
+              "scale": "active_types"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sort_order": [
+    "NORMAL",
+    "FLYING",
+    "FIELD",
+    "DARK",
+    "GROUND",
+    "PSYCHIC",
+    "GRASS",
+    "BUG",
+    "WATER",
+    "AQUATIC",
+    "POISON",
+    "FAIRY",
+    "FIGHTING",
+    "FIRE",
+    "GHOST",
+    "ROCK",
+    "MONSTER",
+    "AMORPHOUS",
+    "WILD",
+    "SOUND",
+    "FLORA",
+    "STEEL",
+    "ELECTRIC",
+    "ICE",
+    "BABY",
+    "HUMAN",
+    "DRAGON"
+  ],
+  "status_rules": {
+    "tick_ms": 1000,
+    "max_hp_ratio": 0.05,
+    "fire_burn_multiplier": 0.5
+  },
+  "ground_max_depth": 5
+}

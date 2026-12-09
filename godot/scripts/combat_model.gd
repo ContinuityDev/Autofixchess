@@ -11,6 +11,9 @@ var rng := RandomNumberGenerator.new()
 var initial_seed: int
 var crit_enabled: bool
 var remainder := 0
+var use_synergies := false
+var synergy_config: Dictionary = {}
+var synergy_context: Dictionary = {}
 
 func _init(seed: int = 1, crit_enabled := true) -> void:
 	initial_seed = seed
@@ -33,6 +36,12 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 		var d: Dictionary = enemy_defs[i]
 		var species := str(d.get("species", d.get("id", "")))
 		_add("enemy_%d" % i, species, 1, Vector2i(int(d.x), 6 - int(d.y)))
+	if use_synergies:
+		if synergy_config.is_empty():
+			synergy_config = SynergyModel.load_config()
+		if not synergy_config.is_empty():
+			_apply_synergies(player_units)
+
 
 func _add(id: String, species: String, team: int, cell: Vector2i) -> void:
 	if not stats.has(species) or not stats[species].get("enabled", true):
@@ -120,13 +129,17 @@ func _can_cast(u: CombatEntity) -> bool:
 	)
 
 func _update(u: CombatEntity) -> void:
+	if use_synergies:
+		_tick_synergy(u)
+		if u.hp <= 0:
+			return
 	if u.passive:
 		return
 	u.paralysis = maxi(0, u.paralysis - 20)
 	u.fatigue = maxi(0, u.fatigue - 20)
 	u.one_sec -= 20
 	if u.one_sec <= 0:
-		u.add_pp(8)
+		u.add_pp(8 + u.bonus_pp_per_sec if use_synergies else 8)
 		u.one_sec += 1000
 	u.cooldown = maxi(0, u.cooldown - 20)
 	if u.cooldown > 0:
@@ -159,11 +172,29 @@ func _update(u: CombatEntity) -> void:
 		_move(u, enemies)
 
 func _basic_attack(u: CombatEntity, target: CombatEntity) -> void:
+	_single_basic_attack(u, target)
+	if use_synergies and u.triple_every > 0:
+		u.attack_counter += 1
+		if u.attack_counter % u.triple_every == 0 and u.hp > 0 and target.hp > 0:
+			for i in range(u.triple_extra):
+				if u.hp <= 0 or target.hp <= 0:
+					break
+				_single_basic_attack(u, target)
+			if u.triple_drain > 0 and target.hp > 0:
+				target.pp = maxi(0, target.pp - u.triple_drain)
+
+func _single_basic_attack(u: CombatEntity, target: CombatEntity) -> void:
 	_emit("attack", u, target)
 	var power := u.atk
 	if crit_enabled and rng.randf() < 0.12:
 		power = roundi(power * 1.5)
-	damage(u, target, power)
+		if use_synergies and target.crit_reduction > 0:
+			power = u.atk + roundi((power - u.atk) * (1.0 - target.crit_reduction))
+	var dealt := damage(u, target, power)
+	if use_synergies:
+		if dealt > 0 and target.hp > 0:
+			_apply_on_hit(u, target)
+		u.atk += u.atk_per_attack
 	if u.next_attack_special > 0 and target.hp > 0:
 		damage(u, target, u.next_attack_special, true)
 		u.next_attack_special = 0
@@ -199,6 +230,8 @@ func _move(u: CombatEntity, enemies: Array[CombatEntity]) -> void:
 				queue.append(n)
 
 func damage(src: CombatEntity, dst: CombatEntity, power: int, special := false) -> int:
+	if use_synergies:
+		return _synergy_damage(src, dst, power, special, false)
 	if dst.hp <= 0 or power <= 0:
 		return 0
 	var armor := dst.spe_def if special else dst.def
@@ -366,3 +399,215 @@ func _teleport_cell(u: CombatEntity) -> Vector2i:
 				best_min = min_dist
 				best = cell
 	return best
+
+# Optional, data-driven team bonuses. The base combat path is unchanged when disabled.
+func _apply_synergies(player_units: Array[UnitData]) -> void:
+	var by_id := {}
+	for unit in player_units:
+		by_id[unit.id] = unit
+	var allies := alive(0)
+	var actual_units: Array[UnitData] = []
+	var dragon_stars := 0
+	for entity in entities:
+		entity.types = synergy_config.species_types.get(entity.species, []).duplicate()
+		if entity.team == 0 and by_id.has(entity.id):
+			var unit: UnitData = by_id[entity.id]
+			actual_units.append(unit)
+			entity.stars = unit.stars
+			if "DRAGON" in entity.types:
+				dragon_stars += entity.stars
+	var counts := SynergyModel.compute_counts(actual_units, synergy_config)
+	var active_types := 0
+	for entry in SynergyModel.sorted_entries(counts, synergy_config):
+		if int(entry.tier) > 0:
+			active_types += 1
+	var depth := clampi(int(synergy_context.get("ground_depth", 0)), 0, int(synergy_config.get("ground_max_depth", 5)))
+	for effect in SynergyModel.active_effects(counts, synergy_config):
+		if effect.op == "enemy_curse":
+			_apply_enemy_curse(effect, allies)
+			continue
+		if depth < int(effect.get("min_depth", 0)):
+			continue
+		var amount := int(effect.get("amount", 0))
+		match str(effect.get("scale", "")):
+			"ground_depth": amount *= depth
+			"dragon_stars": amount *= dragon_stars
+			"active_types": amount *= active_types
+		for e in allies:
+			if effect.scope != "team" and str(effect.type) not in e.types:
+				continue
+			match str(effect.op):
+				"shield_adjacent":
+					for ally in allies:
+						if _distance(e.cell(), ally.cell()) <= int(effect.get("radius", 1)):
+							ally.shield += amount
+				"heal_interval":
+					e.interval_heal = amount
+					e.heal_interval_ms = int(effect.interval_ms)
+					e.next_heal_ms = e.heal_interval_ms
+					e.overheal_ratio = float(effect.overheal_ratio)
+				"ap": e.ap += amount
+				"atk_flat": e.atk += amount
+				"def_flat": e.def += amount
+				"spedef_flat": e.spe_def += amount
+				"max_hp_flat":
+					e.max_hp += amount
+					e.hp += amount
+				"speed_flat": e.speed += amount
+				"pp_per_sec": e.bonus_pp_per_sec += amount
+				"dodge": e.dodge += float(effect.chance)
+				"lifesteal": e.lifesteal += float(effect.ratio)
+				"damage_block": e.damage_block += amount
+				"crit_reduction": e.crit_reduction += float(effect.ratio)
+				"on_hit_burn": e.on_hit_burn = effect.duplicate(true)
+				"on_hit_poison": e.on_hit_poison = effect.duplicate(true)
+				"atk_per_attack": e.atk_per_attack += amount
+				"triple_attack":
+					e.triple_every = int(effect.every)
+					e.triple_extra = int(effect.extra_attacks)
+					e.triple_drain = int(effect.drain_pp)
+				"ally_death_field":
+					e.field_heal = int(effect.heal)
+					e.field_speed = int(effect.speed)
+				"display_only": pass
+
+func _apply_enemy_curse(effect: Dictionary, allies: Array[CombatEntity]) -> void:
+	var best: CombatEntity
+	var best_value := -INF
+	var economy := EconomyData.load_config() if effect.criterion == "buy_cost" else {}
+	for enemy in alive(1):
+		var score := 0.0
+		match str(effect.criterion):
+			"defense": score = enemy.def + enemy.spe_def
+			"atk": score = enemy.atk
+			"ap": score = enemy.ap
+			"buy_cost":
+				var tier: String = economy.get("unit_tiers", {}).get(enemy.species, "Special")
+				score = float(stats[enemy.species].get("buy_cost", economy.get("buy_cost_by_tier", {}).get(tier, 0)))
+		if score > best_value:
+			best_value = score
+			best = enemy
+	if best == null:
+		return
+	best.def += int(effect.get("def_delta", 0))
+	best.spe_def += int(effect.get("spedef_delta", 0))
+	best.atk = roundi(best.atk * float(effect.get("atk_ratio", 1.0)))
+	best.ap += int(effect.get("ap_delta", 0))
+	best.paralysis = maxi(best.paralysis, int(effect.get("paralysis_ms", 0)))
+	best.fatigue = maxi(best.fatigue, int(effect.get("fatigue_ms", 0)))
+	if effect.has("death_at_ms"):
+		best.curse_death_at = int(effect.death_at_ms)
+		for ally in allies:
+			if "GHOST" in ally.types:
+				best.curse_source = ally.id
+				break
+
+func _entity_by_id(id: String) -> CombatEntity:
+	for e in entities:
+		if e.id == id:
+			return e
+	return null
+
+func _heal_synergy(unit: CombatEntity, power: int, overheal := 0.0) -> void:
+	if unit.hp <= 0 or power <= 0:
+		return
+	var healed := mini(power, maxi(0, unit.max_hp - unit.hp))
+	unit.hp += healed
+	var extra := roundi((power - healed) * overheal)
+	if extra > 0:
+		unit.max_hp += extra
+		unit.hp += extra
+	if healed + extra > 0:
+		_emit("heal", unit, unit, healed + extra)
+
+func _synergy_damage(src: CombatEntity, dst: CombatEntity, power: int, special: bool, true_damage: bool) -> int:
+	if dst.hp <= 0 or power <= 0:
+		return 0
+	var amount := power
+	if not true_damage:
+		if dst.dodge > 0.0 and dst.paralysis <= 0 and _synergy_roll(dst.dodge):
+			return 0
+		var scaled_power := float(power)
+		if special:
+			scaled_power *= maxf(0.0, 1.0 + src.ap / 100.0)
+			if scaled_power <= 0.0:
+				return 0
+		var armor := dst.spe_def if special else dst.def
+		amount = maxi(1, roundi(scaled_power * 20.0 / maxf(1.0, 20.0 + armor)) - dst.damage_block)
+	var absorbed := mini(dst.shield, amount)
+	dst.shield -= absorbed
+	var hp_loss := mini(dst.hp, amount - absorbed)
+	dst.hp -= hp_loss
+	amount = absorbed + hp_loss
+	if amount > 0:
+		dst.add_pp(3)
+		_emit("damage", src, dst, amount)
+	if src != dst and src.team != dst.team and src.lifesteal > 0:
+		_heal_synergy(src, ceili(amount * src.lifesteal))
+	if dst.hp <= 0:
+		_emit("death", src, dst)
+		_field_death(dst)
+	return amount
+
+func _field_death(dead: CombatEntity) -> void:
+	if dead.field_heal <= 0 and dead.field_speed <= 0:
+		return
+	for ally in alive(dead.team):
+		if "FIELD" in ally.types:
+			_heal_synergy(ally, dead.field_heal)
+			ally.speed += dead.field_speed
+
+func _synergy_roll(chance: float) -> bool:
+	if chance <= 0.0:
+		return false
+	var roll := rng.randf()
+	return chance >= 1.0 or roll < chance
+
+func _apply_on_hit(src: CombatEntity, dst: CombatEntity) -> void:
+	var rules: Dictionary = synergy_config.get("status_rules", {})
+	var interval := int(rules.get("tick_ms", 1000))
+	if not src.on_hit_burn.is_empty() and _synergy_roll(float(src.on_hit_burn.chance)):
+		if dst.burn_until <= time_ms:
+			dst.burn_next = time_ms + interval
+		dst.burn_until = time_ms + int(src.on_hit_burn.duration_ms)
+		dst.burn_source = src.id
+	if not src.on_hit_poison.is_empty() and _synergy_roll(float(src.on_hit_poison.chance)):
+		if dst.poison_until <= time_ms:
+			dst.poison_stacks = 0
+			dst.poison_next = time_ms + interval
+		dst.poison_stacks = mini(int(src.on_hit_poison.max_stacks), dst.poison_stacks + 1)
+		dst.poison_until = time_ms + int(src.on_hit_poison.duration_ms)
+		dst.poison_source = src.id
+
+func _tick_synergy(u: CombatEntity) -> void:
+	if u.curse_death_at > 0 and time_ms >= u.curse_death_at:
+		var source := _entity_by_id(u.curse_source)
+		if source == null:
+			source = u
+		u.curse_death_at = 0
+		_synergy_damage(source, u, u.hp + u.shield, false, true)
+		return
+	if u.heal_interval_ms > 0 and time_ms >= u.next_heal_ms:
+		_heal_synergy(u, u.interval_heal, u.overheal_ratio)
+		u.next_heal_ms += u.heal_interval_ms
+	var rules: Dictionary = synergy_config.get("status_rules", {})
+	var interval := int(rules.get("tick_ms", 1000))
+	var ratio := float(rules.get("max_hp_ratio", 0.05))
+	if u.burn_next > 0 and u.burn_next <= u.burn_until and time_ms >= u.burn_next:
+		var fire_multiplier := float(rules.get("fire_burn_multiplier", 0.5)) if "FIRE" in u.types else 1.0
+		var source := _entity_by_id(u.burn_source)
+		if source != null:
+			_synergy_damage(source, u, maxi(1, roundi(u.max_hp * ratio * fire_multiplier)), false, true)
+		u.burn_next += interval
+	if u.hp > 0 and u.poison_next > 0 and u.poison_next <= u.poison_until and time_ms >= u.poison_next:
+		var source := _entity_by_id(u.poison_source)
+		if source != null:
+			_synergy_damage(source, u, maxi(1, roundi(u.max_hp * ratio * u.poison_stacks)), false, true)
+		u.poison_next += interval
+	if u.burn_until <= time_ms:
+		u.burn_until = 0
+		u.burn_next = 0
+	if u.poison_until <= time_ms:
+		u.poison_until = 0
+		u.poison_next = 0
+		u.poison_stacks = 0

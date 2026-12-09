@@ -30,6 +30,39 @@ var next_attack_special := 0
 ## When true, the unit cannot cast until the pending next-attack bonus lands.
 var ability_locked := false
 
+# Optional fight-local synergy state. Defaults preserve the unmodified engine.
+var stars := 1
+var types: Array = []
+var shield := 0
+var ap := 0
+var dodge := 0.0
+var lifesteal := 0.0
+var damage_block := 0
+var crit_reduction := 0.0
+var bonus_pp_per_sec := 0
+var interval_heal := 0
+var heal_interval_ms := 0
+var next_heal_ms := 0
+var overheal_ratio := 0.0
+var on_hit_burn: Dictionary = {}
+var on_hit_poison: Dictionary = {}
+var atk_per_attack := 0
+var triple_every := 0
+var triple_extra := 0
+var triple_drain := 0
+var attack_counter := 0
+var field_heal := 0
+var field_speed := 0
+var burn_until := 0
+var burn_next := 0
+var burn_source := ""
+var poison_until := 0
+var poison_next := 0
+var poison_source := ""
+var poison_stacks := 0
+var curse_death_at := 0
+var curse_source := ""
+
 func _init(uid: String, kind: String, side: int, cell: Vector2i, stats: Dictionary) -> void:
 	id = uid
 	species = kind
@@ -38,6 +71,7 @@ func _init(uid: String, kind: String, side: int, cell: Vector2i, stats: Dictiona
 	y = cell.y
 	max_hp = maxi(1, int(stats.get("hp", 100)))
 	hp = max_hp
+	ap = int(stats.get("ap", 0))
 	atk = maxi(0, int(stats.get("atk", 10)))
 	def = maxi(0, int(stats.get("defense", 0)))
 	spe_def = maxi(0, int(stats.get("special_defense", 0)))

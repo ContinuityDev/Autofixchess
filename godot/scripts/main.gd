@@ -12,6 +12,8 @@ var economy: EconomyModel
 var shop: ShopModel
 var shop_view: ShopView
 var _result_recorded := false
+var player_life := 100
+var synergy_config: Dictionary = {}
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -23,7 +25,9 @@ func _ready() -> void:
 	add_child(combat_view)
 	combat_view.hide()
 	combat_view.return_requested.connect(end_fight)
+	synergy_config = SynergyModel.load_config()
 	hud = HUD_SCRIPT.new() as BoardHUD
+	hud.z_index = 4
 	add_child(hud)
 	hud.level_changed.connect(_on_level_changed)
 	hud.phase_changed.connect(_on_phase_changed)
@@ -36,13 +40,10 @@ func _ready() -> void:
 		shop_view = ShopView.new()
 		shop_view.model = shop
 		shop_view.economy = economy
+		shop_view.synergy_config = synergy_config
+		shop_view.z_index = 4
 		add_child(shop_view)
-	# Demonstration hint.
-	var hint := Label.new()
-	hint.text = "Drag units between the bench and battle rows. Bench moves work in either phase."
-	hint.position = Vector2(620, 930)
-	hint.add_theme_font_size_override("font_size", 18)
-	add_child(hint)
+	board.board_changed.connect(_refresh_hud)
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -73,6 +74,10 @@ func start_fight() -> void:
 	var enemies := CombatData.ENEMY_ROSTER.slice(0,clampi(players.size(),1,CombatData.ENEMY_ROSTER.size()))
 	_result_recorded = false
 	combat = CombatModel.new()
+	combat.use_synergies = true
+	combat.synergy_config = synergy_config
+	var round_number := economy.round_number if economy != null else 1
+	combat.synergy_context = {"ground_depth": clampi(round_number - 1, 0, int(synergy_config.get("ground_max_depth", 5)))}
 	combat.setup(players,enemies)
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
@@ -129,6 +134,11 @@ func _process(delta: float) -> void:
 func _refresh_hud() -> void:
 	if hud != null and board != null and board.model != null:
 		hud.update_values(board.model.level, board.model.phase, board.model.gold, board.model.team_size(), board.model.max_team_size())
+		hud.update_synergies(SynergyModel.compute_counts(board.model.units.values(), synergy_config), synergy_config)
+		var timer := 1.0
+		if combat != null and board.model.phase == BoardModel.PHASE_FIGHT:
+			timer = 1.0 - float(combat.time_ms) / CombatData.LIMIT
+		hud.update_combat_ui(player_life, timer)
 		if economy != null:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
 	if shop_view != null:

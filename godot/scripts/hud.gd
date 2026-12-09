@@ -4,6 +4,7 @@ class_name BoardHUD
 signal level_changed(value: int)
 signal phase_changed(value: String)
 
+# Preserve the original public labels and methods.
 var level_label: Label
 var phase_label: Label
 var gold_label: Label
@@ -12,111 +13,149 @@ var xp_label: Label
 var xp_bar: ProgressBar
 var round_label: Label
 var streak_label: Label
+var phase_button: Button
+var left_rail: Panel
+var rail_buttons: Array[Button] = []
+var logo_cell: Panel
+var exit_button: Button
+var stage_header: Panel
+var timer_bar: Panel
+var timer_fill: Panel
+var player_cells: Array[Control] = []
+var hp_pills: Array[Panel] = []
+var life_box: Panel
+var gold_box: Panel
+var team_box: Panel
+var dev_controls: Control
+var synergy_panel: SynergyPanel
+var life_label: Label
+var player_life_label: Label
+var opponent: Control
+
+class Portrait extends Control:
+	var sprite: Texture2D
+	var is_self := false
+	func _draw() -> void:
+		var p := size * 0.5
+		draw_circle(p, 41, Color.BLACK)
+		draw_circle(p, 37, Color("#5bd37a") if is_self else Color("#f3cc58"))
+		draw_circle(p, 32, Color("#42566d"))
+		if sprite != null:
+			var s := sprite.get_size() * minf(2.0, 60.0 / maxf(sprite.get_width(), sprite.get_height()))
+			draw_texture_rect(sprite, Rect2(p - s * 0.5, s), false)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	var panel := PanelContainer.new()
-	panel.position = Vector2(24, 20)
-	panel.custom_minimum_size = Vector2(650, 128)
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(panel)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
-	panel.add_child(row)
-
-	# Information occupies its own fixed-width column.
-	var info := VBoxContainer.new()
-	info.custom_minimum_size = Vector2(190, 0)
-	info.add_theme_constant_override("separation", 0)
-	row.add_child(info)
-
-	level_label = _make_label("Level: 2")
-	phase_label = _make_label("Phase: PICK")
-	gold_label = _make_label("Gold: 0")
-	team_label = _make_label("Team: 0 / 2")
-
-	info.add_child(level_label)
-	xp_label = _make_label("XP: 0 / 2")
-	xp_label.add_theme_font_size_override("font_size", 13)
-	info.add_child(xp_label)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	size = HudLayout.VIEWPORT.size
+	_build_rail()
+	_build_header()
+	_build_players()
+	life_box = _stat_box(HudLayout.LIFE, "heart")
+	gold_box = _stat_box(HudLayout.GOLD, "money")
+	team_box = _stat_box(HudLayout.TEAM, "pokeball")
+	life_label = HudStyle.label(life_box, Rect2(42, 3, 76, 48), "100", 30)
+	gold_label = HudStyle.label(gold_box, Rect2(42, 3, 65, 48), "5", 30)
+	team_label = HudStyle.label(team_box, Rect2(43, 3, 88, 48), "0/2", 30)
+	_build_dev()
+	# Created after the stat boxes so its lower-left corner overlays Life.
+	synergy_panel = SynergyPanel.new()
+	add_child(synergy_panel)
+	# Legacy label references remain valid; the visible XP and level now live in ShopView.
+	level_label = _hidden_label()
+	phase_label = _hidden_label()
+	xp_label = _hidden_label()
 	xp_bar = ProgressBar.new()
-	xp_bar.custom_minimum_size = Vector2(0, 5)
-	xp_bar.show_percentage = false
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color("#414A57")
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#72B9EE")
-	xp_bar.add_theme_stylebox_override("background", track)
-	xp_bar.add_theme_stylebox_override("fill", fill)
-	info.add_child(xp_bar)
-	info.add_child(phase_label)
-	info.add_child(gold_label)
-	info.add_child(team_label)
+	xp_bar.hide()
+	add_child(xp_bar)
 
-	# Controls occupy a separate column.
-	var controls := VBoxContainer.new()
-	controls.add_theme_constant_override("separation", 10)
-	row.add_child(controls)
-
-	var level_row := HBoxContainer.new()
-	level_row.add_theme_constant_override("separation", 8)
-	controls.add_child(level_row)
-
-	var minus := Button.new()
-	minus.text = "Level −"
-	minus.custom_minimum_size = Vector2(100, 38)
-	minus.pressed.connect(func():
-		level_changed.emit(-1)
-	)
-	level_row.add_child(minus)
-
-	var plus := Button.new()
-	plus.text = "Level +"
-	plus.custom_minimum_size = Vector2(100, 38)
-	plus.pressed.connect(func():
-		level_changed.emit(1)
-	)
-	level_row.add_child(plus)
-
-	var phase_button := Button.new()
-	phase_button.text = "Toggle PICK / FIGHT"
-	phase_button.custom_minimum_size = Vector2(210, 38)
-	phase_button.pressed.connect(func():
-		phase_changed.emit("TOGGLE")
-	)
-	controls.add_child(phase_button)
-
-	# Use spare horizontal space in the existing top-left panel.
-	var round_info := VBoxContainer.new()
-	row.add_child(round_info)
-	round_label = _make_label("Round: 1")
-	streak_label = _make_label("No streak")
-	round_info.add_child(round_label)
-	round_info.add_child(streak_label)
-
-
-func _make_label(value: String) -> Label:
+func _hidden_label() -> Label:
 	var label := Label.new()
-	label.text = value
+	label.hide()
+	add_child(label)
 	return label
 
+func _build_rail() -> void:
+	left_rail = HudStyle.panel(self, HudLayout.LEFT_RAIL, HudStyle.PANEL, 4, 0)
+	logo_cell = HudStyle.panel(left_rail, HudLayout.LOGO, HudStyle.DARK, 2, 0)
+	HudStyle.icon(logo_cell, Rect2(13, 13, 54, 54), "res://assets/hud/pokeball.png")
+	var glyphs := ["▦", "▤", "▣", "▥", "⚙"]
+	for i in range(5):
+		var b := HudStyle.button(left_rail, HudLayout.rail_button(i), glyphs[i], HudStyle.DARK, 36)
+		HudStyle.button_fill(b, HudStyle.DARK, 0, 4)
+		rail_buttons.append(b)
+	exit_button = HudStyle.button(left_rail, HudLayout.EXIT, "↪", HudStyle.DARK, 36)
+	HudStyle.button_fill(exit_button, HudStyle.DARK, 0, 4)
 
-func update_values(
-	level: int,
-	phase: String,
-	gold: int,
-	team: int,
-	maximum: int
-) -> void:
+func _build_header() -> void:
+	stage_header = HudStyle.panel(self, HudLayout.STAGE)
+	round_label = HudStyle.label(stage_header, Rect2(12, 0, 122, 60), "Stage 1", 28)
+	HudStyle.icon(stage_header, Rect2(144, 10, 40, 40), "res://assets/pokemon/pikachu.png")
+	HudStyle.label(stage_header, Rect2(187, 0, 98, 60), "Rookie", 28, HudStyle.GOLD)
+	HudStyle.label(stage_header, Rect2(290, 0, 124, 60), "Trainer", 28)
+	opponent = Control.new()
+	opponent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	HudStyle.place(stage_header, opponent, Rect2(414, 0, 300, 60))
+	HudStyle.label(opponent, Rect2(0, 0, 40, 60), "vs", 24)
+	HudStyle.icon(opponent, Rect2(42, 10, 40, 40), "res://assets/pokemon/geodude.png")
+	HudStyle.label(opponent, Rect2(86, 0, 210, 60), "Wild Team", 28, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	opponent.hide()
+	timer_bar = HudStyle.panel(self, HudLayout.TIMER, Color.BLACK, 4, 7)
+	timer_fill = HudStyle.panel(timer_bar, Rect2(4, 4, HudLayout.TIMER.size.x - 8, HudLayout.TIMER.size.y - 8), Color("#f7d51d"), 0, 4)
+
+func _build_players() -> void:
+	var species := ["pikachu", "squirtle", "bulbasaur", "machop", "abra", "eevee", "geodude", "gastly"]
+	var health := [100, 76, 63, 55, 43, 35, 24, 14]
+	for i in range(8):
+		var cell := Control.new()
+		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.tooltip_text = "Trainer" if i == 0 else "Player %d" % (i+1)
+		cell.set_meta("player_name", cell.tooltip_text)
+		HudStyle.place(self, cell, HudLayout.player_cell(i))
+		player_cells.append(cell)
+		var portrait := Portrait.new()
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		portrait.is_self = i == 0
+		portrait.sprite = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species[i])
+		HudStyle.place(cell, portrait, Rect2(3.5, 0, 82, 82))
+		var pill := HudStyle.panel(cell, HudLayout.relative(HudLayout.hp_pill(i), HudLayout.player_cell(i)), HudStyle.DARK, 3, 15)
+		hp_pills.append(pill)
+		var label := HudStyle.label(pill, Rect2(0, 0, 62, 30), str(health[i]), 20)
+		if i == 0:
+			player_life_label = label
+
+func _stat_box(rect: Rect2, icon_name: String) -> Panel:
+	var box := HudStyle.panel(self, rect)
+	var style := HudStyle.style(HudStyle.PANEL, Color.BLACK, 6, 17)
+	style.corner_radius_bottom_left = 0
+	style.corner_radius_bottom_right = 0
+	box.add_theme_stylebox_override("panel", style)
+	box.clip_contents = true
+	HudStyle.icon(box, Rect2(6, 5, 45, 48), "res://assets/hud/%s-bg.png" % icon_name)
+	HudStyle.icon(box, Rect2(rect.size.x - 39, 11, 32, 32), "res://assets/hud/%s.png" % icon_name)
+	return box
+
+func _build_dev() -> void:
+	dev_controls = Control.new()
+	dev_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	HudStyle.place(self, dev_controls, HudLayout.DEV)
+	var minus := HudStyle.button(dev_controls, Rect2(0, 0, 76, 44), "Level −", HudStyle.DARK, 19)
+	minus.pressed.connect(func(): level_changed.emit(-1))
+	var plus := HudStyle.button(dev_controls, Rect2(80, 0, 76, 44), "Level +", HudStyle.DARK, 19)
+	plus.pressed.connect(func(): level_changed.emit(1))
+	phase_button = HudStyle.button(dev_controls, Rect2(160, 0, 124, 44), "Fight", HudStyle.DARK, 23)
+	phase_button.pressed.connect(func(): phase_changed.emit("TOGGLE"))
+	streak_label = HudStyle.label(self, Rect2(336, 56, 284, 30), "No streak", 20)
+
+func update_values(level: int, phase: String, gold: int, team: int, maximum: int) -> void:
 	if not is_node_ready():
 		return
-
 	level_label.text = "Level: %d" % level
 	phase_label.text = "Phase: %s" % phase
-	gold_label.text = "Gold: %d" % gold
-	team_label.text = "Team: %d / %d" % [team, maximum]
+	gold_label.text = str(gold)
+	team_label.text = "%d/%d" % [team, maximum]
+	phase_button.text = "Fight" if phase == "PICK" else "Return"
+	opponent.visible = phase == "FIGHT"
 
 func update_economy(current_xp: int, needed: int, round_number: int, streak_type: String, streak_value: int) -> void:
 	if not is_node_ready():
@@ -124,8 +163,14 @@ func update_economy(current_xp: int, needed: int, round_number: int, streak_type
 	xp_label.text = "XP: MAX" if needed == 0 else "XP: %d / %d" % [current_xp, needed]
 	xp_bar.max_value = maxi(1, needed)
 	xp_bar.value = 1 if needed == 0 else current_xp
-	round_label.text = "Round: %d" % round_number
-	if streak_type == "":
-		streak_label.text = "No streak"
-	else:
-		streak_label.text = "%s streak: %d" % [streak_type.capitalize(), streak_value + 1]
+	round_label.text = "Stage %d" % round_number
+	streak_label.text = "No streak" if streak_type == "" else "%s streak: %d" % [streak_type.capitalize(), streak_value + 1]
+
+func update_combat_ui(life: int, timer_fraction: float) -> void:
+	life_label.text = str(life)
+	player_life_label.text = str(life)
+	timer_fill.size.x = (HudLayout.TIMER.size.x - 8) * clampf(timer_fraction, 0.0, 1.0)
+	timer_fill.visible = timer_fraction > 0.0
+
+func update_synergies(counts: Dictionary, config: Dictionary) -> void:
+	synergy_panel.update_counts(counts, config)

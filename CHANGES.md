@@ -15,3 +15,4 @@ Add a line under 'Open' for each change you want. Grok Bot checks this file and 
 - [x] Shop and economy
 - [x] Magma Cavern background
 - [x] GitHub Pages build
+- [x] Synergies (17 types) and original-style HUD/shop layout

@@ -3,6 +3,7 @@ class_name ShopView
 
 var model: ShopModel
 var economy: EconomyModel
+var synergy_config: Dictionary = {}
 var refresh_button: Button
 var lock_button: Button
 var xp_button: Button
@@ -11,112 +12,176 @@ var sprites: Array[TextureRect] = []
 var captions: Array[Label] = []
 var _shown: Array[String] = []
 var _styles: Dictionary = {}
+var card_art: Array[Panel] = []
+var card_coins: Array[TextureRect] = []
+var card_types: Array = []
+var odds_strip: Panel
+var odds_cells: Array[Panel] = []
+var odds_labels: Array[Label] = []
+var pool_buttons: Array[Button] = []
+var level_label: Label
+var xp_bar: ProgressBar
+var xp_caption: Label
+var lock_icon: TextureRect
+var _last_lock := -1
+var _last_level := -1
+const CARD_SIZE := Vector2(143, 115)
+const CARD_PITCH := 151
 
-const CARD_SIZE := Vector2(122, 106)
-const CARD_PITCH := 128
+func _local(rect: Rect2) -> Rect2:
+	return HudLayout.relative(rect, HudLayout.SHOP)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# A compact strip below the existing hint, aligned to the board's left edge.
-	position = Vector2(438, 960)
-	size = Vector2(182 + model.slots.size() * CARD_PITCH, 110)
+	position = HudLayout.SHOP.position
+	size = HudLayout.SHOP.size
+	HudStyle.panel(self, Rect2(Vector2.ZERO, size))
+	if synergy_config.is_empty():
+		synergy_config = SynergyModel.load_config()
+	_build_odds()
 
-	refresh_button = _control("Refresh (%d)" % int(model.config.refresh_cost), 0)
-	refresh_button.pressed.connect(func():
-		model.refresh()
-		refresh()
-	)
-	lock_button = _control("Lock", 36)
+	lock_button = HudStyle.button(self, _local(HudLayout.LOCK), "", Color("#92cc41"))
+	lock_icon = HudStyle.icon(lock_button, Rect2(8, 8, 44, 50), "res://assets/hud/lock-open.png")
 	lock_button.pressed.connect(func():
 		model.toggle_lock()
 		refresh()
 	)
-	xp_button = _control("Buy XP (%d)" % int(model.config.xp.buy_cost), 72)
+	refresh_button = HudStyle.button(self, _local(HudLayout.REFRESH), "Refresh %d" % int(model.config.refresh_cost), Color("#109fff"), 23)
+	HudStyle.icon(refresh_button, Rect2(8, 20, 24, 26), "res://assets/hud/refresh.png")
+	HudStyle.icon(refresh_button, Rect2(157, 19, 27, 27), "res://assets/hud/money.png")
+	refresh_button.pressed.connect(func():
+		model.refresh()
+		refresh()
+	)
+	xp_button = HudStyle.button(self, _local(HudLayout.BUY_XP), "Buy XP %d" % int(model.config.xp.buy_cost), Color("#f7d51d"), 22, Color.BLACK)
+	xp_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	HudStyle.icon(xp_button, Rect2(116, 13, 26, 26), "res://assets/hud/money.png")
 	xp_button.pressed.connect(func():
 		economy.buy_xp()
 		refresh()
 	)
-
+	var pool_top := HudStyle.button(self, _local(HudLayout.POOL_TOP), "")
+	HudStyle.icon(pool_top, Rect2(12, 12, 46, 46), "res://assets/hud/pokeball.png")
+	pool_top.tooltip_text = "Unit pool (display only)"
+	pool_buttons.append(pool_top)
+	var pool_bottom := HudStyle.button(self, _local(HudLayout.POOL_BOTTOM), "")
+	HudStyle.icon(pool_bottom, Rect2(12, 12, 46, 46), "res://assets/hud/cross.png")
+	pool_bottom.tooltip_text = "Reserved control"
+	pool_buttons.append(pool_bottom)
 	for i in range(model.slots.size()):
-		var card := Button.new()
-		card.position = Vector2(182 + i * CARD_PITCH, 0)
-		card.size = CARD_SIZE
-		card.focus_mode = Control.FOCUS_NONE
-		card.pressed.connect(_buy.bind(i))
-		add_child(card)
-		cards.append(card)
-
-		var sprite := TextureRect.new()
-		sprite.position = Vector2(21, 3)
-		sprite.size = Vector2(80, 60)
-		sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(sprite)
-		sprites.append(sprite)
-
-		var caption := Label.new()
-		caption.position = Vector2(3, 63)
-		caption.size = Vector2(CARD_SIZE.x - 6, 40)
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		caption.add_theme_font_size_override("font_size", 14)
-		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(caption)
-		captions.append(caption)
-		_shown.append("!")
+		_build_card(i)
+	level_label = HudStyle.label(self, _local(HudLayout.LEVEL), "Lvl 2", 25)
+	xp_bar = ProgressBar.new()
+	xp_bar.show_percentage = false
+	xp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_bar.add_theme_stylebox_override("background", HudStyle.style(HudStyle.DARK, Color.BLACK, 3, 15))
+	xp_bar.add_theme_stylebox_override("fill", HudStyle.style(Color("#1195ec"), Color.TRANSPARENT, 0, 15))
+	HudStyle.place(self, xp_bar, _local(HudLayout.XP))
+	xp_caption = HudStyle.label(xp_bar, Rect2(Vector2.ZERO, HudLayout.XP.size), "0/2", 25)
 	refresh()
 
-func _control(text: String, y: int) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.position = Vector2(0, y)
-	button.size = Vector2(172, 32)
-	button.focus_mode = Control.FOCUS_NONE
-	add_child(button)
-	return button
+func _build_odds() -> void:
+	odds_strip = HudStyle.panel(self, _local(HudLayout.ODDS), HudStyle.DARK, 3, 8)
+	odds_strip.clip_contents = true
+	var tiers: Array = model.config.tiers
+	var width := (HudLayout.ODDS.size.x - 6) / tiers.size()
+	for i in range(tiers.size()):
+		var cell := HudStyle.panel(odds_strip, Rect2(3 + i * width, 3, width, 33),
+			Color(str(model.config.tier_colors[tiers[i]])), 1, 0)
+		odds_cells.append(cell)
+		odds_labels.append(HudStyle.label(cell, Rect2(0, 0, width, 33), "0%", 18, Color.BLACK))
+		cell.tooltip_text = str(tiers[i])
+
+func _build_card(index: int) -> void:
+	var card := HudStyle.button(self, _local(HudLayout.card(index)), "")
+	card.pressed.connect(_buy.bind(index))
+	cards.append(card)
+	var art := HudStyle.panel(card, Rect2(3, 3, 108, 108), Color("#eff7b7"), 0, 10)
+	art.clip_contents = true
+	card_art.append(art)
+	var sprite := HudStyle.icon(art, Rect2(0, 0, 108, 108), "")
+	sprites.append(sprite)
+	var caption := HudStyle.label(art, Rect2(3, 68, 39, 40), "", 27, Color.BLACK, HORIZONTAL_ALIGNMENT_LEFT)
+	caption.add_theme_color_override("font_outline_color", Color.WHITE)
+	caption.add_theme_constant_override("outline_size", 4)
+	captions.append(caption)
+	card_coins.append(HudStyle.icon(art, Rect2(35, 81, 26, 26), "res://assets/hud/money.png"))
+	var icons: Array[TextureRect] = []
+	for j in range(3):
+		icons.append(HudStyle.icon(card, Rect2(113, 6 + j * 31, 27, 27), ""))
+	card_types.append(icons)
+	_shown.append("!")
 
 func _buy(index: int) -> void:
 	model.buy(index)
 	refresh()
 
 func _style(border: Color, fill: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = border
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	return style
+	return HudStyle.style(fill, border, 3, 12)
 
 func _apply_tier(card: Button, tier: String) -> void:
 	if not _styles.has(tier):
-		var color := Color(str(model.config.tier_colors.get(tier, "#737B86")))
+		var color := Color(str(model.config.tier_colors.get(tier, "#54596b")))
 		_styles[tier] = {
-			"normal": _style(color, Color("#222B36")),
-			"hover": _style(color.lightened(0.22), Color("#364252")),
-			"pressed": _style(color, Color("#18202A")),
-			"disabled": _style(color.darkened(0.45), Color("#202630"))
+			"normal": _style(Color.BLACK, color),
+			"hover": _style(Color.WHITE, color.lightened(0.1)),
+			"pressed": _style(Color.BLACK, color.darkened(0.1)),
+			"disabled": _style(Color.BLACK, color)
 		}
 	for state in _styles[tier]:
 		card.add_theme_stylebox_override(state, _styles[tier][state])
+
+func _refresh_card(i: int, species: String) -> void:
+	var filled := not species.is_empty()
+	_apply_tier(cards[i], model.tier_of(species))
+	card_art[i].visible = filled
+	cards[i].tooltip_text = "%s · %s · %d gold" % [species.capitalize(), model.tier_of(species), model.cost_of(species)] if filled else "Empty shop slot"
+	sprites[i].texture = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species) if filled else null
+	if sprites[i].texture != null:
+		var original := sprites[i].texture.get_size()
+		var scaled := original * minf(2.0, 108.0 / maxf(original.x, original.y))
+		sprites[i].size = scaled
+		sprites[i].position = (Vector2(108, 108) - scaled) * 0.5
+	captions[i].text = str(model.cost_of(species)) if filled else ""
+	card_coins[i].visible = filled
+	var types: Array = synergy_config.get("species_types", {}).get(species, [])
+	for j in range(3):
+		var icon: TextureRect = card_types[i][j]
+		icon.visible = filled and j < types.size()
+		icon.texture = UnitView._get_cached_texture("res://assets/types/%s.png" % types[j]) if icon.visible else null
+	if not filled:
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			cards[i].add_theme_stylebox_override(state, _style(Color("#9aaac0"), Color("#475565")))
 
 func refresh() -> void:
 	if not is_node_ready():
 		return
 	refresh_button.disabled = not model.can_refresh()
-	lock_button.text = "Unlock" if model.locked else "Lock"
-	lock_button.modulate = Color("#94E5C1") if model.locked else Color.WHITE
 	xp_button.disabled = not economy.can_buy_xp()
+	if _last_lock != int(model.locked):
+		_last_lock = int(model.locked)
+		HudStyle.button_fill(lock_button, Color("#e76e55") if model.locked else Color("#92cc41"))
+		lock_icon.texture = UnitView._get_cached_texture("res://assets/hud/lock-close.png" if model.locked else "res://assets/hud/lock-open.png")
+		lock_button.tooltip_text = "Unlock" if model.locked else "Lock"
+	var level := model.board.level
+	if _last_level != level:
+		_last_level = level
+		var odds: Array = model.config.tier_odds_by_level[str(level)]
+		for i in range(odds_labels.size()):
+			odds_labels[i].text = "%d%%" % ceili(float(odds[i]) * 100.0)
+		level_label.text = "Lvl %d" % level
+	var needed := economy.xp_needed()
+	xp_bar.max_value = maxi(1, needed)
+	xp_bar.value = economy.xp if needed > 0 else 1
+	xp_caption.text = "%d/%d" % [economy.xp, needed] if needed > 0 else "Max Level"
 	for i in range(cards.size()):
 		var species := model.slots[i]
 		if _shown[i] != species:
 			_shown[i] = species
-			_apply_tier(cards[i], model.tier_of(species))
-			sprites[i].texture = null if species.is_empty() else UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species)
-			captions[i].text = "Empty" if species.is_empty() else "%s\n%d gold" % [species.capitalize(), model.cost_of(species)]
+			_refresh_card(i, species)
 		var available := model.can_buy(i)
 		cards[i].disabled = not available
-		var tint := Color.WHITE if available else Color(1, 1, 1, 0.5)
-		captions[i].modulate = tint
-		sprites[i].modulate = tint
+		cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.5, 0.5, 0.5, 1.0)
+	refresh_button.modulate = Color.WHITE if not refresh_button.disabled else Color(0.5, 0.5, 0.5, 1.0)
+	xp_button.modulate = Color.WHITE if not xp_button.disabled else Color(0.5, 0.5, 0.5, 1.0)

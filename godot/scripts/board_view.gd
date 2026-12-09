@@ -1,6 +1,8 @@
 extends Control
 class_name BoardView
 
+signal board_changed
+
 const CELL_PITCH := 96.0
 const CELL_SIZE := 75.0
 const BOARD_ORIGIN := Vector2(672.0, 760.0)
@@ -295,6 +297,7 @@ func _end_drag(point: Vector2) -> void:
 		_position_unit(str(id))
 
 	queue_redraw()
+	board_changed.emit()
 	get_viewport().set_input_as_handled()
 
 
@@ -335,6 +338,7 @@ func refresh() -> void:
 		_position_unit(data.id)
 
 	queue_redraw()
+	board_changed.emit()
 
 func spawn_demo_unit(species_id: String) -> String:
 	if not CombatData.load_stats().has(species_id):

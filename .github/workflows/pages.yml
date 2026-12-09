@@ -103,6 +103,8 @@ jobs:
           run_test res://tests/test_board.gd test_board
           run_test res://tests/test_combat.gd test_combat
           run_test res://tests/test_shop.gd test_shop
+          run_test res://tests/test_synergy.gd test_synergy
+          run_test res://tests/test_layout.gd test_layout
 
       - name: Export Web build
         run: |
