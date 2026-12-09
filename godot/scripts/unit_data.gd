@@ -11,6 +11,7 @@ var counts_for_team_size: bool
 var can_be_sold: bool
 var position_x: int
 var position_y: int
+var items: Array[String] = []
 
 const RARITY_COSTS := {
 	"Common": 1,
@@ -48,3 +49,10 @@ func sell_price() -> int:
 	if stars <= 1:
 		return cost
 	return int(ceil(float(cost) * pow(3.0, float(stars - 1)) * 0.75))
+
+
+func has_item(id: String) -> bool:
+	return items.has(id)
+
+func item_count() -> int:
+	return items.size()

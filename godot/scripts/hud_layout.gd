@@ -28,6 +28,7 @@ const CARD_PITCH := 151
 const LEVEL := Rect2(1536, 921, 59, 37)
 const BUY_XP := Rect2(1601, 912, 150, 52)
 const XP := Rect2(1542, 992, 216, 39)
+const ITEM_DOCK := Rect2(340, 96, 270, 152)
 const DEV := Rect2(336, 8, 284, 44)
 const BOARD_ORIGIN := Vector2(672, 760)
 

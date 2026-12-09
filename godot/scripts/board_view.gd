@@ -2,6 +2,10 @@ extends Control
 class_name BoardView
 
 signal board_changed
+signal unit_clicked(unit_id: String)
+signal item_targeting_cancelled
+
+var item_targeting := false
 
 const CELL_PITCH := 96.0
 const CELL_SIZE := 75.0
@@ -174,6 +178,18 @@ func _draw_cell(x: int, y: int, fill: Color) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if item_targeting and event is InputEventMouseButton:
+		if event.pressed:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				var cell := cell_from_point(event.position)
+				var target := model.get_unit_at(cell.x, cell.y) if model.is_in_bounds(cell.x, cell.y) else null
+				if target != null:
+					unit_clicked.emit(target.id)
+				else:
+					item_targeting_cancelled.emit()
+			elif event.button_index == MOUSE_BUTTON_RIGHT:
+				item_targeting_cancelled.emit()
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
@@ -198,6 +214,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _begin_drag(point: Vector2) -> void:
+	if item_targeting:
+		return
 	var cell := cell_from_point(point)
 
 	if not model.is_in_bounds(cell.x, cell.y):

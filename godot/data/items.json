@@ -1,0 +1,989 @@
+{
+ "max_items_per_unit": 3,
+ "inventory_slots": 10,
+ "components": [
+  "miracle_seed",
+  "mystic_water",
+  "heart_scale",
+  "never_melt_ice",
+  "charcoal",
+  "magnet",
+  "black_glasses",
+  "twisted_spoon",
+  "fossil_stone",
+  "silk_scarf"
+ ],
+ "items": {
+  "miracle_seed": {
+   "id": "miracle_seed",
+   "name": "Miracle Seed",
+   "kind": "component",
+   "icon": "res://assets/items/miracle_seed.png",
+   "stats": {
+    "hp": 15
+   },
+   "effect_status": "stats_only",
+   "description": "+15 HP"
+  },
+  "mystic_water": {
+   "id": "mystic_water",
+   "name": "Mystic Water",
+   "kind": "component",
+   "icon": "res://assets/items/mystic_water.png",
+   "stats": {
+    "pp": 15
+   },
+   "effect_status": "stats_only",
+   "description": "+15 PP"
+  },
+  "heart_scale": {
+   "id": "heart_scale",
+   "name": "Heart Scale",
+   "kind": "component",
+   "icon": "res://assets/items/heart_scale.png",
+   "stats": {
+    "defense": 3
+   },
+   "effect_status": "stats_only",
+   "description": "+3 DEF"
+  },
+  "never_melt_ice": {
+   "id": "never_melt_ice",
+   "name": "Never Melt Ice",
+   "kind": "component",
+   "icon": "res://assets/items/never_melt_ice.png",
+   "stats": {
+    "special_defense": 3
+   },
+   "effect_status": "stats_only",
+   "description": "+3 SPE_DEF"
+  },
+  "charcoal": {
+   "id": "charcoal",
+   "name": "Charcoal",
+   "kind": "component",
+   "icon": "res://assets/items/charcoal.png",
+   "stats": {
+    "atk": 3
+   },
+   "effect_status": "stats_only",
+   "description": "+3 ATK"
+  },
+  "magnet": {
+   "id": "magnet",
+   "name": "Magnet",
+   "kind": "component",
+   "icon": "res://assets/items/magnet.png",
+   "stats": {
+    "speed": 10
+   },
+   "effect_status": "stats_only",
+   "description": "+10 SPEED"
+  },
+  "black_glasses": {
+   "id": "black_glasses",
+   "name": "Black Glasses",
+   "kind": "component",
+   "icon": "res://assets/items/black_glasses.png",
+   "stats": {
+    "crit_chance": 10
+   },
+   "effect_status": "stats_only",
+   "description": "+10% CRIT_CHANCE"
+  },
+  "twisted_spoon": {
+   "id": "twisted_spoon",
+   "name": "Twisted Spoon",
+   "kind": "component",
+   "icon": "res://assets/items/twisted_spoon.png",
+   "stats": {
+    "ap": 10
+   },
+   "effect_status": "stats_only",
+   "description": "+10 AP"
+  },
+  "fossil_stone": {
+   "id": "fossil_stone",
+   "name": "Fossil Stone",
+   "kind": "component",
+   "icon": "res://assets/items/fossil_stone.png",
+   "stats": {},
+   "effect_status": "stats_only",
+   "description": "A fossil of a Pok\u00e9mon that lived in prehistoric times."
+  },
+  "silk_scarf": {
+   "id": "silk_scarf",
+   "name": "Silk Scarf",
+   "kind": "component",
+   "icon": "res://assets/items/silk_scarf.png",
+   "stats": {
+    "shield": 15
+   },
+   "effect_status": "stats_only",
+   "description": "Combine it with other item components to make all kinds of scarves, bands and bows. Those items will be removed if you lower down NORMAL synergy level."
+  },
+  "old_amber": {
+   "id": "old_amber",
+   "name": "Old Amber",
+   "kind": "crafted",
+   "icon": "res://assets/items/old_amber.png",
+   "recipe": [
+    "fossil_stone",
+    "fossil_stone"
+   ],
+   "stats": {},
+   "grants_type": "FOSSIL",
+   "effect_status": "type_grant",
+   "description": "The holder gains the FOSSIL type"
+  },
+  "dawn_stone": {
+   "id": "dawn_stone",
+   "name": "Dawn Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/dawn_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "twisted_spoon"
+   ],
+   "stats": {
+    "ap": 20
+   },
+   "grants_type": "PSYCHIC",
+   "effect_status": "type_grant",
+   "description": "The holder gains the PSYCHIC type"
+  },
+  "water_stone": {
+   "id": "water_stone",
+   "name": "Water Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/water_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "mystic_water"
+   ],
+   "stats": {
+    "pp": 30
+   },
+   "grants_type": "WATER",
+   "effect_status": "type_grant",
+   "description": "The holder gains the WATER type"
+  },
+  "thunder_stone": {
+   "id": "thunder_stone",
+   "name": "Thunder Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/thunder_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "magnet"
+   ],
+   "stats": {
+    "speed": 20
+   },
+   "grants_type": "ELECTRIC",
+   "effect_status": "type_grant",
+   "description": "The holder gains the ELECTRIC type"
+  },
+  "fire_stone": {
+   "id": "fire_stone",
+   "name": "Fire Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/fire_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "charcoal"
+   ],
+   "stats": {
+    "atk": 6
+   },
+   "grants_type": "FIRE",
+   "effect_status": "type_grant",
+   "description": "The holder gains the FIRE type"
+  },
+  "moon_stone": {
+   "id": "moon_stone",
+   "name": "Moon Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/moon_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 6
+   },
+   "grants_type": "FAIRY",
+   "effect_status": "type_grant",
+   "description": "The holder gains the FAIRY type"
+  },
+  "dusk_stone": {
+   "id": "dusk_stone",
+   "name": "Dusk Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/dusk_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "black_glasses"
+   ],
+   "stats": {
+    "crit_chance": 20
+   },
+   "grants_type": "DARK",
+   "effect_status": "type_grant",
+   "description": "The holder gains the DARK type"
+  },
+  "leaf_stone": {
+   "id": "leaf_stone",
+   "name": "Leaf Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/leaf_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "miracle_seed"
+   ],
+   "stats": {
+    "hp": 30
+   },
+   "grants_type": "GRASS",
+   "effect_status": "type_grant",
+   "description": "The holder gains the GRASS type"
+  },
+  "ice_stone": {
+   "id": "ice_stone",
+   "name": "Ice Stone",
+   "kind": "crafted",
+   "icon": "res://assets/items/ice_stone.png",
+   "recipe": [
+    "fossil_stone",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "special_defense": 6
+   },
+   "grants_type": "ICE",
+   "effect_status": "type_grant",
+   "description": "The holder gains the ICE type"
+  },
+  "choice_specs": {
+   "id": "choice_specs",
+   "name": "Choice Specs",
+   "kind": "crafted",
+   "icon": "res://assets/items/choice_specs.png",
+   "recipe": [
+    "twisted_spoon",
+    "twisted_spoon"
+   ],
+   "stats": {
+    "ap": 100
+   },
+   "effect_status": "stats_only",
+   "description": "The holder gains 100 bonus AP"
+  },
+  "soul_dew": {
+   "id": "soul_dew",
+   "name": "Soul Dew",
+   "kind": "crafted",
+   "icon": "res://assets/items/soul_dew.png",
+   "recipe": [
+    "twisted_spoon",
+    "mystic_water"
+   ],
+   "stats": {},
+   "effect": {
+    "kind": "pp_per_sec",
+    "amount": 5
+   },
+   "effect_status": "implemented",
+   "description": "During combat, the holder gains 5 AP and 5 PP every second"
+  },
+  "upgrade": {
+   "id": "upgrade",
+   "name": "Upgrade",
+   "kind": "crafted",
+   "icon": "res://assets/items/upgrade.png",
+   "recipe": [
+    "twisted_spoon",
+    "magnet"
+   ],
+   "stats": {
+    "ap": 10,
+    "speed": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder gains +5 SPEED ON_ATTACK (stackable)"
+  },
+  "reaper_cloth": {
+   "id": "reaper_cloth",
+   "name": "Reaper Cloth",
+   "kind": "crafted",
+   "icon": "res://assets/items/reaper_cloth.png",
+   "recipe": [
+    "twisted_spoon",
+    "black_glasses"
+   ],
+   "stats": {
+    "ap": 10,
+    "crit_chance": 20
+   },
+   "effect_status": "not_modelled",
+   "description": "The holder's ability can now critically strike based on CRIT_CHANCE. If the ability can already critically strike by default, increase CRIT_POWER by 50% instead."
+  },
+  "ability_shield": {
+   "id": "ability_shield",
+   "name": "Ability Shield",
+   "kind": "crafted",
+   "icon": "res://assets/items/ability_shield.png",
+   "recipe": [
+    "twisted_spoon",
+    "miracle_seed"
+   ],
+   "stats": {
+    "ap": 10
+   },
+   "effect": {
+    "kind": "start_shield_ratio",
+    "ratio": 0.2
+   },
+   "effect_status": "implemented",
+   "description": "When combat begins, the holder and allies ADJACENT_IN_THE_SAME_ROW receive 20% of their max HP as SHIELD and SAFEGUARD for 5 seconds"
+  },
+  "power_lens": {
+   "id": "power_lens",
+   "name": "Power Lens",
+   "kind": "crafted",
+   "icon": "res://assets/items/power_lens.png",
+   "recipe": [
+    "twisted_spoon",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "special_defense": 10,
+    "ap": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "The amount of SPECIAL blocked by SPE_DEF is inflicted back to the attacker"
+  },
+  "pokemonomicon": {
+   "id": "pokemonomicon",
+   "name": "Pokemonomicon",
+   "kind": "crafted",
+   "icon": "res://assets/items/pokemonomicon.png",
+   "recipe": [
+    "twisted_spoon",
+    "charcoal"
+   ],
+   "stats": {
+    "ap": 30,
+    "atk": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "When the holder deals SPECIAL, they BURN the target for 3 seconds and reduce its SPE_DEF by 1."
+  },
+  "heavy_duty_boots": {
+   "id": "heavy_duty_boots",
+   "name": "Heavy-Duty Boots",
+   "kind": "crafted",
+   "icon": "res://assets/items/heavy_duty_boots.png",
+   "recipe": [
+    "twisted_spoon",
+    "heart_scale"
+   ],
+   "stats": {
+    "ap": 50,
+    "defense": 12
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder is immune to any BOARD_EFFECT, forced displacement and LOCKED"
+  },
+  "aqua_egg": {
+   "id": "aqua_egg",
+   "name": "Aqua Egg",
+   "kind": "crafted",
+   "icon": "res://assets/items/aqua_egg.png",
+   "recipe": [
+    "mystic_water",
+    "mystic_water"
+   ],
+   "stats": {
+    "pp": 30
+   },
+   "effect_status": "not_modelled",
+   "description": "The holder regains 20% of its max PP ON_CAST, + 2 PP for each cast done in the fight"
+  },
+  "blue_orb": {
+   "id": "blue_orb",
+   "name": "Blue Orb",
+   "kind": "crafted",
+   "icon": "res://assets/items/blue_orb.png",
+   "recipe": [
+    "mystic_water",
+    "magnet"
+   ],
+   "stats": {
+    "pp": 15,
+    "speed": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "Every 3 attacks, unleashes a chain lightning that bounces to the 2 closest enemies, dealing 10 SPECIAL and burning 15 PP"
+  },
+  "scope_lens": {
+   "id": "scope_lens",
+   "name": "Scope Lens",
+   "kind": "crafted",
+   "icon": "res://assets/items/scope_lens.png",
+   "recipe": [
+    "mystic_water",
+    "black_glasses"
+   ],
+   "stats": {
+    "pp": 15,
+    "crit_chance": 25
+   },
+   "effect_status": "not_modelled",
+   "description": "Critical attacks steal 10 PP from the target ON_HIT."
+  },
+  "star_dust": {
+   "id": "star_dust",
+   "name": "Star Dust",
+   "kind": "crafted",
+   "icon": "res://assets/items/star_dust.png",
+   "recipe": [
+    "mystic_water",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "special_defense": 10,
+    "pp": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "ON_CAST, gain 50% of max PP as SHIELD"
+  },
+  "green_orb": {
+   "id": "green_orb",
+   "name": "Green Orb",
+   "kind": "crafted",
+   "icon": "res://assets/items/green_orb.png",
+   "recipe": [
+    "mystic_water",
+    "miracle_seed"
+   ],
+   "stats": {
+    "hp": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder and ADJACENT allies regain 5% of their max HP every 2 seconds. 30% of overheal is converted to PP."
+  },
+  "deep_sea_tooth": {
+   "id": "deep_sea_tooth",
+   "name": "Deep Sea Tooth",
+   "kind": "crafted",
+   "icon": "res://assets/items/deep_sea_tooth.png",
+   "recipe": [
+    "mystic_water",
+    "charcoal"
+   ],
+   "stats": {
+    "atk": 7,
+    "pp": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder restore 5 additional PP ON_ATTACK. If the attack knocks out the target, restore 15 additional PP."
+  },
+  "shiny_charm": {
+   "id": "shiny_charm",
+   "name": "Shiny Charm",
+   "kind": "crafted",
+   "icon": "res://assets/items/shiny_charm.png",
+   "recipe": [
+    "mystic_water",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "Prevents damage and give PROTECT for 1.5 seconds and 50 PP the first time the holder gets below 30% HP"
+  },
+  "xray_vision": {
+   "id": "xray_vision",
+   "name": "XRay Vision",
+   "kind": "crafted",
+   "icon": "res://assets/items/xray_vision.png",
+   "recipe": [
+    "magnet",
+    "magnet"
+   ],
+   "stats": {
+    "speed": 50
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder is immune to SLEEP and their attacks can no longer miss."
+  },
+  "razor_fang": {
+   "id": "razor_fang",
+   "name": "Razor Fang",
+   "kind": "crafted",
+   "icon": "res://assets/items/razor_fang.png",
+   "recipe": [
+    "magnet",
+    "black_glasses"
+   ],
+   "stats": {
+    "speed": 10,
+    "crit_chance": 10,
+    "crit_power": 50
+   },
+   "effect_status": "not_modelled",
+   "description": "Attacks apply ARMOR_BREAK for 2 seconds ON_HIT."
+  },
+  "gracidea_flower": {
+   "id": "gracidea_flower",
+   "name": "Gracidea Flower",
+   "kind": "crafted",
+   "icon": "res://assets/items/gracidea_flower.png",
+   "recipe": [
+    "magnet",
+    "miracle_seed"
+   ],
+   "stats": {},
+   "effect_status": "not_modelled",
+   "description": "When combat begins, the holder and allies ADJACENT_IN_THE_SAME_ROW gain +20 SPEED"
+  },
+  "loaded_dice": {
+   "id": "loaded_dice",
+   "name": "Loaded Dice",
+   "kind": "crafted",
+   "icon": "res://assets/items/loaded_dice.png",
+   "recipe": [
+    "magnet",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "speed": 10,
+    "special_defense": 3,
+    "luck": 20
+   },
+   "effect_status": "not_modelled",
+   "description": "Attacks have [50,LK]% chance to also hit the lowest health enemy ADJACENT to target for 75% of the damage, which also trigger ON_HIT effects."
+  },
+  "punching_glove": {
+   "id": "punching_glove",
+   "name": "Punching Glove",
+   "kind": "crafted",
+   "icon": "res://assets/items/punching_glove.png",
+   "recipe": [
+    "magnet",
+    "charcoal"
+   ],
+   "stats": {
+    "speed": 10,
+    "atk": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "Attacks deal 8 % of target max HP as additional PHYSICAL ON_HIT"
+  },
+  "muscle_band": {
+   "id": "muscle_band",
+   "name": "Muscle Band",
+   "kind": "crafted",
+   "icon": "res://assets/items/muscle_band.png",
+   "recipe": [
+    "magnet",
+    "heart_scale"
+   ],
+   "stats": {
+    "speed": 10,
+    "defense": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "When the holder takes damage, gain 1 stack. Every 2 stacks, the holder gains +2 DEF, +1 ATK and +5 SPEED (max 20 stacks)"
+  },
+  "wonder_box": {
+   "id": "wonder_box",
+   "name": "Wonder Box",
+   "kind": "crafted",
+   "icon": "res://assets/items/wonder_box.png",
+   "recipe": [
+    "black_glasses",
+    "black_glasses"
+   ],
+   "stats": {},
+   "effect_status": "not_modelled",
+   "description": "At the beginning of each battle, WONDER_BOX is replaced by 2 temporary random craftable items (max 3 items held)"
+  },
+  "smoke_ball": {
+   "id": "smoke_ball",
+   "name": "Smoke Ball",
+   "kind": "crafted",
+   "icon": "res://assets/items/smoke_ball.png",
+   "recipe": [
+    "black_glasses",
+    "miracle_seed"
+   ],
+   "stats": {
+    "crit_chance": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "Once below 40% max HP, drop the smoke ball, gain 70 SHIELD and jump to a tile away. Every ADJACENT enemy is PARALYSIS and BLINDED for 4 seconds."
+  },
+  "wide_lens": {
+   "id": "wide_lens",
+   "name": "Wide Lens",
+   "kind": "crafted",
+   "icon": "res://assets/items/wide_lens.png",
+   "recipe": [
+    "black_glasses",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "range": 2,
+    "crit_chance": 15,
+    "special_defense": 3
+   },
+   "effect_status": "stats_only",
+   "description": "The holder gains +2 RANGE"
+  },
+  "razor_claw": {
+   "id": "razor_claw",
+   "name": "Razor Claw",
+   "kind": "crafted",
+   "icon": "res://assets/items/razor_claw.png",
+   "recipe": [
+    "black_glasses",
+    "charcoal"
+   ],
+   "stats": {
+    "crit_chance": 50,
+    "atk": 3
+   },
+   "effect_status": "stats_only",
+   "description": "The holder gains +50% CRIT_CHANCE"
+  },
+  "safety_goggles": {
+   "id": "safety_goggles",
+   "name": "Safety Goggles",
+   "kind": "crafted",
+   "icon": "res://assets/items/safety_goggles.png",
+   "recipe": [
+    "black_glasses",
+    "heart_scale"
+   ],
+   "stats": {
+    "crit_chance": 10,
+    "defense": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder is immune to all negative status effects and to sandstorm damage"
+  },
+  "kings_rock": {
+   "id": "kings_rock",
+   "name": "King's Rock",
+   "kind": "crafted",
+   "icon": "res://assets/items/kings_rock.png",
+   "recipe": [
+    "miracle_seed",
+    "miracle_seed"
+   ],
+   "stats": {
+    "hp": 100
+   },
+   "effect": {
+    "kind": "start_shield_ratio",
+    "ratio": 0.2
+   },
+   "effect_status": "implemented",
+   "description": "+100 HP. 20% of max HP are gained as SHIELD when combat begins."
+  },
+  "sticky_barb": {
+   "id": "sticky_barb",
+   "name": "Sticky Barb",
+   "kind": "crafted",
+   "icon": "res://assets/items/sticky_barb.png",
+   "recipe": [
+    "miracle_seed",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 6,
+    "hp": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "When struck by an attack at melee range, deal 3 + 15% of DEF as retaliation TRUE and inflict WOUND for 3 seconds to the attacker."
+  },
+  "protective_pads": {
+   "id": "protective_pads",
+   "name": "Protective Pads",
+   "kind": "crafted",
+   "icon": "res://assets/items/protective_pads.png",
+   "recipe": [
+    "miracle_seed",
+    "charcoal"
+   ],
+   "stats": {
+    "shield": 60,
+    "atk": 6
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder deals double damage against units with  SHIELD, and is protected from recoil damage and retaliation effects."
+  },
+  "max_revive": {
+   "id": "max_revive",
+   "name": "Max Revive",
+   "kind": "crafted",
+   "icon": "res://assets/items/max_revive.png",
+   "recipe": [
+    "miracle_seed",
+    "never_melt_ice"
+   ],
+   "stats": {},
+   "effect_status": "not_modelled",
+   "description": "Give RESURRECTION, preventing the holder first KO and restoring to max HP"
+  },
+  "assault_vest": {
+   "id": "assault_vest",
+   "name": "Assault Vest",
+   "kind": "crafted",
+   "icon": "res://assets/items/assault_vest.png",
+   "recipe": [
+    "never_melt_ice",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "special_defense": 40
+   },
+   "effect_status": "not_modelled",
+   "description": "+40 SPE_DEF. Reduce BURN and POISONED damage by 50%"
+  },
+  "shell_bell": {
+   "id": "shell_bell",
+   "name": "Shell Bell",
+   "kind": "crafted",
+   "icon": "res://assets/items/shell_bell.png",
+   "recipe": [
+    "never_melt_ice",
+    "charcoal"
+   ],
+   "stats": {
+    "atk": 5,
+    "special_defense": 5
+   },
+   "effect": {
+    "kind": "lifesteal",
+    "ratio": 0.33
+   },
+   "effect_status": "implemented",
+   "description": "Holder heals for 33% of all damages inflicted"
+  },
+  "poke_doll": {
+   "id": "poke_doll",
+   "name": "Poke Doll",
+   "kind": "crafted",
+   "icon": "res://assets/items/poke_doll.png",
+   "recipe": [
+    "never_melt_ice",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 3,
+    "special_defense": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "Reduce all incoming PHYSICAL and SPECIAL by 30%. Makes the holder more likely to be targeted."
+  },
+  "red_orb": {
+   "id": "red_orb",
+   "name": "Red Orb",
+   "kind": "crafted",
+   "icon": "res://assets/items/red_orb.png",
+   "recipe": [
+    "charcoal",
+    "charcoal"
+   ],
+   "stats": {
+    "atk": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "25% of attack damage is dealt as TRUE"
+  },
+  "flame_orb": {
+   "id": "flame_orb",
+   "name": "Flame Orb",
+   "kind": "crafted",
+   "icon": "res://assets/items/flame_orb.png",
+   "recipe": [
+    "charcoal",
+    "heart_scale"
+   ],
+   "stats": {
+    "atk": 5,
+    "defense": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder increases its BASE ATK by 100% and is immune to FREEZE, but suffers from BURN during the entire fight."
+  },
+  "rocky_helmet": {
+   "id": "rocky_helmet",
+   "name": "Rocky Helmet",
+   "kind": "crafted",
+   "icon": "res://assets/items/rocky_helmet.png",
+   "recipe": [
+    "heart_scale",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 25
+   },
+   "effect": {
+    "kind": "crit_reduction",
+    "ratio": 1.0
+   },
+   "effect_status": "implemented",
+   "description": "+25 DEF. Negates critical bonus damage from all incoming critical hits."
+  },
+  "friend_bow": {
+   "id": "friend_bow",
+   "name": "Friend Bow",
+   "kind": "crafted",
+   "icon": "res://assets/items/friend_bow.png",
+   "recipe": [
+    "silk_scarf",
+    "fossil_stone"
+   ],
+   "stats": {
+    "shield": 30
+   },
+   "grants_type": "NORMAL",
+   "effect_status": "not_modelled",
+   "description": "The holder gains the NORMAL type."
+  },
+  "black_belt": {
+   "id": "black_belt",
+   "name": "Black Belt",
+   "kind": "crafted",
+   "icon": "res://assets/items/black_belt.png",
+   "recipe": [
+    "silk_scarf",
+    "black_glasses"
+   ],
+   "stats": {
+    "shield": 15,
+    "crit_chance": 30
+   },
+   "effect_status": "not_modelled",
+   "description": "Critical attacks provide 33% of the damage dealt as SHIELD."
+  },
+  "mach_ribbon": {
+   "id": "mach_ribbon",
+   "name": "Mach Ribbon",
+   "kind": "crafted",
+   "icon": "res://assets/items/mach_ribbon.png",
+   "recipe": [
+    "silk_scarf",
+    "magnet"
+   ],
+   "stats": {
+    "shield": 15,
+    "speed": 10
+   },
+   "effect_status": "not_modelled",
+   "description": "Every 3 seconds, gain 20 SPEED."
+  },
+  "explosive_band": {
+   "id": "explosive_band",
+   "name": "Explosive Band",
+   "kind": "crafted",
+   "icon": "res://assets/items/explosive_band.png",
+   "recipe": [
+    "silk_scarf",
+    "charcoal"
+   ],
+   "stats": {
+    "shield": 50,
+    "atk": 3
+   },
+   "effect_status": "not_modelled",
+   "description": "The first time user shield is depleted, this item explodes, dealing 50% of all SHIELD gained so far as SPECIAL to ADJACENT enemies."
+  },
+  "twist_band": {
+   "id": "twist_band",
+   "name": "Twist Band",
+   "kind": "crafted",
+   "icon": "res://assets/items/twist_band.png",
+   "recipe": [
+    "silk_scarf",
+    "never_melt_ice"
+   ],
+   "stats": {
+    "special_defense": 20,
+    "shield": 50
+   },
+   "effect_status": "not_modelled",
+   "description": "Stat debuffs inflicted by enemies become buffs instead. Holder stat buffs cannot be stolen."
+  },
+  "lucky_ribbon": {
+   "id": "lucky_ribbon",
+   "name": "Lucky Ribbon",
+   "kind": "crafted",
+   "icon": "res://assets/items/lucky_ribbon.png",
+   "recipe": [
+    "silk_scarf",
+    "twisted_spoon"
+   ],
+   "stats": {
+    "shield": 15,
+    "ap": 50,
+    "luck": 20
+   },
+   "effect_status": "not_modelled",
+   "description": "Holder gets 20 LUCK and has [15,LK]% chance to dodge attacks."
+  },
+  "big_eater_belt": {
+   "id": "big_eater_belt",
+   "name": "Big Eater Belt",
+   "kind": "crafted",
+   "icon": "res://assets/items/big_eater_belt.png",
+   "recipe": [
+    "silk_scarf",
+    "miracle_seed"
+   ],
+   "stats": {
+    "hp": 50,
+    "shield": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "Increase all stat buffs received by 25% (rounded down, not affecting PP). Allows the wearer to eat 2 different dishes per round."
+  },
+  "cover_band": {
+   "id": "cover_band",
+   "name": "Cover Band",
+   "kind": "crafted",
+   "icon": "res://assets/items/cover_band.png",
+   "recipe": [
+    "silk_scarf",
+    "heart_scale"
+   ],
+   "stats": {
+    "defense": 12,
+    "shield": 50
+   },
+   "effect_status": "not_modelled",
+   "description": "If an ADJACENT ally is about to get KO with some incoming damage, the wearer takes the damage instead."
+  },
+  "efficient_bandanna": {
+   "id": "efficient_bandanna",
+   "name": "Efficient Bandanna",
+   "kind": "crafted",
+   "icon": "res://assets/items/efficient_bandanna.png",
+   "recipe": [
+    "silk_scarf",
+    "mystic_water"
+   ],
+   "stats": {
+    "shield": 15,
+    "pp": 15
+   },
+   "effect_status": "not_modelled",
+   "description": "The holder and allies ADJACENT_IN_THE_SAME_ROW have their max PP reduced by 15%."
+  }
+ }
+}

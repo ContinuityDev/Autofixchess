@@ -81,6 +81,7 @@ func _draw() -> void:
 		_draw_fallback()
 
 	_draw_unit_labels()
+	ItemIcons.draw(self, unit_data.items, Vector2(1, 17))
 
 func _draw_fallback() -> void:
 	var fill := Color("#D7A84B")

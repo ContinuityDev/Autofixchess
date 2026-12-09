@@ -18,3 +18,4 @@ Add a line under 'Open' for each change you want. Grok Bot checks this file and 
 - [x] Synergies (17 types) and original-style HUD/shop layout
 - [x] Full-bleed portrait shop cards
 - [x] Area selection (8 areas, starter pick, regional shop bonus)
+- [x] Items system (10 components, 54 crafted recipes, 64 PAC icons, 10-slot inventory dock with hover tooltips & recipe previews, equip/auto-combine/merge/sell rules, combat stat bonuses + 5 effects, `test_items.gd` with 762 checks; ChatGPT passed first try with 0 bugs)

@@ -32,6 +32,9 @@ var ability_locked := false
 
 # Optional fight-local synergy state. Defaults preserve the unmodified engine.
 var stars := 1
+var items: Array[String] = []
+var crit_chance_bonus := 0.0
+var crit_power_bonus := 0.0
 var types: Array = []
 var shield := 0
 var ap := 0

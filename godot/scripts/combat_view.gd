@@ -114,6 +114,7 @@ func _draw() -> void:
 		StarBadge.draw(self, e.stars, p + Vector2(0, -54))
 		draw_string_outline(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, 4, StarBadge.EDGE)
 		draw_string(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, Color.WHITE)
+		ItemIcons.draw(self, e.items, p + Vector2(-37, -20))
 	for i in range(model.events.size()-1,-1,-1):
 		var ev: Dictionary = model.events[i]
 		var age := model.time_ms-int(ev.t)

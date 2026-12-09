@@ -54,6 +54,7 @@ func try_merge(species: String, virtual_copies := 0) -> Array[Dictionary]:
 			if copies.size() < real_required:
 				continue
 			var consumed: Array[String] = []
+			var collected: Array[String] = []
 			var oldest: UnitData = null
 			var best: UnitData = null
 			var x := -1
@@ -65,6 +66,7 @@ func try_merge(species: String, virtual_copies := 0) -> Array[Dictionary]:
 				if best == null or copy.position_y > best.position_y:
 					best = copy
 				consumed.append(copy.id)
+				collected.append_array(copy.items)
 			if best != null:
 				x = best.position_x
 				y = best.position_y
@@ -83,11 +85,21 @@ func try_merge(species: String, virtual_copies := 0) -> Array[Dictionary]:
 				oldest.can_be_benched if oldest != null else true,
 				oldest.counts_for_team_size if oldest != null else true,
 				oldest.can_be_sold if oldest != null else true)
+			var returned_items: Array[String] = []
+			if not collected.is_empty():
+				var capacity := int(ItemData.load_config().get("max_items_per_unit", 3))
+				for item in collected:
+					if not ItemData.has_item(item):
+						continue
+					if upgraded.items.has(item) or upgraded.items.size() >= capacity:
+						returned_items.append(item)
+					else:
+						upgraded.items.append(item)
 			# The selected cell is either just freed or was an empty bench cell.
 			board.add_unit(upgraded)
 			# Virtual copies have no IDs; consumed records only real removed units.
 			var event := {"unit_id": upgraded.id, "species": species, "stars": next_stars,
-				"x": x, "y": y, "consumed": consumed}
+				"x": x, "y": y, "consumed": consumed, "returned_items": returned_items}
 			events.append(event)
 			merged.emit(event)
 			changed = true

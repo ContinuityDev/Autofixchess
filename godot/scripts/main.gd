@@ -2,6 +2,9 @@ extends Control
 
 const HUD_SCRIPT = preload("res://scripts/hud.gd")
 
+var inventory: InventoryModel
+var item_rng := RandomNumberGenerator.new()
+var item_dock: ItemDock
 var board: BoardView
 var hud: BoardHUD
 var sell_zone_node: SellZone
@@ -50,6 +53,19 @@ func _ready() -> void:
 		shop_view.synergy_config = synergy_config
 		shop_view.z_index = 4
 		add_child(shop_view)
+	inventory = InventoryModel.new()
+	item_rng.seed = 1
+	inventory.give_back_all(["magnet", "charcoal", "heart_scale"])
+	item_dock = ItemDock.new()
+	item_dock.name = "ItemDock"
+	item_dock.z_index = 4
+	item_dock.model = inventory
+	item_dock.external_hover = true
+	add_child(item_dock)
+	inventory.changed.connect(_update_item_targeting)
+	board.unit_clicked.connect(_on_item_unit_clicked)
+	board.item_targeting_cancelled.connect(inventory.clear_selection)
+	board.model.unit_sold.connect(_on_item_unit_sold)
 	board.board_changed.connect(_refresh_hud)
 	_setup_areas()
 	_refresh_hud()
@@ -66,6 +82,7 @@ func _on_shop_bought(_unit_id: String) -> void:
 	_refresh_hud()
 
 func _on_shop_merged(event: Dictionary) -> void:
+	inventory.give_back_all(event.get("returned_items", []))
 	board.refresh()
 	board.flash_merge(str(event.unit_id))
 	_refresh_hud()
@@ -82,6 +99,7 @@ func _on_phase_changed(_value: String) -> void:
 func start_fight() -> void:
 	if board.model.phase == BoardModel.PHASE_FIGHT:
 		return
+	inventory.clear_selection()
 	board.cancel_drag()
 	var players: Array[UnitData] = []
 	for u in board.model.units.values():
@@ -112,6 +130,8 @@ func end_fight() -> void:
 	_record_fight_result()
 	board.cancel_drag()
 	board.model.set_phase(BoardModel.PHASE_PICK)
+	if completed:
+		give_random_component()
 	if completed and economy != null:
 		economy.complete_round()
 		shop.next_round()
@@ -153,6 +173,7 @@ func _process(delta: float) -> void:
 			advance_fight(20)
 	_record_fight_result()
 	_refresh_hud()
+	_update_item_hover()
 
 func _refresh_hud() -> void:
 	if hud != null and board != null and board.model != null:
@@ -184,6 +205,7 @@ func _setup_areas() -> void:
 func _maybe_begin_area(round_number: int) -> void:
 	if area_selection_enabled and area != null and area.is_selection_round(round_number):
 		board.cancel_drag()
+		inventory.clear_selection()
 		area.begin_selection(round_number)
 
 func _on_area_chosen(index: int) -> void:
@@ -207,3 +229,78 @@ func _sync_area_view() -> void:
 
 func _sync_area_timer() -> void:
 	area_picker.update_timer(area)
+
+func give_random_component() -> String:
+	var id := ItemData.roll_component(item_rng)
+	return id if inventory.add(id) else ""
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			inventory.clear_selection()
+		elif event.keycode == KEY_I:
+			give_random_component()
+
+func _on_item_unit_sold(unit: UnitData) -> void:
+	inventory.give_back_all(unit.items)
+
+func _update_item_targeting() -> void:
+	board.item_targeting = not inventory.selected_item().is_empty()
+	if board.item_targeting and not board.dragging_id.is_empty():
+		board.cancel_drag()
+
+func _on_item_unit_clicked(unit_id: String) -> void:
+	if board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()):
+		return
+	var result := inventory.equip(board.model.get_unit(unit_id), inventory.selected_index)
+	if result.ok:
+		inventory.clear_selection()
+		var view := board.unit_nodes.get(unit_id) as UnitView
+		if view != null:
+			view.queue_redraw()
+
+func _update_item_hover() -> void:
+	if item_dock == null or item_dock.tooltip == null:
+		return
+	var tip := item_dock.tooltip
+	if area != null and area.is_open():
+		tip.hide()
+		return
+	var point := get_global_mouse_position()
+	var id := item_dock.hovered_item(point)
+	if not id.is_empty():
+		tip.show_item(id, point)
+		return
+	var picked := inventory.selected_item()
+	for value in board.unit_nodes.values():
+		var view := value as UnitView
+		if not view.visible or not view.get_global_rect().has_point(point):
+			continue
+		if board.model.phase == BoardModel.PHASE_PICK and not picked.is_empty():
+			if ItemData.is_component(picked):
+				for held in view.unit_data.items:
+					if ItemData.is_component(held):
+						var crafted := ItemData.combine(picked, held)
+						if crafted.is_empty():
+							tip.show_details("No recipe", "", point)
+						else:
+							tip.show_details(ItemData.name_of(held) + " + " + ItemData.name_of(picked) + " = " + ItemData.name_of(crafted), ItemData.describe_stats(crafted), point)
+						return
+			elif view.unit_data.item_count() >= int(ItemData.load_config().get("max_items_per_unit", 3)):
+				tip.show_details("Full", "", point)
+				return
+		id = ItemIcons.item_at(view.unit_data.items, view.global_position + Vector2(1, 17), point)
+		if not id.is_empty():
+			tip.show_item(id, point)
+			return
+	if combat != null:
+		for e in combat.entities:
+			if e.hp <= 0 or e.items.is_empty():
+				continue
+			var visual := combat_view.visual_of(e)
+			var origin := combat_view.get_global_transform() * (CombatView.screen_pos(visual.grid) + Vector2(-37, -20))
+			id = ItemIcons.item_at(e.items, origin, point)
+			if not id.is_empty():
+				tip.show_item(id, point)
+				return
+	tip.hide()

@@ -7,6 +7,8 @@ var result := ""
 var entities: Array[CombatEntity] = []
 var events: Array[Dictionary] = []
 var stats: Dictionary
+var _item_config: Dictionary = {}
+var _item_config_loaded := false
 var rng := RandomNumberGenerator.new()
 var initial_seed: int
 var crit_enabled: bool
@@ -41,11 +43,18 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 	rng.seed = initial_seed
 	for u in player_units:
 		if u.position_y > 0 and u.can_be_placed:
+			var previous_count := entities.size()
 			_add(u.id, u.id.split("#")[0], 0, Vector2i(u.position_x, u.position_y - 1), u.stars)
+			if not u.items.is_empty() and entities.size() > previous_count:
+				_apply_items(entities.back(), u.items)
 	for i in range(enemy_defs.size()):
 		var d: Dictionary = enemy_defs[i]
 		var species := str(d.get("species", d.get("id", "")))
+		var previous_count := entities.size()
 		_add("enemy_%d" % i, species, 1, Vector2i(int(d.x), 6 - int(d.y)), int(d.get("stars", 1)))
+		var ids: Variant = d.get("items", [])
+		if ids is Array and not ids.is_empty() and entities.size() > previous_count:
+			_apply_items(entities.back(), ids)
 	if use_synergies:
 		if synergy_config.is_empty():
 			synergy_config = SynergyModel.load_config()
@@ -74,6 +83,49 @@ func _add(id: String, species: String, team: int, cell: Vector2i, stars: int = 1
 	var entity := CombatEntity.new(id, species, team, cell, scaled)
 	entity.stars = rank
 	entities.append(entity)
+
+# Item stats are opt-in and applied after star scaling. AP, shields, lifesteal,
+# critical reduction and bonus PP/sec use the existing synergy damage path;
+# without use_synergies, only the flat combat fields and crit bonuses act.
+func _apply_items(entity: CombatEntity, ids: Array) -> void:
+	if ids.is_empty():
+		return
+	if not _item_config_loaded:
+		_item_config = ItemData.load_config()
+		_item_config_loaded = true
+	if _item_config.is_empty():
+		return
+	var effects: Array[Dictionary] = []
+	for id in ids:
+		var item := ItemData.get_item(str(id), _item_config)
+		if item.is_empty():
+			continue
+		entity.items.append(str(id))
+		var bonuses: Dictionary = item.stats
+		for key in bonuses:
+			var v := int(bonuses[key])
+			match str(key):
+				"hp":
+					entity.max_hp += v
+					entity.hp += v
+				"atk": entity.atk += v
+				"defense": entity.def += v
+				"special_defense": entity.spe_def += v
+				"ap": entity.ap += v
+				"shield": entity.shield += v
+				"speed": entity.speed = maxi(0, entity.speed + v)
+				"range": entity.range = clampi(entity.range + v, 1, 8)
+				"pp": entity.pp = clampi(entity.pp + v, 0, entity.max_pp)
+				"crit_chance": entity.crit_chance_bonus += v / 100.0
+				"crit_power": entity.crit_power_bonus += v / 100.0
+		if item.get("effect_status") == "implemented" and item.get("effect") is Dictionary:
+			effects.append(item.effect)
+	for effect in effects:
+		match str(effect.get("kind", "")):
+			"lifesteal": entity.lifesteal += float(effect.get("ratio", 0.0))
+			"crit_reduction": entity.crit_reduction += float(effect.get("ratio", 0.0))
+			"pp_per_sec": entity.bonus_pp_per_sec += int(effect.get("amount", 0))
+			"start_shield_ratio": entity.shield += roundi(entity.max_hp * float(effect.get("ratio", 0.0)))
 
 func _bounds(c: Vector2i) -> bool:
 	return c.x >= 0 and c.x < 8 and c.y >= 0 and c.y < 6
@@ -211,8 +263,8 @@ func _basic_attack(u: CombatEntity, target: CombatEntity) -> void:
 func _single_basic_attack(u: CombatEntity, target: CombatEntity) -> void:
 	_emit("attack", u, target)
 	var power := u.atk
-	if crit_enabled and rng.randf() < 0.12:
-		power = roundi(power * 1.5)
+	if crit_enabled and rng.randf() < 0.12 + u.crit_chance_bonus:
+		power = roundi(power * (1.5 + u.crit_power_bonus))
 		if use_synergies and target.crit_reduction > 0:
 			power = u.atk + roundi((power - u.atk) * (1.0 - target.crit_reduction))
 	var dealt := damage(u, target, power)
