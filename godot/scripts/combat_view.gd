@@ -2,7 +2,12 @@ extends Control
 class_name CombatView
 
 signal return_requested
-var model: CombatModel
+var animator := SpriteAnimator.new()
+var model: CombatModel:
+	set(value):
+		model = value
+		animator.reset(value)
+		queue_redraw()
 var return_button: Button
 
 const RESULT_BANNER_SIZE := Vector2(280, 88)
@@ -41,7 +46,35 @@ func _result_banner_rect() -> Rect2:
 func form_id_of(e: CombatEntity) -> String:
 	return EvolutionData.form_id(e.species, e.stars)
 
+func sync_animation() -> void:
+	if model != null:
+		animator.sync(model)
+
+static func screen_pos(grid: Vector2) -> Vector2:
+	return Vector2(672 + 96.0 * grid.x, 664 - 96.0 * grid.y)
+
+func visual_of(e: CombatEntity) -> Dictionary:
+	return animator.visual(e, model.time_ms if model != null else 0)
+
+func _frame_rect(p: Vector2, dimensions: Vector2, flip_h: bool) -> Rect2:
+	if flip_h:
+		return Rect2(Vector2(p.x + dimensions.x, p.y - dimensions.y), Vector2(-dimensions.x * 2.0, dimensions.y * 2.0))
+	return Rect2(p - dimensions, dimensions * 2.0)
+
+# Godot's draw_texture_rect does not mirror about the rectangle's centre when its width
+# is negative (it draws from the position outwards), so mirrored frames are drawn through
+# a flipped transform centred on `p` instead.
+func _draw_frame(texture: Texture2D, p: Vector2, flip_h: bool) -> void:
+	var dimensions := texture.get_size()
+	if flip_h:
+		draw_set_transform(p, 0.0, Vector2(-1.0, 1.0))
+		draw_texture_rect(texture, Rect2(-dimensions, dimensions * 2.0), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_texture_rect(texture, _frame_rect(p, dimensions, false), false)
+
 func _draw() -> void:
+	sync_animation()
 	if model == null:
 		return
 	for y in range(6):
@@ -53,14 +86,17 @@ func _draw() -> void:
 	for e in model.entities:
 		if e.hp <= 0:
 			continue
-		var p := center(e.x,e.y)
-		var sprite := UnitView._get_cached_texture(EvolutionData.sprite_path(e.species, e.stars))
+		var v := visual_of(e)
+		var p := screen_pos(v.grid)
+		var frame := SpriteAnimator.sprite_frame(e.species, e.stars, str(v.state), str(v.facing), float(v.state_ms), float(v.state_total_ms))
+		var sprite: Texture2D = frame.texture
+		var flip_h := bool(v.flip_h)
 		var shadow := UnitView._get_cached_texture(EvolutionData.shadow_path(e.species, e.stars))
 		draw_arc(p,29,0,TAU,40,Color("#e47777") if e.team == 1 else Color("#a0ceef"),2)
 		if shadow != null:
-			draw_texture_rect(shadow,Rect2(p-shadow.get_size()+Vector2(0,5),shadow.get_size()*2),false)
+			_draw_frame(shadow, p + Vector2(0, 5), flip_h)
 		if sprite != null:
-			draw_texture_rect(sprite,Rect2(p-sprite.get_size(),sprite.get_size()*2),false)
+			_draw_frame(sprite, p, flip_h)
 		else:
 			draw_circle(p,20,Color.SLATE_GRAY)
 		var hp_pos := p + Vector2(-35, 28)
