@@ -46,6 +46,12 @@ var phase_timers_mode: int = StageTimerModel.MODE_AUTO
 var stage_timer: StageTimerModel
 var stages_config: Dictionary = {}
 var last_lazy_moves: Array[Dictionary] = []
+var pve_mode: int = PveModel.MODE_AUTO
+var pve: PveModel
+var pve_config: Dictionary = {}
+var pve_panel: PveRewardPanel
+var last_pve_summary: Dictionary = {}
+var _pve_round_active: bool = false
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -108,6 +114,7 @@ func _ready() -> void:
 	game_over_view.name = "GameOverView"
 	add_child(game_over_view)
 	game_over_view.new_game_requested.connect(new_game)
+	_setup_pve()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -151,6 +158,8 @@ func start_fight() -> void:
 		return
 	if board.model.phase == BoardModel.PHASE_FIGHT:
 		return
+	if pve != null:
+		_pve_before_fight()
 	unit_detail.close()
 	inventory.clear_selection()
 	board.cancel_drag()
@@ -166,10 +175,15 @@ func start_fight() -> void:
 			var species: String = u.id.split("#")[0]
 			if u.can_be_placed and species in stats and bool(stats[species].get("enabled", true)):
 				lobby.self_board.append({"id": species, "x": u.position_x, "y": u.position_y, "stars": u.stars})
+		if pve != null:
+			lobby.config["pve_rounds"] = PveData.lobby_rounds(pve_config, _pve_marowak())
 		current_opponent = lobby.begin_round(economy.round_number if economy != null else 1)
 		enemies = []
 		for d in current_opponent.get("enemies", []):
-			enemies.append({"id": str(d.id), "x": int(d.x), "y": int(d.y), "stars": int(d.get("stars", 1))})
+			var definition: Dictionary = {"id": str(d.id), "x": int(d.x), "y": int(d.y), "stars": int(d.get("stars", 1))}
+			if pve != null and d.has("items"):
+				definition["items"] = d.items
+			enemies.append(definition)
 	_result_recorded = false
 	combat = CombatModel.new()
 	combat.star_stats = evolution_config.get("star_stats", {})
@@ -184,6 +198,8 @@ func start_fight() -> void:
 		if not params.is_empty():
 			combat.emera_params = params
 	combat.setup(players,enemies)
+	if pve != null:
+		_pve_after_setup()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -205,17 +221,26 @@ func end_fight() -> void:
 	board.cancel_drag()
 	board.model.set_phase(BoardModel.PHASE_PICK)
 	if completed:
-		give_random_component()
+		if _pve_round_active:
+			_pve_resolve()
+		else:
+			give_random_component()
+	elif _pve_round_active:
+		pve.cancel_stage()
 	if completed and economy != null:
 		if emera != null:
 			board.model.gold += combat.emera_gold
 			emera.note_interest(economy.interest())
-		economy.complete_round()
+		if _pve_round_active:
+			PveModel.complete_round_neutral(economy)
+		else:
+			economy.complete_round()
 		shop.next_round()
 		if emera != null:
 			emera.on_round_entered(economy.round_number)
 		if lobby != null:
 			lobby.advance_stage(economy.round_number)
+	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
 	combat_view.model = null
@@ -248,7 +273,7 @@ func _record_fight_result() -> void:
 	if combat == null or not combat.finished or _result_recorded:
 		return
 	_result_recorded = true
-	if economy != null:
+	if economy != null and not _pve_round_active:
 		economy.record_result(combat.result)
 	if lobby != null:
 		lobby.self_level = board.model.level
@@ -256,6 +281,8 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	if pve_panel != null:
+		pve_panel.advance(delta)
 	var pick_was_paused: bool = false
 	if stage_timer != null:
 		_sync_timer_pauses()
@@ -329,6 +356,9 @@ func _apply_area(_area_id: String) -> void:
 		shop.set_regional(area.regional_species(true), float(area.config.regional_bonus.copy_multiplier))
 
 func _sync_area_view() -> void:
+	# The area modal draws above rewards; let its cards receive mouse input.
+	if pve_panel != null:
+		pve_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE if area.is_open() else Control.MOUSE_FILTER_STOP
 	if atlas_panel != null and area.is_open():
 		atlas_panel.close()
 	if emera_orb != null:
@@ -625,6 +655,8 @@ func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
 
 func _show_game_over(stage: int) -> void:
+	if pve_panel != null:
+		pve_panel.close()
 	game_over_view.show_result(lobby, stage)
 	if atlas_panel != null:
 		atlas_panel.close()
@@ -708,3 +740,73 @@ func ready_now() -> bool:
 
 func _on_post_fight_expired() -> void:
 	end_fight()
+
+func _pve_active() -> bool:
+	if pve_mode == PveModel.MODE_ON:
+		return true
+	if pve_mode == PveModel.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_pve() -> void:
+	if not _pve_active() or lobby == null:
+		return
+	pve_config = PveData.load_config()
+	if pve_config.is_empty():
+		return
+	pve = PveModel.new(int(lobby.rng.seed) + 4001, pve_config)
+	lobby.config["pve_rounds"] = PveData.lobby_rounds(pve_config, false)
+	pve_panel = PveRewardPanel.new()
+	pve_panel.name = "PveRewardPanel"
+	pve_panel.z_index = 150
+	add_child(pve_panel)
+	pve_panel.choice_picked.connect(pve_pick)
+
+func _pve_marowak() -> bool:
+	return emera != null and emera.is_unlocked(str(pve_config.get("marowak_node", "marowak")))
+
+func _pve_before_fight() -> void:
+	if pve == null:
+		return
+	if pve.has_open_choice():
+		var id: String = pve.auto_pick(inventory)
+		last_pve_summary["auto_picked"] = id
+	pve_panel.close()
+	_pve_round_active = false
+
+func _pve_after_setup() -> void:
+	_pve_round_active = false
+	if pve == null or str(current_opponent.get("kind", "")) != "pve":
+		return
+	var stage: int = economy.round_number if economy != null else 1
+	_pve_round_active = true
+	PveData.apply_boosts(combat, PveData.boosts(pve_config, stage))
+	pve.begin_stage(stage, _pve_marowak())
+
+func _pve_resolve() -> void:
+	var summary: Dictionary = pve.resolve(combat.result, inventory)
+	last_pve_summary = summary
+	var opponent_name: String = str(current_opponent.get("opponent_name", "Wild Team"))
+	var granted: Array = summary.granted
+	if bool(summary.choice_open):
+		var subtitle: String = "Pick 1 of 3 (random pick when the next fight starts)"
+		if not granted.is_empty():
+			var names: PackedStringArray = []
+			for id in granted:
+				names.append(ItemData.name_of(str(id)))
+			subtitle += " · Also received: " + ", ".join(names)
+		pve_panel.show_choice("%s defeated!" % opponent_name, pve.choice_options, subtitle)
+	elif not granted.is_empty():
+		pve_panel.show_toast("%s defeated! Received:" % opponent_name, granted)
+	else:
+		pve_panel.close()
+
+func pve_pick(index: int) -> String:
+	if pve == null or _game_over_visible():
+		return ""
+	var id: String = pve.pick(index, inventory)
+	if not id.is_empty():
+		pve_panel.show_toast("Added to your items:", [id])
+	_refresh_hud()
+	return id

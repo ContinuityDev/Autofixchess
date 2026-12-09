@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "source": "pokemonAutoChess commit 1bbab47: app/models/pve-stages.ts (PVEStages), app/rooms/commands/game-commands.ts L1684/L1913-1985/L2158-2200 (rewards, income), app/core/simulation.ts L1721-1790 (streak, win gold), app/models/pokemon-factory.ts makePveBoard. Units are our own substitutes: see 'substitute' and each enemy's 'pac' field.",
+  "stages_order": [1, 2, 3, 9, 14, 19, 24, 28, 32, 36, 40],
+  "marowak_node": "marowak",
+  "reward_pools": {
+    "components": ["black_glasses", "charcoal", "heart_scale", "magnet", "miracle_seed", "mystic_water", "never_melt_ice", "twisted_spoon"],
+    "components_plus_fossil": ["black_glasses", "charcoal", "fossil_stone", "heart_scale", "magnet", "miracle_seed", "mystic_water", "never_melt_ice", "twisted_spoon"],
+    "crafted": ["ability_shield", "aqua_egg", "assault_vest", "blue_orb", "choice_specs", "deep_sea_tooth", "flame_orb", "gracidea_flower", "green_orb", "heavy_duty_boots", "kings_rock", "loaded_dice", "max_revive", "muscle_band", "poke_doll", "pokemonomicon", "power_lens", "protective_pads", "punching_glove", "razor_claw", "razor_fang", "reaper_cloth", "red_orb", "rocky_helmet", "safety_goggles", "scope_lens", "shell_bell", "shiny_charm", "smoke_ball", "soul_dew", "star_dust", "sticky_barb", "upgrade", "wide_lens", "wonder_box", "xray_vision"],
+    "crafted_with_stones": ["ability_shield", "aqua_egg", "assault_vest", "blue_orb", "choice_specs", "dawn_stone", "deep_sea_tooth", "dusk_stone", "fire_stone", "flame_orb", "gracidea_flower", "green_orb", "heavy_duty_boots", "ice_stone", "kings_rock", "leaf_stone", "loaded_dice", "max_revive", "moon_stone", "muscle_band", "old_amber", "poke_doll", "pokemonomicon", "power_lens", "protective_pads", "punching_glove", "razor_claw", "razor_fang", "reaper_cloth", "red_orb", "rocky_helmet", "safety_goggles", "scope_lens", "shell_bell", "shiny_charm", "smoke_ball", "soul_dew", "star_dust", "sticky_barb", "thunder_stone", "upgrade", "water_stone", "wide_lens", "wonder_box", "xray_vision"]
+  },
+  "rules": {
+    "streak_changes": false,
+    "win_gold": 0,
+    "base_income": true,
+    "interest": true,
+    "streak_bonus": false,
+    "reward_on": "WIN",
+    "auto_pick_on_fight_start": true,
+    "inventory_overflow": "allow"
+  },
+  "balance": {
+    "method": "tools/sim_pve_balance.gd: each of the 14 data/bots.json bots at its step for that stage (item-less, synergies on) vs the stage board with stat_boosts + tuning_boosts; stages 1-3 use a 2-4 unit level-1 proxy board",
+    "bot_wins_of_14": {"1": 14, "2": 14, "3": 14, "9": 13, "14": 9, "19": 10, "24": 7, "28": 7, "32": 7, "36": 4, "40": 3},
+    "bot_wins_of_14_with_marowak_items": {"9": 12, "14": 8, "19": 10, "24": 4, "28": 1, "32": 2, "36": 2, "40": 3}
+  },
+  "stages": {
+    "1": {
+      "pac_name": "pkm.MAGIKARP",
+      "name": "Wild Magikarp",
+      "avatar": "magikarp",
+      "substitute": false,
+      "enemies": [
+        {"species": "magikarp", "x": 3, "y": 1, "stars": 1, "pac": "MAGIKARP"},
+        {"species": "magikarp", "x": 5, "y": 1, "stars": 1, "pac": "MAGIKARP"}
+      ],
+      "stat_boosts": {},
+      "marowak_items": [],
+      "rewards": {
+        "grant": {"count": 1, "pool": "components", "mode": "random", "track_given": true},
+        "proposition": null,
+        "marowak_extra": null
+      },
+      "tuning_boosts": {}
+    },
+    "2": {
+      "pac_name": "pkm.RATTATA",
+      "name": "Wild Eevee",
+      "avatar": "eevee",
+      "substitute": true,
+      "enemies": [
+        {"species": "eevee", "x": 3, "y": 1, "stars": 1, "pac": "RATTATA"},
+        {"species": "eevee", "x": 5, "y": 1, "stars": 1, "pac": "RATTATA"}
+      ],
+      "stat_boosts": {},
+      "marowak_items": [],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "components", "count": 3, "exclude_given": true}
+          ]
+        },
+        "marowak_extra": null
+      },
+      "tuning_boosts": {}
+    },
+    "3": {
+      "pac_name": "pkm.SPEAROW",
+      "name": "Wild Zubat",
+      "avatar": "zubat",
+      "substitute": true,
+      "enemies": [
+        {"species": "zubat", "x": 3, "y": 1, "stars": 1, "pac": "SPEAROW"},
+        {"species": "zubat", "x": 5, "y": 1, "stars": 1, "pac": "SPEAROW"},
+        {"species": "zubat", "x": 4, "y": 2, "stars": 1, "pac": "SPEAROW"}
+      ],
+      "stat_boosts": {},
+      "marowak_items": [],
+      "rewards": {
+        "grant": {"count": 1, "pool": "components", "mode": "random", "exclude_given": true, "track_given": true},
+        "proposition": null,
+        "marowak_extra": null
+      },
+      "tuning_boosts": {}
+    },
+    "9": {
+      "pac_name": "pkm.GYARADOS",
+      "name": "Gyarados",
+      "avatar": "kingdra",
+      "substitute": true,
+      "enemies": [
+        {"species": "horsea", "x": 4, "y": 2, "stars": 3, "pac": "GYARADOS"}
+      ],
+      "stat_boosts": {"ap": -50},
+      "marowak_items": [
+        ["kings_rock"]
+      ],
+      "rewards": {
+        "grant": {"count": 1, "pool": "components", "mode": "random"},
+        "proposition": null,
+        "marowak_extra": null
+      },
+      "tuning_boosts": {}
+    },
+    "14": {
+      "pac_name": "pkm.MEWTWO",
+      "name": "Mewtwo",
+      "avatar": "alakazam",
+      "substitute": true,
+      "enemies": [
+        {"species": "abra", "x": 0, "y": 1, "stars": 3, "pac": "MEWTWO"},
+        {"species": "abra", "x": 7, "y": 1, "stars": 2, "pac": "MEW"}
+      ],
+      "stat_boosts": {},
+      "marowak_items": [
+        [],
+        ["deep_sea_tooth"]
+      ],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "components_plus_fossil", "count": 3}
+          ]
+        },
+        "marowak_extra": null
+      },
+      "tuning_boosts": {"hp": 120, "defense": 4, "special_defense": 4}
+    },
+    "19": {
+      "pac_name": "tower_duo",
+      "name": "Tower Duo",
+      "avatar": "crobat",
+      "substitute": true,
+      "enemies": [
+        {"species": "zubat", "x": 3, "y": 1, "stars": 3, "pac": "LUGIA"},
+        {"species": "litwick", "x": 5, "y": 1, "stars": 3, "pac": "HO_OH"}
+      ],
+      "stat_boosts": {"hp": 50, "defense": 5, "special_defense": 5},
+      "marowak_items": [
+        [],
+        []
+      ],
+      "rewards": {
+        "grant": {"count": 2, "pool": "components", "mode": "weighted", "weight_unseen": 2, "weight_seen": 1, "track_given": true},
+        "proposition": null,
+        "marowak_extra": null
+      },
+      "tuning_boosts": {"hp": 260, "atk": 8, "defense": 4}
+    },
+    "24": {
+      "pac_name": "legendary_birds",
+      "name": "Legend Birds",
+      "avatar": "raichu",
+      "substitute": true,
+      "enemies": [
+        {"species": "pikachu", "x": 2, "y": 2, "stars": 3, "pac": "ZAPDOS"},
+        {"species": "charmander", "x": 4, "y": 2, "stars": 3, "pac": "MOLTRES"},
+        {"species": "squirtle", "x": 6, "y": 2, "stars": 3, "pac": "ARTICUNO"}
+      ],
+      "stat_boosts": {"hp": 100, "defense": 10, "special_defense": 10, "ap": 50},
+      "marowak_items": [
+        ["xray_vision", "blue_orb"],
+        ["soul_dew", "pokemonomicon"],
+        ["aqua_egg", "star_dust"]
+      ],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "crafted", "count": 2},
+            {"pool": "crafted_with_stones", "count": 1, "distinct": true}
+          ]
+        },
+        "marowak_extra": {"pool": "crafted", "count": 1}
+      },
+      "tuning_boosts": {}
+    },
+    "28": {
+      "pac_name": "legendary_beasts",
+      "name": "Legend Beasts",
+      "avatar": "machamp",
+      "substitute": true,
+      "enemies": [
+        {"species": "machop", "x": 2, "y": 2, "stars": 3, "pac": "ENTEI"},
+        {"species": "pikachu", "x": 4, "y": 2, "stars": 3, "pac": "RAIKOU"},
+        {"species": "horsea", "x": 6, "y": 2, "stars": 3, "pac": "SUICUNE"}
+      ],
+      "stat_boosts": {"hp": 100, "defense": 10, "special_defense": 10, "atk": 10, "speed": 10, "pp": 80, "ap": 50},
+      "marowak_items": [
+        ["assault_vest", "rocky_helmet"],
+        ["xray_vision", "punching_glove"],
+        ["deep_sea_tooth", "choice_specs"]
+      ],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "crafted", "count": 2},
+            {"pool": "crafted_with_stones", "count": 1, "distinct": true}
+          ]
+        },
+        "marowak_extra": {"pool": "crafted", "count": 1}
+      },
+      "tuning_boosts": {}
+    },
+    "32": {
+      "pac_name": "super_ancients",
+      "name": "Ancients",
+      "avatar": "tyranitar",
+      "substitute": true,
+      "enemies": [
+        {"species": "squirtle", "x": 2, "y": 2, "stars": 3, "pac": "PRIMAL_KYOGRE"},
+        {"species": "gible", "x": 4, "y": 2, "stars": 3, "pac": "MEGA_RAYQUAZA"},
+        {"species": "larvitar", "x": 6, "y": 2, "stars": 3, "pac": "PRIMAL_GROUDON"}
+      ],
+      "stat_boosts": {"hp": 200, "defense": 15, "special_defense": 15, "atk": 10},
+      "marowak_items": [
+        ["blue_orb", "aqua_egg", "soul_dew"],
+        ["green_orb", "star_dust", "power_lens"],
+        ["red_orb", "flame_orb", "protective_pads"]
+      ],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "crafted", "count": 2},
+            {"pool": "crafted_with_stones", "count": 1, "distinct": true}
+          ]
+        },
+        "marowak_extra": {"pool": "crafted", "count": 1}
+      },
+      "tuning_boosts": {}
+    },
+    "36": {
+      "pac_name": "legendary_giants",
+      "name": "Legend Giants",
+      "avatar": "golem",
+      "substitute": true,
+      "enemies": [
+        {"species": "zubat", "x": 1, "y": 3, "stars": 3, "pac": "REGIELEKI"},
+        {"species": "omanyte", "x": 2, "y": 3, "stars": 3, "pac": "REGICE"},
+        {"species": "timburr", "x": 3, "y": 3, "stars": 3, "pac": "REGIGIGAS"},
+        {"species": "geodude", "x": 4, "y": 3, "stars": 3, "pac": "REGIROCK"},
+        {"species": "machop", "x": 5, "y": 3, "stars": 3, "pac": "REGISTEEL"},
+        {"species": "gible", "x": 6, "y": 3, "stars": 3, "pac": "REGIDRAGO"}
+      ],
+      "stat_boosts": {"hp": 50},
+      "marowak_items": [
+        [],
+        ["ability_shield", "gracidea_flower", "green_orb"],
+        [],
+        ["ability_shield", "gracidea_flower", "green_orb"],
+        ["ability_shield", "gracidea_flower", "green_orb"],
+        []
+      ],
+      "rewards": {
+        "grant": null,
+        "proposition": {
+          "size": 3,
+          "groups": [
+            {"pool": "crafted", "count": 2},
+            {"pool": "crafted_with_stones", "count": 1, "distinct": true}
+          ]
+        },
+        "marowak_extra": {"pool": "crafted", "count": 1}
+      },
+      "tuning_boosts": {}
+    },
+    "40": {
+      "pac_name": "pkm.ARCEUS",
+      "name": "Arceus",
+      "avatar": "alakazam",
+      "substitute": true,
+      "enemies": [
+        {"species": "larvitar", "x": 2, "y": 3, "stars": 3, "pac": "DIALGA"},
+        {"species": "gastly", "x": 4, "y": 3, "stars": 3, "pac": "GIRATINA"},
+        {"species": "horsea", "x": 6, "y": 3, "stars": 3, "pac": "PALKIA"},
+        {"species": "abra", "x": 4, "y": 1, "stars": 3, "pac": "ARCEUS"}
+      ],
+      "stat_boosts": {"hp": 200, "defense": 15, "special_defense": 15, "atk": 10, "ap": 50},
+      "marowak_items": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "rewards": {
+        "grant": {"count": 3, "mode": "fixed", "fixed": ["choice_specs", "assault_vest", "razor_claw"]},
+        "proposition": null,
+        "marowak_extra": {"fixed": ["looplet"]}
+      },
+      "tuning_boosts": {"hp": -150, "atk": -4}
+    }
+  }
+}
