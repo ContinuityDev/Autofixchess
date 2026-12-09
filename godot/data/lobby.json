@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "seed": 1,
+  "new_game_random_seed": true,
+  "player": {"name": "Trainer", "avatar": "pikachu", "start_life": 100},
+  "bots": {"count": 7, "selection": "elo_spread", "start_level": 1, "max_level": 9, "sim_seed": 77},
+  "damage": {"stage_divisor": 2, "per_survivor": 1},
+  "pve_rounds": {
+    "1": {"name": "Wild Magikarp", "avatar": "magikarp", "enemies": [{"id": "magikarp", "x": 3, "y": 1}, {"id": "magikarp", "x": 5, "y": 1}]},
+    "2": {"name": "Wild Eevee", "avatar": "eevee", "enemies": [{"id": "eevee", "x": 3, "y": 1}, {"id": "eevee", "x": 5, "y": 1}]},
+    "3": {"name": "Wild Eevee", "avatar": "eevee", "enemies": [{"id": "eevee", "x": 3, "y": 1}, {"id": "eevee", "x": 5, "y": 1}, {"id": "eevee", "x": 4, "y": 2}]}
+  }
+}

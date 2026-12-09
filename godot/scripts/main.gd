@@ -22,7 +22,20 @@ var economy: EconomyModel
 var shop: ShopModel
 var shop_view: ShopView
 var _result_recorded := false
-var player_life := 100
+var lobby: LobbyModel
+var lobby_enabled: bool = true
+var current_opponent: Dictionary = {}
+var game_over_view: GameOverView
+static var _next_lobby_seed: int = 0
+var _legacy_life: int = 100
+var player_life: int:
+	get:
+		return maxi(0, lobby.self_life()) if lobby != null else _legacy_life
+	set(value):
+		if lobby != null:
+			lobby.set_self_life(value)
+		else:
+			_legacy_life = value
 var synergy_config: Dictionary = {}
 var evolution_config: Dictionary = {}
 # Tests or alternate modes can opt out before the scene enters the tree.
@@ -42,6 +55,13 @@ func _ready() -> void:
 	combat_view.return_requested.connect(end_fight)
 	synergy_config = SynergyModel.load_config()
 	evolution_config = EvolutionData.load_config()
+	if lobby_enabled:
+		var lobby_config: Dictionary = LobbyData.load_config()
+		var bot_data: Dictionary = BotData.load_bots()
+		if not lobby_config.is_empty() and bool(lobby_config.enabled) and not bot_data.is_empty():
+			var seed: int = _next_lobby_seed if _next_lobby_seed > 0 else int(lobby_config.seed)
+			_next_lobby_seed = 0
+			lobby = LobbyModel.new(seed, lobby_config, bot_data, evolution_config)
 	hud = HUD_SCRIPT.new() as BoardHUD
 	hud.z_index = 4
 	add_child(hud)
@@ -80,6 +100,10 @@ func _ready() -> void:
 	add_child(unit_detail)
 	unit_detail.closed.connect(_update_item_hover)
 	_setup_emera()
+	game_over_view = GameOverView.new()
+	game_over_view.name = "GameOverView"
+	add_child(game_over_view)
+	game_over_view.new_game_requested.connect(new_game)
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -101,7 +125,7 @@ func _on_shop_merged(event: Dictionary) -> void:
 
 func _on_phase_changed(_value: String) -> void:
 	# Modal user interaction is blocked; start_fight() remains a public test API.
-	if area != null and area.is_open():
+	if _game_over_visible() or (area != null and area.is_open()):
 		return
 	if board.model.phase == BoardModel.PHASE_PICK:
 		start_fight()
@@ -109,6 +133,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if lobby != null and lobby.is_game_over():
+		return
 	if board.model.phase == BoardModel.PHASE_FIGHT:
 		return
 	unit_detail.close()
@@ -119,6 +145,17 @@ func start_fight() -> void:
 		if u.position_y > 0:
 			players.append(u)
 	var enemies := CombatData.ENEMY_ROSTER.slice(0,clampi(players.size(),1,CombatData.ENEMY_ROSTER.size()))
+	if lobby != null:
+		lobby.self_board.clear()
+		var stats: Dictionary = CombatData.load_stats()
+		for u in players:
+			var species: String = u.id.split("#")[0]
+			if u.can_be_placed and species in stats and bool(stats[species].get("enabled", true)):
+				lobby.self_board.append({"id": species, "x": u.position_x, "y": u.position_y, "stars": u.stars})
+		current_opponent = lobby.begin_round(economy.round_number if economy != null else 1)
+		enemies = []
+		for d in current_opponent.get("enemies", []):
+			enemies.append({"id": str(d.id), "x": int(d.x), "y": int(d.y), "stars": int(d.get("stars", 1))})
 	_result_recorded = false
 	combat = CombatModel.new()
 	combat.star_stats = evolution_config.get("star_stats", {})
@@ -142,6 +179,8 @@ func start_fight() -> void:
 	_refresh_hud()
 
 func end_fight() -> void:
+	if _game_over_visible():
+		return
 	unit_detail.close()
 	# Only completed fights earn income and advance the round.
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
@@ -158,13 +197,18 @@ func end_fight() -> void:
 		shop.next_round()
 		if emera != null:
 			emera.on_round_entered(economy.round_number)
+		if lobby != null:
+			lobby.advance_stage(economy.round_number)
 	board.refresh()
 	combat_view.hide()
 	combat_view.model = null
 	combat = null
 	fight_accumulator = 0.0
 	if completed and economy != null:
-		_maybe_begin_area(economy.round_number)
+		if lobby != null and lobby.is_game_over():
+			_show_game_over(economy.round_number - 1)
+		else:
+			_maybe_begin_area(economy.round_number)
 	_refresh_hud()
 
 func is_fight_running() -> bool:
@@ -184,10 +228,13 @@ func _record_fight_result() -> void:
 	_result_recorded = true
 	if economy != null:
 		economy.record_result(combat.result)
+	if lobby != null:
+		lobby.self_level = board.model.level
+		lobby.resolve_round(combat.result, LobbyModel.survivors(combat, 1), LobbyModel.survivors(combat, 0))
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
-	if area != null and area.is_open():
+	if not _game_over_visible() and area != null and area.is_open():
 		area.advance_timer(delta)
 	if is_fight_running():
 		fight_accumulator += delta*1000.0
@@ -206,6 +253,9 @@ func _refresh_hud() -> void:
 		var timer := 1.0
 		if combat != null and board.model.phase == BoardModel.PHASE_FIGHT:
 			timer = 1.0 - float(combat.time_ms) / CombatData.LIMIT
+		if lobby != null:
+			hud.update_players(lobby.hud_entries())
+			hud.update_opponent(current_opponent)
 		hud.update_combat_ui(player_life, timer)
 		if economy != null:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
@@ -251,7 +301,7 @@ func _sync_area_view() -> void:
 	if atlas_panel != null and area.is_open():
 		atlas_panel.close()
 	if emera_orb != null:
-		emera_orb.orb_button.disabled = area.is_open()
+		emera_orb.orb_button.disabled = area.is_open() or _game_over_visible()
 	if unit_detail != null and area.is_open():
 		unit_detail.close()
 	area_picker.render(area)
@@ -265,6 +315,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _game_over_visible():
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			if atlas_panel != null and atlas_panel.is_open():
@@ -295,6 +347,8 @@ func _update_item_targeting() -> void:
 		board.cancel_drag()
 
 func _on_item_unit_clicked(unit_id: String) -> void:
+	if _game_over_visible():
+		return
 	if board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()):
 		return
 	var result := inventory.equip(board.model.get_unit(unit_id), inventory.selected_index)
@@ -308,7 +362,7 @@ func _update_item_hover() -> void:
 	if item_dock == null or item_dock.tooltip == null:
 		return
 	var tip := item_dock.tooltip
-	if area != null and area.is_open():
+	if _game_over_visible() or (area != null and area.is_open()):
 		tip.hide()
 		return
 	var point := get_global_mouse_position()
@@ -366,6 +420,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func handle_inspect_input(event: InputEvent) -> bool:
+	if _game_over_visible():
+		return false
 	if unit_detail == null or not event is InputEventMouseButton or not event.pressed:
 		return false
 	if area != null and area.is_open():
@@ -452,6 +508,8 @@ func _atlas_closed() -> void:
 	_refresh_hud()
 
 func _toggle_atlas() -> void:
+	if _lobby_ended():
+		return
 	if emera == null or not emera.is_atlas_unlocked() or (area != null and area.is_open()):
 		return
 	atlas_panel.context = _emera_context()
@@ -460,6 +518,8 @@ func _toggle_atlas() -> void:
 	emera_orb.refresh()
 
 func _on_atlas_node_clicked(id: String) -> void:
+	if _lobby_ended():
+		return
 	if emera == null or (area != null and area.is_open()):
 		return
 	var r := emera.unlock(id,_emera_context())
@@ -507,10 +567,47 @@ func dev_next_emera_stage() -> int:
 	return dev_jump_to_stage(stage if economy.round_number < stage else economy.round_number + 1)
 
 func dev_jump_to_stage(stage: int) -> int:
+	if _game_over_visible():
+		return 0
 	if emera == null or economy == null or board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()) or stage <= economy.round_number:
 		return 0
+	var previous: int = economy.round_number
 	economy.round_number = stage
+	if lobby != null:
+		for n in range(previous + 1, stage + 1):
+			lobby.advance_stage(n)
 	shop.next_round()
 	var gained := emera.on_round_entered(stage)
 	_refresh_hud()
 	return gained
+
+func _game_over_visible() -> bool:
+	return game_over_view != null and game_over_view.visible
+
+func _lobby_ended() -> bool:
+	return lobby != null and lobby.is_game_over()
+
+func _show_game_over(stage: int) -> void:
+	game_over_view.show_result(lobby, stage)
+	if atlas_panel != null:
+		atlas_panel.close()
+	if emera_orb != null:
+		emera_orb.orb_button.disabled = true
+	unit_detail.close()
+	inventory.clear_selection()
+	board.cancel_drag()
+	hud.phase_button.disabled = true
+	_update_item_hover()
+
+func new_game() -> void:
+	if lobby != null:
+		var seed: int = int(lobby.config.seed)
+		if bool(lobby.config.new_game_random_seed):
+			var seed_rng: RandomNumberGenerator = RandomNumberGenerator.new()
+			seed_rng.randomize()
+			seed = seed_rng.randi_range(1, 2147483647)
+		_next_lobby_seed = seed
+	_reload_scene()
+
+func _reload_scene() -> void:
+	get_tree().reload_current_scene()

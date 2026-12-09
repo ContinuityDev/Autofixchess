@@ -32,6 +32,10 @@ var synergy_panel: SynergyPanel
 var life_label: Label
 var player_life_label: Label
 var opponent: Control
+var opponent_icon: TextureRect
+var opponent_label: Label
+var player_portraits: Array[Portrait] = []
+var hp_labels: Array[Label] = []
 
 class Portrait extends Control:
 	var sprite: Texture2D
@@ -98,8 +102,8 @@ func _build_header() -> void:
 	opponent.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	HudStyle.place(stage_header, opponent, Rect2(414, 0, 300, 60))
 	HudStyle.label(opponent, Rect2(0, 0, 40, 60), "vs", 24)
-	HudStyle.icon(opponent, Rect2(42, 10, 40, 40), "res://assets/pokemon/geodude.png")
-	HudStyle.label(opponent, Rect2(86, 0, 210, 60), "Wild Team", 28, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	opponent_icon = HudStyle.icon(opponent, Rect2(42, 10, 40, 40), "res://assets/pokemon/geodude.png")
+	opponent_label = HudStyle.label(opponent, Rect2(86, 0, 210, 60), "Wild Team", 28, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
 	opponent.hide()
 	timer_bar = HudStyle.panel(self, HudLayout.TIMER, Color.BLACK, 4, 7)
 	timer_fill = HudStyle.panel(timer_bar, Rect2(4, 4, HudLayout.TIMER.size.x - 8, HudLayout.TIMER.size.y - 8), Color("#f7d51d"), 0, 4)
@@ -109,7 +113,7 @@ func _build_players() -> void:
 	var health := [100, 76, 63, 55, 43, 35, 24, 14]
 	for i in range(8):
 		var cell := Control.new()
-		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.mouse_filter = Control.MOUSE_FILTER_PASS
 		cell.tooltip_text = "Trainer" if i == 0 else "Player %d" % (i+1)
 		cell.set_meta("player_name", cell.tooltip_text)
 		HudStyle.place(self, cell, HudLayout.player_cell(i))
@@ -119,9 +123,11 @@ func _build_players() -> void:
 		portrait.is_self = i == 0
 		portrait.sprite = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species[i])
 		HudStyle.place(cell, portrait, Rect2(3.5, 0, 82, 82))
+		player_portraits.append(portrait)
 		var pill := HudStyle.panel(cell, HudLayout.relative(HudLayout.hp_pill(i), HudLayout.player_cell(i)), HudStyle.DARK, 3, 15)
 		hp_pills.append(pill)
 		var label := HudStyle.label(pill, Rect2(0, 0, 62, 30), str(health[i]), 20)
+		hp_labels.append(label)
 		if i == 0:
 			player_life_label = label
 
@@ -179,3 +185,38 @@ func update_combat_ui(life: int, timer_fraction: float) -> void:
 
 func update_synergies(counts: Dictionary, config: Dictionary) -> void:
 	synergy_panel.update_counts(counts, config)
+
+func update_players(entries: Array) -> void:
+	for i in range(player_cells.size()):
+		var cell: Control = player_cells[i]
+		cell.visible = i < entries.size()
+		if not cell.visible:
+			continue
+		var entry: Dictionary = entries[i]
+		var portrait: Portrait = player_portraits[i]
+		var sprite: Texture2D = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % str(entry.species))
+		var own: bool = bool(entry.is_self)
+		var living: bool = bool(entry.alive)
+		var tint: Color = Color.WHITE if living else Color(0.45, 0.45, 0.45)
+		if portrait.sprite != sprite or portrait.is_self != own or portrait.modulate != tint:
+			portrait.sprite = sprite
+			portrait.is_self = own
+			portrait.modulate = tint
+			portrait.queue_redraw()
+		cell.tooltip_text = str(entry.tooltip)
+		cell.set_meta("player_name", str(entry.name))
+		hp_labels[i].text = str(entry.life) if living else "0"
+		if own:
+			player_life_label = hp_labels[i]
+
+func update_opponent(info: Dictionary) -> void:
+	if info.is_empty():
+		return
+	var opponent_name: String = str(info.get("opponent_name", info.get("name", "Wild Team")))
+	var species: String = str(info.get("opponent_species", info.get("species", "geodude")))
+	if bool(info.get("ghost", false)):
+		opponent_name = "Ghost of " + opponent_name
+	if opponent_label.text != opponent_name:
+		opponent_label.text = opponent_name
+		opponent_label.add_theme_font_size_override("font_size", HudStyle.fit_font_size(HudStyle.font(), opponent_name, opponent_label.size.x, 28, 1))
+	opponent_icon.texture = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species)
