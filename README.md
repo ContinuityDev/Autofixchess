@@ -2,6 +2,8 @@
 
 Godot 4 port of parts of [Pokémon Auto Chess](https://github.com/keldaanCommunity/pokemonAutoChess) (GPL-3.0). Sprite and map assets come from that project. Pokémon is © Nintendo / Game Freak / The Pokémon Company.
 
+Shop card portraits are PMDCollab SpriteCollab Normal portraits ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); CHUNSOFT originals — see [`godot/assets/portraits/CREDITS.md`](godot/assets/portraits/CREDITS.md)).
+
 This project is licensed under **GPL-3.0** — see `LICENSE`.
 
 Owner change requests live in [CHANGES.md](CHANGES.md).

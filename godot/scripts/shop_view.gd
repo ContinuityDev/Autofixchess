@@ -12,7 +12,6 @@ var sprites: Array[TextureRect] = []
 var captions: Array[Label] = []
 var _shown: Array[String] = []
 var _styles: Dictionary = {}
-var card_art: Array[Panel] = []
 var card_coins: Array[TextureRect] = []
 var card_types: Array = []
 var odds_strip: Panel
@@ -27,6 +26,8 @@ var _last_lock := -1
 var _last_level := -1
 const CARD_SIZE := Vector2(143, 115)
 const CARD_PITCH := 151
+const ART_SIZE := 109
+const ART_ORIGIN := Vector2(2, 2)
 
 func _local(rect: Rect2) -> Rect2:
 	return HudLayout.relative(rect, HudLayout.SHOP)
@@ -95,18 +96,20 @@ func _build_odds() -> void:
 
 func _build_card(index: int) -> void:
 	var card := HudStyle.button(self, _local(HudLayout.card(index)), "")
+	card.clip_contents = true
 	card.pressed.connect(_buy.bind(index))
 	cards.append(card)
-	var art := HudStyle.panel(card, Rect2(3, 3, 108, 108), Color("#eff7b7"), 0, 10)
-	art.clip_contents = true
-	card_art.append(art)
-	var sprite := HudStyle.icon(art, Rect2(0, 0, 108, 108), "")
+	# Full-bleed portrait: square as tall as the art area, anchored top-left.
+	var sprite := HudStyle.icon(card, Rect2(ART_ORIGIN, Vector2(ART_SIZE, ART_SIZE)), "")
+	sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sprite.stretch_mode = TextureRect.STRETCH_SCALE
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprites.append(sprite)
-	var caption := HudStyle.label(art, Rect2(3, 68, 39, 40), "", 27, Color.BLACK, HORIZONTAL_ALIGNMENT_LEFT)
+	var caption := HudStyle.label(card, Rect2(5, 78, 39, 35), "", 27, Color.BLACK, HORIZONTAL_ALIGNMENT_LEFT)
 	caption.add_theme_color_override("font_outline_color", Color.WHITE)
 	caption.add_theme_constant_override("outline_size", 4)
 	captions.append(caption)
-	card_coins.append(HudStyle.icon(art, Rect2(35, 81, 26, 26), "res://assets/hud/money.png"))
+	card_coins.append(HudStyle.icon(card, Rect2(37, 85, 26, 26), "res://assets/hud/money.png"))
 	var icons: Array[TextureRect] = []
 	for j in range(3):
 		icons.append(HudStyle.icon(card, Rect2(113, 6 + j * 31, 27, 27), ""))
@@ -118,31 +121,38 @@ func _buy(index: int) -> void:
 	refresh()
 
 func _style(border: Color, fill: Color) -> StyleBoxFlat:
-	return HudStyle.style(fill, border, 3, 12)
+	return HudStyle.style(fill, border, 2, 12)
 
 func _apply_tier(card: Button, tier: String) -> void:
 	if not _styles.has(tier):
 		var color := Color(str(model.config.tier_colors.get(tier, "#54596b")))
 		_styles[tier] = {
-			"normal": _style(Color.BLACK, color),
-			"hover": _style(Color.WHITE, color.lightened(0.1)),
-			"pressed": _style(Color.BLACK, color.darkened(0.1)),
-			"disabled": _style(Color.BLACK, color)
+			"normal": _style(color, color),
+			"hover": _style(color.lightened(0.08), color.lightened(0.08)),
+			"pressed": _style(color.darkened(0.08), color.darkened(0.08)),
+			"disabled": _style(color, color)
 		}
 	for state in _styles[tier]:
 		card.add_theme_stylebox_override(state, _styles[tier][state])
 
+func _portrait_texture(species: String) -> Texture2D:
+	var portrait := UnitView._get_cached_texture("res://assets/portraits/%s.png" % species)
+	if portrait != null:
+		return portrait
+	return UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species)
+
 func _refresh_card(i: int, species: String) -> void:
 	var filled := not species.is_empty()
 	_apply_tier(cards[i], model.tier_of(species))
-	card_art[i].visible = filled
 	cards[i].tooltip_text = "%s · %s · %d gold" % [species.capitalize(), model.tier_of(species), model.cost_of(species)] if filled else "Empty shop slot"
-	sprites[i].texture = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species) if filled else null
-	if sprites[i].texture != null:
-		var original := sprites[i].texture.get_size()
-		var scaled := original * minf(2.0, 108.0 / maxf(original.x, original.y))
-		sprites[i].size = scaled
-		sprites[i].position = (Vector2(108, 108) - scaled) * 0.5
+	sprites[i].visible = filled
+	sprites[i].texture = _portrait_texture(species) if filled else null
+	if filled and sprites[i].texture != null:
+		sprites[i].position = ART_ORIGIN
+		sprites[i].size = Vector2(ART_SIZE, ART_SIZE)
+		sprites[i].stretch_mode = TextureRect.STRETCH_SCALE
+		sprites[i].expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sprites[i].texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	captions[i].text = str(model.cost_of(species)) if filled else ""
 	card_coins[i].visible = filled
 	var types: Array = synergy_config.get("species_types", {}).get(species, [])
@@ -182,6 +192,6 @@ func refresh() -> void:
 			_refresh_card(i, species)
 		var available := model.can_buy(i)
 		cards[i].disabled = not available
-		cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.5, 0.5, 0.5, 1.0)
+		cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.8, 0.8, 0.8, 1.0)
 	refresh_button.modulate = Color.WHITE if not refresh_button.disabled else Color(0.5, 0.5, 0.5, 1.0)
 	xp_button.modulate = Color.WHITE if not xp_button.disabled else Color(0.5, 0.5, 0.5, 1.0)
