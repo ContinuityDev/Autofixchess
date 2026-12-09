@@ -86,7 +86,7 @@ func _show_areas(model: AreaModel) -> void:
 		HudStyle.icon(card, Rect2(24, 24, 372, 279), str(data.preview))
 		HudStyle.label(card, Rect2(12, 326, 396, 76), str(data.name), 40)
 		_icon_row(card, data.synergies, 430, 56)
-	countdown_label = HudStyle.label(_content, Rect2(0, 850, HudLayout.VIEWPORT.size.x, 50), "", 26)
+	countdown_label = HudStyle.label(_content, Rect2(0, 182, 1920, 44), "", 26)
 
 func _show_starters(model: AreaModel) -> void:
 	_title("Choose a starter")
@@ -98,11 +98,17 @@ func _show_starters(model: AreaModel) -> void:
 		starter_cards.append(card)
 		card.pressed.connect(_emit_starter.bind(i))
 		var texture := UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species)
-		var sprite_size := texture.get_size() * 2.0 if texture != null else Vector2(64, 64)
-		HudStyle.icon(card, Rect2(Vector2(150, 105) - sprite_size * 0.5, sprite_size), "res://assets/pokemon/%s.png" % species)
-		HudStyle.label(card, Rect2(10, 170, 280, 65), species.capitalize(), 34)
-		_icon_row(card, model.synergy_config.get("species_types", {}).get(species, []), 249, 48)
-	countdown_label = HudStyle.label(_content, Rect2(0, 710, HudLayout.VIEWPORT.size.x, 50), "", 26)
+		var native := texture.get_size() if texture != null else Vector2(32, 32)
+		var whole_scale := maxi(2, floori(144.0 / maxf(native.x, native.y)))
+		var sprite_size := native * float(whole_scale)
+		var sprite := HudStyle.icon(card, Rect2(Vector2(150, 90) - sprite_size * 0.5, sprite_size), "res://assets/pokemon/%s.png" % species)
+		sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sprite.stretch_mode = TextureRect.STRETCH_SCALE
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.size = sprite_size
+		HudStyle.label(card, Rect2(10, 172, 280, 65), species.capitalize(), 34)
+		_icon_row(card, model.synergy_config.get("species_types", {}).get(species, []), 252, 48)
+	countdown_label = HudStyle.label(_content, Rect2(0, 182, 1920, 44), "", 26)
 
 func update_timer(model: AreaModel) -> void:
 	if countdown_label == null:

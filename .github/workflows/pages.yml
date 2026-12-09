@@ -106,6 +106,7 @@ jobs:
           run_test res://tests/test_synergy.gd test_synergy
           run_test res://tests/test_layout.gd test_layout
           run_test res://tests/test_area.gd test_area
+          run_test res://tests/test_merge.gd test_merge
 
       - name: Export Web build
         run: |

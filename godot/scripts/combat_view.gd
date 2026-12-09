@@ -32,11 +32,11 @@ func center(x: int, y: int) -> Vector2:
 	return Vector2(672 + 96*x, 664 - 96*y)
 
 func _result_banner_rect() -> Rect2:
-	# Centre the complete result banner and button group on the six-row grid.
+	# Keep the complete result group in the free right-hand column.
 	var board_center := (center(0, 0) + center(7, 5)) * 0.5
 	var group_height := RESULT_BANNER_SIZE.y + RESULT_GAP + RETURN_BUTTON_SIZE.y
 	return Rect2(
-		board_center - Vector2(RESULT_BANNER_SIZE.x * 0.5, group_height * 0.5),
+		Vector2(1600.0, board_center.y) - Vector2(RESULT_BANNER_SIZE.x * 0.5, group_height * 0.5),
 		RESULT_BANNER_SIZE
 	)
 
@@ -65,6 +65,9 @@ func _draw() -> void:
 		_bar(p+Vector2(-30,28),float(e.hp)/e.max_hp,Color.LIME_GREEN)
 		_bar(p+Vector2(-30,35),float(e.pp)/maxi(1,e.max_pp),Color.DODGER_BLUE)
 		draw_string(ThemeDB.fallback_font,p+Vector2(-30,-30),e.species, HORIZONTAL_ALIGNMENT_LEFT,75,12)
+		if e.stars > 1:
+			draw_string(ThemeDB.fallback_font, p + Vector2(-30, -44), "★".repeat(e.stars),
+				HORIZONTAL_ALIGNMENT_LEFT, 75, 12, Color("#FFD54A") if e.stars == 3 else Color("#FFF2A8"))
 	for i in range(model.events.size()-1,-1,-1):
 		var ev: Dictionary = model.events[i]
 		var age := model.time_ms-int(ev.t)

@@ -14,6 +14,7 @@ var shop_view: ShopView
 var _result_recorded := false
 var player_life := 100
 var synergy_config: Dictionary = {}
+var evolution_config: Dictionary = {}
 # Tests or alternate modes can opt out before the scene enters the tree.
 var area_selection_enabled := true
 var area: AreaModel
@@ -30,6 +31,7 @@ func _ready() -> void:
 	combat_view.hide()
 	combat_view.return_requested.connect(end_fight)
 	synergy_config = SynergyModel.load_config()
+	evolution_config = EvolutionData.load_config()
 	hud = HUD_SCRIPT.new() as BoardHUD
 	hud.z_index = 4
 	add_child(hud)
@@ -40,6 +42,7 @@ func _ready() -> void:
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
 		shop.unit_bought.connect(_on_shop_bought)
+		shop.unit_merged.connect(_on_shop_merged)
 		shop.roll_all()
 		shop_view = ShopView.new()
 		shop_view.model = shop
@@ -62,6 +65,11 @@ func _on_shop_bought(_unit_id: String) -> void:
 	board.refresh()
 	_refresh_hud()
 
+func _on_shop_merged(event: Dictionary) -> void:
+	board.refresh()
+	board.flash_merge(str(event.unit_id))
+	_refresh_hud()
+
 func _on_phase_changed(_value: String) -> void:
 	# Modal user interaction is blocked; start_fight() remains a public test API.
 	if area != null and area.is_open():
@@ -82,6 +90,9 @@ func start_fight() -> void:
 	var enemies := CombatData.ENEMY_ROSTER.slice(0,clampi(players.size(),1,CombatData.ENEMY_ROSTER.size()))
 	_result_recorded = false
 	combat = CombatModel.new()
+	combat.star_stats = evolution_config.get("star_stats", {})
+	combat.star_no_merge = evolution_config.get("no_merge", [])
+	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
 	combat.use_synergies = true
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1

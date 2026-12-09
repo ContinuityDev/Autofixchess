@@ -1,0 +1,35 @@
+{
+  "copies_required": 3,
+  "max_stars": 3,
+  "no_merge": ["eevee", "magikarp", "egg", "nest"],
+  "names": {
+    "pikachu":    ["Pikachu", "Raichu", "Raichu"],
+    "bulbasaur":  ["Bulbasaur", "Ivysaur", "Venusaur"],
+    "charmander": ["Charmander", "Charmeleon", "Charizard"],
+    "squirtle":   ["Squirtle", "Wartortle", "Blastoise"],
+    "geodude":    ["Geodude", "Graveler", "Golem"],
+    "machop":     ["Machop", "Machoke", "Machamp"],
+    "abra":       ["Abra", "Kadabra", "Alakazam"],
+    "gastly":     ["Gastly", "Haunter", "Gengar"]
+  },
+  "star_stats": {
+    "default":    {"2": {"hp": 1.9,  "atk": 2.0,  "defense": 1.6,  "special_defense": 1.6},
+                   "3": {"hp": 3.4,  "atk": 4.2,  "defense": 2.2,  "special_defense": 2.2}},
+    "pikachu":    {"2": {"hp": 1.83, "atk": 2.12, "defense": 1.75, "special_defense": 1.67},
+                   "3": {"hp": 3.2,  "atk": 3.8,  "defense": 2.5,  "special_defense": 2.3}},
+    "bulbasaur":  {"2": {"hp": 1.65, "atk": 1.8,  "defense": 2.0,  "special_defense": 2.0},
+                   "3": {"hp": 2.94, "atk": 3.4,  "defense": 3.0,  "special_defense": 3.2}},
+    "charmander": {"2": {"hp": 2.0,  "atk": 2.0,  "defense": 1.33, "special_defense": 1.33},
+                   "3": {"hp": 3.67, "atk": 4.5,  "defense": 1.67, "special_defense": 1.67}},
+    "squirtle":   {"2": {"hp": 2.0,  "atk": 1.8,  "defense": 2.0,  "special_defense": 2.0},
+                   "3": {"hp": 3.33, "atk": 4.6,  "defense": 3.0,  "special_defense": 3.0}},
+    "geodude":    {"2": {"hp": 1.71, "atk": 2.5,  "defense": 2.0,  "special_defense": 2.0},
+                   "3": {"hp": 2.86, "atk": 4.25, "defense": 3.0,  "special_defense": 3.0}},
+    "machop":     {"2": {"hp": 1.86, "atk": 2.0,  "defense": 1.33, "special_defense": 1.33},
+                   "3": {"hp": 3.14, "atk": 3.83, "defense": 1.67, "special_defense": 1.67}},
+    "abra":       {"2": {"hp": 1.44, "atk": 2.0,  "defense": 1.5,  "special_defense": 1.25},
+                   "3": {"hp": 2.56, "atk": 4.75, "defense": 2.0,  "special_defense": 2.0}},
+    "gastly":     {"2": {"hp": 2.0,  "atk": 1.83, "defense": 1.33, "special_defense": 1.0},
+                   "3": {"hp": 3.89, "atk": 2.92, "defense": 1.67, "special_defense": 1.0}}
+  }
+}

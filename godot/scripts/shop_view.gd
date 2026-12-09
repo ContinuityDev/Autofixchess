@@ -14,6 +14,8 @@ var _shown: Array[String] = []
 var _styles: Dictionary = {}
 var card_coins: Array[TextureRect] = []
 var card_types: Array = []
+var merge_badges: Array[Label] = []
+var merge_borders: Array[Panel] = []
 var odds_strip: Panel
 var odds_cells: Array[Panel] = []
 var odds_labels: Array[Label] = []
@@ -114,6 +116,16 @@ func _build_card(index: int) -> void:
 	for j in range(3):
 		icons.append(HudStyle.icon(card, Rect2(113, 6 + j * 31, 27, 27), ""))
 	card_types.append(icons)
+	# A separate overlay preserves tier art/styles and paints above portraits.
+	var edge := HudStyle.panel(card, Rect2(Vector2.ZERO, CARD_SIZE), Color.TRANSPARENT, 3, 12)
+	edge.add_theme_stylebox_override("panel", HudStyle.style(Color.TRANSPARENT, Color("#FFD54A"), 3, 12))
+	edge.hide()
+	merge_borders.append(edge)
+	var badge := HudStyle.label(card, Rect2(116, 0, 26, 25), "▲", 20, Color("#FFD54A"))
+	badge.add_theme_color_override("font_outline_color", Color.BLACK)
+	badge.add_theme_constant_override("outline_size", 3)
+	badge.hide()
+	merge_badges.append(badge)
 	_shown.append("!")
 
 func _buy(index: int) -> void:
@@ -190,6 +202,9 @@ func refresh() -> void:
 		if _shown[i] != species:
 			_shown[i] = species
 			_refresh_card(i, species)
+		var completes := model.would_merge(i)
+		merge_badges[i].visible = completes
+		merge_borders[i].visible = completes
 		var available := model.can_buy(i)
 		cards[i].disabled = not available
 		cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.8, 0.8, 0.8, 1.0)

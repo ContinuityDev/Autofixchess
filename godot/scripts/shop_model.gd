@@ -2,6 +2,7 @@ extends RefCounted
 class_name ShopModel
 
 signal unit_bought(unit_id: String)
+signal unit_merged(event: Dictionary)
 
 var board: BoardModel
 var config: Dictionary
@@ -12,9 +13,12 @@ var rng := RandomNumberGenerator.new()
 var _species_by_tier: Dictionary = {}
 var regional_species: Dictionary = {}
 var regional_multiplier := 1.0
+var merge: MergeModel
 
 func _init(p_board: BoardModel, seed: int = 1, p_config: Dictionary = {}) -> void:
 	board = p_board
+	merge = MergeModel.new(board, EvolutionData.load_config())
+	merge.merged.connect(_on_merged)
 	config = EconomyData.load_config() if p_config.is_empty() else p_config
 	rng.seed = seed
 	if config.is_empty():
@@ -155,7 +159,7 @@ func can_buy(index: int) -> bool:
 	return (board.phase == BoardModel.PHASE_PICK
 		and index >= 0 and index < slots.size()
 		and slots[index] != "" and board.gold >= cost_of(slots[index])
-		and bench_slot() >= 0)
+		and (bench_slot() >= 0 or would_merge(index)))
 
 func _insert_unit(species: String) -> String:
 	var x := bench_slot()
@@ -169,21 +173,48 @@ func _insert_unit(species: String) -> String:
 	var unit := UnitData.new(id, species.capitalize(), tier_of(species), 1, x, 0)
 	return id if board.add_unit(unit) else ""
 
+func would_merge(index: int) -> bool:
+	return index >= 0 and index < slots.size() and not slots[index].is_empty() and merge.would_merge_on_buy(slots[index])
+
+func _on_merged(event: Dictionary) -> void:
+	unit_merged.emit(event)
+
+# IDs can be reused by a merge. Follow consumption events in order, not merely
+# board.has(id), to identify the final unit to report for this purchase.
+func _surviving_id(id: String, events: Array[Dictionary], virtual_purchase := false) -> String:
+	var survivor := id
+	for event in events:
+		if virtual_purchase or survivor in event.consumed:
+			survivor = str(event.unit_id)
+			virtual_purchase = false
+	return survivor
+
 func buy(index: int) -> bool:
 	if not can_buy(index):
 		return false
 	var species := slots[index]
-	var id := _insert_unit(species)
-	if id.is_empty():
+	if not config.unit_tiers.has(species):
 		return false
+	var id := ""
+	var virtual_purchase := bench_slot() < 0
+	if not virtual_purchase:
+		id = _insert_unit(species)
+		if id.is_empty():
+			return false
+	# The full-bench branch is only allowed when exactly one virtual copy
+	# completes a merge. Charge once; the slot already reserved its pool copy.
 	board.gold -= cost_of(species)
 	slots[index] = ""
+	var events := merge.try_merge(species, 1 if virtual_purchase else 0)
+	id = _surviving_id(id, events, virtual_purchase)
 	unit_bought.emit(id)
 	return true
 
 # Free starter: no gold or offer changes. Only a newly granted shop
 # species consumes an unreserved copy, when configured to do so.
 func grant_unit(species: String, take_from_pool: bool = true) -> String:
+	if board.phase != BoardModel.PHASE_PICK:
+		return ""
 	if take_from_pool and pool.has(species) and int(pool[species]) <= 0:
 		return ""
 	var id := _insert_unit(species)
@@ -191,6 +222,7 @@ func grant_unit(species: String, take_from_pool: bool = true) -> String:
 		return ""
 	if take_from_pool and pool.has(species):
 		pool[species] = int(pool[species]) - 1
+	id = _surviving_id(id, merge.try_merge(species))
 	unit_bought.emit(id)
 	return id
 

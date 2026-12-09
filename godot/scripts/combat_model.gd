@@ -14,6 +14,16 @@ var remainder := 0
 var use_synergies := false
 var synergy_config: Dictionary = {}
 var synergy_context: Dictionary = {}
+# No evolution logic is applied until a caller supplies nonempty star stats.
+var star_no_merge: Array = []
+var star_max_stars := 3
+var star_stats: Dictionary = {}:
+	set(value):
+		star_stats = value
+		if not value.is_empty():
+			var evolution := EvolutionData.load_config()
+			star_no_merge = evolution.get("no_merge", [])
+			star_max_stars = int(evolution.get("max_stars", 3))
 
 func _init(seed: int = 1, crit_enabled := true) -> void:
 	initial_seed = seed
@@ -31,11 +41,11 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 	rng.seed = initial_seed
 	for u in player_units:
 		if u.position_y > 0 and u.can_be_placed:
-			_add(u.id, u.id.split("#")[0], 0, Vector2i(u.position_x, u.position_y - 1))
+			_add(u.id, u.id.split("#")[0], 0, Vector2i(u.position_x, u.position_y - 1), u.stars)
 	for i in range(enemy_defs.size()):
 		var d: Dictionary = enemy_defs[i]
 		var species := str(d.get("species", d.get("id", "")))
-		_add("enemy_%d" % i, species, 1, Vector2i(int(d.x), 6 - int(d.y)))
+		_add("enemy_%d" % i, species, 1, Vector2i(int(d.x), 6 - int(d.y)), int(d.get("stars", 1)))
 	if use_synergies:
 		if synergy_config.is_empty():
 			synergy_config = SynergyModel.load_config()
@@ -43,12 +53,27 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 			_apply_synergies(player_units)
 
 
-func _add(id: String, species: String, team: int, cell: Vector2i) -> void:
+func _add(id: String, species: String, team: int, cell: Vector2i, stars: int = 1) -> void:
 	if not stats.has(species) or not stats[species].get("enabled", true):
 		return
 	if not _bounds(cell) or entity_at(cell.x, cell.y) != null:
 		return
-	entities.append(CombatEntity.new(id, species, team, cell, stats[species]))
+	if star_stats.is_empty():
+		entities.append(CombatEntity.new(id, species, team, cell, stats[species]))
+		return
+	var rank := clampi(stars, 1, star_max_stars)
+	var scaled: Dictionary = stats[species].duplicate(true)
+	if rank >= 2 and species not in star_no_merge:
+		var block: Dictionary = star_stats.get(species, star_stats.get("default", {}))
+		var factors: Dictionary = block.get(str(rank), {})
+		for key in EvolutionData.STAT_KEYS:
+			var base: float = float(scaled.get(key, 100 if key == "hp" else (10 if key == "atk" else 0)))
+			var amount := roundi(base * float(factors.get(key, 1.0)))
+			scaled[key] = maxi(1, amount) if key == "hp" or key == "atk" else amount
+	# TODO: ability power scaling is intentionally deferred.
+	var entity := CombatEntity.new(id, species, team, cell, scaled)
+	entity.stars = rank
+	entities.append(entity)
 
 func _bounds(c: Vector2i) -> bool:
 	return c.x >= 0 and c.x < 8 and c.y >= 0 and c.y < 6
@@ -413,7 +438,7 @@ func _apply_synergies(player_units: Array[UnitData]) -> void:
 		if entity.team == 0 and by_id.has(entity.id):
 			var unit: UnitData = by_id[entity.id]
 			actual_units.append(unit)
-			entity.stars = unit.stars
+			entity.stars = unit.stars if star_stats.is_empty() else clampi(unit.stars, 1, star_max_stars)
 			if "DRAGON" in entity.types:
 				dragon_stars += entity.stars
 	var counts := SynergyModel.compute_counts(actual_units, synergy_config)

@@ -100,6 +100,9 @@ func _position_unit(unit_id: String) -> void:
 	if data == null:
 		return
 
+	# Merges may reuse the ID of a consumed unit but produce new UnitData.
+	if view.unit_data != data:
+		view.set_unit(data)
 	view.position = cell_center(
 		data.position_x,
 		data.position_y
@@ -339,6 +342,23 @@ func refresh() -> void:
 
 	queue_redraw()
 	board_changed.emit()
+
+func flash_merge(unit_id: String) -> void:
+	var view := unit_nodes.get(unit_id) as UnitView
+	if view == null:
+		return
+	var ring := Panel.new()
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.add_theme_stylebox_override("panel", HudStyle.style(Color.TRANSPARENT, Color("#FFD54A"), 3, 36))
+	view.add_child(ring)
+	ring.position = Vector2(2.5, 2.5)
+	ring.size = Vector2(70, 70)
+	ring.pivot_offset = ring.size * 0.5
+	ring.z_index = 2
+	var tween := ring.create_tween().set_parallel(true)
+	tween.tween_property(ring, "scale", Vector2(1.35, 1.35), 0.6)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.6)
+	tween.chain().tween_callback(ring.queue_free)
 
 func spawn_demo_unit(species_id: String) -> String:
 	if not CombatData.load_stats().has(species_id):

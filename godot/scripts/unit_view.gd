@@ -106,7 +106,7 @@ func _draw_unit_labels() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT,
 		40,
 		12,
-		Color("#FFF2A8")
+		Color("#FFD54A") if unit_data.stars == 3 else Color("#FFF2A8")
 	)
 
 	# Unit name remains at the bottom of the cell.
