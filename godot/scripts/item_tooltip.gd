@@ -15,7 +15,7 @@ func show_item(id: String, point: Vector2) -> void:
 	if not ItemData.has_item(id):
 		hide()
 		return
-	show_details(ItemData.name_of(id), ItemData.describe_stats(id) + "\n" + ItemData.description_of(id), point)
+	show_details(ItemData.name_of(id), ItemData.describe_stats(id) + "\n" + ItemData.description_of(id) + EmeraData.tooltip_suffix(id), point)
 
 func show_details(title: String, details: String, point: Vector2) -> void:
 	if body == null:

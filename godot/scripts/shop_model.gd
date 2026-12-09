@@ -1,6 +1,7 @@
 extends RefCounted
 class_name ShopModel
 
+signal refreshed
 signal unit_bought(unit_id: String)
 signal unit_merged(event: Dictionary)
 
@@ -143,6 +144,7 @@ func refresh() -> bool:
 		return false
 	board.gold -= int(config.refresh_cost)
 	roll_all()
+	refreshed.emit()
 	return true
 
 func toggle_lock() -> void:

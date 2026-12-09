@@ -1,0 +1,1254 @@
+{
+ "version": 1,
+ "source": "Pokémon Auto Chess (GPL-3.0) app/config/game/atlas.ts, core/atlas.ts, core/effects/items.ts, models/colyseus-models/atlas-manager.ts, game-commands.ts",
+ "unlock_stage": 20,
+ "emera_rules": {
+  "first_grant_round": 20,
+  "grant_per_completed_round_when_next_round_above": 20,
+  "amount": 1,
+  "pvp_only": true
+ },
+ "spoink_rerolls_per_emera": 80,
+ "view": {
+  "viewbox": 2000,
+  "initial_scale": 4,
+  "min_scale": 1,
+  "max_scale": 8,
+  "node_radius": {
+   "start": 50,
+   "keystone": 45,
+   "legendary": 45,
+   "item": 45,
+   "encounter": 24,
+   "condition": 20,
+   "step": 20,
+   "buff": 20
+  }
+ },
+ "icons": {
+  "emera": "res://assets/emeras/emera.png",
+  "orb": "res://assets/emeras/connection_orb.png",
+  "orb_large": "res://assets/emeras/orb_large.png",
+  "locked": "res://assets/emeras/locked.png",
+  "unlocked": "res://assets/emeras/unlocked.png",
+  "blank": "res://assets/emeras/blank.png",
+  "pink": "res://assets/emeras/pink.png",
+  "red": "res://assets/emeras/red.png",
+  "yellow": "res://assets/emeras/yellow.png",
+  "green": "res://assets/emeras/green.png",
+  "blue": "res://assets/emeras/blue.png",
+  "awakening": "res://assets/emeras/awakening.png",
+  "legendary": "res://assets/emeras/legendary.png",
+  "gigantamax": "res://assets/emeras/max.png"
+ },
+ "sounds": {
+  "unlock": "res://assets/emeras/sounds/emera.ogg",
+  "error": "res://assets/emeras/sounds/emera_error.ogg",
+  "keystone": "res://assets/emeras/sounds/emera_major.ogg"
+ },
+ "looplet": {
+  "item_id": "looplet",
+  "base_shield": 100,
+  "full_set_safeguard_ms": 5000,
+  "buffs": {
+   "pink": {
+    "node": "looplet_pink_buff",
+    "luck": 30,
+    "crit_immunity": true
+   },
+   "red": {
+    "node": "looplet_red_buff",
+    "atk_base_ratio": 0.3,
+    "on_hit_burn_ms": 3000
+   },
+   "yellow": {
+    "node": "looplet_gold_buff",
+    "speed": 30,
+    "gold_per_kill": 1
+   },
+   "green": {
+    "node": "looplet_green_buff",
+    "max_hp_base_ratio": 0.3,
+    "lifesteal": 0.3
+   },
+   "blue": {
+    "node": "looplet_blue_buff",
+    "pp": 30,
+    "pp_per_attack": 5
+   }
+  },
+  "buff_order": [
+   "pink",
+   "red",
+   "yellow",
+   "green",
+   "blue"
+  ],
+  "buff_text": {
+   "pink": "Get 30 LUCK. Prevents the holder from receiving critical attacks.",
+   "red": "Get 30% base ATK. Attacks inflict BURN for 3 seconds ON_HIT.",
+   "yellow": "Get 30 SPEED. +1 GOLD each time holder knocks out an opponent.",
+   "green": "Gain 30% base max HP. Holder heals for 30% of all damage inflicted.",
+   "blue": "Gain 30 PP. Holder restores 5 additional PP ON_ATTACK."
+  }
+ },
+ "items": {
+  "looplet": {
+   "id": "looplet",
+   "name": "Looplet",
+   "kind": "atlas",
+   "icon": "res://assets/emeras/items/looplet.png",
+   "stats": {
+    "shield": 100
+   },
+   "effect_status": "implemented",
+   "effect": {
+    "kind": "looplet"
+   },
+   "description": "Each EMERA sealed in the looplet through the Atlas grants additional stats and effects to the holder. If fully sealed, gives SAFEGUARD for 5 seconds when combat begins."
+  }
+ },
+ "nodes": {
+  "root": {
+   "id": "root",
+   "type": "start",
+   "x": 0,
+   "y": 0,
+   "title": "Connection Orb",
+   "icon": "res://assets/emeras/orb_large.png",
+   "description": "The start of your journey. You can only activate nodes connected to already activated nodes.",
+   "status": "implemented",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "croagunk": {
+   "id": "croagunk",
+   "type": "encounter",
+   "x": -164.54,
+   "y": -95,
+   "title": "Croagunk",
+   "dex": "0453",
+   "icon": "res://assets/emeras/encounters/croagunk.png",
+   "description": "Get 2 Exchange Ticket",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "wobbuffet": {
+   "id": "wobbuffet",
+   "type": "encounter",
+   "x": 164.54,
+   "y": -95,
+   "title": "Wobbuffet",
+   "dex": "0202",
+   "icon": "res://assets/emeras/encounters/wobbuffet.png",
+   "description": "Get 2 Recycle Ticket",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "lapras": {
+   "id": "lapras",
+   "type": "encounter",
+   "x": 0,
+   "y": 190,
+   "title": "Lapras",
+   "dex": "0131",
+   "icon": "res://assets/emeras/encounters/lapras.png",
+   "description": "Get a Lapras Passport. Your legendaries choices will be rerolled based on the new region you travel to.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "condition_dusknoir": {
+   "id": "condition_dusknoir",
+   "type": "condition",
+   "x": 0,
+   "y": -152,
+   "condition": "keystone",
+   "title": "Condition",
+   "icon": "res://assets/emeras/blank.png",
+   "description": "This node is locked until you unlock your first keystone in the Atlas.",
+   "status": "implemented",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "dusknoir": {
+   "id": "dusknoir",
+   "type": "encounter",
+   "x": 0,
+   "y": -285,
+   "title": "Dusknoir",
+   "dex": "0477",
+   "icon": "res://assets/emeras/encounters/dusknoir.png",
+   "description": "Removes all Atlas connections, that can be activated a second time.",
+   "status": "implemented",
+   "effect": {
+    "kind": "reset_atlas",
+    "keep": [
+     "root",
+     "condition_dusknoir",
+     "dusknoir"
+    ]
+   }
+  },
+  "makuhita": {
+   "id": "makuhita",
+   "type": "encounter",
+   "x": 323,
+   "y": 0,
+   "title": "Makuhita",
+   "dex": "0296",
+   "icon": "res://assets/emeras/encounters/makuhita.png",
+   "description": "Get a Silver Dojo Ticket. Pokémon now spend one less stage at the dojo before coming back.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "marowak": {
+   "id": "marowak",
+   "type": "encounter",
+   "x": 161.5,
+   "y": 279.73,
+   "title": "Marowak",
+   "dex": "0105",
+   "icon": "res://assets/emeras/encounters/marowak.png",
+   "description": "PvE fights are more difficult for you but bring extra rewards if you win",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "ludicolo": {
+   "id": "ludicolo",
+   "type": "encounter",
+   "x": -161.5,
+   "y": 279.73,
+   "title": "Ludicolo",
+   "dex": "0272",
+   "icon": "res://assets/emeras/encounters/ludicolo.png",
+   "description": "Ludicolo cheers on your team with music. All your Pokémon gain 1 SPEED each second in fight.",
+   "status": "implemented",
+   "effect": {
+    "kind": "speed_per_sec",
+    "amount": 1
+   }
+  },
+  "kecleon": {
+   "id": "kecleon",
+   "type": "encounter",
+   "x": -323,
+   "y": 0,
+   "title": "Kecleon",
+   "dex": "0352",
+   "icon": "res://assets/emeras/encounters/kecleon.png",
+   "description": "Pick 1 of 3 synergy stones",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "meowth": {
+   "id": "meowth",
+   "type": "encounter",
+   "x": -161.5,
+   "y": -279.73,
+   "title": "Meowth",
+   "dex": "0052",
+   "icon": "res://assets/emeras/encounters/meowth.png",
+   "description": "Gain 10 Gold",
+   "status": "implemented",
+   "effect": {
+    "kind": "gold",
+    "amount": 10
+   }
+  },
+  "kingambit": {
+   "id": "kingambit",
+   "type": "encounter",
+   "x": 161.5,
+   "y": -279.73,
+   "title": "Kingambit",
+   "dex": "0983",
+   "icon": "res://assets/emeras/encounters/kingambit.png",
+   "description": "Gain 5 Gold, or 15 Gold and a Leaders Crest if you are currently leading",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary1": {
+   "id": "legendary1",
+   "type": "legendary",
+   "x": 513,
+   "y": 0,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary2": {
+   "id": "legendary2",
+   "type": "legendary",
+   "x": 256.5,
+   "y": 444.27,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary3": {
+   "id": "legendary3",
+   "type": "legendary",
+   "x": -256.5,
+   "y": 444.27,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary4": {
+   "id": "legendary4",
+   "type": "legendary",
+   "x": -513,
+   "y": 0,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary5": {
+   "id": "legendary5",
+   "type": "legendary",
+   "x": -256.5,
+   "y": -444.27,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "legendary6": {
+   "id": "legendary6",
+   "type": "legendary",
+   "x": 256.5,
+   "y": -444.27,
+   "title": "Legendary Emera",
+   "icon": "res://assets/emeras/legendary.png",
+   "description": "A random legendary will be put in this node, based on the portal you took at stage 20, your region and your dominant synergies.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "spinda": {
+   "id": "spinda",
+   "type": "encounter",
+   "x": 482.06,
+   "y": 175.46,
+   "title": "Spinda",
+   "dex": "0327",
+   "icon": "res://assets/emeras/encounters/spinda.png",
+   "description": "Activate and get the reward of another random encounter in the atlas",
+   "status": "implemented",
+   "effect": {
+    "kind": "random_encounter"
+   }
+  },
+  "regirock": {
+   "id": "regirock",
+   "type": "encounter",
+   "x": 392.98,
+   "y": 329.75,
+   "title": "Regirock",
+   "dex": "0377",
+   "icon": "res://assets/emeras/encounters/regirock.png",
+   "description": "Heal 15 player HP (half in Double Up)",
+   "status": "implemented",
+   "effect": {
+    "kind": "life",
+    "amount": 15
+   }
+  },
+  "chansey": {
+   "id": "chansey",
+   "type": "encounter",
+   "x": 89.08,
+   "y": 505.21,
+   "title": "Chansey",
+   "dex": "0113",
+   "icon": "res://assets/emeras/encounters/chansey.png",
+   "description": "All your Hatch Pokémon gain 50 HP, 5 ATK and 30 AP",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "electivire": {
+   "id": "electivire",
+   "type": "encounter",
+   "x": -89.08,
+   "y": 505.21,
+   "title": "Electivire",
+   "dex": "0466",
+   "icon": "res://assets/emeras/encounters/electivire.png",
+   "description": "Pick 1 of 3 dubious tools",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "omanyte": {
+   "id": "omanyte",
+   "type": "encounter",
+   "x": -392.98,
+   "y": 329.75,
+   "title": "Omanyte",
+   "dex": "0138",
+   "icon": "res://assets/emeras/encounters/omanyte.png",
+   "description": "Pick 1 of 3 fossil stones and get 1 Ditto.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "sableye": {
+   "id": "sableye",
+   "type": "encounter",
+   "x": -482.06,
+   "y": 175.46,
+   "title": "Sableye",
+   "dex": "0302",
+   "icon": "res://assets/emeras/encounters/sableye.png",
+   "description": "Pick 1 of 3 synergy gems",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "xatu": {
+   "id": "xatu",
+   "type": "encounter",
+   "x": -482.06,
+   "y": -175.46,
+   "title": "Xatu",
+   "dex": "0178",
+   "icon": "res://assets/emeras/encounters/xatu.png",
+   "description": "Get a random reward from a Treasure Box",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "celebi": {
+   "id": "celebi",
+   "type": "encounter",
+   "x": -392.98,
+   "y": -329.75,
+   "title": "Celebi",
+   "dex": "0251",
+   "icon": "res://assets/emeras/encounters/celebi.png",
+   "description": "Go back in time to restore the HP the player had at the start of the previous stage. (half in Double Up)",
+   "shiny": true,
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "munchlax": {
+   "id": "munchlax",
+   "type": "encounter",
+   "x": -89.08,
+   "y": -505.21,
+   "title": "Munchlax",
+   "dex": "0446",
+   "icon": "res://assets/emeras/encounters/munchlax.png",
+   "description": "Get 5 random dishes that you can use at any time",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "kangaskhan": {
+   "id": "kangaskhan",
+   "type": "encounter",
+   "x": 89.08,
+   "y": -505.21,
+   "title": "Kangaskhan",
+   "dex": "0115",
+   "icon": "res://assets/emeras/encounters/kangaskhan.png",
+   "description": "Pick 1 of 3 craftable items",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "cinccino": {
+   "id": "cinccino",
+   "type": "encounter",
+   "x": 392.98,
+   "y": -329.75,
+   "title": "Cinccino",
+   "dex": "0573",
+   "icon": "res://assets/emeras/encounters/cinccino.png",
+   "description": "Pick 1 of 3 Silk Scarf made items",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "chimecho": {
+   "id": "chimecho",
+   "type": "encounter",
+   "x": 482.06,
+   "y": -175.46,
+   "title": "Chimecho",
+   "dex": "0358",
+   "icon": "res://assets/emeras/encounters/chimecho.png",
+   "description": "Get a Soothe Bell",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "bidoof": {
+   "id": "bidoof",
+   "type": "encounter",
+   "x": 684,
+   "y": 0,
+   "title": "Bidoof",
+   "dex": "0399",
+   "icon": "res://assets/emeras/encounters/bidoof.png",
+   "description": "All your Uncommon Pokémon gain 30 HP, 3 ATK and 10 AP per STAR level.",
+   "status": "implemented",
+   "effect": {
+    "kind": "tier_stats",
+    "tier": "Uncommon",
+    "hp": 30,
+    "atk": 3,
+    "ap": 10
+   }
+  },
+  "atlas_item1": {
+   "id": "atlas_item1",
+   "type": "item",
+   "x": 855,
+   "y": 0,
+   "item": "RARE_CANDY",
+   "title": "Rare Candy",
+   "icon": "res://assets/emeras/items/rare_candy.png",
+   "description": "Immediately make a Pokémon evolve. Can only be given to Pokémon that can evolve, and reduce its sell price to its previous tier.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "azurill": {
+   "id": "azurill",
+   "type": "encounter",
+   "x": 592.36,
+   "y": 342,
+   "title": "Azurill",
+   "dex": "0298",
+   "icon": "res://assets/emeras/encounters/azurill.png",
+   "description": "All your Common Pokémon gain 30 HP, 3 ATK and 10 AP per STAR level.",
+   "status": "implemented",
+   "effect": {
+    "kind": "tier_stats",
+    "tier": "Common",
+    "hp": 30,
+    "atk": 3,
+    "ap": 10
+   }
+  },
+  "awakening": {
+   "id": "awakening",
+   "type": "keystone",
+   "x": 740.45,
+   "y": 427.5,
+   "emera": "awakening",
+   "title": "Awakening Emera",
+   "icon": "res://assets/emeras/awakening.png",
+   "description": "Allow to reach level 10. All common and uncommon Pokémon on your board evolve immediately if they can.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "branch3": {
+   "id": "branch3",
+   "type": "condition",
+   "x": 342,
+   "y": 592.36,
+   "condition": "mega",
+   "title": "Condition",
+   "icon": "res://assets/emeras/blank.png",
+   "description": "This node is locked until you get a Pokémon on your board that can mega evolve.",
+   "status": "locked_in_port",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "atlas_item3": {
+   "id": "atlas_item3",
+   "type": "item",
+   "x": 427.5,
+   "y": 740.45,
+   "item": "MEGA_STONE",
+   "title": "Mega Key Stone",
+   "icon": "res://assets/emeras/items/mega_stone.png",
+   "description": "Allows you to mega evolve a pokémon.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "looplet": {
+   "id": "looplet",
+   "type": "item",
+   "x": 0,
+   "y": 684,
+   "item": "LOOPLET",
+   "title": "Looplet",
+   "icon": "res://assets/emeras/items/looplet.png",
+   "description": "Each Emera sealed in the looplet through the Atlas grants additional stats and effects to the holder. If fully sealed, gives Safeguard for 5 seconds when combat begins.",
+   "status": "implemented",
+   "effect": {
+    "kind": "give_item",
+    "item": "looplet"
+   }
+  },
+  "looplet_pink_buff": {
+   "id": "looplet_pink_buff",
+   "type": "buff",
+   "x": -77.94,
+   "y": 729,
+   "buff": "pink",
+   "title": "Looplet: Pink Emera",
+   "icon": "res://assets/emeras/pink.png",
+   "description": "Additional effect for the Looplet: Get 30 LUCK. Prevents the holder from receiving critical attacks.",
+   "status": "implemented",
+   "effect": {
+    "kind": "looplet_buff",
+    "buff": "pink"
+   }
+  },
+  "looplet_red_buff": {
+   "id": "looplet_red_buff",
+   "type": "buff",
+   "x": -45,
+   "y": 761.94,
+   "buff": "red",
+   "title": "Looplet: Red Emera",
+   "icon": "res://assets/emeras/red.png",
+   "description": "Additional effect for the Looplet: Get 30% base ATK. Attacks inflict Burn for 3 seconds On Hit.",
+   "status": "implemented",
+   "effect": {
+    "kind": "looplet_buff",
+    "buff": "red"
+   }
+  },
+  "looplet_gold_buff": {
+   "id": "looplet_gold_buff",
+   "type": "buff",
+   "x": 0,
+   "y": 774,
+   "buff": "yellow",
+   "title": "Looplet: Gold Emera",
+   "icon": "res://assets/emeras/yellow.png",
+   "description": "Additional effect for the Looplet: Get 30 SPEED. +1 Gold each time holder knocks out an opponent.",
+   "status": "implemented",
+   "effect": {
+    "kind": "looplet_buff",
+    "buff": "yellow"
+   }
+  },
+  "looplet_green_buff": {
+   "id": "looplet_green_buff",
+   "type": "buff",
+   "x": 45,
+   "y": 761.94,
+   "buff": "green",
+   "title": "Looplet: Green Emera",
+   "icon": "res://assets/emeras/green.png",
+   "description": "Additional effect for the Looplet: Gain 30% base max HP. Holder heals for 30% of all damage inflicted.",
+   "status": "implemented",
+   "effect": {
+    "kind": "looplet_buff",
+    "buff": "green"
+   }
+  },
+  "looplet_blue_buff": {
+   "id": "looplet_blue_buff",
+   "type": "buff",
+   "x": 77.94,
+   "y": 729,
+   "buff": "blue",
+   "title": "Looplet: Blue Emera",
+   "icon": "res://assets/emeras/blue.png",
+   "description": "Additional effect for the Looplet: Gain 30 PP. Holder restores 5 additional PP On Attack.",
+   "status": "implemented",
+   "effect": {
+    "kind": "looplet_buff",
+    "buff": "blue"
+   }
+  },
+  "spoink": {
+   "id": "spoink",
+   "type": "encounter",
+   "x": -342,
+   "y": 592.36,
+   "title": "Spoink",
+   "dex": "0325",
+   "icon": "res://assets/emeras/encounters/spoink.png",
+   "description": "Gain 1 more Emera for every 80 shop rerolls made and yet to be made.",
+   "status": "implemented",
+   "effect": {
+    "kind": "emera_per_rerolls",
+    "rerolls": 80
+   }
+  },
+  "atlas_item5": {
+   "id": "atlas_item5",
+   "type": "item",
+   "x": -427.5,
+   "y": 740.45,
+   "item": "REPEAT_BALL",
+   "title": "Repeat Ball",
+   "icon": "res://assets/emeras/items/repeat_ball.png",
+   "description": "Each time you spend gold on a reroll, gain 1 free reroll. After lots of rerolls, you may encounter powerful Pokémon in your shop.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "ampharos": {
+   "id": "ampharos",
+   "type": "encounter",
+   "x": -592.36,
+   "y": 342,
+   "title": "Ampharos",
+   "dex": "0181",
+   "icon": "res://assets/emeras/encounters/ampharos.png",
+   "description": "At the start of fights, your Pokémon gain 10 SHIELD per encounter activated in the atlas, including this one.",
+   "status": "implemented",
+   "effect": {
+    "kind": "start_shield_per_encounter",
+    "amount": 10
+   }
+  },
+  "atlas_item6": {
+   "id": "atlas_item6",
+   "type": "item",
+   "x": -740.45,
+   "y": 427.5,
+   "item": "TERA_ORB",
+   "title": "Tera Orb",
+   "icon": "res://assets/emeras/items/tera_orb.png",
+   "description": "The holder replaces their base types with the Stellar type.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "duskull": {
+   "id": "duskull",
+   "type": "encounter",
+   "x": -684,
+   "y": 0,
+   "title": "Duskull",
+   "dex": "0355",
+   "icon": "res://assets/emeras/encounters/duskull.png",
+   "description": "Gain 1 Gold for each 5 Gold you earned so far as interests in this game",
+   "status": "implemented",
+   "effect": {
+    "kind": "gold_from_interest",
+    "divisor": 5
+   }
+  },
+  "atlas_item7": {
+   "id": "atlas_item7",
+   "type": "item",
+   "x": -855,
+   "y": 0,
+   "item": "GOLD_BOW",
+   "title": "Gold Bow",
+   "icon": "res://assets/emeras/items/gold_bow.png",
+   "description": "The holder does not count for team size limit.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "wigglytuff": {
+   "id": "wigglytuff",
+   "type": "encounter",
+   "x": -592.36,
+   "y": -342,
+   "title": "Wigglytuff",
+   "dex": "0040",
+   "icon": "res://assets/emeras/encounters/wigglytuff.png",
+   "description": "Complete this final mission to get 30 Gold: be one of the last two remaining players alive",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "atlas_item8": {
+   "id": "atlas_item8",
+   "type": "item",
+   "x": -740.45,
+   "y": -427.5,
+   "item": "Z_RING",
+   "title": "Z-Ring",
+   "icon": "res://assets/emeras/items/z_ring.png",
+   "description": "Allows the holder to equip Z-Crystals and gather the Z-Power required to perform Z-Moves.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "branch9": {
+   "id": "branch9",
+   "type": "condition",
+   "x": -342,
+   "y": -592.36,
+   "condition": "mega",
+   "title": "Condition",
+   "icon": "res://assets/emeras/blank.png",
+   "description": "This node is locked until you get a Pokémon on your board that can mega evolve.",
+   "status": "locked_in_port",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "atlas_item9": {
+   "id": "atlas_item9",
+   "type": "item",
+   "x": -427.5,
+   "y": -740.45,
+   "item": "MEGA_STONE",
+   "title": "Mega Key Stone",
+   "icon": "res://assets/emeras/items/mega_stone.png",
+   "description": "Allows you to mega evolve a pokémon.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "grovyle": {
+   "id": "grovyle",
+   "type": "encounter",
+   "x": 0,
+   "y": -684,
+   "title": "Grovyle",
+   "dex": "0253",
+   "icon": "res://assets/emeras/encounters/grovyle.png",
+   "description": "In 2 stages, gain 2 additional Emera. If below 20 HP, gain it next stage instead.",
+   "status": "implemented",
+   "effect": {
+    "kind": "delayed_emera",
+    "amount": 2,
+    "delay": 2,
+    "delay_low_life": 1,
+    "low_life": 20
+   }
+  },
+  "atlas_item10": {
+   "id": "atlas_item10",
+   "type": "item",
+   "x": 0,
+   "y": -855,
+   "item": "GOLD_MASK",
+   "title": "Gold Mask",
+   "icon": "res://assets/emeras/items/gold_mask.png",
+   "description": "At the start of the fight, spawn 3 Pokémon that share a type with the holder. Rarity and tier scale with stage level.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "magnezone": {
+   "id": "magnezone",
+   "type": "encounter",
+   "x": 342,
+   "y": -592.36,
+   "title": "Magnezone",
+   "dex": "0462",
+   "icon": "res://assets/emeras/encounters/magnezone.png",
+   "description": "Increase damage inflicted to other players by 3 after a win",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "atlas_item11": {
+   "id": "atlas_item11",
+   "type": "item",
+   "x": 427.5,
+   "y": -740.45,
+   "item": "STAR_PIECE",
+   "title": "Star Piece",
+   "icon": "res://assets/emeras/items/star_piece.png",
+   "description": "Gives the holder one additional STAR, which increases the power of their ability.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  },
+  "loudred": {
+   "id": "loudred",
+   "type": "encounter",
+   "x": 592.36,
+   "y": -342,
+   "title": "Loudred",
+   "dex": "0294",
+   "icon": "res://assets/emeras/encounters/loudred.png",
+   "description": "All your Rare Pokémon gain 30 HP, 3 ATK and 10 AP per STAR level.",
+   "status": "implemented",
+   "effect": {
+    "kind": "tier_stats",
+    "tier": "Rare",
+    "hp": 30,
+    "atk": 3,
+    "ap": 10
+   }
+  },
+  "atlas_item12": {
+   "id": "atlas_item12",
+   "type": "item",
+   "x": 740.45,
+   "y": -427.5,
+   "item": "DYNAMAX_BAND",
+   "title": "Dynamax Band",
+   "icon": "res://assets/emeras/items/dynamax_band.png",
+   "description": "At the start of the fight, raise max HP by 200%.",
+   "status": "pathway",
+   "effect": {
+    "kind": "none"
+   }
+  }
+ },
+ "connections": [
+  [
+   "root",
+   "croagunk"
+  ],
+  [
+   "root",
+   "wobbuffet"
+  ],
+  [
+   "root",
+   "lapras"
+  ],
+  [
+   "root",
+   "condition_dusknoir"
+  ],
+  [
+   "condition_dusknoir",
+   "dusknoir"
+  ],
+  [
+   "wobbuffet",
+   "kingambit"
+  ],
+  [
+   "wobbuffet",
+   "makuhita"
+  ],
+  [
+   "lapras",
+   "marowak"
+  ],
+  [
+   "lapras",
+   "ludicolo"
+  ],
+  [
+   "croagunk",
+   "kecleon"
+  ],
+  [
+   "croagunk",
+   "meowth"
+  ],
+  [
+   "makuhita",
+   "chimecho"
+  ],
+  [
+   "makuhita",
+   "legendary1"
+  ],
+  [
+   "makuhita",
+   "spinda"
+  ],
+  [
+   "marowak",
+   "regirock"
+  ],
+  [
+   "marowak",
+   "legendary2"
+  ],
+  [
+   "marowak",
+   "chansey"
+  ],
+  [
+   "ludicolo",
+   "electivire"
+  ],
+  [
+   "ludicolo",
+   "legendary3"
+  ],
+  [
+   "ludicolo",
+   "omanyte"
+  ],
+  [
+   "kecleon",
+   "sableye"
+  ],
+  [
+   "kecleon",
+   "legendary4"
+  ],
+  [
+   "kecleon",
+   "xatu"
+  ],
+  [
+   "meowth",
+   "celebi"
+  ],
+  [
+   "meowth",
+   "legendary5"
+  ],
+  [
+   "meowth",
+   "munchlax"
+  ],
+  [
+   "kingambit",
+   "kangaskhan"
+  ],
+  [
+   "kingambit",
+   "legendary6"
+  ],
+  [
+   "kingambit",
+   "cinccino"
+  ],
+  [
+   "spinda",
+   "azurill"
+  ],
+  [
+   "chansey",
+   "electivire"
+  ],
+  [
+   "omanyte",
+   "sableye"
+  ],
+  [
+   "xatu",
+   "celebi"
+  ],
+  [
+   "munchlax",
+   "kangaskhan"
+  ],
+  [
+   "cinccino",
+   "chimecho"
+  ],
+  [
+   "chimecho",
+   "bidoof"
+  ],
+  [
+   "spinda",
+   "bidoof"
+  ],
+  [
+   "bidoof",
+   "atlas_item1"
+  ],
+  [
+   "spinda",
+   "regirock"
+  ],
+  [
+   "regirock",
+   "azurill"
+  ],
+  [
+   "azurill",
+   "awakening"
+  ],
+  [
+   "regirock",
+   "branch3"
+  ],
+  [
+   "chansey",
+   "branch3"
+  ],
+  [
+   "branch3",
+   "atlas_item3"
+  ],
+  [
+   "chansey",
+   "looplet"
+  ],
+  [
+   "electivire",
+   "looplet"
+  ],
+  [
+   "looplet",
+   "looplet_pink_buff"
+  ],
+  [
+   "looplet",
+   "looplet_red_buff"
+  ],
+  [
+   "looplet",
+   "looplet_gold_buff"
+  ],
+  [
+   "looplet",
+   "looplet_green_buff"
+  ],
+  [
+   "looplet",
+   "looplet_blue_buff"
+  ],
+  [
+   "electivire",
+   "spoink"
+  ],
+  [
+   "omanyte",
+   "spoink"
+  ],
+  [
+   "spoink",
+   "atlas_item5"
+  ],
+  [
+   "omanyte",
+   "ampharos"
+  ],
+  [
+   "sableye",
+   "ampharos"
+  ],
+  [
+   "ampharos",
+   "atlas_item6"
+  ],
+  [
+   "sableye",
+   "duskull"
+  ],
+  [
+   "xatu",
+   "duskull"
+  ],
+  [
+   "duskull",
+   "atlas_item7"
+  ],
+  [
+   "xatu",
+   "wigglytuff"
+  ],
+  [
+   "celebi",
+   "wigglytuff"
+  ],
+  [
+   "wigglytuff",
+   "atlas_item8"
+  ],
+  [
+   "celebi",
+   "branch9"
+  ],
+  [
+   "munchlax",
+   "branch9"
+  ],
+  [
+   "branch9",
+   "atlas_item9"
+  ],
+  [
+   "munchlax",
+   "grovyle"
+  ],
+  [
+   "kangaskhan",
+   "grovyle"
+  ],
+  [
+   "grovyle",
+   "atlas_item10"
+  ],
+  [
+   "kangaskhan",
+   "magnezone"
+  ],
+  [
+   "cinccino",
+   "magnezone"
+  ],
+  [
+   "magnezone",
+   "atlas_item11"
+  ],
+  [
+   "cinccino",
+   "loudred"
+  ],
+  [
+   "chimecho",
+   "loudred"
+  ],
+  [
+   "loudred",
+   "atlas_item12"
+  ]
+ ]
+}

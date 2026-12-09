@@ -1,6 +1,8 @@
 extends RefCounted
 class_name CombatModel
 
+var emera_params: Dictionary = {}
+var emera_gold := 0
 var time_ms := 0
 var finished := false
 var result := ""
@@ -34,6 +36,7 @@ func _init(seed: int = 1, crit_enabled := true) -> void:
 	stats = CombatData.load_stats()
 
 func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
+	emera_gold = 0
 	entities.clear()
 	events.clear()
 	time_ms = 0
@@ -47,6 +50,8 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 			_add(u.id, u.id.split("#")[0], 0, Vector2i(u.position_x, u.position_y - 1), u.stars)
 			if not u.items.is_empty() and entities.size() > previous_count:
 				_apply_items(entities.back(), u.items)
+			if not emera_params.is_empty() and entities.size() > previous_count:
+				_apply_emera_team(entities.back(), u.stars)
 	for i in range(enemy_defs.size()):
 		var d: Dictionary = enemy_defs[i]
 		var species := str(d.get("species", d.get("id", "")))
@@ -95,6 +100,8 @@ func _apply_items(entity: CombatEntity, ids: Array) -> void:
 		_item_config_loaded = true
 	if _item_config.is_empty():
 		return
+	var base_hp := entity.max_hp
+	var base_atk := entity.atk
 	var effects: Array[Dictionary] = []
 	for id in ids:
 		var item := ItemData.get_item(str(id), _item_config)
@@ -126,6 +133,7 @@ func _apply_items(entity: CombatEntity, ids: Array) -> void:
 			"crit_reduction": entity.crit_reduction += float(effect.get("ratio", 0.0))
 			"pp_per_sec": entity.bonus_pp_per_sec += int(effect.get("amount", 0))
 			"start_shield_ratio": entity.shield += roundi(entity.max_hp * float(effect.get("ratio", 0.0)))
+			"looplet": _apply_looplet(entity, base_hp, base_atk)
 
 func _bounds(c: Vector2i) -> bool:
 	return c.x >= 0 and c.x < 8 and c.y >= 0 and c.y < 6
@@ -218,6 +226,8 @@ func _update(u: CombatEntity) -> void:
 	if u.one_sec <= 0:
 		u.add_pp(8 + u.bonus_pp_per_sec if use_synergies else 8)
 		u.one_sec += 1000
+		if u.speed_per_sec > 0:
+			u.speed += u.speed_per_sec
 	u.cooldown = maxi(0, u.cooldown - 20)
 	if u.cooldown > 0:
 		return
@@ -281,6 +291,8 @@ func _single_basic_attack(u: CombatEntity, target: CombatEntity) -> void:
 		u.next_attack_special = 0
 		u.ability_locked = false
 	u.add_pp(7)
+	if u.pp_per_attack > 0:
+		u.add_pp(u.pp_per_attack)
 
 # Breadth-first search finds the shortest legal route to any attack cell.
 func _move(u: CombatEntity, enemies: Array[CombatEntity]) -> void:
@@ -395,10 +407,12 @@ func _apply_ability_status(u: CombatEntity, target: CombatEntity) -> void:
 		return
 	match status:
 		"paralysis":
-			if target != null and target.hp > 0:
+			if target != null and target.hp > 0 and (target.team == u.team or not _status_blocked(target)):
 				target.paralysis = maxi(target.paralysis, status_ms)
 		"fatigue":
 			for e in alive(1 - u.team):
+				if _status_blocked(e):
+					continue
 				e.fatigue = maxi(e.fatigue, status_ms)
 
 ## Move beside the farthest enemy (Manhattan), preferring the free adjacent
@@ -570,9 +584,10 @@ func _apply_enemy_curse(effect: Dictionary, allies: Array[CombatEntity]) -> void
 	best.spe_def += int(effect.get("spedef_delta", 0))
 	best.atk = roundi(best.atk * float(effect.get("atk_ratio", 1.0)))
 	best.ap += int(effect.get("ap_delta", 0))
-	best.paralysis = maxi(best.paralysis, int(effect.get("paralysis_ms", 0)))
-	best.fatigue = maxi(best.fatigue, int(effect.get("fatigue_ms", 0)))
-	if effect.has("death_at_ms"):
+	if not _status_blocked(best):
+		best.paralysis = maxi(best.paralysis, int(effect.get("paralysis_ms", 0)))
+		best.fatigue = maxi(best.fatigue, int(effect.get("fatigue_ms", 0)))
+	if effect.has("death_at_ms") and not _status_blocked(best):
 		best.curse_death_at = int(effect.death_at_ms)
 		for ally in allies:
 			if "GHOST" in ally.types:
@@ -623,6 +638,8 @@ func _synergy_damage(src: CombatEntity, dst: CombatEntity, power: int, special: 
 		_heal_synergy(src, ceili(amount * src.lifesteal))
 	if dst.hp <= 0:
 		_emit("death", src, dst)
+		if src != dst and src.team != dst.team and src.gold_on_kill > 0:
+			emera_gold += src.gold_on_kill
 		_field_death(dst)
 	return amount
 
@@ -641,6 +658,8 @@ func _synergy_roll(chance: float) -> bool:
 	return chance >= 1.0 or roll < chance
 
 func _apply_on_hit(src: CombatEntity, dst: CombatEntity) -> void:
+	if src.team != dst.team and _status_blocked(dst):
+		return
 	var rules: Dictionary = synergy_config.get("status_rules", {})
 	var interval := int(rules.get("tick_ms", 1000))
 	if not src.on_hit_burn.is_empty() and _synergy_roll(float(src.on_hit_burn.chance)):
@@ -688,3 +707,54 @@ func _tick_synergy(u: CombatEntity) -> void:
 		u.poison_until = 0
 		u.poison_next = 0
 		u.poison_stacks = 0
+
+func _apply_looplet(entity: CombatEntity, base_hp: int, base_atk: int) -> void:
+	if entity.team != 0 or emera_params.is_empty():
+		return
+	var sealed: Array = emera_params.get("sealed", [])
+	if sealed.is_empty():
+		return
+	var full := true
+	for buff in EmeraData.buff_ids():
+		if not sealed.has(buff):
+			full = false
+			continue
+		var spec := EmeraData.buff_spec(buff)
+		match buff:
+			"pink":
+				entity.luck_bonus += int(spec.luck)
+				if bool(spec.crit_immunity):
+					entity.crit_reduction = maxf(entity.crit_reduction, 1.0)
+			"red":
+				entity.atk += roundi(base_atk * float(spec.atk_base_ratio))
+				if entity.on_hit_burn.is_empty():
+					entity.on_hit_burn = {"chance":1.0,"duration_ms":int(spec.on_hit_burn_ms)}
+			"yellow":
+				entity.speed += int(spec.speed)
+				entity.gold_on_kill += int(spec.gold_per_kill)
+			"green":
+				var d := roundi(base_hp * float(spec.max_hp_base_ratio))
+				entity.max_hp += d
+				entity.hp += d
+				entity.lifesteal += float(spec.lifesteal)
+			"blue":
+				entity.pp = clampi(entity.pp + int(spec.pp), 0, entity.max_pp)
+				entity.pp_per_attack += int(spec.pp_per_attack)
+	if full:
+		entity.safeguard_until = int(EmeraData.looplet().full_set_safeguard_ms)
+
+func _apply_emera_team(entity: CombatEntity, stars: int) -> void:
+	entity.shield += int(emera_params.get("start_shield", 0))
+	var tiers: Dictionary = emera_params.get("tier_stats", {})
+	if not tiers.is_empty():
+		var tier := HudStyle.rarity_tier(entity.species)
+		var bonuses: Dictionary = tiers.get(tier, {})
+		var hp := int(bonuses.get("hp", 0)) * stars
+		entity.max_hp += hp
+		entity.hp += hp
+		entity.atk += int(bonuses.get("atk", 0)) * stars
+		entity.ap += int(bonuses.get("ap", 0)) * stars
+	entity.speed_per_sec = int(emera_params.get("speed_per_sec", 0))
+
+func _status_blocked(e: CombatEntity) -> bool:
+	return e.safeguard_until > time_ms

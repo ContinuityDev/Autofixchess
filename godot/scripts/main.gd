@@ -2,6 +2,12 @@ extends Control
 
 const HUD_SCRIPT = preload("res://scripts/hud.gd")
 
+var emera: EmeraModel
+var emera_orb: EmeraOrb
+var atlas_panel: AtlasPanel
+var emera_rng := RandomNumberGenerator.new()
+var emera_enabled := true
+var _emera_sounds: Dictionary = {}
 var unit_detail: UnitDetailPanel
 var inventory: InventoryModel
 var item_rng := RandomNumberGenerator.new()
@@ -73,6 +79,7 @@ func _ready() -> void:
 	unit_detail.name = "UnitDetailPanel"
 	add_child(unit_detail)
 	unit_detail.closed.connect(_update_item_hover)
+	_setup_emera()
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -121,6 +128,10 @@ func start_fight() -> void:
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1
 	combat.synergy_context = {"ground_depth": clampi(round_number - 1, 0, int(synergy_config.get("ground_max_depth", 5)))}
+	if emera != null:
+		var params := emera.combat_params()
+		if not params.is_empty():
+			combat.emera_params = params
 	combat.setup(players,enemies)
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
@@ -140,8 +151,13 @@ func end_fight() -> void:
 	if completed:
 		give_random_component()
 	if completed and economy != null:
+		if emera != null:
+			board.model.gold += combat.emera_gold
+			emera.note_interest(economy.interest())
 		economy.complete_round()
 		shop.next_round()
+		if emera != null:
+			emera.on_round_entered(economy.round_number)
 	board.refresh()
 	combat_view.hide()
 	combat_view.model = null
@@ -232,6 +248,10 @@ func _apply_area(_area_id: String) -> void:
 		shop.set_regional(area.regional_species(true), float(area.config.regional_bonus.copy_multiplier))
 
 func _sync_area_view() -> void:
+	if atlas_panel != null and area.is_open():
+		atlas_panel.close()
+	if emera_orb != null:
+		emera_orb.orb_button.disabled = area.is_open()
 	if unit_detail != null and area.is_open():
 		unit_detail.close()
 	area_picker.render(area)
@@ -247,11 +267,22 @@ func give_random_component() -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			if atlas_panel != null and atlas_panel.is_open():
+				atlas_panel.close()
+				get_viewport().set_input_as_handled()
+				return
 			if unit_detail.is_open():
 				unit_detail.close()
 				get_viewport().set_input_as_handled()
 				return
 			inventory.clear_selection()
+		elif event.keycode == KEY_A:
+			_toggle_atlas()
+		elif event.keycode == KEY_E:
+			if event.shift_pressed:
+				dev_next_emera_stage()
+			else:
+				dev_grant_emera(1)
 		elif event.keycode == KEY_I:
 			give_random_component()
 
@@ -340,6 +371,8 @@ func handle_inspect_input(event: InputEvent) -> bool:
 	if area != null and area.is_open():
 		return false
 	var point: Vector2 = event.position
+	if atlas_panel != null and atlas_panel.is_open() and atlas_panel.get_global_rect().has_point(point):
+		return false
 	if unit_detail.is_open() and unit_detail.get_global_rect().has_point(point):
 		return false
 	if event.button_index == MOUSE_BUTTON_LEFT:
@@ -369,3 +402,115 @@ func handle_inspect_input(event: InputEvent) -> bool:
 				return true
 	unit_detail.close()
 	return false
+
+func _setup_emera() -> void:
+	EmeraData.active_params = {}
+	if not emera_enabled:
+		return
+	var config := EmeraData.load_config()
+	if config.is_empty():
+		emera_enabled = false
+		return
+	emera = EmeraModel.new(config)
+	emera_rng.seed = 1
+	emera_orb = EmeraOrb.new()
+	emera_orb.name = "EmeraOrb"
+	emera_orb.model = emera
+	add_child(emera_orb)
+	atlas_panel = AtlasPanel.new()
+	atlas_panel.name = "AtlasPanel"
+	atlas_panel.model = emera
+	add_child(atlas_panel)
+	emera_orb.toggled_atlas.connect(_toggle_atlas)
+	atlas_panel.node_clicked.connect(_on_atlas_node_clicked)
+	atlas_panel.closed.connect(_atlas_closed)
+	emera.changed.connect(_sync_emera_params)
+	emera.emera_gained.connect(emera_orb.flash_gain)
+	if shop != null:
+		shop.refreshed.connect(emera.note_reroll)
+	_sync_emera_params()
+	emera_orb.orb_button.disabled = area != null and area.is_open()
+
+func _emera_context() -> Dictionary:
+	return {"round":economy.round_number if economy != null else 0,"life":player_life,"rng":emera_rng,"can_mega":false}
+
+func _sync_emera_params() -> void:
+	var params := emera.combat_params()
+	var different := EmeraData.active_params != params
+	EmeraData.active_params = params
+	emera_orb.atlas_open = atlas_panel.is_open()
+	emera_orb.refresh()
+	atlas_panel.context = _emera_context()
+	atlas_panel.refresh()
+	# The preparation detail panel caches the unit's item/star signature.
+	if different and unit_detail.is_open() and unit_detail.target_kind == "unit":
+		unit_detail.show_unit(unit_detail.unit_source,unit_detail.anchor)
+
+func _atlas_closed() -> void:
+	emera_orb.atlas_open = false
+	emera_orb.refresh()
+	_refresh_hud()
+
+func _toggle_atlas() -> void:
+	if emera == null or not emera.is_atlas_unlocked() or (area != null and area.is_open()):
+		return
+	atlas_panel.context = _emera_context()
+	atlas_panel.toggle()
+	emera_orb.atlas_open = atlas_panel.is_open()
+	emera_orb.refresh()
+
+func _on_atlas_node_clicked(id: String) -> void:
+	if emera == null or (area != null and area.is_open()):
+		return
+	var r := emera.unlock(id,_emera_context())
+	if r.ok:
+		for effect in r.effects:
+			match str(effect.kind):
+				"gold":
+					board.model.gold += int(effect.amount)
+				"life":
+					player_life += int(effect.amount)
+				"give_item":
+					inventory.give_back(str(effect.item))
+		var kind := str(EmeraData.node(id).get("type",""))
+		_play_emera_sound("keystone" if kind in ["item","keystone"] else "unlock")
+		atlas_panel.context = _emera_context()
+		atlas_panel.refresh()
+		_refresh_hud()
+	elif r.reason == "no_emera":
+		emera_orb.flash_error()
+		_play_emera_sound("error")
+
+func _play_emera_sound(key: String) -> void:
+	if not _emera_sounds.has(key):
+		var path := str(EmeraData.load_config().get("sounds",{}).get(key,""))
+		if path.is_empty() or not ResourceLoader.exists(path):
+			return
+		var stream := load(path) as AudioStream
+		if stream == null:
+			return
+		var new_player := AudioStreamPlayer.new()
+		new_player.stream = stream
+		add_child(new_player)
+		_emera_sounds[key] = new_player
+	var player: AudioStreamPlayer = _emera_sounds[key]
+	player.play()
+
+func dev_grant_emera(amount: int) -> void:
+	if emera != null:
+		emera.dev_grant(amount)
+
+func dev_next_emera_stage() -> int:
+	if economy == null or emera == null:
+		return 0
+	var stage := int(emera.config.unlock_stage)
+	return dev_jump_to_stage(stage if economy.round_number < stage else economy.round_number + 1)
+
+func dev_jump_to_stage(stage: int) -> int:
+	if emera == null or economy == null or board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()) or stage <= economy.round_number:
+		return 0
+	economy.round_number = stage
+	shop.next_round()
+	var gained := emera.on_round_entered(stage)
+	_refresh_hud()
+	return gained

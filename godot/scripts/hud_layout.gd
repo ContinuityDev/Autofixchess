@@ -49,3 +49,13 @@ static func card(i: int) -> Rect2:
 
 static func relative(rect: Rect2, parent: Rect2) -> Rect2:
 	return Rect2(rect.position - parent.position, rect.size)
+
+const ORB := Rect2(1563, 756, 173, 64)
+const ATLAS := Rect2(1392, 150, 424, 590)
+const ATLAS_HEADER := Rect2(0, 0, 424, 40)
+const ATLAS_TITLE := Rect2(12, 0, 120, 40)
+const ATLAS_COUNT := Rect2(250, 0, 60, 40)
+const ATLAS_COUNT_ICON := Rect2(314, 6, 28, 28)
+const ATLAS_CLOSE := Rect2(388, 7, 26, 26)
+const ATLAS_MAP := Rect2(8, 48, 408, 408)
+const ATLAS_DETAIL := Rect2(8, 464, 408, 118)

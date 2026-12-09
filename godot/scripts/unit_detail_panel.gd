@@ -117,6 +117,7 @@ static func preview(unit: UnitData) -> CombatEntity:
 	var species: String = unit.id.split("#")[0]
 	var model := CombatModel.new(1, false)
 	model.star_stats = EvolutionData.load_config().get("star_stats", {})
+	model.emera_params = EmeraData.active_params.duplicate(true)
 	model.stats = CombatData.load_stats()
 	if not model.stats.has(species):
 		return null

@@ -112,6 +112,7 @@ jobs:
           run_test res://tests/test_movement_anim.gd test_movement_anim
           run_test res://tests/test_items.gd test_items
           run_test res://tests/test_unit_detail.gd test_unit_detail
+          run_test res://tests/test_emera.gd test_emera
 
       - name: Export Web build
         run: |

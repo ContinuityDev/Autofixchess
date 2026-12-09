@@ -84,7 +84,7 @@ static func load_config() -> Dictionary:
 static func get_item(id: String, config: Dictionary = {}) -> Dictionary:
 	var source := load_config() if config.is_empty() else config
 	var value: Variant = source.get("items", {}).get(id, {})
-	return value if value is Dictionary else {}
+	return value if value is Dictionary and not value.is_empty() else EmeraData.extra_item(id)
 
 static func has_item(id: String) -> bool:
 	return not get_item(id).is_empty()
