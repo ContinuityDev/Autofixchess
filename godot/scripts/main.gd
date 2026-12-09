@@ -42,6 +42,10 @@ var evolution_config: Dictionary = {}
 var area_selection_enabled := true
 var area: AreaModel
 var area_picker: AreaPickerView
+var phase_timers_mode: int = StageTimerModel.MODE_AUTO
+var stage_timer: StageTimerModel
+var stages_config: Dictionary = {}
+var last_lazy_moves: Array[Dictionary] = []
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -104,6 +108,16 @@ func _ready() -> void:
 	game_over_view.name = "GameOverView"
 	add_child(game_over_view)
 	game_over_view.new_game_requested.connect(new_game)
+	if _phase_timers_active():
+		stages_config = StagesData.load_config()
+		if not stages_config.is_empty():
+			stage_timer = StageTimerModel.new(stages_config)
+			stage_timer.pick_expired.connect(_on_pick_expired)
+			stage_timer.post_fight_expired.connect(_on_post_fight_expired)
+			hud.ready_pressed.connect(ready_now)
+			_begin_pick_timer()
+	if stage_timer == null:
+		hud.update_timeline({})
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -177,6 +191,9 @@ func start_fight() -> void:
 	combat_view.show()
 	combat_view.refresh()
 	_refresh_hud()
+	if stage_timer != null:
+		stage_timer.begin_fight()
+		_refresh_hud()
 
 func end_fight() -> void:
 	if _game_over_visible():
@@ -210,6 +227,9 @@ func end_fight() -> void:
 		else:
 			_maybe_begin_area(economy.round_number)
 	_refresh_hud()
+	if stage_timer != null:
+		_begin_pick_timer()
+		_refresh_hud()
 
 func is_fight_running() -> bool:
 	return combat != null and not combat.finished
@@ -218,6 +238,8 @@ func advance_fight(ms: int) -> void:
 	if is_fight_running():
 		combat.step(ms)
 	_record_fight_result()
+	if stage_timer != null:
+		_sync_fight_timer()
 	if combat != null:
 		combat_view.refresh()
 	_refresh_hud()
@@ -234,6 +256,10 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	var pick_was_paused: bool = false
+	if stage_timer != null:
+		_sync_timer_pauses()
+		pick_was_paused = stage_timer.phase == StageTimerModel.PHASE_PICK and stage_timer.is_paused()
 	if not _game_over_visible() and area != null and area.is_open():
 		area.advance_timer(delta)
 	if is_fight_running():
@@ -242,6 +268,8 @@ func _process(delta: float) -> void:
 			fight_accumulator -= 20.0
 			advance_fight(20)
 	_record_fight_result()
+	if stage_timer != null:
+		advance_phase_timer(0.0 if pick_was_paused else minf(delta, 0.25))
 	_refresh_hud()
 	_update_item_hover()
 	_refresh_unit_detail()
@@ -256,6 +284,9 @@ func _refresh_hud() -> void:
 		if lobby != null:
 			hud.update_players(lobby.hud_entries())
 			hud.update_opponent(current_opponent)
+		if stage_timer != null:
+			timer = stage_timer.fraction()
+			hud.update_timeline({} if _game_over_visible() else stage_timer.snapshot())
 		hud.update_combat_ui(player_life, timer)
 		if economy != null:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
@@ -305,6 +336,8 @@ func _sync_area_view() -> void:
 	if unit_detail != null and area.is_open():
 		unit_detail.close()
 	area_picker.render(area)
+	if stage_timer != null:
+		_sync_timer_pauses()
 	_refresh_hud()
 
 func _sync_area_timer() -> void:
@@ -337,6 +370,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				dev_grant_emera(1)
 		elif event.keycode == KEY_I:
 			give_random_component()
+		elif stage_timer != null and not event.shift_pressed and event.keycode == str(stages_config.get("ready_key", "R")).unicode_at(0):
+			ready_now()
 
 func _on_item_unit_sold(unit: UnitData) -> void:
 	inventory.give_back_all(unit.items)
@@ -578,6 +613,8 @@ func dev_jump_to_stage(stage: int) -> int:
 			lobby.advance_stage(n)
 	shop.next_round()
 	var gained := emera.on_round_entered(stage)
+	if stage_timer != null:
+		_begin_pick_timer()
 	_refresh_hud()
 	return gained
 
@@ -597,6 +634,9 @@ func _show_game_over(stage: int) -> void:
 	inventory.clear_selection()
 	board.cancel_drag()
 	hud.phase_button.disabled = true
+	if stage_timer != null:
+		_sync_timer_pauses()
+		hud.update_timeline({})
 	_update_item_hover()
 
 func new_game() -> void:
@@ -611,3 +651,60 @@ func new_game() -> void:
 
 func _reload_scene() -> void:
 	get_tree().reload_current_scene()
+
+func _phase_timers_active() -> bool:
+	if phase_timers_mode == StageTimerModel.MODE_ON:
+		return true
+	if phase_timers_mode == StageTimerModel.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _begin_pick_timer() -> void:
+	if stage_timer == null:
+		return
+	stage_timer.begin_pick(economy.round_number if economy != null else 1)
+	_sync_timer_pauses()
+
+func _sync_timer_pauses() -> void:
+	if stage_timer == null:
+		return
+	stage_timer.set_paused("area", area != null and area.is_open())
+	stage_timer.set_paused("game_over", _game_over_visible() or _lobby_ended())
+
+func _sync_fight_timer() -> void:
+	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
+		return
+	stage_timer.sync_fight(combat.time_ms)
+	if combat.finished:
+		stage_timer.finish_fight(combat.result, combat.time_ms)
+		_sync_timer_pauses()
+
+func advance_phase_timer(seconds: float) -> void:
+	if stage_timer == null:
+		return
+	_sync_timer_pauses()
+	stage_timer.advance(seconds)
+	_sync_fight_timer()
+	if stage_timer.phase == StageTimerModel.PHASE_FIGHT and combat != null and not combat.finished and stage_timer.remaining <= 0.0:
+		advance_fight(CombatData.LIMIT - combat.time_ms + CombatData.TICK)
+	_refresh_hud()
+
+func _on_pick_expired() -> void:
+	if board.model.phase != BoardModel.PHASE_PICK or _game_over_visible() or _lobby_ended() or (area != null and area.is_open()):
+		return
+	last_lazy_moves = LazyTeam.place(board.model, synergy_config.get("species_types", {}), CombatData.load_stats(), stages_config.get("lazy_team", {}))
+	if not last_lazy_moves.is_empty():
+		board.refresh()
+	start_fight()
+
+func ready_now() -> bool:
+	if stage_timer == null or board.model.phase != BoardModel.PHASE_PICK:
+		return false
+	_sync_timer_pauses()
+	var accepted: bool = stage_timer.request_ready()
+	_refresh_hud()
+	return accepted
+
+func _on_post_fight_expired() -> void:
+	end_fight()

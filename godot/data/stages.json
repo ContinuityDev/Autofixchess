@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "source": "pokemonAutoChess commit 1bbab47: app/config/game/stages.ts (StageDuration, FIGHTING_PHASE_DURATION, carousel/portal/additional-pick/gift lists) and app/models/pve-stages.ts (PVEStages keys)",
+  "pick_seconds": {
+    "default": 30,
+    "0": 23,
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "5": 40,
+    "8": 40,
+    "9": 40,
+    "10": 50,
+    "11": 40,
+    "15": 40,
+    "19": 40,
+    "20": 50,
+    "21": 40,
+    "22": 40,
+    "23": 40,
+    "24": 40,
+    "25": 40,
+    "26": 40,
+    "27": 40,
+    "28": 40,
+    "29": 40,
+    "30": 40,
+    "31": 40,
+    "32": 40,
+    "33": 40,
+    "34": 40,
+    "35": 40,
+    "36": 40,
+    "37": 40,
+    "38": 40,
+    "39": 40
+  },
+  "fight_seconds": 45,
+  "post_fight_return_seconds": 0,
+  "low_time_seconds": 5,
+  "max_stage": 40,
+  "pve_stages": [
+    1,
+    2,
+    3,
+    9,
+    14,
+    19,
+    24,
+    28,
+    32,
+    36,
+    40
+  ],
+  "carousel_stages": [
+    4,
+    12,
+    17,
+    22,
+    27,
+    34
+  ],
+  "portal_stages": [
+    0,
+    10,
+    20
+  ],
+  "additional_pick_stages": [
+    5,
+    8,
+    11
+  ],
+  "gift_shop_stages": [
+    16,
+    18,
+    21,
+    23
+  ],
+  "ported": {
+    "pve_stages": [
+      1,
+      2,
+      3
+    ],
+    "area_select_stages": [
+      1,
+      10,
+      20
+    ],
+    "emera_unlock_stage": 20
+  },
+  "timeline": {
+    "badge_count": 6
+  },
+  "lazy_team": {
+    "enabled": true,
+    "row_order": {
+      "1": [
+        3,
+        2,
+        1
+      ],
+      "2": [
+        2,
+        1,
+        3
+      ],
+      "3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dark_melee_range": 3
+  },
+  "ready_key": "R"
+}

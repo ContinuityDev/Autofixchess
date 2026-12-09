@@ -114,6 +114,7 @@ jobs:
           run_test res://tests/test_unit_detail.gd test_unit_detail
           run_test res://tests/test_emera.gd test_emera
           run_test res://tests/test_bots.gd test_bots
+          run_test res://tests/test_timers.gd test_timers
 
       - name: Export Web build
         run: |

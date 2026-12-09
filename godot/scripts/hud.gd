@@ -3,6 +3,7 @@ class_name BoardHUD
 
 signal level_changed(value: int)
 signal phase_changed(value: String)
+signal ready_pressed
 
 # Preserve the original public labels and methods.
 var level_label: Label
@@ -36,6 +37,14 @@ var opponent_icon: TextureRect
 var opponent_label: Label
 var player_portraits: Array[Portrait] = []
 var hp_labels: Array[Label] = []
+var timeline: Control
+var phase_chip: Panel
+var phase_chip_label: Label
+var countdown_label: Label
+var timeline_badges: Array[Panel] = []
+var badge_tag_labels: Array[Label] = []
+var badge_number_labels: Array[Label] = []
+var ready_button: Button
 
 class Portrait extends Control:
 	var sprite: Texture2D
@@ -73,6 +82,7 @@ func _ready() -> void:
 	xp_bar = ProgressBar.new()
 	xp_bar.hide()
 	add_child(xp_bar)
+	_build_timeline()
 
 func _hidden_label() -> Label:
 	var label := Label.new()
@@ -220,3 +230,68 @@ func update_opponent(info: Dictionary) -> void:
 		opponent_label.text = opponent_name
 		opponent_label.add_theme_font_size_override("font_size", HudStyle.fit_font_size(HudStyle.font(), opponent_name, opponent_label.size.x, 28, 1))
 	opponent_icon.texture = UnitView._get_cached_texture("res://assets/pokemon/%s.png" % species)
+
+func _build_timeline() -> void:
+	timeline = Control.new()
+	timeline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	HudStyle.place(self, timeline, TimerLayout.TIMELINE)
+	phase_chip = HudStyle.panel(timeline, TimerLayout.PHASE_CHIP, HudStyle.ACCENT, 4, 12)
+	phase_chip_label = HudStyle.compact_label(phase_chip, Rect2(Vector2.ZERO, TimerLayout.PHASE_CHIP.size), "PICK", 24)
+	countdown_label = HudStyle.compact_label(timeline, TimerLayout.COUNTDOWN, "20s", 32, Color.WHITE, 36.0)
+	countdown_label.add_theme_color_override("font_outline_color", Color("#17202B"))
+	countdown_label.add_theme_constant_override("outline_size", 4)
+	for i in range(TimerLayout.BADGE_COUNT):
+		var badge: Panel = HudStyle.panel(timeline, TimerLayout.badge(i), HudStyle.DEEP, 3, 8)
+		timeline_badges.append(badge)
+		badge_tag_labels.append(HudStyle.compact_label(badge, TimerLayout.BADGE_TAG, "", 13))
+		badge_number_labels.append(HudStyle.compact_label(badge, TimerLayout.BADGE_NUMBER, "", 20))
+	ready_button = HudStyle.bubbly_button(timeline, TimerLayout.READY, "Ready (R)", HudStyle.ACCENT, 22)
+	ready_button.pressed.connect(func(): ready_pressed.emit())
+	timeline.hide()
+
+func set_timer_low(low: bool) -> void:
+	var style: StyleBoxFlat = timer_fill.get_theme_stylebox("panel") as StyleBoxFlat
+	var fill: Color = HudStyle.NEGATIVE if low else HudStyle.BAR_YELLOW
+	if style != null and style.bg_color != fill:
+		style.bg_color = fill
+
+func set_ready_enabled(enabled: bool) -> void:
+	ready_button.disabled = not enabled
+
+func update_timeline(snapshot: Dictionary) -> void:
+	if timeline == null:
+		return
+	if snapshot.is_empty() or not bool(snapshot.get("enabled", false)):
+		timeline.hide()
+		return
+	timeline.show()
+	var phase_text: String = str(snapshot.phase_text)
+	if phase_chip_label.text != phase_text:
+		phase_chip_label.text = phase_text
+		phase_chip_label.add_theme_font_size_override("font_size", HudStyle.fit_font_size(HudStyle.font(), phase_text, TimerLayout.PHASE_CHIP.size.x - 8, 24, 12))
+	var chip_style: StyleBoxFlat = phase_chip.get_theme_stylebox("panel") as StyleBoxFlat
+	chip_style.bg_color = HudStyle.ACCENT if phase_text == "PICK" else (HudStyle.NEGATIVE if phase_text == "FIGHT" else HudStyle.DEEP)
+	var countdown: String = str(snapshot.countdown_text)
+	if countdown_label.text != countdown:
+		countdown_label.text = countdown
+		countdown_label.add_theme_font_size_override("font_size", HudStyle.fit_font_size(HudStyle.font(), countdown, TimerLayout.COUNTDOWN.size.x - 4, 32, 12))
+	countdown_label.add_theme_color_override("font_color", HudStyle.NEGATIVE if bool(snapshot.low) else Color.WHITE)
+	countdown_label.modulate.a = 0.55 if bool(snapshot.paused) else 1.0
+	set_timer_low(bool(snapshot.low))
+	var badges: Array = snapshot.badges
+	for i in range(timeline_badges.size()):
+		var badge: Panel = timeline_badges[i]
+		badge.visible = i < badges.size()
+		if not badge.visible:
+			continue
+		var info: Dictionary = badges[i]
+		var tag: String = str(info.tag)
+		var style: StyleBoxFlat = badge.get_theme_stylebox("panel") as StyleBoxFlat
+		style.bg_color = Color("#4f8f3a") if bool(info.pve) else HudStyle.DEEP
+		style.border_color = HudStyle.GOLD if bool(info.current) else Color.BLACK
+		badge_tag_labels[i].text = tag
+		badge_tag_labels[i].add_theme_color_override("font_color", HudStyle.GOLD if tag in ["AREA", "EMERA"] else Color.WHITE)
+		badge_number_labels[i].text = str(info.stage)
+	ready_button.text = "Ready (%s)" % str(snapshot.get("ready_key", "R"))
+	ready_button.visible = str(snapshot.phase) == StageTimerModel.PHASE_PICK
+	set_ready_enabled(bool(snapshot.can_ready))
