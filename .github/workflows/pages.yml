@@ -1,0 +1,139 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve Godot version from project.godot
+        id: godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! grep -qE '^config/features=' godot/project.godot; then
+            echo "config/features missing from godot/project.godot" >&2
+            exit 1
+          fi
+          version="$(python3 -c 'import re, pathlib; text=pathlib.Path("godot/project.godot").read_text(); m=re.search(r"config/features=PackedStringArray\(([^)]*)\)", text); parts=re.findall(r"\"([^\"]+)\"", m.group(1)) if m else []; version=next((p for p in parts if re.fullmatch(r"\d+\.\d+", p)), None); assert version, parts; print(version)')"
+          tag="${version}-stable"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "template_dir=${version}.stable" >> "$GITHUB_OUTPUT"
+          echo "Using Godot ${tag}"
+
+      - name: Cache Godot editor and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ steps.godot.outputs.tag }}-linux-x86_64-web-templates
+
+      - name: Install Godot editor
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "${{ runner.temp }}/godot"
+          curl -fsSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${{ steps.godot.outputs.tag }}/Godot_v${{ steps.godot.outputs.tag }}_linux.x86_64.zip"
+          unzip -o /tmp/godot.zip -d "${{ runner.temp }}/godot"
+          chmod +x "${{ runner.temp }}/godot"/Godot_v*_linux.x86_64
+
+      - name: Install export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/share/godot/export_templates/${{ steps.godot.outputs.template_dir }}"
+          curl -fsSL -o /tmp/export_templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${{ steps.godot.outputs.tag }}/Godot_v${{ steps.godot.outputs.tag }}_export_templates.tpz"
+          unzip -o /tmp/export_templates.tpz -d /tmp/godot_templates
+          cp /tmp/godot_templates/templates/web_*.zip \
+            /tmp/godot_templates/templates/version.txt \
+            "$HOME/.local/share/godot/export_templates/${{ steps.godot.outputs.template_dir }}/"
+
+      - name: Add Godot to PATH
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$(find "${{ runner.temp }}/godot" -maxdepth 1 -type f -name 'Godot_v*_linux.x86_64' | head -n1)"
+          test -x "$GODOT_BIN"
+          echo "$(dirname "$GODOT_BIN")" >> "$GITHUB_PATH"
+          ln -sf "$GODOT_BIN" "${{ runner.temp }}/godot/godot"
+          echo "${{ runner.temp }}/godot" >> "$GITHUB_PATH"
+          "$GODOT_BIN" --version
+
+      - name: Import project
+        run: godot --headless --path godot --import
+
+      - name: Run tests
+        run: |
+          set -euo pipefail
+          run_test() {
+            local script="$1"
+            local label="$2"
+            echo "::group::${label}"
+            out="$(godot --headless --path godot --script "$script" 2>&1)"
+            printf '%s\n' "$out"
+            echo "::endgroup::"
+            if printf '%s\n' "$out" | grep -Eqi '(RESULT: .*[1-9][0-9]* failed|[1-9][0-9]* failures)'; then
+              echo "${label} reported failures" >&2
+              exit 1
+            fi
+            if ! printf '%s\n' "$out" | grep -Eqi '(RESULT: .*0 failed|[0-9]+ checks, 0 failures|[0-9]+ passed)'; then
+              echo "${label} did not print a clear pass summary" >&2
+              exit 1
+            fi
+          }
+          run_test res://tests/test_board.gd test_board
+          run_test res://tests/test_combat.gd test_combat
+          run_test res://tests/test_shop.gd test_shop
+
+      - name: Export Web build
+        run: |
+          set -euo pipefail
+          mkdir -p build/web
+          godot --headless --path godot --export-release "Web" ../build/web/index.html
+          test -f build/web/index.html
+          test -n "$(find build/web -maxdepth 1 -name '*.wasm' | head -n1)"
+          test -n "$(find build/web -maxdepth 1 -name '*.pck' | head -n1)"
+          ls -lh build/web
+
+      - name: Render CHANGES.md as changes.html
+        run: python3 tools/render_changes_html.py CHANGES.md build/web/changes.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

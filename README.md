@@ -4,6 +4,8 @@ Godot 4 port of parts of [Pokémon Auto Chess](https://github.com/keldaanCommuni
 
 This project is licensed under **GPL-3.0** — see `LICENSE`.
 
+Owner change requests live in [CHANGES.md](CHANGES.md).
+
 ## Current features
 
 - Board and bench placement
@@ -14,6 +16,8 @@ This project is licensed under **GPL-3.0** — see `LICENSE`.
 ## How to run
 
 Requires **Godot 4.3+**. Open `godot/project.godot` in the editor.
+
+Play the Web build on GitHub Pages: https://continuitydev.github.io/Autofixchess/
 
 ## Tests
 

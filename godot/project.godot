@@ -3,6 +3,7 @@ config_version=5
 
 [application]
 config/name="Pokemon Auto Chess - Board Port"
+config/features=PackedStringArray("4.3", "GL Compatibility")
 run/main_scene="res://scenes/main.tscn"
 
 [display]
