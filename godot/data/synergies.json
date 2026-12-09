@@ -42,7 +42,53 @@
       "WATER"
     ],
     "egg": [],
-    "nest": []
+    "nest": [],
+    "caterpie": [
+      "BUG",
+      "AMORPHOUS"
+    ],
+    "azurill": [
+      "WATER",
+      "FAIRY",
+      "BABY"
+    ],
+    "zubat": [
+      "POISON",
+      "FLYING",
+      "SOUND"
+    ],
+    "litwick": [
+      "GHOST",
+      "FIRE",
+      "LIGHT"
+    ],
+    "horsea": [
+      "DRAGON",
+      "WATER"
+    ],
+    "treecko": [
+      "GRASS",
+      "MONSTER"
+    ],
+    "omanyte": [
+      "FOSSIL",
+      "WATER",
+      "AMORPHOUS"
+    ],
+    "larvitar": [
+      "DARK",
+      "MONSTER",
+      "ROCK"
+    ],
+    "gible": [
+      "DRAGON",
+      "GROUND",
+      "MONSTER"
+    ],
+    "timburr": [
+      "FIGHTING",
+      "HUMAN"
+    ]
   },
   "types": {
     "NORMAL": {
@@ -952,6 +998,314 @@
               "op": "max_hp_flat",
               "amount": 10,
               "scale": "active_types"
+            }
+          ]
+        }
+      ]
+    },
+    "BUG": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Bug 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Bug 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Bug 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Bug 4",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "MONSTER": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Monster 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Monster 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Monster 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Monster 4",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "SOUND": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Sound 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Sound 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Sound 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "FOSSIL": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Fossil 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Fossil 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Fossil 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "BABY": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Baby 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Baby 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Baby 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "DARK": {
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Dark 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Dark 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Dark 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "FLYING": {
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Flying 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flying 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flying 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Flying 4",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        }
+      ]
+    },
+    "LIGHT": {
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "scope": "holders",
+      "tiers": [
+        {
+          "name": "Light 1",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Light 2",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Light 3",
+          "effects": [
+            {
+              "op": "display_only"
+            }
+          ]
+        },
+        {
+          "name": "Light 4",
+          "effects": [
+            {
+              "op": "display_only"
             }
           ]
         }

@@ -194,5 +194,158 @@
     },
     "passive": true,
     "counts": false
+  },
+  "caterpie": {
+    "hp": 60,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 47,
+    "max_pp": 100,
+    "ability": {
+      "name": "STRING_SHOT",
+      "type": "single",
+      "power": 10,
+      "status": "paralysis",
+      "status_ms": 5000,
+      "requires_target": true
+    }
+  },
+  "azurill": {
+    "hp": 50,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 41,
+    "max_pp": 100,
+    "ability": {
+      "name": "PLAY_ROUGH",
+      "type": "single",
+      "power": 30,
+      "requires_target": true
+    }
+  },
+  "zubat": {
+    "hp": 50,
+    "atk": 4,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 67,
+    "max_pp": 100,
+    "ability": {
+      "name": "LEECH_LIFE",
+      "type": "single",
+      "power": 20,
+      "heal_ratio": 1.0,
+      "requires_target": true
+    }
+  },
+  "litwick": {
+    "hp": 50,
+    "atk": 4,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+      "name": "HEX",
+      "type": "single",
+      "power": 20,
+      "requires_target": true
+    }
+  },
+  "horsea": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 52,
+    "max_pp": 100,
+    "ability": {
+      "name": "WHIRLPOOL",
+      "type": "single",
+      "power": 24,
+      "requires_target": true
+    }
+  },
+  "treecko": {
+    "hp": 70,
+    "atk": 4,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 63,
+    "max_pp": 100,
+    "ability": {
+      "name": "LEAF_BLADE",
+      "type": "single",
+      "power": 8,
+      "requires_target": true
+    }
+  },
+  "omanyte": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 43,
+    "max_pp": 90,
+    "ability": {
+      "name": "ROCK_TOMB",
+      "type": "single",
+      "power": 30,
+      "requires_target": true
+    }
+  },
+  "larvitar": {
+    "hp": 75,
+    "atk": 7,
+    "defense": 5,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 39,
+    "max_pp": 90,
+    "ability": {
+      "name": "PURSUIT",
+      "type": "single",
+      "power": 35,
+      "requires_target": true
+    }
+  },
+  "gible": {
+    "hp": 100,
+    "atk": 5,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 58,
+    "max_pp": 100,
+    "ability": {
+      "name": "DRAGON_BREATH",
+      "type": "line",
+      "power": 25,
+      "requires_target": true
+    }
+  },
+  "timburr": {
+    "hp": 140,
+    "atk": 15,
+    "defense": 8,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 39,
+    "max_pp": 100,
+    "ability": {
+      "name": "COLUMN_CRUSH",
+      "type": "single",
+      "power": 50,
+      "requires_target": true
+    }
   }
 }

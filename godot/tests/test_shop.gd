@@ -15,6 +15,14 @@ func check(ok: bool, description: String) -> void:
 		failures += 1
 		push_error("FAIL: " + description)
 
+func _expected_pool_total() -> int:
+	var total := 0
+	for species in config.unit_tiers:
+		var tier: String = config.unit_tiers[species]
+		if config.tiers.has(tier):
+			total += int(config.pool_copies_by_tier[tier])
+	return total
+
 func _total(pool: Dictionary) -> int:
 	var total := 0
 	for value in pool.values():
@@ -174,6 +182,7 @@ func _test_lock_and_fallback() -> void:
 	# Force an absent Epic tier and examine lower/higher fallback and exhaustion.
 	var forced := config.duplicate(true)
 	forced.tier_odds_by_level["9"] = [0, 0, 0, 1, 0]
+	forced.unit_tiers["gible"] = "Special" # the only Epic species leaves the pool, so Epic is absent
 	board.set_level(9)
 	var fallback := ShopModel.new(board, 1, forced)
 	fallback.roll_all()
@@ -183,7 +192,7 @@ func _test_lock_and_fallback() -> void:
 	check(lower_only, "Missing tier falls back to nearest stocked lower tier")
 	fallback._return_offers()
 	for id in fallback.pool:
-		if fallback.tier_of(id) != "Ultra":
+		if id != "gastly":
 			fallback.pool[id] = 0
 	fallback.roll_all()
 	check(fallback.slots.count("gastly") == 6, "When no lower tier remains, roll from higher tier")
@@ -247,7 +256,7 @@ func _test_main() -> void:
 	var shop: ShopModel = main.shop
 	var economy: EconomyModel = main.economy
 	check(board.gold == 5 and board.phase == "PICK" and board.level == 2 and shop.slots.size() == 6 and not shop.slots.has(""), "Main starts PICK with initial shop, gold and level")
-	check(board.units.size() == 6 and _total(shop.pool) == 170, "Six demo units do not consume pool; only six offers do")
+	check(board.units.size() == 6 and _total(shop.pool) == _expected_pool_total() - 6, "Six demo units do not consume pool; only six offers do")
 	check(main.shop_view.cards.size() == 6 and main.shop_view.position.y >= 881, "Shop view has six bottom cards")
 	check(main.board.place_unit("pikachu", 2, 3), "Place unit for integration fight")
 	var offers := shop.slots.duplicate()

@@ -139,10 +139,14 @@ func _test_starters() -> void:
 	check(options[0] == "abra" and not options.has("machop"), "Exhausted shop species excluded from starters")
 	shop.pool["machop"] = 1
 	var regional_expected := {
-		"magma_cavern3":["charmander"],"tiny_woods":["eevee"],"amp_plains":["eevee","pikachu","squirtle"],
-		"mt_travail":["abra","machop"],"grass_maze":["bulbasaur","eevee","squirtle"],
-		"northwind_field":["eevee","magikarp","squirtle"],"barren_valley":["gastly","geodude","machop"],
-		"crystal_cave1":["abra","pikachu"]
+		"magma_cavern3":["charmander","gible","horsea","larvitar","litwick","treecko"],
+		"tiny_woods":["azurill","caterpie","eevee"],
+		"amp_plains":["eevee","pikachu","squirtle","zubat"],
+		"mt_travail":["abra","machop","omanyte","timburr"],
+		"grass_maze":["bulbasaur","eevee","squirtle","treecko"],
+		"northwind_field":["azurill","eevee","horsea","magikarp","omanyte","squirtle","zubat"],
+		"barren_valley":["gastly","geodude","larvitar","litwick","machop","timburr"],
+		"crystal_cave1":["abra","azurill","pikachu","zubat"]
 	}
 	for id in regional_expected:
 		model.current_area_id = id
@@ -186,13 +190,13 @@ func _test_shop_bonus() -> void:
 	var model := _model(1,boosted)
 	model.current_area_id = "magma_cavern3"
 	boosted.set_regional(model.regional_species(true),float(config.regional_bonus.copy_multiplier))
-	check(boosted.regional_species == {"charmander":true} and boosted.regional_multiplier == 2.0, "Only regional shop-eligible species get a weight bonus")
+	check(boosted.regional_species == {"charmander":true,"gible":true,"horsea":true,"larvitar":true,"litwick":true,"treecko":true} and boosted.regional_multiplier == 2.0, "Only regional shop-eligible species get a weight bonus")
 	var before_base := base.pool.duplicate()
 	var before_boost := boosted.pool.duplicate()
 	var base_share := _sample(base,"charmander",20000)
 	var regional_share := _sample(boosted,"charmander",20000)
-	check(base_share >= 0.23 and base_share <= 0.27, "Baseline Charmander share: %.2f%%" % (base_share*100))
-	check(regional_share >= 0.38 and regional_share <= 0.42, "Regional Charmander share: %.2f%%" % (regional_share*100))
+	check(base_share >= 0.105 and base_share <= 0.145, "Baseline Charmander share: %.2f%%" % (base_share*100))
+	check(regional_share >= 0.18 and regional_share <= 0.22, "Regional Charmander share: %.2f%%" % (regional_share*100))
 	check(base.pool == before_base and boosted.pool == before_boost, "20,000 rolls preserve pool after returning each copy")
 
 	var plain := ShopModel.new(BoardModel.new(),61)

@@ -38,6 +38,9 @@ func _result_banner_rect() -> Rect2:
 		RESULT_BANNER_SIZE
 	)
 
+func form_id_of(e: CombatEntity) -> String:
+	return EvolutionData.form_id(e.species, e.stars)
+
 func _draw() -> void:
 	if model == null:
 		return
@@ -51,8 +54,8 @@ func _draw() -> void:
 		if e.hp <= 0:
 			continue
 		var p := center(e.x,e.y)
-		var sprite := UnitView._get_cached_texture("res://assets/pokemon/%s.png" % e.species)
-		var shadow := UnitView._get_cached_texture("res://assets/pokemon/%s_shadow.png" % e.species)
+		var sprite := UnitView._get_cached_texture(EvolutionData.sprite_path(e.species, e.stars))
+		var shadow := UnitView._get_cached_texture(EvolutionData.shadow_path(e.species, e.stars))
 		draw_arc(p,29,0,TAU,40,Color("#e47777") if e.team == 1 else Color("#a0ceef"),2)
 		if shadow != null:
 			draw_texture_rect(shadow,Rect2(p-shadow.get_size()+Vector2(0,5),shadow.get_size()*2),false)

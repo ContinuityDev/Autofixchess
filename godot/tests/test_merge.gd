@@ -45,7 +45,7 @@ func _run() -> void:
 func _test_data() -> void:
 	check(int(config.copies_required) == 3 and int(config.max_stars) == 3, "Default copy threshold and maximum stars")
 	check(config.no_merge == ["eevee", "magikarp", "egg", "nest"], "All four exclusions")
-	check(config.names.size() == 8 and config.star_stats.size() == 9, "Eight named species and nine scaling blocks")
+	check(config.names.size() == 18 and config.star_stats.size() == 19, "Eighteen named species and nineteen scaling blocks")
 	for species in config.names:
 		var names: Array = config.names[species]
 		var valid := names.size() == 3

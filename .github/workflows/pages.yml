@@ -108,6 +108,7 @@ jobs:
           run_test res://tests/test_area.gd test_area
           run_test res://tests/test_merge.gd test_merge
           run_test res://tests/test_ui_polish.gd test_ui_polish
+          run_test res://tests/test_roster_evolve.gd test_roster_evolve
 
       - name: Export Web build
         run: |

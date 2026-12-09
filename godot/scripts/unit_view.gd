@@ -16,6 +16,8 @@ func set_unit(data: UnitData) -> void:
 	queue_redraw()
 
 static func _get_cached_texture(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
 	if _texture_cache.has(path):
 		return _texture_cache[path] as Texture2D
 
@@ -29,12 +31,18 @@ static func _get_cached_texture(path: String) -> Texture2D:
 	_texture_cache[path] = texture
 	return texture
 
+func form_id() -> String:
+	if unit_data == null:
+		return ""
+	return EvolutionData.form_id(unit_data.id.split("#")[0], unit_data.stars)
+
 func _draw() -> void:
 	if unit_data == null:
 		return
 
-	var sprite_path := "res://assets/pokemon/%s.png" % unit_data.id.split("#")[0]
-	var shadow_path := "res://assets/pokemon/%s_shadow.png" % unit_data.id.split("#")[0]
+	var species: String = unit_data.id.split("#")[0]
+	var sprite_path := EvolutionData.sprite_path(species, unit_data.stars)
+	var shadow_path := EvolutionData.shadow_path(species, unit_data.stars)
 
 	var sprite := _get_cached_texture(sprite_path)
 	var shadow := _get_cached_texture(shadow_path)

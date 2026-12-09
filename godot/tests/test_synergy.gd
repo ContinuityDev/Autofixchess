@@ -67,9 +67,14 @@ func _test_counts() -> void:
 		"charmander":["DRAGON","FIRE"], "squirtle":["WATER","FIELD"],
 		"geodude":["GROUND","ROCK"], "abra":["PSYCHIC","HUMAN"],
 		"machop":["FIGHTING","HUMAN"], "gastly":["GHOST","POISON","AMORPHOUS"],
-		"eevee":["NORMAL","FIELD"], "magikarp":["WATER"], "egg":[], "nest":[]
+		"eevee":["NORMAL","FIELD"], "magikarp":["WATER"], "egg":[], "nest":[],
+		"caterpie":["BUG","AMORPHOUS"], "azurill":["WATER","FAIRY","BABY"],
+		"zubat":["POISON","FLYING","SOUND"], "litwick":["GHOST","FIRE","LIGHT"],
+		"horsea":["DRAGON","WATER"], "treecko":["GRASS","MONSTER"],
+		"omanyte":["FOSSIL","WATER","AMORPHOUS"], "larvitar":["DARK","MONSTER","ROCK"],
+		"gible":["DRAGON","GROUND","MONSTER"], "timburr":["FIGHTING","HUMAN"]
 	}
-	check(config.species_types == expected, "All twelve species use specified types")
+	check(config.species_types == expected, "All twenty-two species use specified types")
 	for type in config.types:
 		check(config.types[type].thresholds.size() == config.types[type].tiers.size(), "%s threshold/effect length" % type)
 		check(ResourceLoader.exists("res://assets/types/%s.png" % type), "%s icon exists" % type)

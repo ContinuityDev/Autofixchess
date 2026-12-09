@@ -8,7 +8,8 @@ var config: Dictionary
 
 func _init(p_board: BoardModel, p_config: Dictionary) -> void:
 	board = p_board
-	config = p_config if EvolutionData.validate(p_config) else {}
+	# Merging depends only on the rules block, not on optional art metadata.
+	config = p_config if EvolutionData.validate_merge_config(p_config) else {}
 
 func _mergeable(species: String) -> bool:
 	return not config.is_empty() and not species.is_empty() and species not in config.no_merge
