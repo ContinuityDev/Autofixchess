@@ -52,6 +52,12 @@ var pve_config: Dictionary = {}
 var pve_panel: PveRewardPanel
 var last_pve_summary: Dictionary = {}
 var _pve_round_active: bool = false
+var carousel_mode: int = CarouselModel.MODE_AUTO
+var carousel: CarouselModel
+var carousel_config: Dictionary = {}
+var carousel_view: CarouselView
+var last_carousel_summary: Dictionary = {}
+var _carousel_finalized: int = 0
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -115,6 +121,7 @@ func _ready() -> void:
 	add_child(game_over_view)
 	game_over_view.new_game_requested.connect(new_game)
 	_setup_pve()
+	_setup_carousel()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -146,7 +153,7 @@ func _on_shop_merged(event: Dictionary) -> void:
 
 func _on_phase_changed(_value: String) -> void:
 	# Modal user interaction is blocked; start_fight() remains a public test API.
-	if _game_over_visible() or (area != null and area.is_open()):
+	if _game_over_visible() or (area != null and area.is_open()) or is_carousel_open():
 		return
 	if board.model.phase == BoardModel.PHASE_PICK:
 		start_fight()
@@ -158,6 +165,10 @@ func start_fight() -> void:
 		return
 	if board.model.phase == BoardModel.PHASE_FIGHT:
 		return
+	if is_carousel_open():
+		carousel_skip()
+	if carousel_view != null:
+		carousel_view.close()
 	if pve != null:
 		_pve_before_fight()
 	unit_detail.close()
@@ -251,6 +262,8 @@ func end_fight() -> void:
 			_show_game_over(economy.round_number - 1)
 		else:
 			_maybe_begin_area(economy.round_number)
+			if carousel != null:
+				begin_carousel(economy.round_number)
 	_refresh_hud()
 	if stage_timer != null:
 		_begin_pick_timer()
@@ -281,12 +294,17 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	var carousel_was_open: bool = is_carousel_open()
+	if carousel_view != null:
+		carousel_view.advance(delta)
+	if carousel_was_open:
+		advance_carousel(minf(delta,0.25))
 	if pve_panel != null:
 		pve_panel.advance(delta)
 	var pick_was_paused: bool = false
 	if stage_timer != null:
 		_sync_timer_pauses()
-		pick_was_paused = stage_timer.phase == StageTimerModel.PHASE_PICK and stage_timer.is_paused()
+		pick_was_paused = stage_timer.phase == StageTimerModel.PHASE_PICK and (stage_timer.is_paused() or carousel_was_open)
 	if not _game_over_visible() and area != null and area.is_open():
 		area.advance_timer(delta)
 	if is_fight_running():
@@ -427,7 +445,7 @@ func _update_item_hover() -> void:
 	if item_dock == null or item_dock.tooltip == null:
 		return
 	var tip := item_dock.tooltip
-	if _game_over_visible() or (area != null and area.is_open()):
+	if _game_over_visible() or (area != null and area.is_open()) or is_carousel_open():
 		tip.hide()
 		return
 	var point := get_global_mouse_position()
@@ -490,6 +508,8 @@ func handle_inspect_input(event: InputEvent) -> bool:
 	if unit_detail == null or not event is InputEventMouseButton or not event.pressed:
 		return false
 	if area != null and area.is_open():
+		return false
+	if is_carousel_open():
 		return false
 	var point: Vector2 = event.position
 	if atlas_panel != null and atlas_panel.is_open() and atlas_panel.get_global_rect().has_point(point):
@@ -655,6 +675,8 @@ func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
 
 func _show_game_over(stage: int) -> void:
+	if carousel_view != null:
+		carousel_view.close()
 	if pve_panel != null:
 		pve_panel.close()
 	game_over_view.show_result(lobby, stage)
@@ -703,6 +725,8 @@ func _sync_timer_pauses() -> void:
 		return
 	stage_timer.set_paused("area", area != null and area.is_open())
 	stage_timer.set_paused("game_over", _game_over_visible() or _lobby_ended())
+	if carousel != null:
+		stage_timer.set_paused("carousel", is_carousel_open())
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -810,3 +834,89 @@ func pve_pick(index: int) -> String:
 		pve_panel.show_toast("Added to your items:", [id])
 	_refresh_hud()
 	return id
+
+
+func _carousel_active() -> bool:
+	if carousel_mode == CarouselModel.MODE_ON:
+		return true
+	if carousel_mode == CarouselModel.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_carousel() -> void:
+	if not _carousel_active() or lobby == null or economy == null:
+		return
+	carousel_config = CarouselData.load_config()
+	if carousel_config.is_empty():
+		return
+	carousel = CarouselModel.new(int(lobby.rng.seed)+5001,carousel_config)
+	carousel_view = CarouselView.new()
+	carousel_view.name = "CarouselView"
+	carousel_view.z_index = 160
+	add_child(carousel_view)
+	carousel_view.item_clicked.connect(carousel_pick)
+
+func is_carousel_open() -> bool:
+	return carousel != null and carousel.is_active()
+
+func begin_carousel(stage: int) -> bool:
+	if carousel == null or _game_over_visible() or _lobby_ended() or (area != null and area.is_open()) or board.model.phase != BoardModel.PHASE_PICK or is_carousel_open() or not carousel.is_carousel_stage(stage):
+		return false
+	var entries: Array[Dictionary] = CarouselModel.entries_from_lobby(lobby)
+	if entries.is_empty():
+		return false
+	carousel_view.close()
+	unit_detail.close()
+	inventory.clear_selection()
+	board.cancel_drag()
+	if pve != null and pve.has_open_choice():
+		pve.auto_pick(inventory)
+		pve_panel.close()
+	if not carousel.begin(stage,entries):
+		return false
+	carousel_view.show_carousel(carousel)
+	_sync_timer_pauses()
+	_refresh_hud()
+	_update_item_hover()
+	return true
+
+func advance_carousel(seconds: float) -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	if is_carousel_open():
+		events = carousel.advance(seconds)
+		_carousel_after()
+	return events
+
+func carousel_pick(index: int) -> String:
+	if not is_carousel_open():
+		return ""
+	var id: String = carousel.pick(index)
+	_carousel_after()
+	return id
+
+func carousel_skip() -> Dictionary:
+	if not is_carousel_open():
+		return {}
+	var r: Dictionary = carousel.finish_now(CarouselModel.REASON_FORCED)
+	_carousel_after()
+	return r
+
+func _carousel_after() -> void:
+	if carousel.is_done() and carousel.history.size() > _carousel_finalized:
+		_carousel_finalized = carousel.history.size()
+		_carousel_finalize()
+	elif carousel.is_active():
+		carousel_view.render(carousel)
+
+func _carousel_finalize() -> void:
+	var r: Dictionary = carousel.result()
+	var id: String = str(r.player_item)
+	if not id.is_empty():
+		inventory.give_back(id)
+	last_carousel_summary = r.duplicate(true)
+	last_carousel_summary["granted"] = id
+	last_carousel_summary["inventory_size"] = inventory.items.size()
+	carousel_view.show_result(carousel)
+	_sync_timer_pauses()
+	_refresh_hud()
