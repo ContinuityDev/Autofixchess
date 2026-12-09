@@ -13,6 +13,7 @@ var xp_label: Label
 var xp_bar: ProgressBar
 var round_label: Label
 var streak_label: Label
+var streak_pill: Panel
 var phase_button: Button
 var left_rail: Panel
 var rail_buttons: Array[Button] = []
@@ -139,13 +140,15 @@ func _build_dev() -> void:
 	dev_controls = Control.new()
 	dev_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	HudStyle.place(self, dev_controls, HudLayout.DEV)
-	var minus := HudStyle.button(dev_controls, Rect2(0, 0, 76, 44), "Level −", HudStyle.DARK, 19)
+	var minus := HudStyle.bubbly_button(dev_controls, Rect2(0, 0, 76, 44), "Level −", HudStyle.DARK, 17, Color(1, 1, 1, 0.85))
 	minus.pressed.connect(func(): level_changed.emit(-1))
-	var plus := HudStyle.button(dev_controls, Rect2(80, 0, 76, 44), "Level +", HudStyle.DARK, 19)
+	var plus := HudStyle.bubbly_button(dev_controls, Rect2(80, 0, 76, 44), "Level +", HudStyle.DARK, 17, Color(1, 1, 1, 0.85))
 	plus.pressed.connect(func(): level_changed.emit(1))
-	phase_button = HudStyle.button(dev_controls, Rect2(160, 0, 124, 44), "Fight", HudStyle.DARK, 23)
+	phase_button = HudStyle.bubbly_button(dev_controls, Rect2(160, 0, 124, 44), "Fight", HudStyle.DARK, 17, Color(1, 1, 1, 0.85))
 	phase_button.pressed.connect(func(): phase_changed.emit("TOGGLE"))
-	streak_label = HudStyle.label(self, Rect2(336, 56, 284, 30), "No streak", 20)
+	streak_pill = HudStyle.panel(self, Rect2(336, 56, 200, 30), HudStyle.DEEP, 3, 15)
+	streak_label = HudStyle.label(streak_pill, Rect2(0, 0, 200, 30), "", 18)
+	streak_pill.hide()
 
 func update_values(level: int, phase: String, gold: int, team: int, maximum: int) -> void:
 	if not is_node_ready():
@@ -164,7 +167,9 @@ func update_economy(current_xp: int, needed: int, round_number: int, streak_type
 	xp_bar.max_value = maxi(1, needed)
 	xp_bar.value = 1 if needed == 0 else current_xp
 	round_label.text = "Stage %d" % round_number
-	streak_label.text = "No streak" if streak_type == "" else "%s streak: %d" % [streak_type.capitalize(), streak_value + 1]
+	streak_pill.visible = not streak_type.is_empty() and streak_value >= 1
+	streak_label.text = "%s streak %d" % [streak_type.capitalize(), streak_value + 1] if streak_pill.visible else ""
+	streak_label.add_theme_color_override("font_color", HudStyle.POSITIVE if streak_type.to_upper() == "WIN" else HudStyle.NEGATIVE)
 
 func update_combat_ui(life: int, timer_fraction: float) -> void:
 	life_label.text = str(life)

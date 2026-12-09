@@ -12,6 +12,7 @@ var sprites: Array[TextureRect] = []
 var captions: Array[Label] = []
 var _shown: Array[String] = []
 var _styles: Dictionary = {}
+var _hovered: Dictionary = {}
 var card_coins: Array[TextureRect] = []
 var card_types: Array = []
 var merge_badges: Array[Label] = []
@@ -100,6 +101,8 @@ func _build_card(index: int) -> void:
 	var card := HudStyle.button(self, _local(HudLayout.card(index)), "")
 	card.clip_contents = true
 	card.pressed.connect(_buy.bind(index))
+	card.mouse_entered.connect(_on_card_hover.bind(index, true))
+	card.mouse_exited.connect(_on_card_hover.bind(index, false))
 	cards.append(card)
 	# Full-bleed portrait: square as tall as the art area, anchored top-left.
 	var sprite := HudStyle.icon(card, Rect2(ART_ORIGIN, Vector2(ART_SIZE, ART_SIZE)), "")
@@ -127,6 +130,10 @@ func _build_card(index: int) -> void:
 	badge.hide()
 	merge_badges.append(badge)
 	_shown.append("!")
+
+func _on_card_hover(index: int, hovered: bool) -> void:
+	_hovered[index] = hovered
+	refresh()
 
 func _buy(index: int) -> void:
 	model.buy(index)
@@ -207,6 +214,9 @@ func refresh() -> void:
 		merge_borders[i].visible = completes
 		var available := model.can_buy(i)
 		cards[i].disabled = not available
-		cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.8, 0.8, 0.8, 1.0)
+		if available and bool(_hovered.get(i, false)):
+			cards[i].modulate = Color(1.12, 1.12, 1.12, 1.0)
+		else:
+			cards[i].modulate = Color.WHITE if available or species.is_empty() else Color(0.8, 0.8, 0.8, 1.0)
 	refresh_button.modulate = Color.WHITE if not refresh_button.disabled else Color(0.5, 0.5, 0.5, 1.0)
 	xp_button.modulate = Color.WHITE if not xp_button.disabled else Color(0.5, 0.5, 0.5, 1.0)

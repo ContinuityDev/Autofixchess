@@ -93,29 +93,29 @@ func _draw_fallback() -> void:
 	draw_circle(Vector2(37.5, 35.0), 29.0, Color("#17202B"))
 	draw_circle(Vector2(37.5, 35.0), 25.0, fill)
 
+static var _evolution_config: Dictionary = {}
+static var _evolution_loaded := false
+
+static func display_name(species: String, stars: int) -> String:
+	if not _evolution_loaded:
+		_evolution_config = EvolutionData.load_config()
+		_evolution_loaded = true
+	var names: Array = _evolution_config.get("names", {}).get(species, [])
+	if stars >= 1 and stars <= names.size():
+		return str(names[stars - 1])
+	return "Bug Nest" if species == "nest" else species.capitalize()
+
+static func name_font_size(value: String) -> int:
+	return HudStyle.fit_font_size(HudStyle.font(), value, 72.0, 13, 9)
+
+func label_text() -> String:
+	return unit_data.unit_name if unit_data != null else ""
+
 func _draw_unit_labels() -> void:
-	var stars := ""
-	for i in range(unit_data.stars):
-		stars += "★"
-
-	# Stars remain at the top of the cell.
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(22, 17),
-		stars,
-		HORIZONTAL_ALIGNMENT_LEFT,
-		40,
-		12,
-		Color("#FFD54A") if unit_data.stars == 3 else Color("#FFF2A8")
-	)
-
-	# Unit name remains at the bottom of the cell.
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(12, 69),
-		unit_data.unit_name.left(9),
-		HORIZONTAL_ALIGNMENT_LEFT,
-		54,
-		11,
-		Color.WHITE
-	)
+	StarBadge.draw(self, unit_data.stars, Vector2(37.5, 3))
+	var face := HudStyle.font()
+	var value := label_text()
+	var font_size := name_font_size(value)
+	var pos := Vector2(0, 69)
+	draw_string_outline(face, pos, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, 4, StarBadge.EDGE)
+	draw_string(face, pos, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, Color.WHITE)

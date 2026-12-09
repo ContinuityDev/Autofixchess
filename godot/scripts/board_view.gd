@@ -121,27 +121,12 @@ func _draw() -> void:
 	for x in range(8):
 		_draw_cell(x, 0, Color("#566477", 0.22))
 
-	# Section labels.
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(620, 875),
-		"BENCH",
-		HORIZONTAL_ALIGNMENT_LEFT,
-		120,
-		18,
-		Color("#B9C5D2")
-	)
-
-	# Keep the label in the gap between the battle grid and the bench in both phases.
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(634, 735),
-		"BATTLE BOARD",
-		HORIZONTAL_ALIGNMENT_LEFT,
-		220,
-		18,
-		Color("#B9C5D2")
-	)
+	# Keep both section labels in their original gaps.
+	var face := HudStyle.font()
+	draw_string_outline(face, Vector2(620, 875), "BENCH", HORIZONTAL_ALIGNMENT_LEFT, 120, 18, 4, StarBadge.EDGE)
+	draw_string(face, Vector2(620, 875), "BENCH", HORIZONTAL_ALIGNMENT_LEFT, 120, 18, Color.WHITE)
+	draw_string_outline(face, Vector2(634, 735), "BATTLE BOARD", HORIZONTAL_ALIGNMENT_LEFT, 220, 18, 4, StarBadge.EDGE)
+	draw_string(face, Vector2(634, 735), "BATTLE BOARD", HORIZONTAL_ALIGNMENT_LEFT, 220, 18, Color.WHITE)
 
 	if dragging_id.is_empty():
 		return
