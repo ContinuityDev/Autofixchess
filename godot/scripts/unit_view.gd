@@ -1,6 +1,8 @@
 extends Control
 class_name UnitView
 
+const SHOWS_FIELD_STARS := false
+
 static var _texture_cache: Dictionary = {}
 
 var unit_data: UnitData
@@ -81,7 +83,7 @@ func _draw() -> void:
 		_draw_fallback()
 
 	_draw_unit_labels()
-	ItemIcons.draw(self, unit_data.items, Vector2(1, 17))
+	ItemIcons.draw(self, unit_data.items, ItemIcons.unit_origin())
 
 func _draw_fallback() -> void:
 	var fill := Color("#D7A84B")
@@ -121,7 +123,6 @@ func label_text() -> String:
 	return unit_data.unit_name if unit_data != null else ""
 
 func _draw_unit_labels() -> void:
-	StarBadge.draw(self, unit_data.stars, Vector2(37.5, 3))
 	var face := HudStyle.font()
 	var value := label_text()
 	var font_size := name_font_size(value)

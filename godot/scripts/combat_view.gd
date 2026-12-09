@@ -1,6 +1,8 @@
 extends Control
 class_name CombatView
 
+const SHOWS_FIELD_STARS := false
+
 signal return_requested
 var animator := SpriteAnimator.new()
 var model: CombatModel:
@@ -111,10 +113,9 @@ func _draw() -> void:
 		var face := HudStyle.font()
 		var name_box := name_rect(p, value)
 		var baseline := name_box.position + Vector2(0, face.get_ascent(font_size))
-		StarBadge.draw(self, e.stars, p + Vector2(0, -54))
 		draw_string_outline(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, 4, StarBadge.EDGE)
 		draw_string(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, Color.WHITE)
-		ItemIcons.draw(self, e.items, p + Vector2(-37, -20))
+		ItemIcons.draw(self, e.items, ItemIcons.combat_origin(p))
 	for i in range(model.events.size()-1,-1,-1):
 		var ev: Dictionary = model.events[i]
 		var age := model.time_ms-int(ev.t)
@@ -150,3 +151,16 @@ func _bar(p: Vector2, fraction: float, color: Color, height: float, background: 
 	draw_rect(Rect2(p, Vector2(BAR_WIDTH, height)), Color.BLACK)
 	draw_rect(Rect2(p + Vector2.ONE, Vector2(BAR_WIDTH - 2, height - 2)), background)
 	draw_rect(Rect2(p + Vector2.ONE, Vector2((BAR_WIDTH - 2) * clampf(fraction, 0, 1), height - 2)), color)
+
+func entity_at(point: Vector2) -> CombatEntity:
+	if model == null:
+		return null
+	sync_animation()
+	for i in range(model.entities.size() - 1, -1, -1):
+		var e := model.entities[i]
+		if e.hp <= 0:
+			continue
+		var p := screen_pos(visual_of(e).grid)
+		if Rect2(p - Vector2(37.5, 37.5), Vector2(75, 75)).has_point(point):
+			return e
+	return null

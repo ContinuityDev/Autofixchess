@@ -2,6 +2,7 @@ extends Control
 
 const HUD_SCRIPT = preload("res://scripts/hud.gd")
 
+var unit_detail: UnitDetailPanel
 var inventory: InventoryModel
 var item_rng := RandomNumberGenerator.new()
 var item_dock: ItemDock
@@ -68,6 +69,10 @@ func _ready() -> void:
 	board.model.unit_sold.connect(_on_item_unit_sold)
 	board.board_changed.connect(_refresh_hud)
 	_setup_areas()
+	unit_detail = UnitDetailPanel.new()
+	unit_detail.name = "UnitDetailPanel"
+	add_child(unit_detail)
+	unit_detail.closed.connect(_update_item_hover)
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -99,6 +104,7 @@ func _on_phase_changed(_value: String) -> void:
 func start_fight() -> void:
 	if board.model.phase == BoardModel.PHASE_FIGHT:
 		return
+	unit_detail.close()
 	inventory.clear_selection()
 	board.cancel_drag()
 	var players: Array[UnitData] = []
@@ -125,6 +131,7 @@ func start_fight() -> void:
 	_refresh_hud()
 
 func end_fight() -> void:
+	unit_detail.close()
 	# Only completed fights earn income and advance the round.
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
 	_record_fight_result()
@@ -174,6 +181,7 @@ func _process(delta: float) -> void:
 	_record_fight_result()
 	_refresh_hud()
 	_update_item_hover()
+	_refresh_unit_detail()
 
 func _refresh_hud() -> void:
 	if hud != null and board != null and board.model != null:
@@ -224,6 +232,8 @@ func _apply_area(_area_id: String) -> void:
 		shop.set_regional(area.regional_species(true), float(area.config.regional_bonus.copy_multiplier))
 
 func _sync_area_view() -> void:
+	if unit_detail != null and area.is_open():
+		unit_detail.close()
 	area_picker.render(area)
 	_refresh_hud()
 
@@ -237,6 +247,10 @@ func give_random_component() -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			if unit_detail.is_open():
+				unit_detail.close()
+				get_viewport().set_input_as_handled()
+				return
 			inventory.clear_selection()
 		elif event.keycode == KEY_I:
 			give_random_component()
@@ -289,7 +303,7 @@ func _update_item_hover() -> void:
 			elif view.unit_data.item_count() >= int(ItemData.load_config().get("max_items_per_unit", 3)):
 				tip.show_details("Full", "", point)
 				return
-		id = ItemIcons.item_at(view.unit_data.items, view.global_position + Vector2(1, 17), point)
+		id = ItemIcons.item_at(view.unit_data.items, view.global_position + ItemIcons.unit_origin(), point)
 		if not id.is_empty():
 			tip.show_item(id, point)
 			return
@@ -298,9 +312,60 @@ func _update_item_hover() -> void:
 			if e.hp <= 0 or e.items.is_empty():
 				continue
 			var visual := combat_view.visual_of(e)
-			var origin := combat_view.get_global_transform() * (CombatView.screen_pos(visual.grid) + Vector2(-37, -20))
+			var origin := combat_view.get_global_transform() * ItemIcons.combat_origin(CombatView.screen_pos(visual.grid))
 			id = ItemIcons.item_at(e.items, origin, point)
 			if not id.is_empty():
 				tip.show_item(id, point)
 				return
 	tip.hide()
+
+func _refresh_unit_detail() -> void:
+	if unit_detail == null or not unit_detail.is_open():
+		return
+	if (area != null and area.is_open()) or (unit_detail.target_kind == "unit" and board.model.get_unit(unit_detail.target_id) != unit_detail.unit_source):
+		unit_detail.close()
+		return
+	if unit_detail.target_kind == "entity" and (combat == null or not combat.entities.has(unit_detail.entity_source)):
+		unit_detail.close()
+		return
+	unit_detail.refresh()
+
+func _input(event: InputEvent) -> void:
+	if handle_inspect_input(event):
+		get_viewport().set_input_as_handled()
+
+func handle_inspect_input(event: InputEvent) -> bool:
+	if unit_detail == null or not event is InputEventMouseButton or not event.pressed:
+		return false
+	if area != null and area.is_open():
+		return false
+	var point: Vector2 = event.position
+	if unit_detail.is_open() and unit_detail.get_global_rect().has_point(point):
+		return false
+	if event.button_index == MOUSE_BUTTON_LEFT:
+		unit_detail.close()
+		return false
+	if event.button_index != MOUSE_BUTTON_RIGHT or board.item_targeting or not board.dragging_id.is_empty():
+		return false
+	if board.model.phase == BoardModel.PHASE_FIGHT and combat != null:
+		var entity := combat_view.entity_at(point)
+		if entity != null:
+			if unit_detail.target_kind == "entity" and unit_detail.entity_source == entity:
+				unit_detail.close()
+			else:
+				var center := CombatView.screen_pos(combat_view.visual_of(entity).grid)
+				unit_detail.show_entity(entity, Rect2(center - Vector2(37.5, 37.5), Vector2(75, 75)))
+			return true
+	var cell := board.cell_from_point(point)
+	if board.model.is_in_bounds(cell.x, cell.y):
+		var unit := board.model.get_unit_at(cell.x, cell.y)
+		if unit != null:
+			var node := board.unit_nodes.get(unit.id) as UnitView
+			if node != null and node.visible and (board.model.phase != BoardModel.PHASE_FIGHT or unit.position_y == 0):
+				if unit_detail.target_kind == "unit" and unit_detail.unit_source == unit:
+					unit_detail.close()
+				else:
+					unit_detail.show_unit(unit, Rect2(node.global_position, Vector2(75, 75)))
+				return true
+	unit_detail.close()
+	return false
