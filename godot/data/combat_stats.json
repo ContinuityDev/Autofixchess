@@ -1,0 +1,198 @@
+{
+  "pikachu": {
+    "hp": 120,
+    "atk": 8,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+      "name": "NUZZLE",
+      "type": "single",
+      "power": 50,
+      "status": "paralysis",
+      "status_ms": 3000,
+      "jump_to": "farthest_enemy",
+      "requires_target": true
+    }
+  },
+  "bulbasaur": {
+    "hp": 85,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 5,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+      "name": "MEGA_DRAIN",
+      "type": "area",
+      "power": 15,
+      "radius": 1,
+      "origin": "self",
+      "heal_ratio": 0.5,
+      "requires_target": true
+    }
+  },
+  "charmander": {
+    "hp": 60,
+    "atk": 4,
+    "defense": 3,
+    "special_defense": 3,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+      "name": "BLAST_BURN",
+      "type": "area",
+      "power": 30,
+      "radius": 1,
+      "origin": "self",
+      "requires_target": true
+    }
+  },
+  "squirtle": {
+    "hp": 60,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 50,
+    "max_pp": 100,
+    "ability": {
+      "name": "HYDRO_PUMP",
+      "type": "line",
+      "power": 20,
+      "requires_target": true
+    }
+  },
+  "geodude": {
+    "hp": 70,
+    "atk": 4,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 39,
+    "max_pp": 100,
+    "ability": {
+      "name": "ROCK_SLIDE",
+      "type": "single",
+      "power": 30,
+      "requires_target": true
+    }
+  },
+  "abra": {
+    "hp": 90,
+    "atk": 4,
+    "defense": 4,
+    "special_defense": 8,
+    "range": 4,
+    "speed": 63,
+    "max_pp": 50,
+    "ability": {
+      "name": "TELEPORT",
+      "type": "teleport",
+      "next_attack_special": 15,
+      "cast_cooldown": 100,
+      "requires_target": false
+    }
+  },
+  "machop": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 43,
+    "max_pp": 100,
+    "ability": {
+      "name": "GUILLOTINE",
+      "type": "single",
+      "power": 18,
+      "on_kill_pp_ratio": 0.5,
+      "requires_target": true
+    }
+  },
+  "gastly": {
+    "hp": 90,
+    "atk": 12,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 60,
+    "max_pp": 90,
+    "ability": {
+      "name": "NIGHTMARE",
+      "type": "area",
+      "power": 25,
+      "radius": 8,
+      "origin": "self",
+      "require_status": true,
+      "status": "fatigue",
+      "status_ms": 2000,
+      "requires_target": false
+    }
+  },
+  "eevee": {
+    "hp": 60,
+    "atk": 5,
+    "defense": 5,
+    "special_defense": 3,
+    "range": 1,
+    "speed": 43,
+    "max_pp": 100,
+    "ability": {
+      "name": "HAPPY_HOUR",
+      "type": "buff",
+      "power": 2,
+      "radius": 8,
+      "requires_target": false
+    }
+  },
+  "magikarp": {
+    "hp": 30,
+    "atk": 1,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 50,
+    "ability": {
+      "name": "SPLASH",
+      "type": "noop",
+      "requires_target": false
+    }
+  },
+  "egg": {
+    "hp": 30,
+    "atk": 1,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 0,
+    "ability": {
+      "name": "none",
+      "type": "none",
+      "requires_target": true
+    },
+    "enabled": false
+  },
+  "nest": {
+    "hp": 100,
+    "atk": 0,
+    "defense": 5,
+    "special_defense": 5,
+    "range": 1,
+    "speed": 0,
+    "max_pp": 80,
+    "ability": {
+      "name": "none",
+      "type": "none",
+      "requires_target": true
+    },
+    "passive": true,
+    "counts": false
+  }
+}

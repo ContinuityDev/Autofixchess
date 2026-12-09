@@ -1,1 +1,32 @@
 # Autofixchess
+
+Godot 4 port of parts of [Pokémon Auto Chess](https://github.com/keldaanCommunity/pokemonAutoChess) (GPL-3.0). Sprite and map assets come from that project. Pokémon is © Nintendo / Game Freak / The Pokémon Company.
+
+This project is licensed under **GPL-3.0** — see `LICENSE`.
+
+## Current features
+
+- Board and bench placement
+- Auto-combat with real stats and abilities
+- Shop and economy
+- Magma Cavern background
+
+## How to run
+
+Requires **Godot 4.3+**. Open `godot/project.godot` in the editor.
+
+## Tests
+
+From the repo root (or with `--path` pointing at the Godot project):
+
+```bash
+godot --headless --path godot --script res://tests/test_board.gd
+godot --headless --path godot --script res://tests/test_combat.gd
+godot --headless --path godot --script res://tests/test_shop.gd
+```
+
+## Layout
+
+- `godot/` — Godot 4 GDScript auto-battler project
+- `docs/` — specs and notes
+- `tools/` — sprite extraction, map render, and screenshot scripts

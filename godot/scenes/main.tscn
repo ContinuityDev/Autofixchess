@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/board_view.gd" id="2_board"]
+[ext_resource type="Script" path="res://scripts/sell_zone.gd" id="3_sell"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/magma_cavern3.png" id="4_bg"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 2400.0
+offset_bottom = 1536.0
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 2
+texture_filter = 1
+
+[node name="BoardView" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("2_board")
+
+[node name="SellZone" type="Control" parent="."]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 136.0
+offset_right = 1392.0
+offset_bottom = 376.0
+mouse_filter = 2
+visible = false
+script = ExtResource("3_sell")

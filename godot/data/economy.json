@@ -1,0 +1,44 @@
+{
+  "shop_size": 6,
+  "refresh_cost": 1,
+  "starting_gold": 5,
+  "starting_level": 2,
+  "max_level": 9,
+  "starting_round": 1,
+  "copies_per_star": 3,
+  "tiers": ["Common", "Uncommon", "Rare", "Epic", "Ultra"],
+  "unit_tiers": {
+    "pikachu": "Common",
+    "charmander": "Common",
+    "squirtle": "Common",
+    "geodude": "Common",
+    "machop": "Uncommon",
+    "bulbasaur": "Rare",
+    "abra": "Rare",
+    "gastly": "Ultra",
+    "eevee": "Special",
+    "magikarp": "Special",
+    "egg": "Special",
+    "nest": "Special"
+  },
+  "buy_cost_by_tier": {"Common": 1, "Uncommon": 2, "Rare": 3, "Epic": 4, "Ultra": 5},
+  "pool_copies_by_tier": {"Common": 27, "Uncommon": 22, "Rare": 18, "Epic": 14, "Ultra": 10},
+  "tier_colors": {"Common": "#A0A0A0", "Uncommon": "#3BC95E", "Rare": "#41BFCC", "Epic": "#927FFF", "Ultra": "#E53B3B"},
+  "tier_odds_by_level": {
+    "2": [1.00, 0.00, 0.00, 0.00, 0.00],
+    "3": [0.70, 0.30, 0.00, 0.00, 0.00],
+    "4": [0.50, 0.40, 0.10, 0.00, 0.00],
+    "5": [0.36, 0.42, 0.20, 0.02, 0.00],
+    "6": [0.25, 0.40, 0.30, 0.05, 0.00],
+    "7": [0.15, 0.35, 0.35, 0.15, 0.00],
+    "8": [0.11, 0.27, 0.35, 0.22, 0.05],
+    "9": [0.05, 0.20, 0.35, 0.30, 0.10]
+  },
+  "income": {"base": 5, "interest_per_gold": 10, "max_interest": 5, "win_bonus": 1, "max_streak_bonus": 5},
+  "xp": {
+    "buy_cost": 4,
+    "buy_amount": 4,
+    "per_round": 2,
+    "to_next_level": {"2": 2, "3": 6, "4": 10, "5": 22, "6": 34, "7": 52, "8": 74}
+  }
+}
