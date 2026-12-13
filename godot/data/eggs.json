@@ -1,0 +1,203 @@
+{
+ "version": 1,
+ "source": "pokemonAutoChess commit 1bbab47 (app/): core/eggs.ts (createRandomEgg, giveRandomEgg); core/evolution-logic/hatch-evolution-handler.ts; core/evolution-logic/hatch-time.ts; core/evolution-logic/evolution-manager.ts L126-147 (updateHatch); rooms/commands/game-commands.ts L350-396 (Ditto clone, Meltan merge), L2001 and L2383-2465 (spawnBabyEggs); config/game/effects.ts L223-228; config/game/shop.ts L68-70, L96-127; config/game/pokemons.ts L10-11; config/game/synergies.ts L236; config/game/stages.ts L41; models/shop.ts L95-160, L444-462; models/colyseus-models/pokemon.ts L148-160, L342-387, L6056-6092; core/pokemon-entity.ts L781-783. See EGGS_SPEC.md.",
+ "rng": {
+  "seed_offset": 9400
+ },
+ "eggs": {
+  "species": [
+   "egg",
+   "golden_egg"
+  ],
+  "hatch_stages": 5,
+  "breeder_stages_earlier": 1,
+  "egg_chance": 0.1,
+  "golden_egg_chance": 0.1,
+  "egg_chance_step_cap": 0.2,
+  "golden_chance_step_cap": 0.1,
+  "golden_hatch_emera": 1
+ },
+ "baby": {
+  "type": "BABY",
+  "unit_thresholds": [
+   1,
+   2,
+   3
+  ],
+  "tier_names": [
+   "Hatcher",
+   "Breeder",
+   "Golden Eggs"
+  ],
+  "pac_thresholds": [
+   3,
+   5,
+   7
+  ]
+ },
+ "hatch": {
+  "species": [
+   "abra",
+   "azurill",
+   "bulbasaur",
+   "caterpie",
+   "charmander",
+   "gastly",
+   "geodude",
+   "gible",
+   "horsea",
+   "larvitar",
+   "litwick",
+   "machop",
+   "omanyte",
+   "pikachu",
+   "squirtle",
+   "timburr",
+   "treecko",
+   "zubat"
+  ],
+  "tiers": {
+   "abra": "Rare",
+   "azurill": "Common",
+   "bulbasaur": "Rare",
+   "caterpie": "Common",
+   "charmander": "Common",
+   "gastly": "Ultra",
+   "geodude": "Common",
+   "gible": "Epic",
+   "horsea": "Uncommon",
+   "larvitar": "Rare",
+   "litwick": "Common",
+   "machop": "Uncommon",
+   "omanyte": "Uncommon",
+   "pikachu": "Common",
+   "squirtle": "Common",
+   "timburr": "Ultra",
+   "treecko": "Uncommon",
+   "zubat": "Common"
+  }
+ },
+ "ditto": {
+  "base_rate": 0.005,
+  "rate_per_reroll": 0.0001,
+  "min_round": 6,
+  "shop_slots": 6,
+  "no_clone": [
+   "ditto",
+   "egg",
+   "golden_egg",
+   "melmetal",
+   "nest"
+  ]
+ },
+ "meltan": {
+  "melmetal_max_hp": 50
+ },
+ "legendary": {
+  "round": 20,
+  "species": "melmetal"
+ },
+ "prices": {
+  "buy": {
+   "ditto": 5,
+   "meltan": 0,
+   "melmetal": 0
+  },
+  "sell": {
+   "egg": 2,
+   "golden_egg": 10,
+   "ditto": 5,
+   "meltan": 0,
+   "melmetal": 10
+  }
+ },
+ "units": {
+  "egg": {
+   "name": "Egg",
+   "rarity": "Special",
+   "stars": 1,
+   "can_be_placed": false
+  },
+  "golden_egg": {
+   "name": "Golden Egg",
+   "rarity": "Special",
+   "stars": 1,
+   "can_be_placed": false
+  },
+  "ditto": {
+   "name": "Ditto",
+   "rarity": "Special",
+   "stars": 1,
+   "can_be_placed": false
+  },
+  "meltan": {
+   "name": "Meltan",
+   "rarity": "Special",
+   "stars": 1,
+   "can_be_placed": false
+  },
+  "melmetal": {
+   "name": "Melmetal",
+   "rarity": "Legendary",
+   "stars": 3,
+   "can_be_placed": true
+  }
+ },
+ "combat": {
+  "melmetal": {
+   "hp": 320,
+   "atk": 35,
+   "defense": 14,
+   "special_defense": 10,
+   "range": 1,
+   "speed": 36,
+   "max_pp": 80,
+   "ability": {
+    "name": "DOUBLE_IRON_BASH",
+    "type": "single",
+    "power": 105,
+    "requires_target": true
+   }
+  }
+ },
+ "melmetal_passive": {
+  "speed_to_atk": 0.5
+ },
+ "art": {
+  "icons": {
+   "egg": "res://assets/eggs/egg_for_sell.png",
+   "mystery_box": "res://assets/eggs/mystery_box.png",
+   "baby": "res://assets/types/BABY.png"
+  },
+  "portraits": {
+   "ditto": "res://assets/portraits/ditto.png",
+   "meltan": "res://assets/portraits/meltan.png",
+   "melmetal": "res://assets/portraits/melmetal.png"
+  },
+  "sprites": {
+   "egg": "res://assets/pokemon/egg.png",
+   "golden_egg": "res://assets/pokemon/golden_egg.png"
+  }
+ },
+ "text": {
+  "title": "Eggs",
+  "buy": "Take",
+  "offer_empty": "No offer",
+  "idle": "Ditto, Meltan and legendary offers appear here.",
+  "ditto": "Drop Ditto on a unit to copy it (1 star). Not Legendary, Egg or Ditto.",
+  "meltan": "Drop Meltan on Melmetal: +50 permanent max HP.",
+  "melmetal": "Legendary, free. Taken automatically when the fight starts."
+ },
+ "not_ported": [
+  "HATCH-rarity Pokemon and their hatch evolutions (EVOLVE_HATCH): eggs hatch into our shop species instead",
+  "luck (chance() luck scaling, Meltan AP/luck)",
+  "Ditto and Meltan in combat (TRANSFORM, MAGNET_PULL); here they stay on the bench",
+  "Ditto and fossil stones",
+  "Melmetal's Mystery Box item (owning a Melmetal turns Ditto offers into Meltan offers directly)",
+  "Double Iron Bash flinch and its two physical hits",
+  "Melmetal's in-fight speed-to-ATK conversion after setup",
+  "pending eggs when the bench is full (PAC pendingPokemonsToGive); extra eggs are lost",
+  "the 2 s hatch delay and hop animation; the Omelette Cook special rule; DITTO_PARTY",
+  "the other legendaries of the stage-20 proposition"
+ ]
+}

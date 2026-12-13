@@ -85,6 +85,13 @@ var berry_panel: BerryPanel
 var berry_badges: BerryBadgeLayer
 var berry_selected: int = -1
 var last_berry_report: Dictionary = {}
+var eggs_mode: int = EggData.MODE_AUTO
+var eggs_config: Dictionary = {}
+var eggs_on: bool = false
+var eggs: EggModel
+var egg_panel: EggPanel
+var egg_badges: EggBadgeLayer
+var last_egg_report: Dictionary = {}
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -153,6 +160,7 @@ func _ready() -> void:
 	_setup_weather()
 	_setup_item_effects()
 	_setup_berries()
+	_setup_eggs()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -212,6 +220,8 @@ func start_fight() -> void:
 		berry_selected = -1
 		_update_item_targeting()
 	board.cancel_drag()
+	if eggs_on:
+		_eggs_fight_start()
 	var players: Array[UnitData] = []
 	for u in board.model.units.values():
 		if u.position_y > 0:
@@ -250,6 +260,8 @@ func start_fight() -> void:
 	combat.star_stats = evolution_config.get("star_stats", {})
 	combat.star_no_merge = evolution_config.get("no_merge", [])
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
+	if eggs_on:
+		EggData.inject_species(eggs_config, combat)
 	combat.use_synergies = true
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1
@@ -259,6 +271,8 @@ func start_fight() -> void:
 		if not params.is_empty():
 			combat.emera_params = params
 	combat.setup(players,enemies)
+	if eggs_on:
+		EggData.prepare_combat(eggs_config, combat, eggs.melmetal_hp)
 	if pve != null:
 		_pve_after_setup()
 	if weather != null:
@@ -289,6 +303,7 @@ func end_fight() -> void:
 	_record_fight_result()
 	board.cancel_drag()
 	board.model.set_phase(BoardModel.PHASE_PICK)
+	var eggs_shop_locked: bool = shop != null and shop.locked
 	if completed:
 		if _pve_round_active:
 			_pve_resolve()
@@ -311,6 +326,8 @@ func end_fight() -> void:
 			lobby.advance_stage(economy.round_number)
 	if berries_on:
 		_berries_after_fight(completed)
+	if eggs_on:
+		_eggs_after_fight(completed, eggs_shop_locked)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -413,6 +430,8 @@ func _refresh_hud() -> void:
 		additional_picks_badge.render(additional_picks)
 	if berries_on:
 		_berries_refresh()
+	if eggs_on:
+		_eggs_refresh()
 
 func _setup_areas() -> void:
 	area = AreaModel.new(-1, {}, shop, synergy_config)
@@ -515,6 +534,8 @@ func _on_item_unit_clicked(unit_id: String) -> void:
 		return
 	if board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()):
 		return
+	if eggs_on and EggData.is_egg(eggs_config, EggData.species_of(unit_id)):
+		return
 	var result := inventory.equip(board.model.get_unit(unit_id), inventory.selected_index)
 	if result.ok:
 		inventory.clear_selection()
@@ -580,6 +601,9 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if eggs_on and handle_egg_drop(event):
+		get_viewport().set_input_as_handled()
+		return
 	if handle_inspect_input(event):
 		get_viewport().set_input_as_handled()
 
@@ -1334,3 +1358,117 @@ func _berries_after_fight(completed: bool) -> void:
 		berries.on_stage_start(berry_grass_count())
 		report.grew = true
 	last_berry_report = report
+
+func _eggs_active() -> bool:
+	if eggs_mode == EggData.MODE_ON:
+		return true
+	if eggs_mode == EggData.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_eggs() -> void:
+	if not _eggs_active():
+		return
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	if not EggData.validate(eggs_config):
+		return
+	var seed: int = int(eggs_config.rng.seed_offset) + (int(lobby.rng.seed) if lobby != null else 0)
+	eggs = EggModel.new(seed, eggs_config)
+	var ids: Array = board.model.units.keys()
+	ids.sort()
+	for id in ids:
+		eggs.adopt(board.model, str(id))
+	eggs_on = true
+	egg_badges = EggBadgeLayer.new()
+	egg_badges.name = "EggBadgeLayer"
+	egg_badges.z_index = 3
+	egg_badges.board = board
+	add_child(egg_badges)
+	egg_panel = EggPanel.new()
+	egg_panel.name = "EggPanel"
+	egg_panel.z_index = 4
+	egg_panel.config = eggs_config
+	add_child(egg_panel)
+	egg_panel.offer_pressed.connect(egg_buy_offer)
+	board.model.unit_sold.connect(_on_egg_unit_sold)
+	if shop != null:
+		shop.refreshed.connect(_on_egg_shop_refreshed)
+
+func _eggs_after_fight(completed: bool, locked: bool) -> void:
+	var merger: MergeModel = shop.merge if shop != null else null
+	var report: Dictionary = eggs.after_fight(board.model, merger, synergy_config,
+		{"completed": completed, "lost": combat != null and combat.result == "LOSS", "pve": _pve_round_active})
+	if int(report.emera) > 0 and emera != null:
+		emera.grant(int(report.emera))
+	if completed and economy != null:
+		eggs.on_round_advanced(economy.round_number, eggs.owns_melmetal(board.model), locked)
+	last_egg_report = report
+
+func handle_egg_drop(event: InputEvent) -> bool:
+	if not eggs_on or _game_over_visible() or not event is InputEventMouseButton:
+		return false
+	if event.button_index != MOUSE_BUTTON_LEFT or event.pressed or board.dragging_id.is_empty():
+		return false
+	var id: String = board.dragging_id
+	if EggData.species_of(id) not in ["ditto", "meltan"]:
+		return false
+	var cell: Vector2i = board.cell_from_point(event.position)
+	if not board.model.is_in_bounds(cell.x, cell.y):
+		return false
+	var result: Dictionary = egg_drop(id, cell.x, cell.y)
+	if bool(result.get("ok", false)):
+		board.cancel_drag()
+		return true
+	return false
+
+func egg_drop(unit_id: String, x: int, y: int) -> Dictionary:
+	if not eggs_on or _game_over_visible():
+		return {"ok": false}
+	var merger: MergeModel = shop.merge if shop != null else null
+	var result: Dictionary = eggs.drop(board.model, merger, unit_id, x, y)
+	if bool(result.ok):
+		inventory.give_back_all(result.returned_items)
+		board.refresh()
+		_refresh_hud()
+	return result
+
+func egg_buy_offer() -> String:
+	if not eggs_on or _game_over_visible() or (area != null and area.is_open()):
+		return ""
+	var id: String = eggs.buy_offer(board.model)
+	if not id.is_empty():
+		board.refresh()
+		_refresh_hud()
+	return id
+
+func _eggs_fight_start() -> void:
+	if not eggs.on_fight_start(board.model).is_empty():
+		board.refresh()
+
+func _on_egg_unit_sold(unit: UnitData) -> void:
+	board.model.gold += EggData.sell_adjust(eggs_config, unit)
+	eggs.forget(unit.id)
+	_refresh_hud()
+
+func _on_egg_shop_refreshed() -> void:
+	eggs.roll_offer(economy.round_number, eggs.owns_melmetal(board.model), true, false)
+	_eggs_refresh()
+
+func egg_baby_count() -> int:
+	return EggData.baby_ids(eggs_config, board.model, synergy_config).size() if eggs_on else 0
+
+func egg_tier() -> int:
+	return EggData.baby_tier(eggs_config, egg_baby_count()) if eggs_on else 0
+
+func _eggs_refresh() -> void:
+	if not eggs_on or egg_panel == null or egg_badges == null:
+		return
+	eggs.reconcile(board.model.units.keys())
+	egg_panel.visible = board.model.phase == BoardModel.PHASE_PICK and not _game_over_visible() and not (area != null and area.is_open())
+	egg_badges.visible = not _game_over_visible()
+	var babies: int = egg_baby_count()
+	var tier: int = egg_tier()
+	egg_panel.render(eggs, babies, tier, board.model.gold)
+	egg_badges.render(eggs, tier)

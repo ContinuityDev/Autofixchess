@@ -121,6 +121,7 @@ jobs:
           run_test res://tests/test_weather.gd test_weather
           run_test res://tests/test_item_effects.gd test_item_effects
           run_test res://tests/test_berries.gd test_berries
+          run_test res://tests/test_eggs.gd test_eggs
 
       - name: Export Web build
         run: |
