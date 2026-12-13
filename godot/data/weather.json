@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "source": "pokemonAutoChess commit 1bbab47: app/types/enum/Weather.ts (Weather, WeatherAssociatedToSynergy), app/config/game/weathers.ts (WeatherConfigs), app/config/game/battle.ts L12 (WeatherThreshold = 8), app/utils/weather.ts (getWeather), app/core/simulation.ts L183-195 + L1425-1500 (weather effects at fight start) + L1557-1600 (storm lightning), app/core/pokemon-state.ts L325/L494/L501/L939-990 (zenith heal, misty/bloodmoon damage, sandstorm, rain/drought PP), app/models/colyseus-models/status.ts (status durations), app/public/src/game/components/weather-manager.ts (tint colours). See WEATHER_SPEC.md.",
+  "order": ["WINDY", "NIGHT", "SANDSTORM", "ZENITH", "RAIN", "SMOG", "MISTY", "DROUGHT", "MURKY", "BLOODMOON", "STORM", "SNOW", "NEUTRAL"],
+  "selection": {
+    "mode": "derived",
+    "modes": ["derived", "random", "off"],
+    "default_threshold": 8,
+    "thresholds": {
+      "WINDY": 8,
+      "NIGHT": 8,
+      "SANDSTORM": 8,
+      "ZENITH": 8,
+      "RAIN": 8,
+      "SMOG": 8,
+      "MISTY": 8,
+      "DROUGHT": 8,
+      "MURKY": 8,
+      "BLOODMOON": 8,
+      "STORM": 8,
+      "SNOW": 8,
+      "NEUTRAL": 8
+    },
+    "random_pool": ["WINDY", "NIGHT", "SANDSTORM", "ZENITH", "RAIN", "SMOG", "MISTY", "DROUGHT", "MURKY", "BLOODMOON", "STORM", "SNOW"]
+  },
+  "synergy_weather": {
+    "GRASS": "ZENITH",
+    "FIRE": "DROUGHT",
+    "WATER": "RAIN",
+    "GROUND": "SANDSTORM",
+    "FAIRY": "MISTY",
+    "ICE": "SNOW",
+    "ELECTRIC": "STORM",
+    "DARK": "NIGHT",
+    "FLYING": "WINDY",
+    "WILD": "BLOODMOON",
+    "POISON": "SMOG",
+    "GHOST": "MURKY",
+    "NORMAL": "NEUTRAL"
+  },
+  "rng": {
+    "seed_offset": 7001,
+    "stage_stride": 101
+  },
+  "overlay": {
+    "max_tint_alpha": 0.35,
+    "seed": 9001,
+    "flash_ms": 300,
+    "feather_px": 10
+  },
+  "weathers": {
+    "WINDY": {
+      "name": "Windy",
+      "synergy": "FLYING",
+      "pac_config": {
+        "speedBonus": 10,
+        "flyingSpeedBonus": 20
+      },
+      "effects": [
+        {
+          "op": "speed_flat",
+          "amount": 10,
+          "type_amounts": {
+            "FLYING": 20
+          }
+        }
+      ],
+      "summary": "+10 speed (Flying +20)",
+      "description": "Every unit gains 10 speed, Flying units gain 20.",
+      "not_ported": ["Float Stone bonus (weather rocks not ported)"],
+      "tint": "#ffffff",
+      "tint_alpha": 0.0,
+      "badge_color": "#4f86b8",
+      "particles": {
+        "shape": "streak",
+        "count": 24,
+        "velocity": [900, 0],
+        "size": 2,
+        "length": 60,
+        "color": "#ffffff",
+        "alpha": 0.35
+      },
+      "icon": "res://assets/weather/windy.png"
+    },
+    "NIGHT": {
+      "name": "Night",
+      "synergy": "DARK",
+      "pac_config": {
+        "critChanceBonusPercent": 10,
+        "sleepDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "crit_chance",
+          "amount": 0.1
+        }
+      ],
+      "summary": "+10% crit chance",
+      "description": "Every unit gains 10% critical strike chance.",
+      "not_ported": ["sleep +30% (no sleep status)", "Black Augurite bonus"],
+      "tint": "#141346",
+      "tint_alpha": 0.6,
+      "badge_color": "#1d1b5c",
+      "particles": {
+        "shape": "dot",
+        "count": 30,
+        "velocity": [0, 0],
+        "size": 2,
+        "length": 0,
+        "color": "#ffffff",
+        "alpha": 0.6
+      },
+      "icon": "res://assets/weather/night.png"
+    },
+    "SANDSTORM": {
+      "name": "Sandstorm",
+      "synergy": "GROUND",
+      "pac_config": {
+        "damagePerSecond": 3,
+        "confusionDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "damage_per_second",
+          "amount": 3,
+          "first_ms": 0,
+          "interval_ms": 1000,
+          "exempt_types": ["GROUND"]
+        }
+      ],
+      "summary": "3 damage/s to non-Ground",
+      "description": "Every non-Ground unit takes 3 special damage every second (no PP gained).",
+      "not_ported": ["confusion +30% (no confusion status)", "Smooth Rock", "Immunity-to-weather effect"],
+      "tint": "#9a791a",
+      "tint_alpha": 0.2,
+      "badge_color": "#8a6a16",
+      "particles": {
+        "shape": "streak",
+        "count": 110,
+        "velocity": [520, 60],
+        "size": 2,
+        "length": 10,
+        "color": "#f6e3a8",
+        "alpha": 0.8
+      },
+      "icon": "res://assets/weather/sandstorm.png"
+    },
+    "ZENITH": {
+      "name": "Zenith",
+      "synergy": "GRASS",
+      "pac_config": {
+        "healingBonusPercent": 20,
+        "sleepDurationReductionPercent": 30
+      },
+      "effects": [
+        {
+          "op": "heal_ratio",
+          "ratio": 1.2
+        }
+      ],
+      "summary": "+20% healing",
+      "description": "Healing is 20% stronger: Grass regeneration, lifesteal and healing abilities.",
+      "not_ported": ["sleep -30% (no sleep status)"],
+      "tint": "#ffe800",
+      "tint_alpha": 0.15,
+      "badge_color": "#b88a00",
+      "particles": {
+        "shape": "dot",
+        "count": 30,
+        "velocity": [0, 30],
+        "size": 4,
+        "length": 0,
+        "color": "#fff6a0",
+        "alpha": 0.8
+      },
+      "icon": "res://assets/weather/zenith.png"
+    },
+    "RAIN": {
+      "name": "Rain",
+      "synergy": "WATER",
+      "pac_config": {
+        "ppPerSecond": 3,
+        "damageReductionPercent": 30
+      },
+      "effects": [
+        {
+          "op": "pp_per_sec",
+          "amount": 3
+        }
+      ],
+      "summary": "+3 PP per second",
+      "description": "Every unit gains 3 extra PP every second.",
+      "not_ported": ["burn and poison damage -30% (status tick formula lives in pinned combat_model.gd)"],
+      "tint": "#296383",
+      "tint_alpha": 0.3,
+      "badge_color": "#296383",
+      "particles": {
+        "shape": "streak",
+        "count": 90,
+        "velocity": [-40, 900],
+        "size": 2,
+        "length": 18,
+        "color": "#c4e2f8",
+        "alpha": 0.7
+      },
+      "icon": "res://assets/weather/rain.png"
+    },
+    "SMOG": {
+      "name": "Smog",
+      "synergy": "POISON",
+      "pac_config": {
+        "accuracyReductionPercent": 15,
+        "poisonDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "dodge",
+          "amount": 0.15
+        },
+        {
+          "op": "status_duration_ratio",
+          "status": "poison",
+          "ratio": 1.3
+        }
+      ],
+      "summary": "+15% dodge, longer poison",
+      "description": "Every unit gains 15% dodge chance (attacks miss more often). Poison lasts 30% longer.",
+      "not_ported": ["Smelly Clay"],
+      "tint": "#6e994c",
+      "tint_alpha": 0.15,
+      "badge_color": "#4f7a34",
+      "particles": {
+        "shape": "dot",
+        "count": 10,
+        "velocity": [24, 0],
+        "size": 140,
+        "length": 0,
+        "color": "#6e994c",
+        "alpha": 0.16
+      },
+      "icon": "res://assets/weather/smog.png"
+    },
+    "MISTY": {
+      "name": "Misty",
+      "synergy": "FAIRY",
+      "pac_config": {
+        "specialDamageBonusPercent": 20,
+        "charmDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "ap_flat",
+          "amount": 20
+        }
+      ],
+      "summary": "+20% special damage",
+      "description": "Special damage is 20% stronger (every unit gains 20 AP).",
+      "not_ported": ["charm +30% (no charm status)", "Mist Stone"],
+      "tint": "#994c6e",
+      "tint_alpha": 0.15,
+      "badge_color": "#994c6e",
+      "particles": {
+        "shape": "dot",
+        "count": 40,
+        "velocity": [0, -40],
+        "size": 5,
+        "length": 0,
+        "color": "#ff80ae",
+        "alpha": 0.8
+      },
+      "icon": "res://assets/weather/misty.png"
+    },
+    "DROUGHT": {
+      "name": "Drought",
+      "synergy": "FIRE",
+      "pac_config": {
+        "burnDamageBonusPercent": 30,
+        "freezeDurationReductionPercent": 30,
+        "ppPerSecond": 3
+      },
+      "effects": [
+        {
+          "op": "pp_per_sec",
+          "amount": -3
+        }
+      ],
+      "summary": "-3 PP per second",
+      "description": "Every unit gains 3 PP less every second.",
+      "not_ported": ["burn damage +30% (pinned tick formula)", "freeze -30% (no freeze status)", "Heat Rock"],
+      "tint": "#a04818",
+      "tint_alpha": 0.3,
+      "badge_color": "#a04818",
+      "particles": {
+        "shape": "dot",
+        "count": 40,
+        "velocity": [10, -70],
+        "size": 3,
+        "length": 0,
+        "color": "#ff9a40",
+        "alpha": 0.8
+      },
+      "icon": "res://assets/weather/drought.png"
+    },
+    "MURKY": {
+      "name": "Murky",
+      "synergy": "GHOST",
+      "pac_config": {
+        "luckReduction": 30,
+        "silenceDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "luck",
+          "amount": -30,
+          "exempt_types": ["GHOST"]
+        }
+      ],
+      "summary": "-30 luck (non-Ghost)",
+      "description": "Every non-Ghost unit loses 30 luck.",
+      "not_ported": ["silence +30% (no silence status)", "Odd Keystone", "luck has no combat effect in our engine yet: luck_bonus is stored only"],
+      "tint": "#142e59",
+      "tint_alpha": 0.3,
+      "badge_color": "#1e3f75",
+      "particles": {
+        "shape": "dot",
+        "count": 10,
+        "velocity": [-18, 0],
+        "size": 140,
+        "length": 0,
+        "color": "#2a4a80",
+        "alpha": 0.18
+      },
+      "icon": "res://assets/weather/murky.png"
+    },
+    "BLOODMOON": {
+      "name": "Blood Moon",
+      "synergy": "WILD",
+      "pac_config": {
+        "physicalDamageBonusPercent": 20,
+        "woundDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "atk_ratio",
+          "ratio": 1.2
+        }
+      ],
+      "summary": "+20% physical damage",
+      "description": "Physical damage is 20% stronger (attack x1.2).",
+      "not_ported": ["wound +30% (no wound status)"],
+      "tint": "#460818",
+      "tint_alpha": 0.6,
+      "badge_color": "#7a1028",
+      "particles": {
+        "shape": "dot",
+        "count": 30,
+        "velocity": [0, -30],
+        "size": 4,
+        "length": 0,
+        "color": "#ff3030",
+        "alpha": 0.7
+      },
+      "icon": "res://assets/weather/bloodmoon.png"
+    },
+    "STORM": {
+      "name": "Storm",
+      "synergy": "ELECTRIC",
+      "pac_config": {
+        "lightningDamage": 100,
+        "paralysisDurationBonusPercent": 30,
+        "initialDelayMinMs": 4000,
+        "initialDelayMaxMs": 8000,
+        "intervalMinMs": 2000,
+        "intervalMaxMs": 6000
+      },
+      "effects": [
+        {
+          "op": "lightning",
+          "damage": 100,
+          "initial_min_ms": 4000,
+          "initial_max_ms": 8000,
+          "interval_min_ms": 2000,
+          "interval_max_ms": 6000,
+          "immune_type": "ELECTRIC",
+          "immune_shield": 30,
+          "immune_speed": 20
+        },
+        {
+          "op": "status_duration_ratio",
+          "status": "paralysis",
+          "ratio": 1.3
+        }
+      ],
+      "summary": "Lightning strikes",
+      "description": "Lightning strikes a random cell every 2-6 s (first strike after 4-8 s): 100 special damage. Electric units absorb it instead: +30 shield and +20 speed. Paralysis lasts 30% longer.",
+      "not_ported": ["Electric Quartz", "electric field status of the Supercharge effect"],
+      "tint": "#2b3838",
+      "tint_alpha": 0.4,
+      "badge_color": "#3b4a4a",
+      "particles": {
+        "shape": "streak",
+        "count": 80,
+        "velocity": [-60, 1000],
+        "size": 2,
+        "length": 18,
+        "color": "#d0d0d0",
+        "alpha": 0.6
+      },
+      "icon": "res://assets/weather/storm.png"
+    },
+    "SNOW": {
+      "name": "Snow",
+      "synergy": "ICE",
+      "pac_config": {
+        "speedReduction": 10,
+        "freezeDurationBonusPercent": 30
+      },
+      "effects": [
+        {
+          "op": "speed_flat",
+          "amount": -10,
+          "exempt_types": ["ICE"]
+        }
+      ],
+      "summary": "-10 speed (non-Ice)",
+      "description": "Every non-Ice unit loses 10 speed.",
+      "not_ported": ["freeze +30% (no freeze status)", "Ice Stone"],
+      "tint": "#a7cade",
+      "tint_alpha": 0.3,
+      "badge_color": "#5f8aa3",
+      "particles": {
+        "shape": "dot",
+        "count": 60,
+        "velocity": [-20, 90],
+        "size": 4,
+        "length": 0,
+        "color": "#ffffff",
+        "alpha": 0.85
+      },
+      "icon": "res://assets/weather/snow.png"
+    },
+    "NEUTRAL": {
+      "name": "Neutral",
+      "synergy": "NORMAL",
+      "pac_config": {},
+      "effects": [],
+      "summary": "No weather",
+      "description": "No weather effect this fight.",
+      "not_ported": ["Airlock passive"],
+      "tint": "#ffffff",
+      "tint_alpha": 0.0,
+      "badge_color": "#4a5568",
+      "particles": {
+        "shape": "dot",
+        "count": 0,
+        "velocity": [0, 0],
+        "size": 0,
+        "length": 0,
+        "color": "#ffffff",
+        "alpha": 0.0
+      },
+      "icon": "res://assets/weather/neutral.png"
+    }
+  }
+}

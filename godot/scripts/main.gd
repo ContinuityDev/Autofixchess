@@ -66,6 +66,13 @@ var additional_picks_badge: AdditionalPicksBadge
 var last_additional_summary: Dictionary = {}
 var _additional_pending: Array[String] = []
 var _additional_granting: bool = false
+var weather_mode: int = WeatherModel.MODE_AUTO
+var weather: WeatherModel
+var weather_config: Dictionary = {}
+var weather_force: String = ""
+var weather_overlay: WeatherOverlay
+var weather_badge: WeatherBadge
+var last_weather_summary: Dictionary = {}
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -131,6 +138,7 @@ func _ready() -> void:
 	game_over_view.new_game_requested.connect(new_game)
 	_setup_pve()
 	_setup_carousel()
+	_setup_weather()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -224,6 +232,8 @@ func start_fight() -> void:
 	combat.setup(players,enemies)
 	if pve != null:
 		_pve_after_setup()
+	if weather != null:
+		_weather_begin()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -239,6 +249,8 @@ func end_fight() -> void:
 	if _game_over_visible():
 		return
 	unit_detail.close()
+	if weather != null:
+		_weather_end()
 	# Only completed fights earn income and advance the round.
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
 	_record_fight_result()
@@ -289,7 +301,12 @@ func is_fight_running() -> bool:
 
 func advance_fight(ms: int) -> void:
 	if is_fight_running():
-		combat.step(ms)
+		if weather != null and weather.active:
+			weather.step(combat, ms)
+		else:
+			combat.step(ms)
+	if weather_overlay != null and combat != null and weather != null:
+		weather_overlay.render(weather, combat.time_ms)
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -309,6 +326,8 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	if weather_overlay != null:
+		weather_overlay.advance(delta)
 	if additional_picks_panel != null:
 		additional_picks_panel.advance(delta)
 	var carousel_was_open: bool = is_carousel_open()
@@ -694,6 +713,8 @@ func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
 
 func _show_game_over(stage: int) -> void:
+	if weather != null:
+		_weather_end()
 	if additional_picks_panel != null:
 		additional_picks_panel.close()
 	if carousel_view != null:
@@ -1055,3 +1076,50 @@ func _additional_retry_pending() -> void:
 			break
 		_additional_pending.pop_front()
 	_additional_granting = false
+
+
+func _weather_active() -> bool:
+	if weather_mode == WeatherModel.MODE_ON:
+		return true
+	if weather_mode == WeatherModel.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_weather() -> void:
+	if not _weather_active():
+		return
+	if weather_config.is_empty():
+		weather_config = WeatherData.load_config()
+	if weather_config.is_empty() or not WeatherData.validate(weather_config):
+		return
+	var seed: int = int(weather_config.rng.seed_offset)
+	if lobby != null:
+		seed += int(lobby.rng.seed)
+	weather = WeatherModel.new(seed,weather_config,synergy_config.get("species_types",{}))
+	weather_overlay = WeatherOverlay.new()
+	weather_overlay.name = "WeatherOverlay"
+	weather_overlay.z_index = 3
+	add_child(weather_overlay)
+	weather_badge = WeatherBadge.new()
+	weather_badge.name = "WeatherBadge"
+	weather_badge.z_index = 4
+	add_child(weather_badge)
+
+func _weather_begin() -> void:
+	var stage: int = economy.round_number if economy != null else 1
+	var id: String = weather.begin_fight(stage,combat,weather_force)
+	last_weather_summary = weather.summary()
+	weather_overlay.begin(id,weather.config)
+	weather_overlay.render(weather,0)
+	weather_badge.show_weather(id,last_weather_summary,weather.config)
+
+func _weather_end() -> void:
+	if weather.active:
+		last_weather_summary = weather.summary()
+	weather.end_fight()
+	weather_overlay.end()
+	weather_badge.clear()
+
+func current_weather() -> String:
+	return weather.weather if weather != null and weather.active else ""

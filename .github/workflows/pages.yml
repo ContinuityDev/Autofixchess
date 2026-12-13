@@ -118,6 +118,7 @@ jobs:
           run_test res://tests/test_pve.gd test_pve
           run_test res://tests/test_carousel.gd test_carousel
           run_test res://tests/test_additional_picks.gd test_additional_picks
+          run_test res://tests/test_weather.gd test_weather
 
       - name: Export Web build
         run: |
