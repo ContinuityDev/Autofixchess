@@ -92,6 +92,13 @@ var eggs: EggModel
 var egg_panel: EggPanel
 var egg_badges: EggBadgeLayer
 var last_egg_report: Dictionary = {}
+var evolutions_mode: int = EvoData.MODE_AUTO
+var evolutions_config: Dictionary = {}
+var evolutions_on: bool = false
+var evolutions: EvoModel
+var evo_panel: EvoPanel
+var evo_badges: EvoBadgeLayer
+var last_evo_report: Dictionary = {}
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -161,6 +168,7 @@ func _ready() -> void:
 	_setup_item_effects()
 	_setup_berries()
 	_setup_eggs()
+	_setup_evolutions()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -262,6 +270,8 @@ func start_fight() -> void:
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
 	if eggs_on:
 		EggData.inject_species(eggs_config, combat)
+	if evolutions_on:
+		EvoData.inject_species(evolutions_config, combat)
 	combat.use_synergies = true
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1
@@ -328,6 +338,8 @@ func end_fight() -> void:
 		_berries_after_fight(completed)
 	if eggs_on:
 		_eggs_after_fight(completed, eggs_shop_locked)
+	if evolutions_on:
+		_evolutions_after_fight(completed)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -390,6 +402,8 @@ func _process(delta: float) -> void:
 		advance_carousel(minf(delta,0.25))
 	if pve_panel != null:
 		pve_panel.advance(delta)
+	if evolutions_on and evo_panel != null:
+		evo_panel.visible = _evo_panel_visible()
 	var pick_was_paused: bool = false
 	if stage_timer != null:
 		_sync_timer_pauses()
@@ -432,6 +446,8 @@ func _refresh_hud() -> void:
 		_berries_refresh()
 	if eggs_on:
 		_eggs_refresh()
+	if evolutions_on:
+		_evolutions_refresh()
 
 func _setup_areas() -> void:
 	area = AreaModel.new(-1, {}, shop, synergy_config)
@@ -542,6 +558,8 @@ func _on_item_unit_clicked(unit_id: String) -> void:
 		var view := board.unit_nodes.get(unit_id) as UnitView
 		if view != null:
 			view.queue_redraw()
+		if evolutions_on:
+			evo_check_items()
 
 func _update_item_hover() -> void:
 	if item_dock == null or item_dock.tooltip == null:
@@ -1427,6 +1445,10 @@ func egg_drop(unit_id: String, x: int, y: int) -> Dictionary:
 	if not eggs_on or _game_over_visible():
 		return {"ok": false}
 	var merger: MergeModel = shop.merge if shop != null else null
+	if evolutions_on and EvoData.species_of(unit_id) == "ditto":
+		var target: UnitData = board.model.get_unit_at(x, y)
+		if target != null and EvoData.is_form(evolutions_config, EvoData.species_of(target.id)):
+			return {"ok": false}
 	var result: Dictionary = eggs.drop(board.model, merger, unit_id, x, y)
 	if bool(result.ok):
 		inventory.give_back_all(result.returned_items)
@@ -1472,3 +1494,99 @@ func _eggs_refresh() -> void:
 	var tier: int = egg_tier()
 	egg_panel.render(eggs, babies, tier, board.model.gold)
 	egg_badges.render(eggs, tier)
+
+func _evolutions_active() -> bool:
+	if evolutions_mode == EvoData.MODE_ON:
+		return true
+	if evolutions_mode == EvoData.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_evolutions() -> void:
+	if not _evolutions_active():
+		return
+	if evolutions_config.is_empty():
+		evolutions_config = EvoData.load_config()
+	if not EvoData.validate(evolutions_config):
+		return
+	evolutions = EvoModel.new(evolutions_config)
+	EvoData.inject_types(evolutions_config, synergy_config)
+	evolutions_on = true
+	evo_badges = EvoBadgeLayer.new()
+	evo_badges.name = "EvoBadgeLayer"
+	evo_badges.z_index = 3
+	evo_badges.board = board
+	add_child(evo_badges)
+	evo_panel = EvoPanel.new()
+	evo_panel.name = "EvoPanel"
+	evo_panel.z_index = 4
+	evo_panel.config = evolutions_config
+	add_child(evo_panel)
+	evo_panel.mega_pressed.connect(func(): evo_mega_evolve())
+	evo_panel.next_pressed.connect(evo_next_target)
+	board.model.unit_sold.connect(_on_evo_unit_sold)
+	_evolutions_refresh()
+
+func _evolutions_after_fight(completed: bool) -> void:
+	var report: Dictionary = evolutions.after_fight(board.model, {"completed": completed})
+	var evolved: Array = report.evolved
+	evolved.append_array(evolutions.check_items(board.model))
+	var granted: bool = false
+	if completed and economy != null:
+		granted = evolutions.on_round_advanced(economy.round_number)
+	_evolutions_apply(evolved)
+	last_evo_report = {"stacked": report.stacked, "evolved": evolved, "granted": granted}
+
+func evo_check_items() -> Array:
+	if not evolutions_on:
+		return []
+	var out: Array[Dictionary] = evolutions.check_items(board.model)
+	_evolutions_apply(out)
+	return out
+
+func evo_mega_evolve() -> Dictionary:
+	if not evolutions_on or _game_over_visible() or (area != null and area.is_open()):
+		return {"ok": false}
+	var result: Dictionary = evolutions.use_mega(board.model, synergy_config)
+	if bool(result.ok):
+		_evolutions_apply([result])
+	return result
+
+func evo_next_target() -> void:
+	if evolutions_on:
+		evolutions.cycle_mega(board.model, synergy_config)
+		_evolutions_refresh()
+
+func _evolutions_apply(reports: Array) -> void:
+	var changed: bool = false
+	for report in reports:
+		if not bool(report.get("ok", false)):
+			continue
+		changed = true
+		var old_id: String = str(report.old)
+		var new_id: String = str(report.new)
+		if berries_on and berries.held.has(old_id):
+			berries.held[new_id] = berries.held[old_id]
+			berries.held.erase(old_id)
+		if eggs_on:
+			eggs.forget(old_id)
+	if changed:
+		unit_detail.close()
+		board.refresh()
+		_refresh_hud()
+
+func _on_evo_unit_sold(unit: UnitData) -> void:
+	evolutions.forget(unit.id)
+
+func _evo_panel_visible() -> bool:
+	return board.model.phase == BoardModel.PHASE_PICK and not _game_over_visible() and not (area != null and area.is_open()) and not (atlas_panel != null and atlas_panel.visible)
+
+func _evolutions_refresh() -> void:
+	if not evolutions_on or evo_panel == null or evo_badges == null:
+		return
+	evolutions.reconcile(board.model.units.keys())
+	evo_panel.visible = _evo_panel_visible()
+	evo_badges.visible = not _game_over_visible()
+	evo_panel.render(evolutions, board.model, synergy_config)
+	evo_badges.render(evolutions)

@@ -1,0 +1,502 @@
+{
+ "version": 1,
+ "source": "pokemonAutoChess commit 1bbab47 (app/): core/evolution-logic/*.ts; core/effects/items.ts L2131-2160; models/colyseus-models/pokemon.ts (Eevee, eeveelutions, Magikarp, Gyarados, Charizard/Gengar/Alakazam/Tyranitar and Mega classes); models/colyseus-models/synergies.ts L247-278; models/colyseus-models/player.ts L370-391; types/enum/Item.ts L614-626; config/game/atlas.ts L198, L284. See EVOLUTIONS_SPEC.md.",
+ "forms": {
+  "mega_charizard_x": {
+   "name": "Mega Charizard X",
+   "base": "charmander",
+   "kind": "mega",
+   "stars": 3,
+   "rarity": "keep",
+   "types": [
+    "DRAGON",
+    "FIRE",
+    "FLYING"
+   ],
+   "pac": "MEGA_CHARIZARD_X",
+   "dex": "0006-0001"
+  },
+  "mega_charizard_y": {
+   "name": "Mega Charizard Y",
+   "base": "charmander",
+   "kind": "mega",
+   "stars": 3,
+   "rarity": "keep",
+   "types": [
+    "DRAGON",
+    "FIRE",
+    "FLYING"
+   ],
+   "pac": "MEGA_CHARIZARD_Y",
+   "dex": "0006-0002"
+  },
+  "mega_gengar": {
+   "name": "Mega Gengar",
+   "base": "gastly",
+   "kind": "mega",
+   "stars": 3,
+   "rarity": "keep",
+   "types": [
+    "GHOST",
+    "POISON",
+    "AMORPHOUS"
+   ],
+   "pac": "MEGA_GENGAR",
+   "dex": "0094-0001"
+  },
+  "mega_alakazam": {
+   "name": "Mega Alakazam",
+   "base": "abra",
+   "kind": "mega",
+   "stars": 3,
+   "rarity": "keep",
+   "types": [
+    "PSYCHIC",
+    "HUMAN"
+   ],
+   "pac": "MEGA_ALAKAZAM",
+   "dex": "0065-0001"
+  },
+  "mega_tyranitar": {
+   "name": "Mega Tyranitar",
+   "base": "larvitar",
+   "kind": "mega",
+   "stars": 3,
+   "rarity": "keep",
+   "types": [
+    "DARK",
+    "MONSTER",
+    "ROCK"
+   ],
+   "pac": "MEGA_TYRANITAR",
+   "dex": "0248-0001"
+  },
+  "vaporeon": {
+   "name": "Vaporeon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "WATER",
+    "FIELD"
+   ],
+   "pac": "VAPOREON",
+   "dex": "0134"
+  },
+  "flareon": {
+   "name": "Flareon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "FIRE",
+    "FIELD"
+   ],
+   "pac": "FLAREON",
+   "dex": "0136"
+  },
+  "jolteon": {
+   "name": "Jolteon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "ELECTRIC",
+    "FIELD"
+   ],
+   "pac": "JOLTEON",
+   "dex": "0135"
+  },
+  "umbreon": {
+   "name": "Umbreon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "DARK",
+    "FIELD"
+   ],
+   "pac": "UMBREON",
+   "dex": "0197"
+  },
+  "sylveon": {
+   "name": "Sylveon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "FAIRY",
+    "FIELD"
+   ],
+   "pac": "SYLVEON",
+   "dex": "0700"
+  },
+  "leafeon": {
+   "name": "Leafeon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "GRASS",
+    "FIELD"
+   ],
+   "pac": "LEAFEON",
+   "dex": "0470"
+  },
+  "espeon": {
+   "name": "Espeon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "PSYCHIC",
+    "FIELD"
+   ],
+   "pac": "ESPEON",
+   "dex": "0196"
+  },
+  "glaceon": {
+   "name": "Glaceon",
+   "base": "eevee",
+   "kind": "item",
+   "stars": 2,
+   "rarity": "Special",
+   "types": [
+    "FIELD"
+   ],
+   "pac": "GLACEON",
+   "dex": "0471"
+  },
+  "gyarados": {
+   "name": "Gyarados",
+   "base": "magikarp",
+   "kind": "stack",
+   "stars": 3,
+   "rarity": "Special",
+   "types": [
+    "DRAGON",
+    "WATER",
+    "FLYING"
+   ],
+   "pac": "GYARADOS",
+   "dex": "0130"
+  }
+ },
+ "mega": {
+  "required_stars": 3,
+  "grant_round": 15,
+  "stones_granted": 1,
+  "targets": {
+   "charmander": "mega_charizard_x",
+   "gastly": "mega_gengar",
+   "abra": "mega_alakazam",
+   "larvitar": "mega_tyranitar"
+  },
+  "divergent": {
+   "charmander": {
+    "choices": [
+     "FLYING",
+     "FIRE"
+    ],
+    "when": "FIRE",
+    "then": "mega_charizard_x",
+    "else": "mega_charizard_y"
+   }
+  }
+ },
+ "item": {
+  "species": "eevee",
+  "stones": {
+   "water_stone": "vaporeon",
+   "fire_stone": "flareon",
+   "thunder_stone": "jolteon",
+   "dusk_stone": "umbreon",
+   "moon_stone": "sylveon",
+   "leaf_stone": "leafeon",
+   "dawn_stone": "espeon",
+   "ice_stone": "glaceon"
+  }
+ },
+ "stack": {
+  "species": "magikarp",
+  "form": "gyarados",
+  "stacks_required": 8
+ },
+ "combat": {
+  "mega_charizard_x": {
+   "hp": 360,
+   "atk": 33,
+   "defense": 10,
+   "special_defense": 5,
+   "range": 1,
+   "speed": 57,
+   "max_pp": 100,
+   "ability": {
+    "name": "INFERNO_X",
+    "type": "area",
+    "power": 30,
+    "radius": 1,
+    "origin": "self",
+    "requires_target": true
+   }
+  },
+  "mega_charizard_y": {
+   "hp": 360,
+   "atk": 25,
+   "defense": 8,
+   "special_defense": 13,
+   "range": 1,
+   "speed": 57,
+   "max_pp": 100,
+   "ability": {
+    "name": "EXPLOSION_Y",
+    "type": "area",
+    "power": 30,
+    "radius": 1,
+    "origin": "self",
+    "requires_target": true
+   }
+  },
+  "mega_gengar": {
+   "hp": 666,
+   "atk": 44,
+   "defense": 12,
+   "special_defense": 8,
+   "range": 2,
+   "speed": 60,
+   "max_pp": 90,
+   "ability": {
+    "name": "NIGHTMARE",
+    "type": "area",
+    "power": 25,
+    "radius": 8,
+    "origin": "self",
+    "require_status": true,
+    "status": "fatigue",
+    "status_ms": 2000,
+    "requires_target": false
+   }
+  },
+  "mega_alakazam": {
+   "hp": 350,
+   "atk": 34,
+   "defense": 8,
+   "special_defense": 16,
+   "range": 4,
+   "speed": 63,
+   "max_pp": 50,
+   "ability": {
+    "name": "TELEPORT",
+    "type": "teleport",
+    "next_attack_special": 15,
+    "cast_cooldown": 100,
+    "requires_target": false
+   }
+  },
+  "mega_tyranitar": {
+   "hp": 360,
+   "atk": 41,
+   "defense": 15,
+   "special_defense": 13,
+   "range": 1,
+   "speed": 39,
+   "max_pp": 90,
+   "ability": {
+    "name": "PURSUIT",
+    "type": "single",
+    "power": 35,
+    "requires_target": true
+   }
+  },
+  "vaporeon": {
+   "hp": 150,
+   "atk": 12,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 43,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "flareon": {
+   "hp": 150,
+   "atk": 12,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 43,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "jolteon": {
+   "hp": 150,
+   "atk": 8,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 83,
+   "max_pp": 120,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "umbreon": {
+   "hp": 150,
+   "atk": 12,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 43,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "sylveon": {
+   "hp": 150,
+   "atk": 12,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 43,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "leafeon": {
+   "hp": 150,
+   "atk": 9,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 61,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "espeon": {
+   "hp": 150,
+   "atk": 8,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 70,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "glaceon": {
+   "hp": 150,
+   "atk": 12,
+   "defense": 6,
+   "special_defense": 4,
+   "range": 1,
+   "speed": 43,
+   "max_pp": 100,
+   "ability": {
+    "name": "HAPPY_HOUR",
+    "type": "buff",
+    "power": 2,
+    "radius": 8,
+    "requires_target": false
+   }
+  },
+  "gyarados": {
+   "hp": 300,
+   "atk": 28,
+   "defense": 6,
+   "special_defense": 5,
+   "range": 1,
+   "speed": 51,
+   "max_pp": 100,
+   "ability": {
+    "name": "DRAGON_RAGE",
+    "type": "single",
+    "power": 50,
+    "requires_target": true
+   }
+  }
+ },
+ "art": {
+  "icons": {
+   "mega_stone": "res://assets/evolutions/mega_stone.png",
+   "eevee": "res://assets/portraits/eevee.png",
+   "magikarp": "res://assets/portraits/magikarp.png"
+  }
+ },
+ "text": {
+  "title": "Evolutions",
+  "mega_ready": "Mega Stone: %d",
+  "mega_wait": "Mega Stone at round %d",
+  "mega_used": "Mega Stone used",
+  "target": "%s: %s",
+  "target_none": "No 3-star unit can Mega Evolve",
+  "mega_button": "Mega Evolve",
+  "next_button": "Next",
+  "eevee_none": "No Eevee",
+  "eevee": "Eevee x%d: give it a stone",
+  "magikarp_none": "No Magikarp",
+  "magikarp": "Magikarp: %d/%d fights",
+  "hint": "Mega: 3-star Charizard, Gengar, Alakazam or Tyranitar. Eevee: give it a stone."
+ },
+ "dropped_types": {
+  "glaceon": [
+   "ICE"
+  ]
+ },
+ "not_ported": [
+  "STATE evolutions (Stantler, Tandemaus, Corsola, Burmy, Terapagos): no such species here",
+  "MONEY evolution (Gimmighoul -> Gholdengo): no such species here",
+  "PLACEMENT evolution (Mantyke next to Remoraid): no such species here",
+  "other STACK evolutions (Primeape, Poipole, Chingling, Dunsparce, Cosmog, Basculin, Hisuian Qwilfish): no such species here",
+  "other ITEM evolutions (Tyrogue, Applin, Milcery, Charcadet, Kubfu, Type: Null, primal Kyogre/Groudon, Rayquaza, Shaymin, Zacian, Duraludon)",
+  "the other 34 Mega evolutions (no such species here)",
+  "COUNT divergent evolutions by region or synergy (Pikachu -> Alolan Raichu needs PAC regions)",
+  "HATCH evolutions of hatch-rarity species (B11 eggs hatch into shop species)",
+  "ONE_TIME_EFFECT evolutions; carryOverPermanentStats / changed abilities / tera shards",
+  "Mega Stone from the Atlas (granted at round 15 instead); Magikarp's 8 copies from fishing (8 fights instead)",
+  "Inferno X, Explosion Y and Dragon Rage as their own abilities (Mega Charizard reuses Blast Burn, Gyarados gets a 50-power hit)"
+ ]
+}
