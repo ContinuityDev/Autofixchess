@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "source": "Pokemon Auto Chess commit 1bbab47: OnPickBerryCommand (rooms/commands/game-commands.ts L1139), growBerryTreesEffect (core/effects/synergies.ts L1046), BERRY_TREE_POSITIONS (config/game/board.ts L13), GOLDEN_BERRY_TREE_TYPES (config/game/synergies.ts L317), Berries/NonSpecialBerries (types/enum/Item.ts L679-709), PokemonEntity.eatBerry (core/pokemon-entity.ts L1577)",
+ "rng": {
+  "seed_offset": 9300
+ },
+ "trees": {
+  "count": 3,
+  "start_stage": 1,
+  "ripe_stage": 3,
+  "max_stage": 3,
+  "unlock_grass_counts": [
+   0,
+   1,
+   2
+  ],
+  "golden_min_grass_count": 3,
+  "golden_types": [
+   "golden_razz_berry",
+   "golden_nanab_berry",
+   "golden_pinap_berry"
+  ],
+  "pool": [
+   "aguav_berry",
+   "apicot_berry",
+   "aspear_berry",
+   "babiri_berry",
+   "cheri_berry",
+   "chesto_berry",
+   "ganlon_berry",
+   "jaboca_berry",
+   "lansat_berry",
+   "leppa_berry",
+   "liechi_berry",
+   "lum_berry",
+   "oran_berry",
+   "pecha_berry",
+   "persim_berry",
+   "petaya_berry",
+   "rawst_berry",
+   "rowap_berry",
+   "salac_berry",
+   "sitrus_berry"
+  ],
+  "crop_frames": [
+   "res://assets/berries/trees/crop_1.png",
+   "res://assets/berries/trees/crop_2.png"
+  ],
+  "frame_ms": 500,
+  "pac_board_positions": [
+   [
+    408,
+    710
+   ],
+   [
+    360,
+    710
+   ],
+   [
+    312,
+    710
+   ]
+  ]
+ },
+ "pouch_capacity": 6,
+ "rules": {
+  "low_hp_ratio": 0.5,
+  "crit_received_requires_alive": true
+ },
+ "trigger_set": [
+  "low_hp",
+  "burn",
+  "poison",
+  "paralysis",
+  "cast",
+  "crit_received"
+ ],
+ "op_set": [
+  "heal",
+  "stat",
+  "shield",
+  "cure",
+  "immunity",
+  "safeguard",
+  "protect",
+  "spike_armor",
+  "magic_bounce",
+  "heal_buff",
+  "reward_gold",
+  "reward_components"
+ ],
+ "stat_set": [
+  "atk",
+  "def",
+  "spe_def",
+  "ap",
+  "speed",
+  "crit_chance",
+  "pp"
+ ],
+ "status_set": [
+  "burn",
+  "poison",
+  "paralysis",
+  "fatigue",
+  "wound",
+  "armor_break",
+  "curse"
+ ],
+ "event_ops": {
+  "berry_eat": "support",
+  "spike_armor": "offense",
+  "magic_bounce": "defense"
+ },
+ "line_ops": [
+  "spike_armor",
+  "magic_bounce"
+ ],
+ "berries": {
+  "aguav_berry": {
+   "name": "Aguav Berry",
+   "icon": "res://assets/berries/aguav_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/aguav_berry_1.png",
+    "res://assets/berries/trees/aguav_berry_2.png",
+    "res://assets/berries/trees/aguav_berry_3.png",
+    "res://assets/berries/trees/aguav_berry_4.png",
+    "res://assets/berries/trees/aguav_berry_5.png",
+    "res://assets/berries/trees/aguav_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50,
+     "max_hp_ratio": 0.5
+    }
+   ],
+   "label": "AGUAV {amount}",
+   "pac_description": "Consumed once below 50% HP, restore 50% HP and get CONFUSION for 3 seconds",
+   "notes": "PAC also confuses the holder for 3 s; confusion is not ported."
+  },
+  "apicot_berry": {
+   "name": "Apicot Berry",
+   "icon": "res://assets/berries/apicot_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/apicot_berry_1.png",
+    "res://assets/berries/trees/apicot_berry_2.png",
+    "res://assets/berries/trees/apicot_berry_3.png",
+    "res://assets/berries/trees/apicot_berry_4.png",
+    "res://assets/berries/trees/apicot_berry_5.png",
+    "res://assets/berries/trees/apicot_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "spe_def",
+     "amount": 20
+    }
+   ],
+   "label": "APICOT {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 20 SPE_DEF",
+   "notes": ""
+  },
+  "aspear_berry": {
+   "name": "Aspear Berry",
+   "icon": "res://assets/berries/aspear_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/aspear_berry_1.png",
+    "res://assets/berries/trees/aspear_berry_2.png",
+    "res://assets/berries/trees/aspear_berry_3.png",
+    "res://assets/berries/trees/aspear_berry_4.png",
+    "res://assets/berries/trees/aspear_berry_5.png",
+    "res://assets/berries/trees/aspear_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "speed",
+     "amount": 15
+    }
+   ],
+   "label": "ASPEAR {amount}",
+   "pac_description": "Consumed once below 50% HP or after being FREEZE, heal 50 HP and give +15 SPEED and immunity to FREEZE for the rest of the fight",
+   "notes": "PAC also cures and grants immunity to FREEZE; freeze is not ported, so only the heal and +15 speed apply."
+  },
+  "babiri_berry": {
+   "name": "Babiri Berry",
+   "icon": "res://assets/berries/babiri_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/babiri_berry_1.png",
+    "res://assets/berries/trees/babiri_berry_2.png",
+    "res://assets/berries/trees/babiri_berry_3.png",
+    "res://assets/berries/trees/babiri_berry_4.png",
+    "res://assets/berries/trees/babiri_berry_5.png",
+    "res://assets/berries/trees/babiri_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp",
+    "crit_received"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "protect",
+     "ms": 2000
+    }
+   ],
+   "label": "BABIRI {amount}",
+   "pac_description": "Consumed once below 50% HP or after receiving a critical hit, heal 50 HP and gain PROTECT for 2 seconds",
+   "notes": "Eaten after receiving a critical basic attack (ability crits from Reaper Cloth do not count) or below 50% HP."
+  },
+  "cheri_berry": {
+   "name": "Cheri Berry",
+   "icon": "res://assets/berries/cheri_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/cheri_berry_1.png",
+    "res://assets/berries/trees/cheri_berry_2.png",
+    "res://assets/berries/trees/cheri_berry_3.png",
+    "res://assets/berries/trees/cheri_berry_4.png",
+    "res://assets/berries/trees/cheri_berry_5.png",
+    "res://assets/berries/trees/cheri_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp",
+    "paralysis"
+   ],
+   "ops": [
+    {
+     "op": "cure",
+     "statuses": [
+      "paralysis"
+     ]
+    },
+    {
+     "op": "immunity",
+     "status": "paralysis"
+    },
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "atk",
+     "amount": 10
+    }
+   ],
+   "label": "CHERI {amount}",
+   "pac_description": "Consumed once below 50% HP or after being PARALYSIS, heal 50 HP and give +10 ATK and immunity to PARALYSIS for the rest of the fight",
+   "notes": ""
+  },
+  "chesto_berry": {
+   "name": "Chesto Berry",
+   "icon": "res://assets/berries/chesto_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/chesto_berry_1.png",
+    "res://assets/berries/trees/chesto_berry_2.png",
+    "res://assets/berries/trees/chesto_berry_3.png",
+    "res://assets/berries/trees/chesto_berry_4.png",
+    "res://assets/berries/trees/chesto_berry_5.png",
+    "res://assets/berries/trees/chesto_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "ap",
+     "amount": 50
+    }
+   ],
+   "label": "CHESTO {amount}",
+   "pac_description": "Consumed once below 50% HP or after being SLEEP, heal 50 HP and give +50 AP and immunity to SLEEP for the rest of the fight",
+   "notes": "PAC also grants SLEEP immunity; sleep is not ported."
+  },
+  "ganlon_berry": {
+   "name": "Ganlon Berry",
+   "icon": "res://assets/berries/ganlon_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/ganlon_berry_1.png",
+    "res://assets/berries/trees/ganlon_berry_2.png",
+    "res://assets/berries/trees/ganlon_berry_3.png",
+    "res://assets/berries/trees/ganlon_berry_4.png",
+    "res://assets/berries/trees/ganlon_berry_5.png",
+    "res://assets/berries/trees/ganlon_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "def",
+     "amount": 20
+    }
+   ],
+   "label": "GANLON {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 20 DEF",
+   "notes": ""
+  },
+  "jaboca_berry": {
+   "name": "Jaboca Berry",
+   "icon": "res://assets/berries/jaboca_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/jaboca_berry_1.png",
+    "res://assets/berries/trees/jaboca_berry_2.png",
+    "res://assets/berries/trees/jaboca_berry_3.png",
+    "res://assets/berries/trees/jaboca_berry_4.png",
+    "res://assets/berries/trees/jaboca_berry_5.png",
+    "res://assets/berries/trees/jaboca_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "spike_armor",
+     "ms": 10000,
+     "def_factor_by_stars": [
+      0.6,
+      0.8,
+      1.0,
+      2.0
+     ],
+     "wound_ms": 2000
+    }
+   ],
+   "label": "JABOCA {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and cast Spiky Shield for 10 seconds",
+   "notes": "Spike armor retaliation never crits (PAC can crit with ABILITY_CRIT)."
+  },
+  "lansat_berry": {
+   "name": "Lansat Berry",
+   "icon": "res://assets/berries/lansat_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/lansat_berry_1.png",
+    "res://assets/berries/trees/lansat_berry_2.png",
+    "res://assets/berries/trees/lansat_berry_3.png",
+    "res://assets/berries/trees/lansat_berry_4.png",
+    "res://assets/berries/trees/lansat_berry_5.png",
+    "res://assets/berries/trees/lansat_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "crit_chance",
+     "amount": 50
+    }
+   ],
+   "label": "LANSAT {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 50% CRIT_CHANCE",
+   "notes": ""
+  },
+  "leppa_berry": {
+   "name": "Leppa Berry",
+   "icon": "res://assets/berries/leppa_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/leppa_berry_1.png",
+    "res://assets/berries/trees/leppa_berry_2.png",
+    "res://assets/berries/trees/leppa_berry_3.png",
+    "res://assets/berries/trees/leppa_berry_4.png",
+    "res://assets/berries/trees/leppa_berry_5.png",
+    "res://assets/berries/trees/leppa_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp",
+    "cast"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "pp",
+     "amount": 50
+    }
+   ],
+   "label": "LEPPA {amount}",
+   "pac_description": "Consumed once below 50% HP or ON_CAST, heal 50 HP and gain 50 PP",
+   "notes": "Eaten right after the holder casts its ability, or below 50% HP."
+  },
+  "liechi_berry": {
+   "name": "Liechi Berry",
+   "icon": "res://assets/berries/liechi_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/liechi_berry_1.png",
+    "res://assets/berries/trees/liechi_berry_2.png",
+    "res://assets/berries/trees/liechi_berry_3.png",
+    "res://assets/berries/trees/liechi_berry_4.png",
+    "res://assets/berries/trees/liechi_berry_5.png",
+    "res://assets/berries/trees/liechi_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "atk",
+     "amount": 15
+    }
+   ],
+   "label": "LIECHI {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 15 ATK",
+   "notes": ""
+  },
+  "lum_berry": {
+   "name": "Lum Berry",
+   "icon": "res://assets/berries/lum_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/lum_berry_1.png",
+    "res://assets/berries/trees/lum_berry_2.png",
+    "res://assets/berries/trees/lum_berry_3.png",
+    "res://assets/berries/trees/lum_berry_4.png",
+    "res://assets/berries/trees/lum_berry_5.png",
+    "res://assets/berries/trees/lum_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "cure",
+     "statuses": [
+      "burn",
+      "poison",
+      "paralysis",
+      "fatigue",
+      "wound",
+      "armor_break",
+      "curse"
+     ]
+    },
+    {
+     "op": "safeguard",
+     "ms": 5000
+    }
+   ],
+   "label": "LUM {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP, clear negative status and get SAFEGUARD for 5 seconds",
+   "notes": "Clears burn, poison, paralysis, fatigue, wound, armor break and curse (the ported subset of PAC's clearNegativeStatus)."
+  },
+  "oran_berry": {
+   "name": "Oran Berry",
+   "icon": "res://assets/berries/oran_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/oran_berry_1.png",
+    "res://assets/berries/trees/oran_berry_2.png",
+    "res://assets/berries/trees/oran_berry_3.png",
+    "res://assets/berries/trees/oran_berry_4.png",
+    "res://assets/berries/trees/oran_berry_5.png",
+    "res://assets/berries/trees/oran_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "shield",
+     "amount": 80
+    }
+   ],
+   "label": "ORAN {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 80 SHIELD",
+   "notes": ""
+  },
+  "pecha_berry": {
+   "name": "Pecha Berry",
+   "icon": "res://assets/berries/pecha_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/pecha_berry_1.png",
+    "res://assets/berries/trees/pecha_berry_2.png",
+    "res://assets/berries/trees/pecha_berry_3.png",
+    "res://assets/berries/trees/pecha_berry_4.png",
+    "res://assets/berries/trees/pecha_berry_5.png",
+    "res://assets/berries/trees/pecha_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp",
+    "poison"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 100
+    },
+    {
+     "op": "cure",
+     "statuses": [
+      "poison"
+     ]
+    },
+    {
+     "op": "immunity",
+     "status": "poison"
+    }
+   ],
+   "label": "PECHA {amount}",
+   "pac_description": "Consumed once below 50% HP or after being POISONED, heal 100 HP and give immunity to POISONED for the rest of the fight",
+   "notes": ""
+  },
+  "persim_berry": {
+   "name": "Persim Berry",
+   "icon": "res://assets/berries/persim_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/persim_berry_1.png",
+    "res://assets/berries/trees/persim_berry_2.png",
+    "res://assets/berries/trees/persim_berry_3.png",
+    "res://assets/berries/trees/persim_berry_4.png",
+    "res://assets/berries/trees/persim_berry_5.png",
+    "res://assets/berries/trees/persim_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "spe_def",
+     "amount": 10
+    }
+   ],
+   "label": "PERSIM {amount}",
+   "pac_description": "Consumed once below 50% HP or after being CONFUSION, heal 50 HP and give 10 SPE_DEF and immunity to CONFUSION for the rest of the fight",
+   "notes": "PAC also cures and grants CONFUSION immunity; confusion is not ported."
+  },
+  "petaya_berry": {
+   "name": "Petaya Berry",
+   "icon": "res://assets/berries/petaya_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/petaya_berry_1.png",
+    "res://assets/berries/trees/petaya_berry_2.png",
+    "res://assets/berries/trees/petaya_berry_3.png",
+    "res://assets/berries/trees/petaya_berry_4.png",
+    "res://assets/berries/trees/petaya_berry_5.png",
+    "res://assets/berries/trees/petaya_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "ap",
+     "amount": 80
+    }
+   ],
+   "label": "PETAYA {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 80 AP",
+   "notes": ""
+  },
+  "rawst_berry": {
+   "name": "Rawst Berry",
+   "icon": "res://assets/berries/rawst_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/rawst_berry_1.png",
+    "res://assets/berries/trees/rawst_berry_2.png",
+    "res://assets/berries/trees/rawst_berry_3.png",
+    "res://assets/berries/trees/rawst_berry_4.png",
+    "res://assets/berries/trees/rawst_berry_5.png",
+    "res://assets/berries/trees/rawst_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp",
+    "burn"
+   ],
+   "ops": [
+    {
+     "op": "cure",
+     "statuses": [
+      "burn"
+     ]
+    },
+    {
+     "op": "immunity",
+     "status": "burn"
+    },
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "def",
+     "amount": 10
+    }
+   ],
+   "label": "RAWST {amount}",
+   "pac_description": "Consumed once below 50% HP or after being BURN, heal 50 HP and give 10 DEF and immunity to BURN for the rest of the fight",
+   "notes": ""
+  },
+  "rowap_berry": {
+   "name": "Rowap Berry",
+   "icon": "res://assets/berries/rowap_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/rowap_berry_1.png",
+    "res://assets/berries/trees/rowap_berry_2.png",
+    "res://assets/berries/trees/rowap_berry_3.png",
+    "res://assets/berries/trees/rowap_berry_4.png",
+    "res://assets/berries/trees/rowap_berry_5.png",
+    "res://assets/berries/trees/rowap_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "magic_bounce",
+     "ms": 10000,
+     "factor_by_stars": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+     ]
+    }
+   ],
+   "label": "ROWAP {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and cast Magic Bounce for 10 seconds",
+   "notes": "Bounce happens immediately (PAC delays it 500 ms) and never crits."
+  },
+  "salac_berry": {
+   "name": "Salac Berry",
+   "icon": "res://assets/berries/salac_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/salac_berry_1.png",
+    "res://assets/berries/trees/salac_berry_2.png",
+    "res://assets/berries/trees/salac_berry_3.png",
+    "res://assets/berries/trees/salac_berry_4.png",
+    "res://assets/berries/trees/salac_berry_5.png",
+    "res://assets/berries/trees/salac_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50
+    },
+    {
+     "op": "stat",
+     "stat": "speed",
+     "amount": 50
+    }
+   ],
+   "label": "SALAC {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50 HP and gain 50 SPEED",
+   "notes": ""
+  },
+  "sitrus_berry": {
+   "name": "Sitrus Berry",
+   "icon": "res://assets/berries/sitrus_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/sitrus_berry_1.png",
+    "res://assets/berries/trees/sitrus_berry_2.png",
+    "res://assets/berries/trees/sitrus_berry_3.png",
+    "res://assets/berries/trees/sitrus_berry_4.png",
+    "res://assets/berries/trees/sitrus_berry_5.png",
+    "res://assets/berries/trees/sitrus_berry_6.png"
+   ],
+   "golden": false,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal_buff",
+     "ratio": 1.3
+    },
+    {
+     "op": "heal",
+     "amount": 100
+    }
+   ],
+   "label": "SITRUS {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 100 HP and increase all healing received by 30%",
+   "notes": "The x1.3 heal-received buff lasts the rest of the fight and applies to the berry's own heal."
+  },
+  "golden_razz_berry": {
+   "name": "Golden Razz Berry",
+   "icon": "res://assets/berries/golden_razz_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/golden_razz_berry_1.png",
+    "res://assets/berries/trees/golden_razz_berry_2.png",
+    "res://assets/berries/trees/golden_razz_berry_3.png",
+    "res://assets/berries/trees/golden_razz_berry_4.png",
+    "res://assets/berries/trees/golden_razz_berry_5.png",
+    "res://assets/berries/trees/golden_razz_berry_6.png"
+   ],
+   "golden": true,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50,
+     "max_hp_ratio": 0.5
+    },
+    {
+     "op": "reward_gold",
+     "amount": 6
+    }
+   ],
+   "label": "G.RAZZ {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50% of max HP and player gains 6 free shop rerolls.",
+   "notes": "Substitute: +6 gold (PAC gives 6 free shop rerolls; our reroll costs 1 gold)."
+  },
+  "golden_nanab_berry": {
+   "name": "Golden Nanab Berry",
+   "icon": "res://assets/berries/golden_nanab_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/golden_nanab_berry_1.png",
+    "res://assets/berries/trees/golden_nanab_berry_2.png",
+    "res://assets/berries/trees/golden_nanab_berry_3.png",
+    "res://assets/berries/trees/golden_nanab_berry_4.png",
+    "res://assets/berries/trees/golden_nanab_berry_5.png",
+    "res://assets/berries/trees/golden_nanab_berry_6.png"
+   ],
+   "golden": true,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50,
+     "max_hp_ratio": 0.5
+    },
+    {
+     "op": "reward_gold",
+     "amount": 5
+    }
+   ],
+   "label": "G.NANAB {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50% of max HP and player gains 5 GOLD.",
+   "notes": "+5 gold, as in PAC."
+  },
+  "golden_pinap_berry": {
+   "name": "Golden Pinap Berry",
+   "icon": "res://assets/berries/golden_pinap_berry.png",
+   "tree_frames": [
+    "res://assets/berries/trees/golden_pinap_berry_1.png",
+    "res://assets/berries/trees/golden_pinap_berry_2.png",
+    "res://assets/berries/trees/golden_pinap_berry_3.png",
+    "res://assets/berries/trees/golden_pinap_berry_4.png",
+    "res://assets/berries/trees/golden_pinap_berry_5.png",
+    "res://assets/berries/trees/golden_pinap_berry_6.png"
+   ],
+   "golden": true,
+   "triggers": [
+    "low_hp"
+   ],
+   "ops": [
+    {
+     "op": "heal",
+     "amount": 50,
+     "max_hp_ratio": 0.5
+    },
+    {
+     "op": "reward_components",
+     "count": 3
+    }
+   ],
+   "label": "G.PINAP {amount}",
+   "pac_description": "Consumed once below 50% HP, heal 50% of max HP and player gains 3 random SWEETS.",
+   "notes": "Substitute: 3 random item components into the item dock (PAC gives 3 random Sweets; Sweets are not ported)."
+  }
+ },
+ "not_ported": [
+  "Mulch items (RICH_MULCH, AMAZE_MULCH) and their tree effects",
+  "Portal/Town re-roll of tree types (core/mini-game.ts L913)",
+  "Berries in the six item slots; eating by Glutton, Bug Bite, Stuff Cheeks, Tea Time, dishes; Berry Juice",
+  "NANAB_BERRY (never grows on a tree in PAC)",
+  "Freeze, sleep and confusion parts of Aspear, Chesto, Persim and Aguav",
+  "Sweets (Golden Pinap) and shop free rolls (Golden Razz) - substituted"
+ ]
+}

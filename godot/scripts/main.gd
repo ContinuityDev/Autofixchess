@@ -77,6 +77,14 @@ var item_effects_mode: int = ItemEffectsData.MODE_AUTO
 var item_effects_config: Dictionary = {}
 var item_effects_on: bool = false
 var item_proc_overlay: ItemProcOverlay
+var berries_mode: int = BerryData.MODE_AUTO
+var berries_config: Dictionary = {}
+var berries_on: bool = false
+var berries: BerryModel
+var berry_panel: BerryPanel
+var berry_badges: BerryBadgeLayer
+var berry_selected: int = -1
+var last_berry_report: Dictionary = {}
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -144,6 +152,7 @@ func _ready() -> void:
 	_setup_carousel()
 	_setup_weather()
 	_setup_item_effects()
+	_setup_berries()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -199,6 +208,9 @@ func start_fight() -> void:
 		_pve_before_fight()
 	unit_detail.close()
 	inventory.clear_selection()
+	if berries_on:
+		berry_selected = -1
+		_update_item_targeting()
 	board.cancel_drag()
 	var players: Array[UnitData] = []
 	for u in board.model.units.values():
@@ -223,7 +235,14 @@ func start_fight() -> void:
 			enemies.append(definition)
 	_result_recorded = false
 	if item_effects_on:
-		var item_combat: ItemCombatModel = ItemCombatModel.new()
+		var item_combat: ItemCombatModel
+		if berries_on:
+			var berry_combat: BerryCombatModel = BerryCombatModel.new()
+			berry_combat.berries_config = berries_config
+			berry_combat.held = berries.held.duplicate()
+			item_combat = berry_combat
+		else:
+			item_combat = ItemCombatModel.new()
 		item_combat.effects_config = item_effects_config
 		combat = item_combat
 	else:
@@ -290,6 +309,8 @@ func end_fight() -> void:
 			emera.on_round_entered(economy.round_number)
 		if lobby != null:
 			lobby.advance_stage(economy.round_number)
+	if berries_on:
+		_berries_after_fight(completed)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -390,6 +411,8 @@ func _refresh_hud() -> void:
 		shop_view.refresh()
 	if additional_picks_badge != null:
 		additional_picks_badge.render(additional_picks)
+	if berries_on:
+		_berries_refresh()
 
 func _setup_areas() -> void:
 	area = AreaModel.new(-1, {}, shop, synergy_config)
@@ -478,7 +501,12 @@ func _on_item_unit_sold(unit: UnitData) -> void:
 	inventory.give_back_all(unit.items)
 
 func _update_item_targeting() -> void:
-	board.item_targeting = not inventory.selected_item().is_empty()
+	var cleared_berry: bool = berries_on and inventory.selected_index >= 0 and berry_selected >= 0
+	if berries_on and inventory.selected_index >= 0:
+		berry_selected = -1
+	board.item_targeting = not inventory.selected_item().is_empty() or (berries_on and berry_selected >= 0)
+	if cleared_berry:
+		_berries_refresh()
 	if board.item_targeting and not board.dragging_id.is_empty():
 		board.cancel_drag()
 
@@ -739,6 +767,11 @@ func _show_game_over(stage: int) -> void:
 	if pve_panel != null:
 		pve_panel.close()
 	game_over_view.show_result(lobby, stage)
+	if berries_on:
+		berry_selected = -1
+		_update_item_targeting()
+		berry_panel.hide()
+		berry_badges.hide()
 	if atlas_panel != null:
 		atlas_panel.close()
 	if emera_orb != null:
@@ -1164,7 +1197,7 @@ func _setup_item_effects() -> void:
 	add_child(item_proc_overlay)
 
 func _item_effects_begin() -> void:
-	item_proc_overlay.begin(item_effects_config)
+	item_proc_overlay.begin(BerryData.overlay_config(item_effects_config, berries_config) if berries_on else item_effects_config)
 	_item_effects_render()
 
 func _item_effects_render() -> void:
@@ -1184,3 +1217,120 @@ func _hud_synergy_counts() -> Dictionary:
 	if item_effects_on:
 		return ItemEffectsData.compute_counts(board.model.units.values(), synergy_config, item_effects_config)
 	return SynergyModel.compute_counts(board.model.units.values(), synergy_config)
+
+func _berries_active() -> bool:
+	if berries_mode == BerryData.MODE_ON:
+		return true
+	if berries_mode == BerryData.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_berries() -> void:
+	if not _berries_active() or not item_effects_on:
+		return
+	if berries_config.is_empty():
+		berries_config = BerryData.load_config()
+	if berries_config.is_empty() or not BerryData.validate(berries_config):
+		return
+	var seed: int = int(berries_config.rng.seed_offset) + (int(lobby.rng.seed) if lobby != null else 0)
+	berries = BerryModel.new(seed, berries_config)
+	berries_on = true
+	berry_badges = BerryBadgeLayer.new()
+	berry_badges.name = "BerryBadgeLayer"
+	berry_badges.z_index = 3
+	berry_badges.board = board
+	berry_badges.config = berries_config
+	add_child(berry_badges)
+	berry_panel = BerryPanel.new()
+	berry_panel.name = "BerryPanel"
+	berry_panel.z_index = 4
+	berry_panel.config = berries_config
+	add_child(berry_panel)
+	berry_panel.tree_pressed.connect(berry_pick)
+	berry_panel.pouch_pressed.connect(berry_select)
+	board.unit_clicked.connect(_on_berry_unit_clicked)
+	board.item_targeting_cancelled.connect(berry_cancel)
+	board.model.unit_sold.connect(_on_berry_unit_sold)
+
+func berry_grass_count() -> int:
+	return int(_hud_synergy_counts().get("GRASS", 0))
+
+func _berry_interaction_allowed() -> bool:
+	return berries_on and board.model.phase == BoardModel.PHASE_PICK and not _game_over_visible() and not (area != null and area.is_open())
+
+func berry_pick(index: int) -> bool:
+	if not _berry_interaction_allowed() or berries.pick(index, berry_grass_count()).is_empty():
+		return false
+	_berries_refresh()
+	return true
+
+func berry_select(slot: int) -> bool:
+	if not _berry_interaction_allowed() or slot < 0 or slot >= berries.pouch.size():
+		return false
+	if berry_selected == slot:
+		berry_cancel()
+		return true
+	inventory.clear_selection()
+	berry_selected = slot
+	_update_item_targeting()
+	_berries_refresh()
+	return true
+
+func berry_cancel() -> void:
+	if not berries_on:
+		return
+	berry_selected = -1
+	_update_item_targeting()
+	_berries_refresh()
+
+func berry_feed(unit_id: String) -> bool:
+	if not _berry_interaction_allowed() or berry_selected < 0 or board.model.get_unit(unit_id) == null:
+		return false
+	var fed: bool = berries.feed(berry_selected, unit_id)
+	berry_selected = -1
+	_update_item_targeting()
+	_berries_refresh()
+	return fed
+
+func _on_berry_unit_clicked(unit_id: String) -> void:
+	if berry_selected >= 0:
+		berry_feed(unit_id)
+
+func _on_berry_unit_sold(unit: UnitData) -> void:
+	berries.unfeed(unit.id)
+	_berries_refresh()
+
+func _berries_refresh() -> void:
+	if not berries_on or berry_panel == null or berry_badges == null:
+		return
+	berries.reconcile(board.model.units.keys())
+	if berry_selected >= berries.pouch.size():
+		berry_selected = -1
+		_update_item_targeting()
+	var shown: bool = _berry_interaction_allowed()
+	berry_panel.visible = shown
+	berry_badges.visible = shown
+	berry_panel.render(berries, berry_grass_count(), berry_selected)
+	berry_badges.render(berries.held)
+
+func _berries_after_fight(completed: bool) -> void:
+	var report: Dictionary = {"eaten": [], "gold": 0, "components": [], "grew": false}
+	if combat is BerryCombatModel:
+		var berry_combat: BerryCombatModel = combat as BerryCombatModel
+		for e in berry_combat.eaten:
+			var id: String = str(e.id)
+			var berry: String = str(e.berry)
+			if str(berries.held.get(id, "")) == berry:
+				berries.consume(id)
+				report.eaten.append(id + ":" + berry)
+		report.gold = int(berry_combat.rewards.gold)
+		board.model.gold += int(report.gold)
+		for n in range(int(berry_combat.rewards.components)):
+			var id: String = ItemData.roll_component(berries.rng)
+			if inventory.add(id):
+				report.components.append(id)
+	if completed:
+		berries.on_stage_start(berry_grass_count())
+		report.grew = true
+	last_berry_report = report
