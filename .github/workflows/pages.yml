@@ -117,6 +117,7 @@ jobs:
           run_test res://tests/test_timers.gd test_timers
           run_test res://tests/test_pve.gd test_pve
           run_test res://tests/test_carousel.gd test_carousel
+          run_test res://tests/test_additional_picks.gd test_additional_picks
 
       - name: Export Web build
         run: |

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "source": "pokemonAutoChess commit 1bbab47: app/config/game/stages.ts L40 (AdditionalPicksStages = [5, 8, 11]), app/rooms/commands/game-commands.ts L1559-1611 (initializePickingPhase: 3 pokemon + 3 ComponentsNoScarf per human, remaining 8-humans species popped into the shop), app/rooms/game-room.ts L1558-1612 (pickChoice 'addPick'), L1484 (givePokemons), app/models/shop.ts L231 (addAdditionalPokemon -> getPoolSize(rarity, stages) copies), app/config/game/pools.ts (PoolSize), app/rooms/commands/game-commands.ts L1881 (stopPickingPhase auto-pick). See ADDITIONAL_PICKS_SPEC.md.",
+  "stages": [5, 8, 11],
+  "offers": {
+    "count": 3,
+    "item_count": 3,
+    "bot_slots": 7
+  },
+  "withhold_candidates": false,
+  "pool_size_by_tier_and_stages": {
+    "Common": [1, 18, 27],
+    "Uncommon": [1, 13, 22],
+    "Rare": [1, 9, 18],
+    "Epic": [1, 7, 14],
+    "Ultra": [1, 5, 10]
+  },
+  "species_stages": {
+    "machop": 3,
+    "horsea": 3,
+    "treecko": 3,
+    "omanyte": 2,
+    "bulbasaur": 3,
+    "abra": 3,
+    "larvitar": 3,
+    "gible": 3,
+    "gastly": 3,
+    "timburr": 3
+  },
+  "stage_picks": {
+    "5": {
+      "pac_rarity": "UNCOMMON",
+      "tiers": ["Uncommon"],
+      "candidates": ["machop", "horsea", "treecko", "omanyte"]
+    },
+    "8": {
+      "pac_rarity": "RARE",
+      "tiers": ["Rare"],
+      "candidates": ["bulbasaur", "abra", "larvitar"]
+    },
+    "11": {
+      "pac_rarity": "EPIC",
+      "tiers": ["Epic", "Ultra"],
+      "candidates": ["gible", "gastly", "timburr"]
+    }
+  },
+  "items": {
+    "pool": ["miracle_seed", "mystic_water", "heart_scale", "never_melt_ice", "charcoal", "magnet", "black_glasses", "twisted_spoon", "fossil_stone"]
+  },
+  "timing": {
+    "result_seconds": 3.0
+  },
+  "rules": {
+    "trigger": "end_fight_completed_round_number_in_stages",
+    "pick_timer_pause_reason": "additional_picks",
+    "unpicked_offers": "lost",
+    "bot_share": "unoffered_candidates_join_pool",
+    "free_unit": "grant_unit_no_pool_take_bench_or_pending",
+    "free_item": "inventory_give_back",
+    "auto_pick": "random_offer_on_start_fight"
+  }
+}

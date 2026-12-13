@@ -58,6 +58,14 @@ var carousel_config: Dictionary = {}
 var carousel_view: CarouselView
 var last_carousel_summary: Dictionary = {}
 var _carousel_finalized: int = 0
+var additional_picks_mode: int = AdditionalPicksModel.MODE_AUTO
+var additional_picks: AdditionalPicksModel
+var additional_picks_config: Dictionary = {}
+var additional_picks_panel: AdditionalPicksPanel
+var additional_picks_badge: AdditionalPicksBadge
+var last_additional_summary: Dictionary = {}
+var _additional_pending: Array[String] = []
+var _additional_granting: bool = false
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -89,6 +97,7 @@ func _ready() -> void:
 		shop = ShopModel.new(board.model, 1, config)
 		shop.unit_bought.connect(_on_shop_bought)
 		shop.unit_merged.connect(_on_shop_merged)
+		_setup_additional_picks()
 		shop.roll_all()
 		shop_view = ShopView.new()
 		shop_view.model = shop
@@ -169,6 +178,10 @@ func start_fight() -> void:
 		carousel_skip()
 	if carousel_view != null:
 		carousel_view.close()
+	if is_additional_picks_open():
+		additional_picks_skip()
+	if additional_picks_panel != null:
+		additional_picks_panel.close()
 	if pve != null:
 		_pve_before_fight()
 	unit_detail.close()
@@ -264,6 +277,8 @@ func end_fight() -> void:
 			_maybe_begin_area(economy.round_number)
 			if carousel != null:
 				begin_carousel(economy.round_number)
+			if additional_picks != null:
+				begin_additional_picks(economy.round_number)
 	_refresh_hud()
 	if stage_timer != null:
 		_begin_pick_timer()
@@ -294,6 +309,8 @@ func _record_fight_result() -> void:
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
+	if additional_picks_panel != null:
+		additional_picks_panel.advance(delta)
 	var carousel_was_open: bool = is_carousel_open()
 	if carousel_view != null:
 		carousel_view.advance(delta)
@@ -337,6 +354,8 @@ func _refresh_hud() -> void:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
 	if shop_view != null:
 		shop_view.refresh()
+	if additional_picks_badge != null:
+		additional_picks_badge.render(additional_picks)
 
 func _setup_areas() -> void:
 	area = AreaModel.new(-1, {}, shop, synergy_config)
@@ -675,6 +694,8 @@ func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
 
 func _show_game_over(stage: int) -> void:
+	if additional_picks_panel != null:
+		additional_picks_panel.close()
 	if carousel_view != null:
 		carousel_view.close()
 	if pve_panel != null:
@@ -727,6 +748,8 @@ func _sync_timer_pauses() -> void:
 	stage_timer.set_paused("game_over", _game_over_visible() or _lobby_ended())
 	if carousel != null:
 		stage_timer.set_paused("carousel", is_carousel_open())
+	if additional_picks != null:
+		stage_timer.set_paused("additional_picks", is_additional_picks_open())
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -747,7 +770,7 @@ func advance_phase_timer(seconds: float) -> void:
 	_refresh_hud()
 
 func _on_pick_expired() -> void:
-	if board.model.phase != BoardModel.PHASE_PICK or _game_over_visible() or _lobby_ended() or (area != null and area.is_open()):
+	if board.model.phase != BoardModel.PHASE_PICK or _game_over_visible() or _lobby_ended() or (area != null and area.is_open()) or is_additional_picks_open():
 		return
 	last_lazy_moves = LazyTeam.place(board.model, synergy_config.get("species_types", {}), CombatData.load_stats(), stages_config.get("lazy_team", {}))
 	if not last_lazy_moves.is_empty():
@@ -920,3 +943,115 @@ func _carousel_finalize() -> void:
 	carousel_view.show_result(carousel)
 	_sync_timer_pauses()
 	_refresh_hud()
+
+
+func _additional_active() -> bool:
+	if additional_picks_mode == AdditionalPicksModel.MODE_ON:
+		return true
+	if additional_picks_mode == AdditionalPicksModel.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_additional_picks() -> void:
+	if not _additional_active() or shop == null:
+		return
+	if additional_picks_config.is_empty():
+		additional_picks_config = AdditionalPicksData.load_config()
+	if additional_picks_config.is_empty():
+		return
+	var seed: int = int(lobby.rng.seed)+6001 if lobby != null else 6001
+	var model: AdditionalPicksModel = AdditionalPicksModel.new(seed,additional_picks_config)
+	if not model.enabled():
+		return
+	additional_picks = model
+	if bool(additional_picks_config.withhold_candidates):
+		AdditionalPicksModel.withhold(shop,additional_picks.withheld_species())
+	additional_picks_panel = AdditionalPicksPanel.new()
+	additional_picks_panel.name = "AdditionalPicksPanel"
+	additional_picks_panel.z_index = 170
+	add_child(additional_picks_panel)
+	additional_picks_panel.card_clicked.connect(additional_pick)
+	additional_picks_badge = AdditionalPicksBadge.new()
+	additional_picks_badge.name = "AdditionalPicksBadge"
+	additional_picks_badge.z_index = 4
+	add_child(additional_picks_badge)
+	board.board_changed.connect(_additional_retry_pending)
+	additional_picks_badge.render(additional_picks)
+
+func is_additional_picks_open() -> bool:
+	return additional_picks != null and additional_picks.is_open()
+
+func begin_additional_picks(stage: int) -> bool:
+	if additional_picks == null or _game_over_visible() or _lobby_ended() or (area != null and area.is_open()) or is_carousel_open() or board.model.phase != BoardModel.PHASE_PICK or is_additional_picks_open() or not additional_picks.is_pick_stage(stage):
+		return false
+	if not additional_picks.begin(stage,shop.config):
+		return false
+	additional_picks_panel.close()
+	unit_detail.close()
+	inventory.clear_selection()
+	board.cancel_drag()
+	if pve != null:
+		if pve.has_open_choice():
+			pve.auto_pick(inventory)
+		pve_panel.close()
+	additional_picks_panel.show_offers(additional_picks,CombatData.load_stats(),synergy_config)
+	_sync_timer_pauses()
+	_refresh_hud()
+	_update_item_hover()
+	return true
+
+func additional_pick(index: int) -> String:
+	if not is_additional_picks_open():
+		return ""
+	var result: Dictionary = additional_picks.pick(index)
+	if result.is_empty():
+		return ""
+	_additional_apply(result)
+	return str(result.species)
+
+func additional_picks_skip() -> Dictionary:
+	if not is_additional_picks_open():
+		return {}
+	var result: Dictionary = additional_picks.auto_pick(AdditionalPicksModel.REASON_FORCED)
+	if not result.is_empty():
+		_additional_apply(result)
+	return result
+
+func additional_pending_units() -> Array[String]:
+	return _additional_pending.duplicate()
+
+func _additional_apply(result: Dictionary) -> void:
+	var species: String = str(result.species)
+	AdditionalPicksModel.unlock(shop,species,int(result.copies))
+	for bonus in result.bonus:
+		AdditionalPicksModel.unlock(shop,str(bonus.species),int(bonus.copies))
+	if area != null and not area.current_area_id.is_empty():
+		shop.set_regional(area.regional_species(true),float(area.config.regional_bonus.copy_multiplier))
+	_additional_granting = true
+	var id: String = shop.grant_unit(species,false)
+	_additional_granting = false
+	if id.is_empty():
+		_additional_pending.append(species)
+	inventory.give_back(str(result.item))
+	last_additional_summary = result.duplicate(true)
+	last_additional_summary["granted_unit"] = id
+	last_additional_summary["pending"] = id.is_empty()
+	last_additional_summary["granted_item"] = str(result.item)
+	last_additional_summary["pool_after"] = int(shop.pool.get(species,0))
+	last_additional_summary["inventory_size"] = inventory.items.size()
+	additional_picks_panel.show_result(last_additional_summary)
+	_sync_timer_pauses()
+	_refresh_hud()
+
+func _additional_retry_pending() -> void:
+	if _additional_granting or _additional_pending.is_empty() or shop == null or board.model.phase != BoardModel.PHASE_PICK:
+		return
+	_additional_granting = true
+	while not _additional_pending.is_empty() and shop.bench_slot() >= 0:
+		var species: String = _additional_pending[0]
+		var id: String = shop.grant_unit(species,false)
+		if id.is_empty():
+			break
+		_additional_pending.pop_front()
+	_additional_granting = false
