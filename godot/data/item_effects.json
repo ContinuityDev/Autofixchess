@@ -1,0 +1,899 @@
+{
+ "version": 1,
+ "source": "Pokemon Auto Chess 1bbab47: app/core/effects/items.ts, app/config/game/items.ts, app/core/pokemon-state.ts, app/core/simulation.ts L480-735",
+ "statuses": [
+  "base",
+  "base+",
+  "full",
+  "partial",
+  "stats_only",
+  "type_grant"
+ ],
+ "ops": [
+  "ability_crit",
+  "armor_break_on_hit",
+  "base_atk_ratio",
+  "cast_pp",
+  "cast_shield",
+  "chain_lightning",
+  "cover_ally",
+  "crit_pp_steal",
+  "crit_shield",
+  "damage_reduction",
+  "damage_stacks",
+  "debuff_invert",
+  "dodge",
+  "dodge_ignore",
+  "dot_reduction",
+  "low_hp_protect",
+  "low_hp_smoke",
+  "max_hp_hit",
+  "on_attack_pp",
+  "on_attack_stat",
+  "periodic_heal_area",
+  "periodic_stat",
+  "reflect_special",
+  "resurrect",
+  "retaliate_melee",
+  "retaliation_immune",
+  "row_max_pp_ratio",
+  "row_shield",
+  "row_speed",
+  "safeguard",
+  "self_burn",
+  "shield_breaker",
+  "shield_explode",
+  "special_burn",
+  "splash_attack",
+  "true_part",
+  "type_grant",
+  "wonder_box"
+ ],
+ "rng": {
+  "seed_offset": 9100
+ },
+ "rules": {
+  "base_crit_chance": 0.12,
+  "base_crit_power": 1.5,
+  "melee_range": 1,
+  "luck_to_stat": true
+ },
+ "type_grants": {
+  "old_amber": "FOSSIL",
+  "dawn_stone": "PSYCHIC",
+  "water_stone": "WATER",
+  "thunder_stone": "ELECTRIC",
+  "fire_stone": "FIRE",
+  "moon_stone": "FAIRY",
+  "dusk_stone": "DARK",
+  "leaf_stone": "GRASS",
+  "ice_stone": "ICE",
+  "friend_bow": "NORMAL"
+ },
+ "wonder_box_pool": [
+  "choice_specs",
+  "soul_dew",
+  "upgrade",
+  "reaper_cloth",
+  "ability_shield",
+  "power_lens",
+  "pokemonomicon",
+  "heavy_duty_boots",
+  "aqua_egg",
+  "blue_orb",
+  "scope_lens",
+  "star_dust",
+  "green_orb",
+  "deep_sea_tooth",
+  "shiny_charm",
+  "xray_vision",
+  "razor_fang",
+  "gracidea_flower",
+  "loaded_dice",
+  "punching_glove",
+  "muscle_band",
+  "smoke_ball",
+  "wide_lens",
+  "razor_claw",
+  "safety_goggles",
+  "kings_rock",
+  "sticky_barb",
+  "protective_pads",
+  "max_revive",
+  "assault_vest",
+  "shell_bell",
+  "poke_doll",
+  "red_orb",
+  "flame_orb",
+  "rocky_helmet"
+ ],
+ "overlay": {
+  "label_ms": 900,
+  "rise_px": 26,
+  "line_ms": 300,
+  "ring_ms": 400,
+  "ring_radius": 72,
+  "max_labels": 24,
+  "icon_px": 20,
+  "font_px": 15,
+  "label_offset_y": -44,
+  "min_label_y": 12,
+  "colors": {
+   "offense": "#ffb347",
+   "defense": "#8fd3ff",
+   "support": "#9be37a",
+   "utility": "#ffffff"
+  },
+  "line_ops": [
+   "chain_lightning",
+   "splash_attack",
+   "reflect_special",
+   "retaliate_melee"
+  ],
+  "ring_ops": [
+   "shield_explode",
+   "low_hp_smoke"
+  ]
+ },
+ "not_ported": [
+  "Weather damage (Sandstorm, Storm) bypasses every item hook; Safety Goggles gives no weather immunity",
+  "Type grants do not change the weather derivation (WeatherModel uses species types)",
+  "Bot-vs-bot (lobby) fights have no item effects; only the player's fight uses ItemCombatModel",
+  "Statuses we do not have: sleep, freeze, locked, blinded, board-effect immunities (X-Ray Vision, Flame Orb, Smoke Ball, Safety Goggles parts)",
+  "Poke Doll taunt (targeting weight)",
+  "Max Revive is instant (PAC: 2 s untargetable resurrection)",
+  "Friend Bow scarf removal when the NORMAL synergy drops",
+  "ICE has no synergy in our data (Ice Stone only adds the combat type)",
+  "Wands (FAIRY rewards), TMs/HMs, berries, tools, dishes, artificial items and other PAC-only items are not in our item list",
+  "Lucky Ribbon dodge is flat 15% (PAC scales it with luck); luck only feeds Loaded Dice",
+  "Razor Fang armor break applies after the hit; Cover Band intercepts before the ally's shield"
+ ],
+ "op_category": {
+  "ability_crit": "offense",
+  "armor_break_on_hit": "offense",
+  "base_atk_ratio": "offense",
+  "cast_pp": "support",
+  "cast_shield": "defense",
+  "chain_lightning": "offense",
+  "cover_ally": "defense",
+  "crit_pp_steal": "offense",
+  "crit_shield": "defense",
+  "damage_reduction": "defense",
+  "damage_stacks": "defense",
+  "debuff_invert": "defense",
+  "dodge": "defense",
+  "dodge_ignore": "offense",
+  "dot_reduction": "defense",
+  "low_hp_protect": "defense",
+  "low_hp_smoke": "defense",
+  "max_hp_hit": "offense",
+  "on_attack_pp": "support",
+  "on_attack_stat": "offense",
+  "periodic_heal_area": "support",
+  "periodic_stat": "support",
+  "reflect_special": "offense",
+  "resurrect": "defense",
+  "retaliate_melee": "offense",
+  "retaliation_immune": "defense",
+  "row_max_pp_ratio": "utility",
+  "row_shield": "defense",
+  "row_speed": "utility",
+  "safeguard": "defense",
+  "self_burn": "offense",
+  "shield_breaker": "offense",
+  "shield_explode": "offense",
+  "special_burn": "offense",
+  "splash_attack": "offense",
+  "true_part": "offense",
+  "type_grant": "utility",
+  "wonder_box": "utility"
+ },
+ "items": {
+  "miracle_seed": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+15 HP",
+   "label": "",
+   "notes": ""
+  },
+  "mystic_water": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+15 PP",
+   "label": "",
+   "notes": ""
+  },
+  "heart_scale": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+3 DEF",
+   "label": "",
+   "notes": ""
+  },
+  "never_melt_ice": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+3 SPE_DEF",
+   "label": "",
+   "notes": ""
+  },
+  "charcoal": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+3 ATK",
+   "label": "",
+   "notes": ""
+  },
+  "magnet": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+10 SPEED",
+   "label": "",
+   "notes": ""
+  },
+  "black_glasses": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+10% CRIT_CHANCE",
+   "label": "",
+   "notes": ""
+  },
+  "twisted_spoon": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "+10 AP",
+   "label": "",
+   "notes": ""
+  },
+  "fossil_stone": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "No combat effect on its own",
+   "label": "",
+   "notes": ""
+  },
+  "silk_scarf": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "No combat effect on its own",
+   "label": "",
+   "notes": ""
+  },
+  "old_amber": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "FOSSIL"
+    }
+   ],
+   "summary": "Holder gains the FOSSIL type",
+   "label": "",
+   "notes": ""
+  },
+  "dawn_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "PSYCHIC"
+    }
+   ],
+   "summary": "Holder gains the PSYCHIC type",
+   "label": "",
+   "notes": ""
+  },
+  "water_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "WATER"
+    }
+   ],
+   "summary": "Holder gains the WATER type",
+   "label": "",
+   "notes": ""
+  },
+  "thunder_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "ELECTRIC"
+    }
+   ],
+   "summary": "Holder gains the ELECTRIC type",
+   "label": "",
+   "notes": ""
+  },
+  "fire_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "FIRE"
+    }
+   ],
+   "summary": "Holder gains the FIRE type",
+   "label": "",
+   "notes": ""
+  },
+  "moon_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "FAIRY"
+    }
+   ],
+   "summary": "Holder gains the FAIRY type",
+   "label": "",
+   "notes": ""
+  },
+  "dusk_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "DARK"
+    }
+   ],
+   "summary": "Holder gains the DARK type",
+   "label": "",
+   "notes": ""
+  },
+  "leaf_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "GRASS"
+    }
+   ],
+   "summary": "Holder gains the GRASS type",
+   "label": "",
+   "notes": ""
+  },
+  "ice_stone": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "ICE"
+    }
+   ],
+   "summary": "Holder gains the ICE type",
+   "label": "",
+   "notes": "ICE has no synergy in our data, so the ICE type only changes the unit's combat types"
+  },
+  "choice_specs": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "The holder gains 100 bonus AP",
+   "label": "",
+   "notes": ""
+  },
+  "soul_dew": {
+   "status": "base+",
+   "ops": [
+    {
+     "op": "periodic_stat",
+     "every_ms": 1000,
+     "stat": "ap",
+     "amount": 5
+    }
+   ],
+   "summary": "+5 AP and +5 PP every second",
+   "label": "+5 AP",
+   "notes": "the +5 PP/s part is CombatModel's bonus_pp_per_sec; this round adds the +5 AP per second"
+  },
+  "upgrade": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "on_attack_stat",
+     "stat": "speed",
+     "amount": 5
+    }
+   ],
+   "summary": "+5 speed per attack",
+   "label": "+5 SPD",
+   "notes": ""
+  },
+  "reaper_cloth": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "ability_crit"
+    }
+   ],
+   "summary": "Abilities can crit (CRIT chance)",
+   "label": "CRIT {amount}",
+   "notes": ""
+  },
+  "ability_shield": {
+   "status": "base+",
+   "ops": [
+    {
+     "op": "row_shield",
+     "ratio": 0.2,
+     "safeguard_ms": 5000
+    }
+   ],
+   "summary": "Start: 20% max HP shield + 5 s safeguard (holder and row neighbours)",
+   "label": "SHIELD",
+   "notes": "the holder's own shield (roundi) comes from CombatModel; neighbours get ceili(0.2 x max HP); all three get safeguard"
+  },
+  "power_lens": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "reflect_special"
+    }
+   ],
+   "summary": "Special damage blocked by SPE DEF is reflected",
+   "label": "REFLECT {amount}",
+   "notes": ""
+  },
+  "pokemonomicon": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "special_burn",
+     "burn_ms": 3000,
+     "spe_def": -1
+    }
+   ],
+   "summary": "Special damage burns 3 s and -1 SPE DEF",
+   "label": "BURN",
+   "notes": ""
+  },
+  "heavy_duty_boots": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "Stats only",
+   "label": "",
+   "notes": "immunities to board effects, displacement and LOCKED: none of these exist in our engine"
+  },
+  "aqua_egg": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "cast_pp",
+     "ratio": 0.2,
+     "per_cast": 2,
+     "cap_offset": 10
+    }
+   ],
+   "summary": "On cast: regain 20% max PP + 2 per cast",
+   "label": "+{amount} PP",
+   "notes": ""
+  },
+  "blue_orb": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "chain_lightning",
+     "every": 3,
+     "bounces": 2,
+     "damage": 10,
+     "pp_burn": 15
+    }
+   ],
+   "summary": "Every 3rd attack: 10 special to the 2 closest enemies, burn 15 PP",
+   "label": "CHAIN",
+   "notes": ""
+  },
+  "scope_lens": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "crit_pp_steal",
+     "amount": 10
+    }
+   ],
+   "summary": "Crits steal 10 PP",
+   "label": "STEAL {amount}",
+   "notes": ""
+  },
+  "star_dust": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "cast_shield",
+     "ratio": 0.5
+    }
+   ],
+   "summary": "On cast: shield = 50% of max PP",
+   "label": "+{amount} SHIELD",
+   "notes": ""
+  },
+  "green_orb": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "periodic_heal_area",
+     "every_ms": 2000,
+     "ratio": 0.05,
+     "radius": 1,
+     "overheal_pp_ratio": 0.3
+    }
+   ],
+   "summary": "Every 2 s: holder and adjacent allies heal 5% max HP",
+   "label": "+{amount} HP",
+   "notes": ""
+  },
+  "deep_sea_tooth": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "on_attack_pp",
+     "amount": 5,
+     "kill_bonus": 15
+    }
+   ],
+   "summary": "+5 PP per attack, +15 on a KO",
+   "label": "+{amount} PP",
+   "notes": ""
+  },
+  "shiny_charm": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "low_hp_protect",
+     "threshold": 0.3,
+     "pp": 50,
+     "protect_ms": 1500
+    }
+   ],
+   "summary": "Once below 30% HP: block the hit, +50 PP, protect 1.5 s",
+   "label": "PROTECT",
+   "notes": ""
+  },
+  "xray_vision": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "dodge_ignore"
+    }
+   ],
+   "summary": "Attacks cannot be dodged",
+   "label": "",
+   "notes": "sleep immunity not ported (no SLEEP status)"
+  },
+  "razor_fang": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "armor_break_on_hit",
+     "ms": 2000,
+     "reduction": 0.5
+    }
+   ],
+   "summary": "Attacks break armor for 2 s (DEF/SPE DEF -50%)",
+   "label": "ARMOR BREAK",
+   "notes": "applied after the hit (PAC: before the damage of the same hit)"
+  },
+  "gracidea_flower": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "row_speed",
+     "amount": 20
+    }
+   ],
+   "summary": "Start: +20 speed (holder and row neighbours)",
+   "label": "",
+   "notes": ""
+  },
+  "loaded_dice": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "splash_attack",
+     "chance": 0.5,
+     "ratio": 0.75
+    }
+   ],
+   "summary": "50% (luck) to also hit the weakest enemy next to the target for 75%",
+   "label": "BOUNCE {amount}",
+   "notes": "the bounce triggers burn/poison on-hit and Razor Fang but no other item effects"
+  },
+  "punching_glove": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "max_hp_hit",
+     "ratio": 0.08
+    }
+   ],
+   "summary": "Attacks add 8% of the target's max HP",
+   "label": "",
+   "notes": ""
+  },
+  "muscle_band": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "damage_stacks",
+     "max_stacks": 20,
+     "every": 2,
+     "atk": 1,
+     "defense": 2,
+     "speed": 5
+    }
+   ],
+   "summary": "Taking damage: every 2 stacks +1 ATK +2 DEF +5 speed (max 20)",
+   "label": "x{amount}",
+   "notes": ""
+  },
+  "wonder_box": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "wonder_box",
+     "count": 2
+    }
+   ],
+   "summary": "Start: becomes 2 random craftable items",
+   "label": "WONDER",
+   "notes": ""
+  },
+  "smoke_ball": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "low_hp_smoke",
+     "threshold": 0.4,
+     "shield": 70,
+     "paralysis_ms": 4000
+    }
+   ],
+   "summary": "Below 40% HP: +70 shield, jump away, paralyse adjacent enemies 4 s",
+   "label": "SMOKE",
+   "notes": "no BLINDED status; the jump uses the teleport cell rule"
+  },
+  "wide_lens": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "The holder gains +2 RANGE",
+   "label": "",
+   "notes": ""
+  },
+  "razor_claw": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "The holder gains +50% CRIT_CHANCE",
+   "label": "",
+   "notes": ""
+  },
+  "safety_goggles": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "safeguard",
+     "ms": 60000
+    }
+   ],
+   "summary": "Immune to negative statuses",
+   "label": "",
+   "notes": "weather damage immunity not ported (WeatherModel applies its damage directly)"
+  },
+  "kings_rock": {
+   "status": "base",
+   "ops": [],
+   "summary": "Shield = 20% max HP at start",
+   "label": "",
+   "notes": "applied by CombatModel"
+  },
+  "sticky_barb": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "retaliate_melee",
+     "base": 3,
+     "def_ratio": 0.15,
+     "wound_ms": 3000
+    }
+   ],
+   "summary": "Melee attackers take 3 + 15% DEF true damage and are wounded 3 s",
+   "label": "BARB {amount}",
+   "notes": ""
+  },
+  "protective_pads": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "shield_breaker",
+     "bonus_cap_ratio": 0.5
+    },
+    {
+     "op": "retaliation_immune"
+    }
+   ],
+   "summary": "Double damage to shields; immune to retaliation",
+   "label": "",
+   "notes": ""
+  },
+  "max_revive": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "resurrect"
+    }
+   ],
+   "summary": "First KO: back to full HP",
+   "label": "REVIVE",
+   "notes": "instant (PAC: 2 s untargetable resurrection)"
+  },
+  "assault_vest": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "dot_reduction",
+     "ratio": 0.5
+    }
+   ],
+   "summary": "Burn and poison damage -50%",
+   "label": "",
+   "notes": ""
+  },
+  "shell_bell": {
+   "status": "base",
+   "ops": [],
+   "summary": "Heals 33% of damage dealt",
+   "label": "",
+   "notes": "lifesteal 0.33 is applied by CombatModel"
+  },
+  "poke_doll": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "damage_reduction",
+     "ratio": 0.7
+    }
+   ],
+   "summary": "Incoming physical/special damage -30%",
+   "label": "",
+   "notes": "the taunt part (more likely to be targeted) is not ported"
+  },
+  "red_orb": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "true_part",
+     "ratio": 0.25
+    }
+   ],
+   "summary": "25% of attack damage is true damage",
+   "label": "",
+   "notes": ""
+  },
+  "flame_orb": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "base_atk_ratio",
+     "ratio": 1.0
+    },
+    {
+     "op": "self_burn"
+    }
+   ],
+   "summary": "Base ATK +100%, burned all fight",
+   "label": "",
+   "notes": "freeze immunity not ported (no FREEZE status)"
+  },
+  "rocky_helmet": {
+   "status": "base",
+   "ops": [],
+   "summary": "Negates crit bonus damage",
+   "label": "",
+   "notes": "crit_reduction 1.0 is applied by CombatModel"
+  },
+  "friend_bow": {
+   "status": "type_grant",
+   "ops": [
+    {
+     "op": "type_grant",
+     "type": "NORMAL"
+    }
+   ],
+   "summary": "Holder gains the NORMAL type",
+   "label": "",
+   "notes": "PAC removes scarves when the NORMAL synergy level drops; not ported"
+  },
+  "black_belt": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "crit_shield",
+     "ratio": 0.33
+    }
+   ],
+   "summary": "Crits give 33% of the damage as shield",
+   "label": "+{amount} SHIELD",
+   "notes": ""
+  },
+  "mach_ribbon": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "periodic_stat",
+     "every_ms": 3000,
+     "stat": "speed",
+     "amount": 20
+    }
+   ],
+   "summary": "+20 speed every 3 s",
+   "label": "+20 SPD",
+   "notes": ""
+  },
+  "explosive_band": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "shield_explode",
+     "ratio": 0.5
+    }
+   ],
+   "summary": "First shield break: 50% of shield gained as special to adjacent enemies",
+   "label": "BOOM {amount}",
+   "notes": ""
+  },
+  "twist_band": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "debuff_invert"
+    }
+   ],
+   "summary": "Enemy stat debuffs become buffs",
+   "label": "",
+   "notes": "our only item debuff is Pokemonomicon's -1 SPE DEF; synergy curses are not inverted"
+  },
+  "lucky_ribbon": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "dodge",
+     "amount": 0.15
+    }
+   ],
+   "summary": "+15% dodge",
+   "label": "",
+   "notes": "dodge is a flat 15% (PAC scales it with luck)"
+  },
+  "big_eater_belt": {
+   "status": "stats_only",
+   "ops": [],
+   "summary": "Stats only",
+   "label": "",
+   "notes": "stat-buff +25% and dishes are not ported"
+  },
+  "cover_band": {
+   "status": "partial",
+   "ops": [
+    {
+     "op": "cover_ally"
+    }
+   ],
+   "summary": "Takes lethal hits for adjacent allies",
+   "label": "COVER",
+   "notes": "checked before the ally's shield is used (PAC: after)"
+  },
+  "efficient_bandanna": {
+   "status": "full",
+   "ops": [
+    {
+     "op": "row_max_pp_ratio",
+     "ratio": 0.85
+    }
+   ],
+   "summary": "Start: max PP -15% (holder and row neighbours)",
+   "label": "",
+   "notes": ""
+  }
+ }
+}

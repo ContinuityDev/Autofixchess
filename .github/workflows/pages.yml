@@ -119,6 +119,7 @@ jobs:
           run_test res://tests/test_carousel.gd test_carousel
           run_test res://tests/test_additional_picks.gd test_additional_picks
           run_test res://tests/test_weather.gd test_weather
+          run_test res://tests/test_item_effects.gd test_item_effects
 
       - name: Export Web build
         run: |

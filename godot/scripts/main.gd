@@ -73,6 +73,10 @@ var weather_force: String = ""
 var weather_overlay: WeatherOverlay
 var weather_badge: WeatherBadge
 var last_weather_summary: Dictionary = {}
+var item_effects_mode: int = ItemEffectsData.MODE_AUTO
+var item_effects_config: Dictionary = {}
+var item_effects_on: bool = false
+var item_proc_overlay: ItemProcOverlay
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -139,6 +143,7 @@ func _ready() -> void:
 	_setup_pve()
 	_setup_carousel()
 	_setup_weather()
+	_setup_item_effects()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -217,7 +222,12 @@ func start_fight() -> void:
 				definition["items"] = d.items
 			enemies.append(definition)
 	_result_recorded = false
-	combat = CombatModel.new()
+	if item_effects_on:
+		var item_combat: ItemCombatModel = ItemCombatModel.new()
+		item_combat.effects_config = item_effects_config
+		combat = item_combat
+	else:
+		combat = CombatModel.new()
 	combat.star_stats = evolution_config.get("star_stats", {})
 	combat.star_no_merge = evolution_config.get("no_merge", [])
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
@@ -234,6 +244,8 @@ func start_fight() -> void:
 		_pve_after_setup()
 	if weather != null:
 		_weather_begin()
+	if item_proc_overlay != null:
+		_item_effects_begin()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -251,6 +263,8 @@ func end_fight() -> void:
 	unit_detail.close()
 	if weather != null:
 		_weather_end()
+	if item_proc_overlay != null:
+		_item_effects_end()
 	# Only completed fights earn income and advance the round.
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
 	_record_fight_result()
@@ -307,6 +321,7 @@ func advance_fight(ms: int) -> void:
 			combat.step(ms)
 	if weather_overlay != null and combat != null and weather != null:
 		weather_overlay.render(weather, combat.time_ms)
+	_item_effects_render()
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -358,7 +373,7 @@ func _process(delta: float) -> void:
 func _refresh_hud() -> void:
 	if hud != null and board != null and board.model != null:
 		hud.update_values(board.model.level, board.model.phase, board.model.gold, board.model.team_size(), board.model.max_team_size())
-		hud.update_synergies(SynergyModel.compute_counts(board.model.units.values(), synergy_config), synergy_config)
+		hud.update_synergies(_hud_synergy_counts(), synergy_config)
 		var timer := 1.0
 		if combat != null and board.model.phase == BoardModel.PHASE_FIGHT:
 			timer = 1.0 - float(combat.time_ms) / CombatData.LIMIT
@@ -715,6 +730,8 @@ func _lobby_ended() -> bool:
 func _show_game_over(stage: int) -> void:
 	if weather != null:
 		_weather_end()
+	if item_proc_overlay != null:
+		_item_effects_end()
 	if additional_picks_panel != null:
 		additional_picks_panel.close()
 	if carousel_view != null:
@@ -1123,3 +1140,47 @@ func _weather_end() -> void:
 
 func current_weather() -> String:
 	return weather.weather if weather != null and weather.active else ""
+
+
+func _item_effects_active() -> bool:
+	if item_effects_mode == ItemEffectsData.MODE_ON:
+		return true
+	if item_effects_mode == ItemEffectsData.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_item_effects() -> void:
+	if not _item_effects_active():
+		return
+	if item_effects_config.is_empty():
+		item_effects_config = ItemEffectsData.load_config()
+	if item_effects_config.is_empty() or not ItemEffectsData.validate(item_effects_config):
+		return
+	item_effects_on = true
+	item_proc_overlay = ItemProcOverlay.new()
+	item_proc_overlay.name = "ItemProcOverlay"
+	item_proc_overlay.z_index = 3
+	add_child(item_proc_overlay)
+
+func _item_effects_begin() -> void:
+	item_proc_overlay.begin(item_effects_config)
+	_item_effects_render()
+
+func _item_effects_render() -> void:
+	if item_proc_overlay != null and combat != null:
+		item_proc_overlay.render(item_proc_events(), combat.time_ms, combat.finished)
+
+func _item_effects_end() -> void:
+	item_proc_overlay.end()
+
+func item_effects_enabled() -> bool:
+	return item_effects_on
+
+func item_proc_events() -> Array:
+	return (combat as ItemCombatModel).item_events if combat is ItemCombatModel else []
+
+func _hud_synergy_counts() -> Dictionary:
+	if item_effects_on:
+		return ItemEffectsData.compute_counts(board.model.units.values(), synergy_config, item_effects_config)
+	return SynergyModel.compute_counts(board.model.units.values(), synergy_config)
