@@ -1,0 +1,990 @@
+{
+ "version": 1,
+ "wave": 1,
+ "title": "Roster wave 1 (roadmap C1)",
+ "source": "pokemonAutoChess commit 1bbab47 (app/): models/colyseus-models/pokemon.ts (class bodies) cross-checked with models/precomputed/pokemons-data.csv; models/precomputed/tracker.json (names); core/abilities/*.ts (see ability_note). Built by tools/build_roster_wave.py 1. See ROSTER_WAVE1_SPEC.md.",
+ "order": [
+  "mareep",
+  "sewaddle",
+  "igglybuff",
+  "duskull",
+  "snivy",
+  "togepi",
+  "magby",
+  "whismur",
+  "budew",
+  "litten"
+ ],
+ "species": {
+  "mareep": {
+   "name": "Mareep",
+   "names": [
+    "Mareep",
+    "Flaaffy",
+    "Ampharos"
+   ],
+   "forms": [
+    "mareep",
+    "flaffy",
+    "ampharos"
+   ],
+   "pac": [
+    "MAREEP",
+    "FLAFFY",
+    "AMPHAROS"
+   ],
+   "dex": [
+    "0179",
+    "0180",
+    "0181"
+   ],
+   "tier": "Common",
+   "types": [
+    "ELECTRIC",
+    "FIELD",
+    "LIGHT"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 43,
+    "max_pp": 100,
+    "ability": {
+     "name": "THUNDER_SHOCK",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.83,
+     "atk": 1.8,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.67,
+     "atk": 3.6,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 110,
+     "atk": 9,
+     "def": 2,
+     "speDef": 2,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 220,
+     "atk": 18,
+     "def": 2,
+     "speDef": 2,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "THUNDER_SHOCK",
+   "ability_note": "Same as PAC at 1 star (30 special damage).",
+   "source": "pokemon.ts L4979 (Mareep), L4998, L5017; core/abilities/thunder-shock.ts"
+  },
+  "sewaddle": {
+   "name": "Sewaddle",
+   "names": [
+    "Sewaddle",
+    "Swadloon",
+    "Leavanny"
+   ],
+   "forms": [
+    "sewaddle",
+    "swadloon",
+    "leavanny"
+   ],
+   "pac": [
+    "SEWADDLE",
+    "SWADLOON",
+    "LEAVANNY"
+   ],
+   "dex": [
+    "0540",
+    "0541",
+    "0542"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "GRASS",
+    "BUG"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 5,
+    "defense": 3,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "MANTIS_BLADES",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.83,
+     "atk": 2.2,
+     "defense": 2.0,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.17,
+     "atk": 4.6,
+     "defense": 2.67,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 5,
+     "def": 3,
+     "speDef": 2,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 110,
+     "atk": 11,
+     "def": 6,
+     "speDef": 3,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 23,
+     "def": 8,
+     "speDef": 6,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "MANTIS_BLADES",
+   "ability_note": "PAC hits the target three times for 10 (physical, special and true damage); one 30-power special hit.",
+   "source": "pokemon.ts L2156 (Sewaddle), L2171, L2186; core/abilities/mantis-blades.ts"
+  },
+  "igglybuff": {
+   "name": "Igglybuff",
+   "names": [
+    "Igglybuff",
+    "Jigglypuff",
+    "Wigglytuff"
+   ],
+   "forms": [
+    "igglybuff",
+    "jigglypuff",
+    "wigglytuff"
+   ],
+   "pac": [
+    "IGGLYBUFF",
+    "JIGGLYPUFF",
+    "WIGGLYTUFF"
+   ],
+   "dex": [
+    "0174",
+    "0039",
+    "0040"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "NORMAL",
+    "FAIRY",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 65,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 39,
+    "max_pp": 100,
+    "ability": {
+     "name": "SING",
+     "type": "single",
+     "power": 0,
+     "status": "paralysis",
+     "status_ms": 2000,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.85,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.85,
+     "atk": 3.8,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 65,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 120,
+     "atk": 10,
+     "def": 4,
+     "speDef": 4,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 250,
+     "atk": 19,
+     "def": 6,
+     "speDef": 6,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "SING",
+   "ability_note": "PAC puts the frontmost enemy to sleep for 2 s; we have no sleep, so the target is paralysed for 2 s (no damage).",
+   "source": "pokemon.ts L3491 (Igglybuff), L3506, L3521; core/abilities/sing.ts"
+  },
+  "duskull": {
+   "name": "Duskull",
+   "names": [
+    "Duskull",
+    "Dusclops",
+    "Dusknoir"
+   ],
+   "forms": [
+    "duskull",
+    "dusclops",
+    "dusknoir"
+   ],
+   "pac": [
+    "DUSKULL",
+    "DUSCLOPS",
+    "DUSKNOIR"
+   ],
+   "dex": [
+    "0355",
+    "0356",
+    "0477"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "DARK",
+    "GHOST"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 2,
+    "speed": 39,
+    "max_pp": 100,
+    "ability": {
+     "name": "SHADOW_BALL",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.0,
+     "defense": 1.75,
+     "special_defense": 1.75
+    },
+    "3": {
+     "hp": 3.14,
+     "atk": 4.33,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 140,
+     "atk": 12,
+     "def": 7,
+     "speDef": 7,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 220,
+     "atk": 26,
+     "def": 12,
+     "speDef": 12,
+     "speed": 39,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "SHADOW_BALL",
+   "ability_note": "PAC also lowers every enemy's special defense by 2; the 30-power hit only.",
+   "source": "pokemon.ts L3535 (Duskull), L3550, L3565; core/abilities/shadow-ball.ts"
+  },
+  "snivy": {
+   "name": "Snivy",
+   "names": [
+    "Snivy",
+    "Servine",
+    "Serperior"
+   ],
+   "forms": [
+    "snivy",
+    "servine",
+    "serperior"
+   ],
+   "pac": [
+    "SNIVY",
+    "SERVINE",
+    "SERPERIOR"
+   ],
+   "dex": [
+    "0495",
+    "0496",
+    "0497"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GRASS",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 61,
+    "max_pp": 100,
+    "ability": {
+     "name": "MAGICAL_LEAF",
+     "type": "line",
+     "power": 10,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.2,
+     "atk": 4.5,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 6,
+     "def": 2,
+     "speDef": 2,
+     "speed": 61,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 150,
+     "atk": 12,
+     "def": 2,
+     "speDef": 2,
+     "speed": 61,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 240,
+     "atk": 27,
+     "def": 2,
+     "speDef": 2,
+     "speed": 61,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "MAGICAL_LEAF",
+   "ability_note": "PAC aims at the farthest enemy and lowers armor for 3 s; a 10-power line toward the current target, no armor break.",
+   "source": "pokemon.ts L11111 (Snivy), L11126, L11141; core/abilities/magical-leaf.ts"
+  },
+  "togepi": {
+   "name": "Togepi",
+   "names": [
+    "Togepi",
+    "Togetic",
+    "Togekiss"
+   ],
+   "forms": [
+    "togepi",
+    "togetic",
+    "togekiss"
+   ],
+   "pac": [
+    "TOGEPI",
+    "TOGETIC",
+    "TOGEKISS"
+   ],
+   "dex": [
+    "0175",
+    "0176",
+    "0468"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FAIRY",
+    "NORMAL",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "WISH",
+     "type": "heal",
+     "power": 30,
+     "requires_target": false
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.25,
+     "atk": 4.8,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 150,
+     "atk": 10,
+     "def": 2,
+     "speDef": 2,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 260,
+     "atk": 24,
+     "def": 2,
+     "speDef": 2,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "WISH",
+   "ability_note": "PAC gives the lowest-HP ally a 30 shield and 1.5 s Protect; the caster heals itself for 30.",
+   "source": "pokemon.ts L2903 (Togepi), L2918, L2937; core/abilities/wish.ts"
+  },
+  "magby": {
+   "name": "Magby",
+   "names": [
+    "Magby",
+    "Magmar",
+    "Magmortar"
+   ],
+   "forms": [
+    "magby",
+    "magmar",
+    "magmortar"
+   ],
+   "pac": [
+    "MAGBY",
+    "MAGMAR",
+    "MAGMORTAR"
+   ],
+   "dex": [
+    "0240",
+    "0126",
+    "0467"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIRE",
+    "HUMAN",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 4,
+    "range": 2,
+    "speed": 52,
+    "max_pp": 80,
+    "ability": {
+     "name": "FLAMETHROWER",
+     "type": "line",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.75,
+     "atk": 2.5,
+     "defense": 2.0,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.5,
+     "atk": 4.67,
+     "defense": 3.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 2,
+     "speDef": 4,
+     "speed": 52,
+     "maxPP": 80,
+     "range": 2
+    },
+    {
+     "hp": 140,
+     "atk": 15,
+     "def": 4,
+     "speDef": 6,
+     "speed": 52,
+     "maxPP": 80,
+     "range": 2
+    },
+    {
+     "hp": 280,
+     "atk": 28,
+     "def": 6,
+     "speDef": 8,
+     "speed": 52,
+     "maxPP": 80,
+     "range": 2
+    }
+   ],
+   "pac_ability": "FLAMETHROWER",
+   "ability_note": "PAC hits 3 cells in a line and burns for 4 s; a 30-power line, no burn.",
+   "source": "pokemon.ts L2397 (Magby), L2412, L2427; core/abilities/flame-thrower.ts"
+  },
+  "whismur": {
+   "name": "Whismur",
+   "names": [
+    "Whismur",
+    "Loudred",
+    "Exploud"
+   ],
+   "forms": [
+    "whismur",
+    "loudred",
+    "exploud"
+   ],
+   "pac": [
+    "WHISMUR",
+    "LOUDRED",
+    "EXPLOUD"
+   ],
+   "dex": [
+    "0293",
+    "0294",
+    "0295"
+   ],
+   "tier": "Rare",
+   "types": [
+    "NORMAL",
+    "SOUND"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 47,
+    "max_pp": 90,
+    "ability": {
+     "name": "UPROAR",
+     "type": "area",
+     "power": 15,
+     "radius": 2,
+     "origin": "self",
+     "requires_target": false
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.67,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.33,
+     "atk": 4.0,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 6,
+     "def": 2,
+     "speDef": 2,
+     "speed": 47,
+     "maxPP": 90,
+     "range": 2
+    },
+    {
+     "hp": 150,
+     "atk": 14,
+     "def": 4,
+     "speDef": 4,
+     "speed": 47,
+     "maxPP": 90,
+     "range": 2
+    },
+    {
+     "hp": 300,
+     "atk": 24,
+     "def": 6,
+     "speDef": 6,
+     "speed": 47,
+     "maxPP": 90,
+     "range": 2
+    }
+   ],
+   "pac_ability": "UPROAR",
+   "ability_note": "PAC deals 5 per second for 3 s to enemies in range and grants sleep immunity; one 15-power hit within 2 cells.",
+   "source": "pokemon.ts L3055 (Whismur), L3069, L3084; core/abilities/uproar.ts"
+  },
+  "budew": {
+   "name": "Budew",
+   "names": [
+    "Budew",
+    "Roselia",
+    "Roserade"
+   ],
+   "forms": [
+    "budew",
+    "roselia",
+    "roserade"
+   ],
+   "pac": [
+    "BUDEW",
+    "ROSELIA",
+    "ROSERADE"
+   ],
+   "dex": [
+    "0406",
+    "0315",
+    "0407"
+   ],
+   "tier": "Epic",
+   "types": [
+    "GRASS",
+    "POISON",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "PETAL_DANCE",
+     "type": "single",
+     "power": 60,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.44,
+     "atk": 3.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.56,
+     "atk": 5.0,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 130,
+     "atk": 15,
+     "def": 4,
+     "speDef": 4,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 230,
+     "atk": 25,
+     "def": 6,
+     "speDef": 6,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "PETAL_DANCE",
+   "ability_note": "PAC fires 3 petals of 20 at the nearest enemies; one 60-power hit on the target.",
+   "source": "pokemon.ts L1552 (Budew), L1567, L1582; core/abilities/petal-dance.ts"
+  },
+  "litten": {
+   "name": "Litten",
+   "names": [
+    "Litten",
+    "Torracat",
+    "Incineroar"
+   ],
+   "forms": [
+    "litten",
+    "torracat",
+    "incineroar"
+   ],
+   "pac": [
+    "LITTEN",
+    "TORRACAT",
+    "INCINEROAR"
+   ],
+   "dex": [
+    "0725",
+    "0726",
+    "0727"
+   ],
+   "tier": "Epic",
+   "types": [
+    "FIRE",
+    "DARK",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 95,
+    "atk": 8,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 44,
+    "max_pp": 80,
+    "ability": {
+     "name": "DARKEST_LARIAT",
+     "type": "single",
+     "power": 32,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.89,
+     "atk": 1.88,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.16,
+     "atk": 3.75,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 95,
+     "atk": 8,
+     "def": 8,
+     "speDef": 8,
+     "speed": 44,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 15,
+     "def": 12,
+     "speDef": 12,
+     "speed": 44,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 300,
+     "atk": 30,
+     "def": 16,
+     "speDef": 16,
+     "speed": 44,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DARKEST_LARIAT",
+   "ability_note": "PAC hits round((1 + speed/100) * 3) times for 100% ATK and flinches; Litten's 4 hits x 8 ATK = one 32-power hit, no flinch or reposition.",
+   "source": "pokemon.ts L17917 (Litten), L17932, L17947; core/abilities/darkest-lariat.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "mareep": "ELECTRIC (Pikachu only so far), FIELD and LIGHT (Litwick only); a Common 3-stage line",
+  "sewaddle": "GRASS for B10 berry trees and BUG; an Uncommon 3-stage line",
+  "igglybuff": "BABY for B11 eggs, NORMAL and FAIRY",
+  "duskull": "DARK (Larvitar only) and GHOST",
+  "snivy": "GRASS for berries and FIELD; ranged",
+  "togepi": "BABY, FAIRY and NORMAL",
+  "magby": "BABY, FIRE and HUMAN",
+  "whismur": "SOUND (Zubat only) and NORMAL",
+  "budew": "GRASS + BABY + POISON: berries and eggs at once; Epic",
+  "litten": "FIRE, DARK and FIELD; a second Epic line"
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "igglybuff": {
+   "jigglypuff": [
+    "NORMAL",
+    "FAIRY",
+    "SOUND"
+   ],
+   "wigglytuff": [
+    "NORMAL",
+    "FAIRY",
+    "SOUND"
+   ]
+  },
+  "togepi": {
+   "togetic": [
+    "FAIRY",
+    "NORMAL",
+    "FLYING"
+   ],
+   "togekiss": [
+    "FAIRY",
+    "NORMAL",
+    "FLYING"
+   ]
+  },
+  "magby": {
+   "magmar": [
+    "FIRE",
+    "HUMAN"
+   ],
+   "magmortar": [
+    "FIRE",
+    "HUMAN"
+   ]
+  },
+  "budew": {
+   "roselia": [
+    "GRASS",
+    "POISON",
+    "FLORA"
+   ],
+   "roserade": [
+    "GRASS",
+    "POISON",
+    "FLORA"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes (stage_types): a species keeps its 1-star types at every star",
+  "ability power scaling by star (CombatModel keeps the 1-star power, as for every existing unit)",
+  "the PAC ability effects listed per species in ability_note (sleep, burn, shields, armor or special-defense breaks, flinch, multi-hit timing)",
+  "lobby ghost boards and bots: bots never field wave species, and wave species are left out of the player's ghost board",
+  "LazyTeam reads the pinned combat_stats.json, so a wave species placed by the lazy-team rule uses the melee rows"
+ ]
+}

@@ -123,6 +123,7 @@ jobs:
           run_test res://tests/test_berries.gd test_berries
           run_test res://tests/test_eggs.gd test_eggs
           run_test res://tests/test_evolutions.gd test_evolutions
+          run_test res://tests/test_roster_wave1.gd test_roster_wave1
 
       - name: Export Web build
         run: |

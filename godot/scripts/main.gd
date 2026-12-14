@@ -99,6 +99,10 @@ var evolutions: EvoModel
 var evo_panel: EvoPanel
 var evo_badges: EvoBadgeLayer
 var last_evo_report: Dictionary = {}
+var roster_mode: int = RosterData.MODE_AUTO
+var roster_max_wave: int = RosterData.ALL_WAVES
+var roster_config: Dictionary = {}
+var roster_on: bool = false
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -125,6 +129,7 @@ func _ready() -> void:
 	hud.level_changed.connect(_on_level_changed)
 	hud.phase_changed.connect(_on_phase_changed)
 	var config := EconomyData.load_config()
+	_setup_roster(config)
 	if not config.is_empty():
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
@@ -169,6 +174,7 @@ func _ready() -> void:
 	_setup_berries()
 	_setup_eggs()
 	_setup_evolutions()
+	_setup_roster_late()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -272,6 +278,8 @@ func start_fight() -> void:
 		EggData.inject_species(eggs_config, combat)
 	if evolutions_on:
 		EvoData.inject_species(evolutions_config, combat)
+	if roster_on:
+		RosterData.inject_species(roster_config, combat)
 	combat.use_synergies = true
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1
@@ -1590,3 +1598,49 @@ func _evolutions_refresh() -> void:
 	evo_badges.visible = not _game_over_visible()
 	evo_panel.render(evolutions, board.model, synergy_config)
 	evo_badges.render(evolutions)
+
+
+func _roster_active() -> bool:
+	if roster_mode == RosterData.MODE_ON:
+		return true
+	if roster_mode == RosterData.MODE_OFF:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_roster(economy_config: Dictionary) -> void:
+	if not _roster_active():
+		return
+	if roster_config.is_empty():
+		roster_config = RosterData.load_config(roster_max_wave)
+	if roster_config.is_empty() or not RosterData.validate(roster_config):
+		roster_config = {}
+		return
+	roster_on = true
+	if not economy_config.is_empty():
+		RosterData.inject_economy(roster_config, economy_config)
+	RosterData.inject_types(roster_config, synergy_config)
+	RosterData.inject_evolution(roster_config, evolution_config)
+	RosterData.inject_caches(roster_config)
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	RosterData.inject_hatch(roster_config, eggs_config)
+
+func _setup_roster_late() -> void:
+	if not roster_on:
+		return
+	if shop != null and shop.merge != null:
+		RosterData.inject_merge(roster_config, shop.merge.config)
+	var index: int = unit_detail.get_index()
+	var panel: RosterDetailPanel = RosterDetailPanel.new()
+	panel.roster_config = roster_config
+	panel.evolution_config = evolution_config
+	panel.synergy_config = synergy_config
+	unit_detail.closed.disconnect(_update_item_hover)
+	remove_child(unit_detail)
+	unit_detail.free()
+	panel.name = "UnitDetailPanel"
+	add_child(panel)
+	move_child(panel, index)
+	panel.closed.connect(_update_item_hover)
+	unit_detail = panel
