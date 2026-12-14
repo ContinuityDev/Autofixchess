@@ -37,7 +37,7 @@ func set_sell_zone(zone: SellZone) -> void:
 
 
 func _create_demo_units() -> void:
-	model.add_unit(UnitData.new("pikachu", "Pikachu", "Common", 1, 0, 0))
+	model.add_unit(UnitData.new("pikachu", "Pichu", "Common", 1, 0, 0))
 	model.add_unit(UnitData.new("bulbasaur", "Bulbasaur", "Uncommon", 1, 1, 0))
 	model.add_unit(UnitData.new("charmander", "Charmander", "Rare", 1, 2, 0))
 	model.add_unit(UnitData.new("squirtle", "Squirtle", "Common", 1, 3, 0))

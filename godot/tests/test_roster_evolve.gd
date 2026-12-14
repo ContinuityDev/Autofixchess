@@ -24,12 +24,14 @@ const NEW_SPECIES := {
 
 # The supplied native walk cycles are not uniformly four frames. Preserve
 # the authored counts for these forms; all other current cycles have four.
+# The Pikachu family keeps its stable id "pikachu"; its first form is Pichu (PAC: Pichu -> Pikachu -> Raichu).
+const BASE_FORM_EXCEPTIONS := {"pikachu": "pichu"}
 const WALK_FRAME_EXCEPTIONS := {
 	"abra": 8, "azurill": 7, "bulbasaur": 6, "butterfree": 12,
 	"caterpie": 3, "chandelure": 8, "crobat": 8, "eevee": 7,
 	"gastly": 12, "golbat": 8, "grovyle": 5, "haunter": 10,
 	"lampent": 8, "magikarp": 7, "metapod": 10, "pupitar": 5,
-	"seadra": 5, "zubat": 8
+	"seadra": 5, "zubat": 8, "pichu": 8
 }
 
 func _initialize() -> void:
@@ -98,7 +100,7 @@ func _test_coverage_and_forms() -> Array[String]:
 		check(chain.size() == 3, str(species) + " three form ids")
 		if chain.size() != 3 or not names.has(species):
 			continue
-		check(chain[0] == species, str(species) + " base form")
+		check(chain[0] == BASE_FORM_EXCEPTIONS.get(species, species), str(species) + " base form")
 		for i in range(chain.size()):
 			var id := str(chain[i])
 			check(chain[i] is String and id == str(names[species][i]).to_lower(), "%s rank %d matches evolved name" % [species, i + 1])

@@ -3,7 +3,7 @@
   "max_stars": 3,
   "no_merge": ["eevee", "magikarp", "egg", "nest"],
   "names": {
-    "pikachu":    ["Pikachu", "Raichu", "Raichu"],
+    "pikachu":    ["Pichu", "Pikachu", "Raichu"],
     "bulbasaur":  ["Bulbasaur", "Ivysaur", "Venusaur"],
     "charmander": ["Charmander", "Charmeleon", "Charizard"],
     "squirtle":   ["Squirtle", "Wartortle", "Blastoise"],
@@ -25,8 +25,8 @@
   "star_stats": {
     "default":    {"2": {"hp": 1.9,  "atk": 2.0,  "defense": 1.6,  "special_defense": 1.6},
                    "3": {"hp": 3.4,  "atk": 4.2,  "defense": 2.2,  "special_defense": 2.2}},
-    "pikachu":    {"2": {"hp": 1.83, "atk": 2.12, "defense": 1.75, "special_defense": 1.67},
-                   "3": {"hp": 3.2,  "atk": 3.8,  "defense": 2.5,  "special_defense": 2.3}},
+    "pikachu":    {"2": {"hp": 2.0,  "atk": 1.6,  "defense": 4.0,  "special_defense": 3.0},
+                   "3": {"hp": 3.67, "atk": 3.4,  "defense": 7.0,  "special_defense": 5.0}},
     "bulbasaur":  {"2": {"hp": 1.65, "atk": 1.8,  "defense": 2.0,  "special_defense": 2.0},
                    "3": {"hp": 2.94, "atk": 3.4,  "defense": 3.0,  "special_defense": 3.2}},
     "charmander": {"2": {"hp": 2.0,  "atk": 2.0,  "defense": 1.33, "special_defense": 1.33},
@@ -63,7 +63,7 @@
                "3": {"hp": 2.86, "atk": 2.4, "defense": 2.0, "special_defense": 2.0}}
   },
   "forms": {
-    "pikachu": ["pikachu", "raichu", "raichu"],
+    "pikachu": ["pichu", "pikachu", "raichu"],
     "bulbasaur": ["bulbasaur", "ivysaur", "venusaur"],
     "charmander": ["charmander", "charmeleon", "charizard"],
     "squirtle": ["squirtle", "wartortle", "blastoise"],

@@ -228,7 +228,7 @@ func _test_special_and_starter() -> void:
 	log = _watch(shop)
 	var id := shop.grant_unit("pikachu", true)
 	var u := _only(shop.board)
-	check(u != null and id == u.id and u.stars == 2 and u.unit_name == "Raichu" and log.bought == [id], "Starter merges demo and owned copy and returns survivor")
+	check(u != null and id == u.id and u.stars == 2 and u.unit_name == "Pikachu" and log.bought == [id], "Starter merges demo and owned copy and returns survivor")
 	check(int(shop.pool.pikachu) == pool - 1 and shop.board.gold == 50 and shop.slots == slots, "Starter is free and reserves exactly one pool copy")
 
 func _snapshot(shop: ShopModel) -> Dictionary:

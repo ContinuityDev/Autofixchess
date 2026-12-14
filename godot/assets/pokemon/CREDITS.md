@@ -8,6 +8,7 @@ and the per-Pokémon `credits.json` that Pokémon Auto Chess ships. Frames are c
 
 | Unit id | Dex index | Sprite artists | Portrait artists |
 |---|---|---|---|
+| pichu | 0172 | CHUNSOFT, Spikey-Valentine | CHUNSOFT, C_Pariah |
 | pikachu | 0025 | CHUNSOFT | CHUNSOFT |
 | bulbasaur | 0001 | CHUNSOFT | CHUNSOFT |
 | charmander | 0004 | CHUNSOFT | CHUNSOFT, baronessfaron |

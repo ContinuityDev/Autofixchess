@@ -79,12 +79,8 @@ func _draw() -> void:
 	sync_animation()
 	if model == null:
 		return
-	for y in range(6):
-		for x in range(8):
-			var rect := Rect2(center(x,y)-Vector2(37.5,37.5),Vector2(75,75))
-			var fill := Color("#46596D", 0.18) if y < 3 else Color("#614950", 0.18)
-			draw_rect(rect, fill)
-			draw_rect(rect, Color("#AAB8C8", 0.35), false, 1)
+	# No cell grid here: during a fight nobody is dragging, so no grid is drawn (BoardView draws it
+	# only while a unit is dragged, including a bench drag during a fight).
 	for e in model.entities:
 		if e.hp <= 0:
 			continue
@@ -94,7 +90,6 @@ func _draw() -> void:
 		var sprite: Texture2D = frame.texture
 		var flip_h := bool(v.flip_h)
 		var shadow := UnitView._get_cached_texture(EvolutionData.shadow_path(e.species, e.stars))
-		draw_arc(p,29,0,TAU,40,Color("#e47777") if e.team == 1 else Color("#a0ceef"),2)
 		if shadow != null:
 			_draw_frame(shadow, p + Vector2(0, 5), flip_h)
 		if sprite != null:
@@ -108,13 +103,6 @@ func _draw() -> void:
 		for tick in range(1, hp_tick_count(e.max_hp) + 1):
 			var x := hp_pos.x + clampf(roundf(BAR_WIDTH * tick * interval / float(e.max_hp)), 1.0, BAR_WIDTH - 2)
 			draw_rect(Rect2(x, hp_pos.y + 1, 1, 5), Color("#202020"))
-		var value := UnitView.display_name(e.species, e.stars)
-		var font_size := UnitView.name_font_size(value)
-		var face := HudStyle.font()
-		var name_box := name_rect(p, value)
-		var baseline := name_box.position + Vector2(0, face.get_ascent(font_size))
-		draw_string_outline(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, 4, StarBadge.EDGE)
-		draw_string(face, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, 75, font_size, Color.WHITE)
 		ItemIcons.draw(self, e.items, ItemIcons.combat_origin(p))
 	for i in range(model.events.size()-1,-1,-1):
 		var ev: Dictionary = model.events[i]

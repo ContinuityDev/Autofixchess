@@ -1,9 +1,9 @@
 {
   "pikachu": {
-    "hp": 120,
-    "atk": 8,
-    "defense": 4,
-    "special_defense": 6,
+    "hp": 60,
+    "atk": 5,
+    "defense": 1,
+    "special_defense": 2,
     "range": 1,
     "speed": 54,
     "max_pp": 100,

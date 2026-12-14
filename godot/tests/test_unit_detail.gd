@@ -66,12 +66,12 @@ func _test_field() -> void:
 func _test_view() -> void:
 	var u := _unit("pikachu")
 	var v := UnitDetailPanel.view_of_unit(u)
-	check(v.name == "Pikachu" and int(v.stars) == 1 and int(v.stages) == 3 and v.rarity == HudStyle.rarity_tier("pikachu"), "Pikachu identity")
-	check(v.types == ["ELECTRIC","FAIRY"] and int(v.hp) == 120 and int(v.max_hp) == 120 and int(v.pp) == 0 and int(v.max_pp) == 100, "Pikachu bars and types")
-	var expected := {"DEF":4,"ATK":8,"CRIT_CHANCE":12,"AP":0,"RANGE":1,"SPE_DEF":6,"SPEED":54,"CRIT_POWER":1.5,"LUCK":0}
+	check(v.name == "Pichu" and int(v.stars) == 1 and int(v.stages) == 3 and v.rarity == HudStyle.rarity_tier("pikachu"), "Pichu identity")
+	check(v.types == ["ELECTRIC","FAIRY"] and int(v.hp) == 60 and int(v.max_hp) == 60 and int(v.pp) == 0 and int(v.max_pp) == 100, "Pichu bars and types")
+	var expected := {"DEF":1,"ATK":5,"CRIT_CHANCE":12,"AP":0,"RANGE":1,"SPE_DEF":2,"SPEED":54,"CRIT_POWER":1.5,"LUCK":0}
 	for key in expected:
 		var entry := _stat(v,key)
-		check(entry.value == expected[key] and entry.value == entry.base, "Pikachu base " + key)
+		check(entry.value == expected[key] and entry.value == entry.base, "Pichu base " + key)
 	check(_stat(v,"CRIT_CHANCE").text == "12%" and _stat(v,"CRIT_POWER").text == "x1.5", "Crit formatting")
 	v = UnitDetailPanel.view_of_unit(_unit("charmander",2))
 	check(v.name == "Charmeleon" and int(v.hp) == 120 and _stat(v,"ATK").value == 8 and _stat(v,"DEF").value == roundi(3*1.33), "Two-star scaling")
@@ -89,7 +89,7 @@ func _test_view() -> void:
 		var entry := _stat(v,stat_items[id][0])
 		check(entry.value == stat_items[id][1] and entry.value > entry.base, "Buffed " + id)
 	v = UnitDetailPanel.view_of_unit(_unit("pikachu",1,["miracle_seed","silk_scarf","mystic_water"]))
-	check(int(v.hp) == 135 and int(v.max_hp) == 135 and int(v.shield) == 15 and int(v.pp) == 15 and v.items.size() == 3, "Three item bonuses and full HP")
+	check(int(v.hp) == 75 and int(v.max_hp) == 75 and int(v.shield) == 15 and int(v.pp) == 15 and v.items.size() == 3, "Three item bonuses and full HP")
 	for id in ItemData.all_ids():
 		if int(ItemData.stats_of(id).get("luck",0)) > 0:
 			v = UnitDetailPanel.view_of_unit(_unit("pikachu",1,[id]))

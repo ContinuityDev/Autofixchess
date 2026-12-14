@@ -325,14 +325,14 @@ func _combat() -> void:
 	check(ally.speed==speed+3,"Per second speed")
 	EmeraData.active_params={"sealed":["red"]}
 	var v:=UnitDetailPanel.view_of_unit(_unit("pikachu",0,0,1,["looplet"]))
-	check(v.items==["looplet"] and int(v.shield)==100 and int(v.stats[1].value)==8+roundi(8*0.3),"Preview uses Atlas")
+	check(v.items==["looplet"] and int(v.shield)==100 and int(v.stats[1].value)==5+roundi(5*0.3),"Preview uses Atlas")
 	EmeraData.active_params={}
 
 func _regression() -> void:
 	var fixtures := [
-		[1,false,false,{"entities":8,"events":140,"hash":153821264,"result":"WIN","rng_state":-1215181520910831469,"time_ms":11440}],
-		[7,true,true,{"entities":8,"events":117,"hash":1902010356,"result":"WIN","rng_state":7769924245371883309,"time_ms":9480}],
-		[42,true,false,{"entities":8,"events":149,"hash":3894744948,"result":"WIN","rng_state":-9141636764856115158,"time_ms":11440}]
+		[1,false,false,{"entities":8,"events":143,"hash":619760410,"result":"LOSS","rng_state":-1215181520910831469,"time_ms":13820}],
+		[7,true,true,{"entities":8,"events":142,"hash":2153389584,"result":"WIN","rng_state":4051195865263149501,"time_ms":10460}],
+		[42,true,false,{"entities":8,"events":157,"hash":3994835214,"result":"LOSS","rng_state":6770839332480651264,"time_ms":16820}]
 	]
 	for f in fixtures:
 		check(_fight(f[0],f[1],f[2])==f[3],"Pinned fight "+str(f[0]))
@@ -344,13 +344,13 @@ func _regression() -> void:
 		"tests/test_combat.gd":"c8c7833daae801acf79c1d530d3942644e2f76d5449da10fefecf0362e8b95a1",
 		"tests/test_items.gd":"14f4ea23f269c3a833d684726baff25746837068cc14c15bb4e73805dbb7f8e8",
 		"tests/test_layout.gd":"0b24b6e3ddea95c4be0ec6d2a87f26b039242f37697198ca73f3f599426c6021",
-		"tests/test_merge.gd":"97cc1f67ab783175362f4a553fdcacfd75abdbd64becc4561a24a68dbb1a5d9a",
+		"tests/test_merge.gd":"432c3b2a52454444d060dbc944b65d3428df9c08d45fa4c1f55480978558d440",
 		"tests/test_movement_anim.gd":"90abf8f2e4b09e0b97552b84d879647192b18ffb69f283171ed94f42d46d438d",
-		"tests/test_roster_evolve.gd":"ebe4b05f64b89dcf481606768062e1b8f6c066bcfbdb81daabf75990263b8cd6",
+		"tests/test_roster_evolve.gd":"3671d31ca16f51d09c3eb74539e352766b26320598cb4029d5b65346a04f7d90",
 		"tests/test_shop.gd":"eecc3b405fff51ae2ef0ce475c15104a999904a06f8ff77e8a56a98bd6e944a4",
 		"tests/test_synergy.gd":"3cbbfcfdcffc4aa0486a0fd62a95d9e8538ecd66ba8e3af6f6eaa94184d185b4",
 		"tests/test_ui_polish.gd":"5479fc89b721f02d5a51547cbb8c2fa60c7ecaf736e560ea0d1b4cdf4b5a6f4c",
-		"tests/test_unit_detail.gd":"a2440dd373437b3d8c995b32649c39030b1dd08854e0061ba1d6018f7ac104e5",
+		"tests/test_unit_detail.gd":"acf256a9b8a659c658446da91f8bab4a7b3ac353eb9d6320d84b3d5b669932d1",
 		"data/items.json":"7fdfff12cc1d23fecfa389cbd12719152da10b0cc42de6f64b33ebf14e276efa",
 		"data/economy.json":"78b939a68e82c459bea7dc75c747afad9b4b0f6623b28a06f3636ed93996c6cb",
 	}

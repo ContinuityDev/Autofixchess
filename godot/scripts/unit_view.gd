@@ -82,7 +82,6 @@ func _draw() -> void:
 	else:
 		_draw_fallback()
 
-	_draw_unit_labels()
 	ItemIcons.draw(self, unit_data.items, ItemIcons.unit_origin())
 
 func _draw_fallback() -> void:

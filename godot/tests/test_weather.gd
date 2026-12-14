@@ -270,26 +270,26 @@ func _rng() -> void:
 
 func _fights() -> void:
 	var golden: Array = [
-		["WINDY", [756, 82, 0, 0, 0, 0, 0], "WIN", 12820, 301, 0, 0, 0, 0, 0, -1],
-		["NIGHT", [626, 82, 0, 0, 120, 0, 0], "WIN", 11100, 380, 0, 0, 0, 0, 0, -1],
-		["SANDSTORM", [626, 82, 0, 0, 0, 0, 0], "WIN", 10000, 301, 0, 93, 93, 0, 0, -1],
-		["ZENITH", [626, 82, 0, 0, 0, 0, 0], "WIN", 11800, 376, 0, 0, 0, 0, 0, -1],
-		["RAIN", [626, 82, 0, 0, 0, 36, 0], "WIN", 12200, 396, 0, 0, 0, 0, 0, -1],
-		["SMOG", [626, 82, 0, 180, 0, 0, 0], "WIN", 15100, 341, 0, 0, 0, 0, 0, -1],
-		["MISTY", [626, 82, 240, 0, 0, 0, 0], "WIN", 11800, 365, 0, 0, 0, 0, 0, -1],
-		["DROUGHT", [626, 82, 0, 0, 0, -36, 0], "WIN", 11980, 383, 0, 0, 0, 0, 0, -1],
-		["MURKY", [626, 82, 0, 0, 0, 0, -300], "WIN", 11800, 371, 0, 0, 0, 0, 0, -1],
-		["BLOODMOON", [626, 98, 0, 0, 0, 0, 0], "WIN", 10520, 351, 0, 0, 0, 0, 0, -1],
-		["STORM", [626, 82, 0, 0, 0, 0, 0], "WIN", 9300, 395, 0, 2, 0, 2, 0, 12328],
-		["SNOW", [506, 82, 0, 0, 0, 0, 0], "WIN", 15200, 285, 0, 0, 0, 0, 0, -1],
-		["NEUTRAL", [626, 82, 0, 0, 0, 0, 0], "WIN", 11800, 371, 0, 0, 0, 0, 0, -1],
+		["WINDY", [756, 73, 0, 0, 0, 0, 0], "WIN", 15140, 144, 0, 0, 0, 0, 0, -1],
+		["NIGHT", [626, 73, 0, 0, 120, 0, 0], "WIN", 13380, 246, 0, 0, 0, 0, 0, -1],
+		["SANDSTORM", [626, 73, 0, 0, 0, 0, 0], "WIN", 10800, 183, 0, 94, 94, 0, 0, -1],
+		["ZENITH", [626, 73, 0, 0, 0, 0, 0], "WIN", 13380, 259, 0, 0, 0, 0, 0, -1],
+		["RAIN", [626, 73, 0, 0, 0, 36, 0], "WIN", 13900, 216, 0, 0, 0, 0, 0, -1],
+		["SMOG", [626, 73, 0, 180, 0, 0, 0], "WIN", 14820, 142, 0, 0, 0, 0, 0, -1],
+		["MISTY", [626, 73, 240, 0, 0, 0, 0], "WIN", 14140, 246, 0, 0, 0, 0, 0, -1],
+		["DROUGHT", [626, 73, 0, 0, 0, -36, 0], "WIN", 12140, 244, 0, 0, 0, 0, 0, -1],
+		["MURKY", [626, 73, 0, 0, 0, 0, -300], "WIN", 13380, 253, 0, 0, 0, 0, 0, -1],
+		["BLOODMOON", [626, 88, 0, 0, 0, 0, 0], "WIN", 11200, 236, 0, 0, 0, 0, 0, -1],
+		["STORM", [626, 73, 0, 0, 0, 0, 0], "WIN", 10200, 283, 0, 2, 0, 2, 0, 12328],
+		["SNOW", [506, 73, 0, 0, 0, 0, 0], "WIN", 17740, 115, 0, 0, 0, 0, 0, -1],
+		["NEUTRAL", [626, 73, 0, 0, 0, 0, 0], "WIN", 13380, 253, 0, 0, 0, 0, 0, -1],
 	]
 	var plain: CombatModel = _scenario()
-	check(plain.entities.size()==12 and _start_sums(plain)==[626,82,0,0,0,0,0],"Reference scenario")
+	check(plain.entities.size()==12 and _start_sums(plain)==[626,73,0,0,0,0,0],"Reference scenario")
 	var baseline_stats: Dictionary = CombatData.load_stats()
 	var unchanged: CombatModel = _scenario()
 	plain.run_until_finished()
-	check(plain.finished and plain.result=="WIN" and plain.time_ms==11800 and _hp(plain,0)==371 and _hp(plain,1)==0,"No-weather fight golden")
+	check(plain.finished and plain.result=="WIN" and plain.time_ms==13380 and _hp(plain,0)==253 and _hp(plain,1)==0,"No-weather fight golden")
 	for row in golden:
 		var id: String = str(row[0])
 		var c: CombatModel = _scenario()
@@ -336,14 +336,14 @@ func _fights() -> void:
 			check(c.events==plain.events and c.rng.state==plain.rng.state,"Weatherless event equivalence "+id)
 		w.end_fight()
 		check(not w.active and w.next_strike_ms==-1 and w.next_sand_ms==-1 and w.summary().weather==id,"End keeps summary "+id)
-	check(CombatData.load_stats()==baseline_stats and _start_sums(unchanged)==[626,82,0,0,0,0,0],"Data and other scenario unchanged")
+	check(CombatData.load_stats()==baseline_stats and _start_sums(unchanged)==[626,73,0,0,0,0,0],"Data and other scenario unchanged")
 	for chunk in [7,333,1000]:
 		var c: CombatModel = _scenario()
 		var w: WeatherModel = WeatherModel.new(7002,config,types)
 		w.begin_fight(10,c,"STORM")
 		while not c.finished:
 			w.step(c,chunk)
-		check(c.result=="WIN" and c.time_ms==9300 and _hp(c,0)==395 and w.strikes==2,"Chunk golden "+str(chunk))
+		check(c.result=="WIN" and c.time_ms==10200 and _hp(c,0)==283 and w.strikes==2,"Chunk golden "+str(chunk))
 		var before: int = w.events.size()
 		w.step(c,6000)
 		check(w.events.size()==before,"Finished step ignored")
@@ -645,21 +645,21 @@ func _main_checks() -> void:
 		_hud_rects(main.hud,old_rects)
 		main.start_fight()
 		_drive(main)
-		check(main.combat.result=="WIN" and main.combat.time_ms==4800 and _hp(main.combat,0)==359 and _hp(main.combat,1)==0,"Legacy golden")
+		check(main.combat.result=="WIN" and main.combat.time_ms==5340 and _hp(main.combat,0)==298 and _hp(main.combat,1)==0,"Legacy golden")
 		main.end_fight()
 		off_rng=[main.lobby.rng.state,main.item_rng.state,main.emera_rng.state]
 		main.free()
 	var rows: Array = [
-		["","derived","NEUTRAL","derived",4800,359,0,0],
-		["NEUTRAL","derived","NEUTRAL","forced",4800,359,0,0],
-		["STORM","derived","STORM","forced",4800,359,1,1],
-		["RAIN","derived","RAIN","forced",4800,359,0,0],
-		["SANDSTORM","derived","SANDSTORM","forced",3220,324,0,24],
-		["SMOG","derived","SMOG","forced",5340,356,0,0],
-		["WINDY","derived","WINDY","forced",4260,359,0,0],
-		["","random","SANDSTORM","random",3220,324,0,24],
-		["","off","NEUTRAL","off",4800,359,0,0],
-		["unknown","derived","NEUTRAL","derived",4800,359,0,0]]
+		["","derived","NEUTRAL","derived",5340,298,0,0],
+		["NEUTRAL","derived","NEUTRAL","forced",5340,298,0,0],
+		["STORM","derived","STORM","forced",5340,298,1,1],
+		["RAIN","derived","RAIN","forced",5340,298,0,0],
+		["SANDSTORM","derived","SANDSTORM","forced",3700,259,0,24],
+		["SMOG","derived","SMOG","forced",7000,295,0,0],
+		["WINDY","derived","WINDY","forced",4940,298,0,0],
+		["","random","SANDSTORM","random",3700,259,0,24],
+		["","off","NEUTRAL","off",5340,298,0,0],
+		["unknown","derived","NEUTRAL","derived",5340,298,0,0]]
 	for row in rows:
 		var main = _main(WeatherModel.MODE_ON,str(row[0]),str(row[1]))
 		await process_frame
@@ -697,7 +697,7 @@ func _main_checks() -> void:
 	_place(main)
 	main.start_fight()
 	_drive(main,7)
-	check(main.combat.result=="WIN" and main.combat.time_ms==4800 and _hp(main.combat,0)==359 and main.weather.strikes==1,"Main irregular chunk")
+	check(main.combat.result=="WIN" and main.combat.time_ms==5340 and _hp(main.combat,0)==298 and main.weather.strikes==1,"Main irregular chunk")
 	main.free()
 	main=_main(WeatherModel.MODE_ON,"RAIN","derived",true)
 	await process_frame
@@ -756,10 +756,10 @@ func _pins() -> void:
 		"res://data/areas.json":"9d23a63f756e6cbf358d76acb121a223d0072997817f364ebe3b3203a5272d97",
 		"res://data/bots.json":"17a272617aac8716a57fbe7d615041377521ba5c862ec0ef8219c8fb7bc31448",
 		"res://data/carousel.json":"b13d997172f69df6cfc0dda01eb55906ac9d45ee6f039f38ef0027c3a3689621",
-		"res://data/combat_stats.json":"652f19dd56a2d76d8ab8df57ead611124909cd2a0bf0340f749586c33372ae00",
+		"res://data/combat_stats.json":"1236f3578ad344e8183affd08e719e3f90a4cdf73cc3400f0ee28298dd54379e",
 		"res://data/economy.json":"78b939a68e82c459bea7dc75c747afad9b4b0f6623b28a06f3636ed93996c6cb",
 		"res://data/emeras.json":"05b51b4a1a199d280d8deeba4268470a901bd0cec5e160874844ccc23e1f8f5d",
-		"res://data/evolution.json":"34f8c4e5134ce10072b95926f284818d2fe7bd8531cc055c1a087135b1285b99",
+		"res://data/evolution.json":"9c42d21f480bc32e9377f2478db59d7d4628f1850f046d31dbb94d7e3a77592f",
 		"res://data/items.json":"7fdfff12cc1d23fecfa389cbd12719152da10b0cc42de6f64b33ebf14e276efa",
 		"res://data/lobby.json":"dfbf3d3144092cfb9cbc3dfc2a4cab9241eb7a047a703949f43bc8e26ed5fbaa",
 		"res://data/pve_stages.json":"dbd536a24623e15ab13388e0049ee1f03a7f85ed3214c2d6e6967d3c55019bb4",
@@ -773,7 +773,7 @@ func _pins() -> void:
 		"res://scripts/area_picker_view.gd":"302d3b96fea7c2be34728c8e763a877a980fbfa56ccba9ace0eaf3c291e1862c",
 		"res://scripts/atlas_panel.gd":"68c970b9628d4687243c0b87ef511421b7674b8cd747d6215fa2ac384db63354",
 		"res://scripts/board_model.gd":"430c1da916f2b2799cc4b37f49bf929b6931072b36d7572955b3e8c999075cbd",
-		"res://scripts/board_view.gd":"857bebcc37ba0dc4986207b389712c9aa7fb1c3fffe8bf82ec13a7d6b9a96362",
+		"res://scripts/board_view.gd":"904bf52f5b3c1ca1715bd692a39fdba924f631da769d1f081b92a57ef7dd38c4",
 		"res://scripts/bot_data.gd":"78b1fd82479e238a2db0d318102aaca31aa630ee8de27525cca3922da30566e7",
 		"res://scripts/carousel_data.gd":"99e9006fa286d44721943fe73356c9492df4487a73a59b696225d443af3aa20a",
 		"res://scripts/carousel_layout.gd":"d87f6d2cca0e934e74e76f6bd05aed8d98803672972ba138a67781f6180d7527",
@@ -782,7 +782,7 @@ func _pins() -> void:
 		"res://scripts/combat_data.gd":"17ad5253b7256d0fe9e25742904ca60022bd5a2734b60114e6443a22aa246f03",
 		"res://scripts/combat_entity.gd":"14e78ad968c8773749e24881aad6479dd6fa407bf84c5e91edae5b8e18aed3dc",
 		"res://scripts/combat_model.gd":"e2bc08bd0c8572fb06422e777fbf86c751a90ac24551c68496df0fcc83253cd1",
-		"res://scripts/combat_view.gd":"f9b084ac911b9379e16809c720dc0c5a52791dff481edc4835fe716f2e037c6a",
+		"res://scripts/combat_view.gd":"16ebd3a5c87c51e22fd8caef1e87bb9d0a49ff1b4ae29dd5766975703f90284a",
 		"res://scripts/economy_data.gd":"13527c8adad710299f709786f65d17ece5091f50f774cc7bf2aef2247df49c44",
 		"res://scripts/economy_model.gd":"614bf27230a105dbdbfe83d32d63be5b9cba16eec1a68d8909010240eb6b0c9d",
 		"res://scripts/emera_data.gd":"bee5c6c74a611f20b4b569a08d473904c244283c8266845af94f0ee51bd3cc22",
@@ -817,31 +817,31 @@ func _pins() -> void:
 		"res://scripts/synergy_panel.gd":"37073f3aee9dba643ae4240df180cfa8fef77e85c354d21143556faf29a50907",
 		"res://scripts/timer_layout.gd":"0b2232bd665e72b6cbf7f39cabdf3e8c3dbfe8d5f884982756e64b198fed9be3",
 		"res://scripts/unit_data.gd":"2e8c45e7954a17a1feac89790db34c0b00c7a7322b596e667bd3005275be90be",
-		"res://scripts/unit_detail_panel.gd":"be97c6d14e41297614c5f64b675064abf2d1a0dbbd9b186940be5223f4356b25",
-		"res://scripts/unit_view.gd":"6273fc37261a8adb7a569cc83cef4581053577ce6e3aaafadb61cd7e753ea6a7",
+		"res://scripts/unit_detail_panel.gd":"a03bc7f714b550a5a1b3cc25a3ddfd0d8afa3cb0fa2751c200b6c71f52955340",
+		"res://scripts/unit_view.gd":"deeb9353ad11f3dc9486102def77aee3bc53673f12b368e920f73eb42bd1ddb7",
 		"res://tests/test_area.gd":"c9057f4a81296ef5426938e122fb30420dd5b93e916d169f64154997fd97d524",
 		"res://tests/test_board.gd":"1fbf2d00428c8621351f169e478ccd5fae37776957ef6aacd81cfda8b2d81d4c",
-		"res://tests/test_bots.gd":"05c02973caddb7d65ec7f367d5a64684f471e7af03bab9fcabbe7f2a205d7453",
-		"res://tests/test_carousel.gd":"15076025eb73533e8a4fb9f052c05310eefb4ea06c84a61d92b02cb9f4b14dc9",
+		"res://tests/test_bots.gd":"ca6e481ad227ebbf82bd2e2e02aa0012ca8d48667c0a48acc5e4f712310daf0b",
+		"res://tests/test_carousel.gd":"a9bd09e0ba377c8f285d425ff4f91b4af26c92bc4b6679aa86bce66d217b9210",
 		"res://tests/test_combat.gd":"c8c7833daae801acf79c1d530d3942644e2f76d5449da10fefecf0362e8b95a1",
-		"res://tests/test_emera.gd":"55db15008b9d0ac55ce4a666505875bc85b4703bac643750c3f1bb5aa31e8634",
+		"res://tests/test_emera.gd":"4cfc32e9b6607935f518b7981964d587d616fbf820d287ec52302894a966b399",
 		"res://tests/test_items.gd":"14f4ea23f269c3a833d684726baff25746837068cc14c15bb4e73805dbb7f8e8",
 		"res://tests/test_layout.gd":"0b24b6e3ddea95c4be0ec6d2a87f26b039242f37697198ca73f3f599426c6021",
-		"res://tests/test_merge.gd":"97cc1f67ab783175362f4a553fdcacfd75abdbd64becc4561a24a68dbb1a5d9a",
+		"res://tests/test_merge.gd":"432c3b2a52454444d060dbc944b65d3428df9c08d45fa4c1f55480978558d440",
 		"res://tests/test_movement_anim.gd":"90abf8f2e4b09e0b97552b84d879647192b18ffb69f283171ed94f42d46d438d",
-		"res://tests/test_pve.gd":"07ca542100525d401f8638724537fbe29f5d82e717650b6b01d60e549d464aed",
-		"res://tests/test_roster_evolve.gd":"ebe4b05f64b89dcf481606768062e1b8f6c066bcfbdb81daabf75990263b8cd6",
+		"res://tests/test_pve.gd":"9bdb29f5337051ed51ed5f0c95b915951806eed2f39275a12459b9461af2fbb5",
+		"res://tests/test_roster_evolve.gd":"3671d31ca16f51d09c3eb74539e352766b26320598cb4029d5b65346a04f7d90",
 		"res://tests/test_shop.gd":"eecc3b405fff51ae2ef0ce475c15104a999904a06f8ff77e8a56a98bd6e944a4",
 		"res://tests/test_synergy.gd":"3cbbfcfdcffc4aa0486a0fd62a95d9e8538ecd66ba8e3af6f6eaa94184d185b4",
-		"res://tests/test_timers.gd":"08f4083fecd94158d5281618d272b7ddeb99553f057ad5eda3c0418dd85dbd6c",
+		"res://tests/test_timers.gd":"bf9162cbd28cba94a283d3a3a843a1197d9695d73f664fc3ccf3f389f0421f9a",
 		"res://tests/test_ui_polish.gd":"5479fc89b721f02d5a51547cbb8c2fa60c7ecaf736e560ea0d1b4cdf4b5a6f4c",
-		"res://tests/test_unit_detail.gd":"a2440dd373437b3d8c995b32649c39030b1dd08854e0061ba1d6018f7ac104e5",
+		"res://tests/test_unit_detail.gd":"acf256a9b8a659c658446da91f8bab4a7b3ac353eb9d6320d84b3d5b669932d1",
 		"res://scripts/additional_picks_badge.gd":"9d6055f9ca45acfaee7d8c7c9a1c6b149a295fd2da29036396c8b15e2c324c50",
 		"res://scripts/additional_picks_data.gd":"0b30b956b2c21593cefe202738882423296effdeecf8a423d97c760a23d034b3",
 		"res://scripts/additional_picks_layout.gd":"6c6e29bc9ac3a05f0e49da523ec3f5baea75fc40377ac8939a2f84f3587d235e",
 		"res://scripts/additional_picks_model.gd":"b611848714c9d8dfd4125ceb3a7c1cd92437d713b5fcd06025c18b1b9e62c492",
 		"res://scripts/additional_picks_panel.gd":"43b4d625cfad0f62304999b30f35e3c080accb6449cba4021c4ad5ba38e36dd7",
-		"res://tests/test_additional_picks.gd":"93995ee77f26913018c5e608c7021581bdbc692fc358058c8a7180544db97b78",
+		"res://tests/test_additional_picks.gd":"639f6b43faf82e8f9e32c7d4c8a1412b036b66b2ef283dd58d78da3d09606c65",
 		"res://data/weather.json":"a00e4cde041972ba0e9caefb2b66485f31a4801312187b912b6b48e146edacee",
 		"res://assets/weather/windy.png":"f359b19b8a6c7d42936039d25b774fec93492e2f39e75dff4827a4caef115c06",
 		"res://assets/weather/night.png":"6ea10041959cda9b8d0dd89b786e9d6d874c23c75494944670ec61211a1645d1",

@@ -53,7 +53,7 @@ var stat_icons: Dictionary = {}
 var item_rows: Array[Panel] = []
 var ability_footer: Panel
 var ability_name_label: Label
-var ability_description_label: Label
+var ability_description_label: RichTextLabel
 var _structure: Array = []
 var _unit_snapshot: Array = []
 
@@ -163,7 +163,9 @@ static func view_of_entity(e: CombatEntity) -> Dictionary:
 		stats.append({"stat":key, "value":value, "base":bases[i], "text":label})
 	var ability: Dictionary = {}
 	if str(e.ability.get("type", "none")) != "none":
-		ability = {"name":ability_name(e.ability), "description":ability_description(species, e.ability)}
+		var ability_ap := int(e.ap)
+		ability = {"name":ability_name(e.ability), "description":ability_description(species, e.ability, false, ability_ap),
+			"markup":ability_description(species, e.ability, true, ability_ap)}
 	return {"species":species, "name":UnitView.display_name(species, e.stars), "rarity":HudStyle.rarity_tier(species),
 		"rarity_color":HudStyle.rarity_color(species), "stars":e.stars, "stages":stages, "types":types,
 		"hp":e.hp, "max_hp":e.max_hp, "shield":e.shield, "pp":e.pp, "max_pp":e.max_pp,
@@ -172,7 +174,20 @@ static func view_of_entity(e: CombatEntity) -> Dictionary:
 static func ability_name(ability: Dictionary) -> String:
 	return str(ability.get("name", "")).capitalize()
 
-static func ability_description(_species: String, ability: Dictionary) -> String:
+# Pokemon Auto Chess draws values that scale with Ability Power in purple (#d172ff while active,
+# ability-tooltip.css ".scales-ap .ability-value .active") and multiplies them by 1 + ap/100
+# (descriptions.tsx). With markup=true those values are wrapped in BBCode colour tags; the plain
+# text is the same sentence without tags.
+const AP_COLOR_HEX := "#d172ff"
+
+static func ap_text(value: int, markup: bool, ap: int = 0) -> String:
+	var shown := roundi(float(value) * maxf(0.0, 1.0 + float(ap) / 100.0))
+	return "[color=%s]%d[/color]" % [AP_COLOR_HEX, shown] if markup else "%d" % shown
+
+static func strip_markup(value: String) -> String:
+	return value.replace("[color=%s]" % AP_COLOR_HEX, "").replace("[/color]", "")
+
+static func ability_description(_species: String, ability: Dictionary, markup: bool = false, ap: int = 0) -> String:
 	var kind := str(ability.get("type", "none"))
 	if kind == "none":
 		return ""
@@ -183,18 +198,18 @@ static func ability_description(_species: String, ability: Dictionary) -> String
 		parts.append("Leaps next to the farthest enemy first.")
 	match kind:
 		"single":
-			parts.append("Deals %d special damage to the target." % power)
+			parts.append("Deals %s special damage to the target." % ap_text(power, markup, ap))
 		"area":
 			if bool(ability.get("require_status", false)):
 				parts.append("Only hits enemies that are paralysed or fatigued.")
 			var origin := "caster" if ability.get("origin") == "self" else "target"
-			parts.append("Deals %d special damage to all enemies within %d %s of the %s." % [power, radius, "cell" if radius == 1 else "cells", origin])
+			parts.append("Deals %s special damage to all enemies within %d %s of the %s." % [ap_text(power, markup, ap), radius, "cell" if radius == 1 else "cells", origin])
 		"line":
-			parts.append("Deals %d special damage to every enemy in a line toward the target." % power)
+			parts.append("Deals %s special damage to every enemy in a line toward the target." % ap_text(power, markup, ap))
 		"buff":
 			parts.append("Gives all allies within %d cells +%d ATK for the rest of the fight." % [radius, power])
 		"teleport":
-			parts.append("Teleports to the safest cell that still has an enemy in range, then the next basic attack deals %d extra special damage." % int(ability.get("next_attack_special", 0)))
+			parts.append("Teleports to the safest cell that still has an enemy in range, then the next basic attack deals %s extra special damage." % ap_text(int(ability.get("next_attack_special", 0)), markup, ap))
 		"noop":
 			parts.append("Does nothing.")
 		_:
@@ -210,7 +225,7 @@ static func ability_description(_species: String, ability: Dictionary) -> String
 	if float(ability.get("on_kill_pp_ratio", 0)) > 0:
 		parts.append("Refunds %d%% of max PP when it kills." % roundi(float(ability.on_kill_pp_ratio) * 100))
 	if kind in ["single", "area", "line", "teleport"]:
-		parts.append("Scales with AP.")
+		parts.append(("[color=%s]Scales with AP.[/color]" % AP_COLOR_HEX) if markup else "Scales with AP.")
 	return " ".join(parts)
 
 static func position_for(anchor_rect: Rect2, panel_size: Vector2) -> Vector2:
@@ -394,8 +409,8 @@ func _rebuild() -> void:
 	if not item_rows.is_empty():
 		y += SECTION_GAP - (ITEM_PITCH - ITEM_HEIGHT)
 	if not view.ability.is_empty():
-		var description := str(view.ability.description)
-		var lines := _wrapped_lines(description, 300, 15)
+		var description := str(view.ability.markup) if view.ability.has("markup") else str(view.ability.description)
+		var lines := _wrapped_lines(strip_markup(description), 300, 15)
 		var h := ceili(lines.size() * HudStyle.font().get_height(15))
 		var footer_height := FOOTER_TEXT_OFFSET + h + 8
 		ability_footer = HudStyle.panel(self, Rect2(0, y, WIDTH, footer_height), HudStyle.SHADOW.darkened(0.15), 0, 0)
@@ -405,13 +420,27 @@ func _rebuild() -> void:
 		ability_footer.add_theme_stylebox_override("panel", footer_style)
 		HudStyle.panel(self, Rect2(0, y, WIDTH, FOOTER_TITLE_HEIGHT), HudStyle.SHADOW, 0, 0)
 		ability_name_label = _label(Rect2(10, y, 300, FOOTER_TITLE_HEIGHT), str(view.ability.name), 18)
-		ability_description_label = HudStyle.label(self, Rect2(10, y + FOOTER_TEXT_OFFSET, 300, h), description, 15, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
-		ability_description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ability_description_label.add_theme_constant_override("line_spacing", 0)
-		ability_description_label.size = Vector2(300, h)
-		ability_description_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		ability_description_label = _description_label(Rect2(10, y + FOOTER_TEXT_OFFSET, 300, h), description)
 		y += footer_height
 	size = Vector2(WIDTH, maxi(MIN_HEIGHT, y))
+
+func _description_label(rect: Rect2, markup: String) -> RichTextLabel:
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = false
+	l.scroll_active = false
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_override("normal_font", HudStyle.font())
+	l.add_theme_font_size_override("normal_font_size", 15)
+	l.add_theme_color_override("default_color", Color.WHITE)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.28))
+	l.add_theme_constant_override("shadow_offset_x", 1)
+	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_constant_override("line_separation", 0)
+	l.text = markup
+	HudStyle.place(self, l, rect)
+	return l
 
 func _make_bar(y: int, kind: String) -> DetailBar:
 	var b := DetailBar.new()
