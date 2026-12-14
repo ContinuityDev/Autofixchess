@@ -634,7 +634,7 @@ func _pins() -> void:
 		"res://scripts/area_data.gd": "e901a6080b56932d16430a37234969027b5078dbe10c70e8557868097d0dd793",
 		"res://scripts/area_picker_view.gd": "302d3b96fea7c2be34728c8e763a877a980fbfa56ccba9ace0eaf3c291e1862c",
 		"res://scripts/atlas_panel.gd": "68c970b9628d4687243c0b87ef511421b7674b8cd747d6215fa2ac384db63354",
-		"res://scripts/board_view.gd": "d85cefc4b00c3b8fa20b79fe14b44d3a663fa02bf5152287a278b313ec7acf02",
+		"res://scripts/board_view.gd": "857bebcc37ba0dc4986207b389712c9aa7fb1c3fffe8bf82ec13a7d6b9a96362",
 		"res://scripts/bot_data.gd": "78b1fd82479e238a2db0d318102aaca31aa630ee8de27525cca3922da30566e7",
 		"res://scripts/combat_entity.gd": "14e78ad968c8773749e24881aad6479dd6fa407bf84c5e91edae5b8e18aed3dc",
 		"res://scripts/economy_data.gd": "13527c8adad710299f709786f65d17ece5091f50f774cc7bf2aef2247df49c44",

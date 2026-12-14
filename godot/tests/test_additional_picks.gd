@@ -706,7 +706,7 @@ func _pins() -> void:
 		"scripts/area_data.gd":"e901a6080b56932d16430a37234969027b5078dbe10c70e8557868097d0dd793",
 		"scripts/area_picker_view.gd":"302d3b96fea7c2be34728c8e763a877a980fbfa56ccba9ace0eaf3c291e1862c",
 		"scripts/atlas_panel.gd":"68c970b9628d4687243c0b87ef511421b7674b8cd747d6215fa2ac384db63354",
-		"scripts/board_view.gd":"d85cefc4b00c3b8fa20b79fe14b44d3a663fa02bf5152287a278b313ec7acf02",
+		"scripts/board_view.gd":"857bebcc37ba0dc4986207b389712c9aa7fb1c3fffe8bf82ec13a7d6b9a96362",
 		"scripts/bot_data.gd":"78b1fd82479e238a2db0d318102aaca31aa630ee8de27525cca3922da30566e7",
 		"scripts/combat_entity.gd":"14e78ad968c8773749e24881aad6479dd6fa407bf84c5e91edae5b8e18aed3dc",
 		"scripts/economy_data.gd":"13527c8adad710299f709786f65d17ece5091f50f774cc7bf2aef2247df49c44",
@@ -738,7 +738,7 @@ func _pins() -> void:
 		"scripts/carousel_layout.gd":"d87f6d2cca0e934e74e76f6bd05aed8d98803672972ba138a67781f6180d7527",
 		"scripts/carousel_model.gd":"fba6eeb1fa6808bb49b4fe4fe1206302f09487e036272fb88d76f8b3153bc823",
 		"scripts/carousel_view.gd":"c50247d9fbb0d9eefe37ae365f022398c5cac4eef2b9773771588ae918770ee8",
-		"tests/test_carousel.gd":"68c32c8318d30a5b01eea5998102eb33e428390844fc185142ad4c4cce7730c2",
+		"tests/test_carousel.gd":"15076025eb73533e8a4fb9f052c05310eefb4ea06c84a61d92b02cb9f4b14dc9",
 		"data/additional_picks.json":"0edcb1327df0f642dc606cb7b6b0c5cdc6fbb80813c0aebe338dd19fdd827641",
 	}
 	for path in pins:

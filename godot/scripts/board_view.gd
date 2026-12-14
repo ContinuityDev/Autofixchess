@@ -116,14 +116,21 @@ func _position_unit(unit_id: String) -> void:
 	view.visible = model.phase != BoardModel.PHASE_FIGHT or data.position_y == 0
 
 
-func _draw() -> void:
-	# Faint cells so MagmaCavern3 floor shows through (like the live game).
-	for y in range(1, 4):
-		for x in range(8):
-			_draw_cell(x, y, Color("#46596D", 0.18))
+func grid_visible() -> bool:
+	return not dragging_id.is_empty()
 
-	for x in range(8):
-		_draw_cell(x, 0, Color("#566477", 0.22))
+
+func _draw() -> void:
+	# The cell grid (faint fills and outlines) only shows while a unit is dragged,
+	# like PAC's drop spots: hidden when idle, in the pick phase and in fights.
+	if grid_visible():
+		# Faint cells so MagmaCavern3 floor shows through (like the live game).
+		for y in range(1, 4):
+			for x in range(8):
+				_draw_cell(x, y, Color("#46596D", 0.18))
+
+		for x in range(8):
+			_draw_cell(x, 0, Color("#566477", 0.22))
 
 	# Keep both section labels in their original gaps.
 	var face := HudStyle.font()
