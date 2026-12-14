@@ -1,0 +1,963 @@
+{
+ "version": 1,
+ "wave": 2,
+ "title": "Roster wave 2 (roadmap C)",
+ "source": "pokemonAutoChess commit 1bbab47 (app/): models/colyseus-models/pokemon.ts (class bodies) cross-checked with models/precomputed/pokemons-data.csv; models/precomputed/tracker.json (names); core/abilities/*.ts (see ability_note). Built by tools/build_roster_wave.py 2. See ROSTER_WAVE2_SPEC.md.",
+ "order": [
+  "sprigatito",
+  "solosis",
+  "spearow",
+  "taillow",
+  "elekid",
+  "trapinch",
+  "swinub",
+  "aron",
+  "pawmi",
+  "fuecoco"
+ ],
+ "species": {
+  "sprigatito": {
+   "name": "Sprigatito",
+   "names": [
+    "Sprigatito",
+    "Floragato",
+    "Meowscarada"
+   ],
+   "forms": [
+    "sprigatito",
+    "floragato",
+    "meowscarada"
+   ],
+   "pac": [
+    "SPRIGATITO",
+    "FLORAGATO",
+    "MEOWSCARADA"
+   ],
+   "dex": [
+    "0906",
+    "0907",
+    "0908"
+   ],
+   "tier": "Common",
+   "types": [
+    "GRASS",
+    "FLORA",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 55,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 63,
+    "max_pp": 100,
+    "ability": {
+     "name": "FLOWER_TRICK",
+     "type": "area",
+     "power": 15,
+     "radius": 1,
+     "origin": "target",
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.91,
+     "atk": 1.6,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.27,
+     "atk": 3.8,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 55,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 105,
+     "atk": 8,
+     "def": 3,
+     "speDef": 3,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 180,
+     "atk": 19,
+     "def": 4,
+     "speDef": 4,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "FLOWER_TRICK",
+   "ability_note": "PAC plants a bomb that explodes after a delay on the target and the enemies next to it for 15 (+15 per crit since planting); an instant 15-power area hit around the target, no crit bonus.",
+   "source": "pokemon.ts L5354 (Sprigatito), L5369, L5384; core/abilities/flower-trick.ts"
+  },
+  "solosis": {
+   "name": "Solosis",
+   "names": [
+    "Solosis",
+    "Duosion",
+    "Reuniclus"
+   ],
+   "forms": [
+    "solosis",
+    "duosion",
+    "reuniclus"
+   ],
+   "pac": [
+    "SOLOSIS",
+    "DUOSION",
+    "REUNICLUS"
+   ],
+   "dex": [
+    "0577",
+    "0578",
+    "0579"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "PSYCHIC",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 5,
+    "range": 2,
+    "speed": 35,
+    "max_pp": 90,
+    "ability": {
+     "name": "PSYCHIC",
+     "type": "area",
+     "power": 40,
+     "radius": 1,
+     "origin": "target",
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.67,
+     "defense": 1.5,
+     "special_defense": 1.4
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 3.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 6,
+     "def": 4,
+     "speDef": 5,
+     "speed": 35,
+     "maxPP": 90,
+     "range": 2
+    },
+    {
+     "hp": 200,
+     "atk": 10,
+     "def": 6,
+     "speDef": 7,
+     "speed": 35,
+     "maxPP": 90,
+     "range": 2
+    },
+    {
+     "hp": 300,
+     "atk": 20,
+     "def": 8,
+     "speDef": 10,
+     "speed": 35,
+     "maxPP": 90,
+     "range": 2
+    }
+   ],
+   "pac_ability": "PSYCHIC",
+   "ability_note": "PAC hits the target and the enemies next to it for 40 and burns 15 PP from each; the 40-power area hit around the target, no PP burn.",
+   "source": "pokemon.ts L2441 (Solosis), L2456, L2472; core/abilities/psychic.ts"
+  },
+  "spearow": {
+   "name": "Spearow",
+   "names": [
+    "Spearow",
+    "Fearow",
+    "Fearow"
+   ],
+   "forms": [
+    "spearow",
+    "fearow",
+    "fearow"
+   ],
+   "pac": [
+    "SPEAROW",
+    "FEAROW"
+   ],
+   "dex": [
+    "0021",
+    "0022"
+   ],
+   "tier": "Common",
+   "types": [
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 50,
+    "atk": 4,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "PECK",
+     "type": "single",
+     "power": 10,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.4,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.4,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 50,
+     "atk": 4,
+     "def": 2,
+     "speDef": 2,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 8,
+     "def": 4,
+     "speDef": 4,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "PECK",
+   "ability_note": "Same as PAC at 1 star (10 special damage to the target).",
+   "source": "pokemon.ts L5630 (Spearow), L5645; core/abilities/peck.ts"
+  },
+  "taillow": {
+   "name": "Taillow",
+   "names": [
+    "Taillow",
+    "Swellow",
+    "Swellow"
+   ],
+   "forms": [
+    "taillow",
+    "swellow",
+    "swellow"
+   ],
+   "pac": [
+    "TAILLOW",
+    "SWELLOW"
+   ],
+   "dex": [
+    "0276",
+    "0277"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 7,
+    "defense": 6,
+    "special_defense": 5,
+    "range": 1,
+    "speed": 80,
+    "max_pp": 80,
+    "ability": {
+     "name": "AIR_SLASH",
+     "type": "single",
+     "power": 25,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.43,
+     "atk": 2.29,
+     "defense": 1.83,
+     "special_defense": 1.8
+    },
+    "3": {
+     "hp": 2.43,
+     "atk": 2.29,
+     "defense": 1.83,
+     "special_defense": 1.8
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 7,
+     "def": 6,
+     "speDef": 5,
+     "speed": 80,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 16,
+     "def": 11,
+     "speDef": 9,
+     "speed": 80,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AIR_SLASH",
+   "ability_note": "PAC deals 25 to the target and flinches it for 7 s; the 25-power hit only, no flinch.",
+   "source": "pokemon.ts L15245 (Taillow), L15260; core/abilities/air-slash.ts"
+  },
+  "elekid": {
+   "name": "Elekid",
+   "names": [
+    "Elekid",
+    "Electabuzz",
+    "Electivire"
+   ],
+   "forms": [
+    "elekid",
+    "electabuzz",
+    "electivire"
+   ],
+   "pac": [
+    "ELEKID",
+    "ELECTABUZZ",
+    "ELECTIVIRE"
+   ],
+   "dex": [
+    "0239",
+    "0125",
+    "0466"
+   ],
+   "tier": "Epic",
+   "types": [
+    "ELECTRIC",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 110,
+    "atk": 5,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 55,
+    "max_pp": 100,
+    "ability": {
+     "name": "SHOCKWAVE",
+     "type": "area",
+     "power": 30,
+     "radius": 2,
+     "origin": "self",
+     "requires_target": false
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.73,
+     "atk": 3.0,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.18,
+     "atk": 5.2,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 110,
+     "atk": 5,
+     "def": 8,
+     "speDef": 8,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 15,
+     "def": 12,
+     "speDef": 12,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 350,
+     "atk": 26,
+     "def": 16,
+     "speDef": 16,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SHOCKWAVE",
+   "ability_note": "PAC hits enemies within 2 cells of the caster for 30, 20% less per extra cell of distance (range 3 in an electric field); a 30-power area hit within 2 cells, no falloff.",
+   "source": "pokemon.ts L1054 (Elekid), L1073, L1092; core/abilities/shockwave.ts"
+  },
+  "trapinch": {
+   "name": "Trapinch",
+   "names": [
+    "Trapinch",
+    "Vibrava",
+    "Flygon"
+   ],
+   "forms": [
+    "trapinch",
+    "vibrava",
+    "flygon"
+   ],
+   "pac": [
+    "TRAPINCH",
+    "VIBRAVA",
+    "FLYGON"
+   ],
+   "dex": [
+    "0328",
+    "0329",
+    "0330"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "GROUND"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 7,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "DRAGON_TAIL",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.71,
+     "atk": 1.71,
+     "defense": 2.5,
+     "special_defense": 2.5
+    },
+    "3": {
+     "hp": 2.71,
+     "atk": 3.29,
+     "defense": 4.0,
+     "special_defense": 4.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 7,
+     "def": 2,
+     "speDef": 2,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 12,
+     "def": 5,
+     "speDef": 5,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 23,
+     "def": 8,
+     "speDef": 8,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DRAGON_TAIL",
+   "ability_note": "PAC deals 30 to the target and gives the caster +2 Defense and +2 Special Defense; the 30-power hit only.",
+   "source": "pokemon.ts L3322 (Trapinch), L3337, L3352; core/abilities/dragon-tail.ts"
+  },
+  "swinub": {
+   "name": "Swinub",
+   "names": [
+    "Swinub",
+    "Piloswine",
+    "Mamoswine"
+   ],
+   "forms": [
+    "swinub",
+    "piloswine",
+    "mamoswine"
+   ],
+   "pac": [
+    "SWINUB",
+    "PILOSWINE",
+    "MAMOSWINE"
+   ],
+   "dex": [
+    "0220",
+    "0221",
+    "0473"
+   ],
+   "tier": "Common",
+   "types": [
+    "GROUND"
+   ],
+   "combat": {
+    "hp": 65,
+    "atk": 4,
+    "defense": 5,
+    "special_defense": 3,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "ICICLE_CRASH",
+     "type": "area",
+     "power": 20,
+     "radius": 1,
+     "origin": "target",
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.85,
+     "atk": 2.0,
+     "defense": 1.6,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.08,
+     "atk": 3.25,
+     "defense": 3.2,
+     "special_defense": 4.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 65,
+     "atk": 4,
+     "def": 5,
+     "speDef": 3,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 8,
+     "def": 8,
+     "speDef": 6,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 13,
+     "def": 16,
+     "speDef": 12,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ICICLE_CRASH",
+   "ability_note": "Same as PAC at 1 star (20 special damage to the target and the enemies next to it).",
+   "source": "pokemon.ts L3098 (Swinub), L3113, L3128; core/abilities/icicle-crash.ts"
+  },
+  "aron": {
+   "name": "Aron",
+   "names": [
+    "Aron",
+    "Lairon",
+    "Aggron"
+   ],
+   "forms": [
+    "aron",
+    "lairon",
+    "aggron"
+   ],
+   "pac": [
+    "ARON",
+    "LAIRON",
+    "AGGRON"
+   ],
+   "dex": [
+    "0304",
+    "0305",
+    "0306"
+   ],
+   "tier": "Common",
+   "types": [
+    "MONSTER",
+    "ROCK"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 4,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 100,
+    "ability": {
+     "name": "HEAVY_SLAM",
+     "type": "area",
+     "power": 15,
+     "radius": 1,
+     "origin": "self",
+     "requires_target": false
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.67,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.83,
+     "atk": 5.0,
+     "defense": 3.0,
+     "special_defense": 2.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 4,
+     "def": 4,
+     "speDef": 4,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 100,
+     "atk": 9,
+     "def": 8,
+     "speDef": 6,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 20,
+     "def": 12,
+     "speDef": 10,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "HEAVY_SLAM",
+   "ability_note": "PAC hits the enemies next to the caster for 15, more when the caster has more max HP than the target; a 15-power area hit next to the caster, no HP bonus.",
+   "source": "pokemon.ts L3011 (Aron), L3026, L3041; core/abilities/heavy-slam.ts"
+  },
+  "pawmi": {
+   "name": "Pawmi",
+   "names": [
+    "Pawmi",
+    "Pawmo",
+    "Pawmot"
+   ],
+   "forms": [
+    "pawmi",
+    "pawmo",
+    "pawmot"
+   ],
+   "pac": [
+    "PAWMI",
+    "PAWMO",
+    "PAWMOT"
+   ],
+   "dex": [
+    "0921",
+    "0922",
+    "0923"
+   ],
+   "tier": "Rare",
+   "types": [
+    "ELECTRIC",
+    "FIGHTING"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 59,
+    "max_pp": 100,
+    "ability": {
+     "name": "DOUBLE_SHOCK",
+     "type": "single",
+     "power": 50,
+     "requires_target": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 2.17,
+     "defense": 1.33,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 5.17,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 6,
+     "speDef": 6,
+     "speed": 59,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 13,
+     "def": 8,
+     "speDef": 8,
+     "speed": 59,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 31,
+     "def": 10,
+     "speDef": 10,
+     "speed": 59,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DOUBLE_SHOCK",
+   "ability_note": "PAC deals 50 to the target and paralyses the caster for 3 s; the 50-power hit only, no self-paralysis.",
+   "source": "pokemon.ts L16521 (Pawmi), L16536, L16551; core/abilities/double-shock.ts"
+  },
+  "fuecoco": {
+   "name": "Fuecoco",
+   "names": [
+    "Fuecoco",
+    "Crocalor",
+    "Skeledirge"
+   ],
+   "forms": [
+    "fuecoco",
+    "crocalor",
+    "skeledirge"
+   ],
+   "pac": [
+    "FUECOCO",
+    "CROCALOR",
+    "SKELEDIRGE"
+   ],
+   "dex": [
+    "0909",
+    "0910",
+    "0911"
+   ],
+   "tier": "Epic",
+   "types": [
+    "FIRE",
+    "SOUND",
+    "GHOST"
+   ],
+   "combat": {
+    "hp": 110,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 46,
+    "max_pp": 80,
+    "ability": {
+     "name": "TORCH_SONG",
+     "type": "area",
+     "power": 14,
+     "radius": 8,
+     "origin": "self",
+     "requires_target": false
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.55,
+     "atk": 2.6,
+     "defense": 1.5,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.18,
+     "atk": 4.8,
+     "defense": 2.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 110,
+     "atk": 5,
+     "def": 4,
+     "speDef": 2,
+     "speed": 46,
+     "maxPP": 80,
+     "range": 3
+    },
+    {
+     "hp": 170,
+     "atk": 13,
+     "def": 6,
+     "speDef": 4,
+     "speed": 46,
+     "maxPP": 70,
+     "range": 3
+    },
+    {
+     "hp": 350,
+     "atk": 24,
+     "def": 8,
+     "speDef": 6,
+     "speed": 46,
+     "maxPP": 60,
+     "range": 3
+    }
+   ],
+   "pac_ability": "TORCH_SONG",
+   "ability_note": "PAC blows about 4 flames at random enemies; each deals 50% of ATK (Fuecoco's ATK is 7, so about 14 in total at 1 star), has a 30% burn chance and raises the caster's ability power. One 14-power hit on every enemy, no burn or ability-power gain.",
+   "source": "pokemon.ts L1508 (Fuecoco), L1523, L1538; core/abilities/torch-song.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "sprigatito": "FLORA (Bulbasaur only) and GRASS for B10 berry trees; a Common 3-stage line",
+  "solosis": "PSYCHIC (Abra only) and AMORPHOUS; an Ultra 3-stage line whose ability is a plain area hit around the target",
+  "spearow": "FLYING (Zubat only); a Common line with PECK, a plain single-target hit",
+  "taillow": "FLYING; a Rare line with AIR_SLASH, a single-target hit (the flinch is dropped)",
+  "elekid": "ELECTRIC and BABY for B11 eggs; an Epic 3-stage line with SHOCKWAVE, an area hit around the caster",
+  "trapinch": "BUG and GROUND (both 2 after wave 1); a Rare 3-stage line with DRAGON_TAIL, a single-target hit",
+  "swinub": "GROUND; a Common 3-stage line with ICICLE_CRASH, a plain area hit around the target",
+  "aron": "ROCK (2 after wave 1); a Common 3-stage line with HEAVY_SLAM, an area hit around the caster",
+  "pawmi": "FIGHTING and ELECTRIC; a Rare 3-stage line with DOUBLE_SHOCK, a single-target hit",
+  "fuecoco": "SOUND and FIRE/GHOST; an Epic 3-stage line. TORCH_SONG needs an approximation (random flames), the only larger one in this wave"
+ },
+ "dropped_types": {
+  "spearow": [
+   "WILD"
+  ],
+  "taillow": [
+   "WILD"
+  ],
+  "elekid": [
+   "ARTIFICIAL"
+  ],
+  "swinub": [
+   "ICE"
+  ],
+  "aron": [
+   "STEEL"
+  ]
+ },
+ "stage_types": {
+  "elekid": {
+   "electabuzz": [
+    "ELECTRIC",
+    "ARTIFICIAL",
+    "HUMAN"
+   ],
+   "electivire": [
+    "ELECTRIC",
+    "ARTIFICIAL",
+    "HUMAN"
+   ]
+  },
+  "trapinch": {
+   "vibrava": [
+    "DRAGON",
+    "BUG",
+    "GROUND"
+   ],
+   "flygon": [
+    "DRAGON",
+    "BUG",
+    "GROUND"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes (stage_types): a species keeps its 1-star types at every star",
+  "ability power scaling by star (CombatModel keeps the 1-star power, as for every existing unit)",
+  "the PAC ability effects listed per species in ability_note (sleep, burn, shields, armor or special-defense breaks, flinch, multi-hit timing)",
+  "lobby ghost boards and bots: bots never field wave species, and wave species are left out of the player's ghost board",
+  "LazyTeam reads the pinned combat_stats.json, so a wave species placed by the lazy-team rule uses the melee rows"
+ ]
+}

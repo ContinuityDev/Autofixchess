@@ -1,0 +1,116 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    333,
+    222,
+    333
+   ],
+   "source_anim": "Walk"
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    333,
+    222,
+    333
+   ],
+   "source_anim": "Walk"
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 10,
+   "durations_ms": [
+    56,
+    111,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Attack"
+  },
+  "up": {
+   "frames": 10,
+   "durations_ms": [
+    56,
+    111,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Attack"
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 22,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "DigOut"
+  },
+  "up": {
+   "frames": 22,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "DigOut"
+  }
+ }
+}

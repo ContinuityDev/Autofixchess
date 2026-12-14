@@ -618,8 +618,8 @@ const FOLDER_PINS = {
 
 const GOLDENS = [
 	"WAVES numbers wave1.json=1 wave12.json=12 wave01.json=1 wave.json=0 wave0.json=0 wavex.json=0 notes.json=0 wave1.json.import=0 Wave2.json=0 wave-3.json=0",
-	"WAVES paths_all=[res://data/roster/wave1.json] paths_1=[res://data/roster/wave1.json] paths_0=[] dir_files=[wave1.json]",
-	"WAVES config_1 waves=[1] species=10 order=mareep,sewaddle,igglybuff,duskull,snivy,togepi,magby,whismur,budew,litten hatch=10 all_species=10 none_species=0 none_valid=false",
+	"WAVES paths_all=[res://data/roster/wave1.json,res://data/roster/wave2.json] paths_1=[res://data/roster/wave1.json] paths_0=[] dir_files=[wave1.json,wave2.json]",  # wave 2 prep: data/roster now holds wave2.json too
+	"WAVES config_1 waves=[1] species=10 order=mareep,sewaddle,igglybuff,duskull,snivy,togepi,magby,whismur,budew,litten hatch=10 all_species=20 none_species=0 none_valid=false",  # wave 2 prep: ALL_WAVES loads wave 1 + wave 2 (20 species); this suite pins roster_max_wave = 1
 	"CACHE before sprite2=res://assets/pokemon/sewaddle.png sprite3=res://assets/pokemon/sewaddle.png shadow2=res://assets/pokemon/sewaddle_shadow.png portrait3=res://assets/portraits/sewaddle.png anim2=res://assets/pokemon/anim/sewaddle name2=Sewaddle name3=Sewaddle tier=Common color=a0a0a0",
 	"CACHE after sprite2=res://assets/pokemon/swadloon.png sprite3=res://assets/pokemon/leavanny.png shadow2=res://assets/pokemon/swadloon_shadow.png portrait3=res://assets/portraits/leavanny.png anim2=res://assets/pokemon/anim/swadloon name2=Swadloon name3=Leavanny tier=Epic color=927fff",
 	"CACHE existing bulbasaur2=res://assets/pokemon/ivysaur.png pikachu2=Raichu pikachu_tier=Common omanyte3=Omastar",
