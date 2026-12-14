@@ -103,6 +103,9 @@ var roster_mode: int = RosterData.MODE_AUTO
 var roster_max_wave: int = RosterData.ALL_WAVES
 var roster_config: Dictionary = {}
 var roster_on: bool = false
+var synergy_tooltip_mode: int = -1  # S1: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var synergy_tooltip: SynergyTooltip
+var synergy_tooltip_on: bool = false
 
 func _ready() -> void:
 	board = $BoardView as BoardView
@@ -176,6 +179,7 @@ func _ready() -> void:
 	_setup_eggs()
 	_setup_evolutions()
 	_setup_roster_late()
+	_setup_synergy_tooltip()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -1665,3 +1669,23 @@ func _setup_roster_late() -> void:
 	move_child(panel, index)
 	panel.closed.connect(_update_item_hover)
 	unit_detail = panel
+
+func _synergy_tooltip_active() -> bool:
+	if synergy_tooltip_mode == 1:
+		return true
+	if synergy_tooltip_mode == 0:
+		return false
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not args.has("--script") and not args.has("-s")
+
+func _setup_synergy_tooltip() -> void:
+	if not _synergy_tooltip_active():
+		return
+	synergy_tooltip = SynergyTooltip.new()
+	synergy_tooltip.setup(self)
+	if synergy_tooltip.text_config.is_empty():
+		synergy_tooltip.free()
+		synergy_tooltip = null
+		return
+	add_child(synergy_tooltip)
+	synergy_tooltip_on = true
