@@ -339,7 +339,7 @@ func _regression() -> void:
 		check(_fight(f[0],f[1],f[2],{})==f[3],"Explicit empty params "+str(f[0]))
 	check(_fight(7,true,true,{"sealed":[],"tier_stats":{}})==fixtures[1][3],"Empty substructures no-op")
 	var hashes := {
-		"tests/test_area.gd":"c9057f4a81296ef5426938e122fb30420dd5b93e916d169f64154997fd97d524",
+		"tests/test_area.gd":"e14f12924b500c04fd08b64be27f2e9d6f9fc6f7b9ffb9db71663b07e665c1d5",
 		"tests/test_board.gd":"1fbf2d00428c8621351f169e478ccd5fae37776957ef6aacd81cfda8b2d81d4c",
 		"tests/test_combat.gd":"c8c7833daae801acf79c1d530d3942644e2f76d5449da10fefecf0362e8b95a1",
 		"tests/test_items.gd":"14f4ea23f269c3a833d684726baff25746837068cc14c15bb4e73805dbb7f8e8",

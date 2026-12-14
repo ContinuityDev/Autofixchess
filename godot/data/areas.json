@@ -125,6 +125,73 @@
         "FAIRY"
       ],
       "tint": "#ffeeff"
+    },
+    {
+      "id": "beach_cave",
+      "name": "Beach Cave",
+      "background": "res://assets/backgrounds/beach_cave.png",
+      "preview": "res://assets/backgrounds/previews/beach_cave.png",
+      "synergies": [
+        "AQUATIC",
+        "GROUND",
+        "FOSSIL"
+      ]
+    },
+    {
+      "id": "mt_blaze",
+      "name": "Mt. Blaze",
+      "background": "res://assets/backgrounds/mt_blaze.png",
+      "preview": "res://assets/backgrounds/previews/mt_blaze.png",
+      "synergies": [
+        "FIRE",
+        "FLYING",
+        "WILD"
+      ]
+    },
+    {
+      "id": "forest_path",
+      "name": "Forest Path",
+      "background": "res://assets/backgrounds/forest_path.png",
+      "preview": "res://assets/backgrounds/previews/forest_path.png",
+      "synergies": [
+        "GRASS",
+        "BUG",
+        "BABY"
+      ]
+    },
+    {
+      "id": "murky_cave",
+      "name": "Murky Cave",
+      "background": "res://assets/backgrounds/murky_cave.png",
+      "preview": "res://assets/backgrounds/previews/murky_cave.png",
+      "synergies": [
+        "GHOST",
+        "GROUND",
+        "HUMAN"
+      ]
+    },
+    {
+      "id": "craggy_coast",
+      "name": "Craggy Coast",
+      "background": "res://assets/backgrounds/craggy_coast.png",
+      "preview": "res://assets/backgrounds/previews/craggy_coast.png",
+      "synergies": [
+        "WATER",
+        "FIGHTING",
+        "MONSTER"
+      ],
+      "tint": "#eeeeff"
+    },
+    {
+      "id": "waterfall_cave",
+      "name": "Waterfall Cave",
+      "background": "res://assets/backgrounds/waterfall_cave.png",
+      "preview": "res://assets/backgrounds/previews/waterfall_cave.png",
+      "synergies": [
+        "WATER",
+        "GROUND",
+        "SOUND"
+      ]
     }
   ]
 }

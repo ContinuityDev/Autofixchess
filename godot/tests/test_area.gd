@@ -42,9 +42,15 @@ func _test_data() -> void:
 		"grass_maze":["GRASS","FIELD","NORMAL"],
 		"northwind_field":["WATER","FIELD","SOUND"],
 		"barren_valley":["ROCK","FIGHTING","GHOST"],
-		"crystal_cave1":["PSYCHIC","SOUND","FAIRY"]
+		"crystal_cave1":["PSYCHIC","SOUND","FAIRY"],
+		"beach_cave":["AQUATIC","GROUND","FOSSIL"],
+		"mt_blaze":["FIRE","FLYING","WILD"],
+		"forest_path":["GRASS","BUG","BABY"],
+		"murky_cave":["GHOST","GROUND","HUMAN"],
+		"craggy_coast":["WATER","FIGHTING","MONSTER"],
+		"waterfall_cave":["WATER","GROUND","SOUND"]
 	}
-	check(config.areas.size() == 8, "Eight area definitions")
+	check(config.areas.size() == 14, "Fourteen area definitions (eight originals plus six Polish 3 maps)")
 	for entry in config.areas:
 		check(expected.has(entry.id) and entry.synergies == expected[entry.id], "Types for " + str(entry.id))
 		check(ResourceLoader.exists(entry.background,"Texture2D") and ResourceLoader.exists(entry.preview,"Texture2D"), "Background and preview for " + str(entry.id))

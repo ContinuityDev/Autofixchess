@@ -255,7 +255,7 @@ func _test_fight_grid() -> void:
 
 func _test_pins() -> void:
 	var hashes := {
-		"scripts/combat_view.gd":"16ebd3a5c87c51e22fd8caef1e87bb9d0a49ff1b4ae29dd5766975703f90284a",
+		"scripts/combat_view.gd":"87ec92758204c144f7f504b4ced36aeaa35dff154eb910e1f066afb2072b3200",
 		"scripts/unit_view.gd":"deeb9353ad11f3dc9486102def77aee3bc53673f12b368e920f73eb42bd1ddb7",
 		"scripts/board_view.gd":"904bf52f5b3c1ca1715bd692a39fdba924f631da769d1f081b92a57ef7dd38c4",
 		"scripts/unit_detail_panel.gd":"a03bc7f714b550a5a1b3cc25a3ddfd0d8afa3cb0fa2751c200b6c71f52955340",

@@ -111,6 +111,32 @@ func equip(unit: UnitData, index: int) -> Dictionary:
 	result.reason = ""
 	return result
 
+# Drag-and-drop crafting: two components in the inventory become the combined item before it is placed.
+# Anything else (a crafted item, a pair without a recipe, the same slot, a bad index) changes nothing.
+func craft(index_a: int, index_b: int) -> Dictionary:
+	var result := {"ok": false, "reason": "no_item", "item": ""}
+	if index_a == index_b or index_a < 0 or index_b < 0 or index_a >= items.size() or index_b >= items.size():
+		return result
+	var a := items[index_a]
+	var b := items[index_b]
+	if not ItemData.is_component(a) or not ItemData.is_component(b):
+		result.reason = "not_components"
+		return result
+	var crafted := ItemData.combine(a, b)
+	if crafted.is_empty():
+		result.reason = "no_recipe"
+		return result
+	var low := mini(index_a, index_b)
+	var high := maxi(index_a, index_b)
+	items.remove_at(high)
+	items[low] = crafted
+	selected_index = -1
+	result.ok = true
+	result.reason = ""
+	result.item = crafted
+	changed.emit()
+	return result
+
 func unequip(unit: UnitData, item_id: String) -> bool:
 	if unit == null or not unit.items.has(item_id):
 		return false

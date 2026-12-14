@@ -127,6 +127,7 @@ jobs:
           run_test res://tests/test_board_grid.gd test_board_grid
           run_test res://tests/test_roster_wave2.gd test_roster_wave2
           run_test res://tests/test_polish2.gd test_polish2
+          run_test res://tests/test_polish3.gd test_polish3
 
       - name: Export Web build
         run: |

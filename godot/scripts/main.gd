@@ -151,6 +151,7 @@ func _ready() -> void:
 	item_dock.z_index = 4
 	item_dock.model = inventory
 	item_dock.external_hover = true
+	item_dock.drop_handler = _on_item_dropped
 	add_child(item_dock)
 	inventory.changed.connect(_update_item_targeting)
 	board.unit_clicked.connect(_on_item_unit_clicked)
@@ -554,20 +555,37 @@ func _update_item_targeting() -> void:
 		board.cancel_drag()
 
 func _on_item_unit_clicked(unit_id: String) -> void:
-	if _game_over_visible():
-		return
-	if board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()):
-		return
-	if eggs_on and EggData.is_egg(eggs_config, EggData.species_of(unit_id)):
-		return
-	var result := inventory.equip(board.model.get_unit(unit_id), inventory.selected_index)
-	if result.ok:
+	if _equip_item(unit_id, inventory.selected_index):
 		inventory.clear_selection()
+
+# Equips (or crafts onto) a unit from an inventory slot. Shared by the click API and drag and drop.
+func _equip_item(unit_id: String, index: int) -> bool:
+	if _game_over_visible():
+		return false
+	if board.model.phase != BoardModel.PHASE_PICK or (area != null and area.is_open()):
+		return false
+	if eggs_on and EggData.is_egg(eggs_config, EggData.species_of(unit_id)):
+		return false
+	var result := inventory.equip(board.model.get_unit(unit_id), index)
+	if result.ok:
 		var view := board.unit_nodes.get(unit_id) as UnitView
 		if view != null:
 			view.queue_redraw()
 		if evolutions_on:
 			evo_check_items()
+	return bool(result.ok)
+
+# Drag and drop from the item dock: the unit (board or bench) under the drop point gets the item.
+func _on_item_dropped(index: int, global_point: Vector2) -> bool:
+	if _game_over_visible() or (area != null and area.is_open()) or is_carousel_open():
+		return false
+	var cell := board.cell_from_point(board.get_global_transform().affine_inverse() * global_point)
+	if not board.model.is_in_bounds(cell.x, cell.y):
+		return false
+	var unit := board.model.get_unit_at(cell.x, cell.y)
+	if unit == null:
+		return false
+	return _equip_item(unit.id, index)
 
 func _update_item_hover() -> void:
 	if item_dock == null or item_dock.tooltip == null:
@@ -577,11 +595,14 @@ func _update_item_hover() -> void:
 		tip.hide()
 		return
 	var point := get_global_mouse_position()
-	var id := item_dock.hovered_item(point)
+	var dragging := item_dock.is_dragging()
+	if dragging and item_dock.slot_at_global(point) >= 0:
+		return
+	var id := "" if dragging else item_dock.hovered_item(point)
 	if not id.is_empty():
 		tip.show_item(id, point)
 		return
-	var picked := inventory.selected_item()
+	var picked := item_dock.dragged_item() if dragging else inventory.selected_item()
 	for value in board.unit_nodes.values():
 		var view := value as UnitView
 		if not view.visible or not view.get_global_rect().has_point(point):

@@ -16,6 +16,9 @@ const RESULT_BANNER_SIZE := Vector2(280, 88)
 const RETURN_BUTTON_SIZE := Vector2(160, 52)
 const RESULT_GAP := 10.0
 const BAR_WIDTH := 70.0
+# Polish 3: both bars 10% taller (7 -> 7.7, 4 -> 4.4); the PP bar still starts at y 36, just below the HP bar.
+const HP_BAR_HEIGHT := 7.7
+const PP_BAR_HEIGHT := 4.4
 const ALLY_HP_COLOR := Color("#76c442")
 const ENEMY_HP_COLOR := Color("#e76e55")
 const PP_COLOR := Color("#209cee")
@@ -97,12 +100,12 @@ func _draw() -> void:
 		else:
 			draw_circle(p,20,Color.SLATE_GRAY)
 		var hp_pos := p + Vector2(-35, 28)
-		_bar(hp_pos, float(e.hp) / maxi(1, e.max_hp), ALLY_HP_COLOR if e.team == 0 else ENEMY_HP_COLOR, 7, Color("#303030"))
-		_bar(p + Vector2(-35, 36), float(e.pp) / maxi(1, e.max_pp), PP_COLOR, 4, Color("#282828"))
+		_bar(hp_pos, float(e.hp) / maxi(1, e.max_hp), ALLY_HP_COLOR if e.team == 0 else ENEMY_HP_COLOR, HP_BAR_HEIGHT, Color("#303030"))
+		_bar(p + Vector2(-35, 36), float(e.pp) / maxi(1, e.max_pp), PP_COLOR, PP_BAR_HEIGHT, Color("#282828"))
 		var interval := hp_tick_interval(e.max_hp)
 		for tick in range(1, hp_tick_count(e.max_hp) + 1):
 			var x := hp_pos.x + clampf(roundf(BAR_WIDTH * tick * interval / float(e.max_hp)), 1.0, BAR_WIDTH - 2)
-			draw_rect(Rect2(x, hp_pos.y + 1, 1, 5), Color("#202020"))
+			draw_rect(Rect2(x, hp_pos.y + 1, 1, HP_BAR_HEIGHT - 2), Color("#202020"))
 		ItemIcons.draw(self, e.items, ItemIcons.combat_origin(p))
 	for i in range(model.events.size()-1,-1,-1):
 		var ev: Dictionary = model.events[i]
