@@ -186,6 +186,7 @@ func _ready() -> void:
 	_setup_synergy_tooltip()
 	_setup_unique()
 	_setup_synergy_s2()
+	_setup_synergy_s3()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -288,6 +289,7 @@ func start_fight() -> void:
 	combat.star_no_merge = evolution_config.get("no_merge", [])
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
 	_synergy_s2_prepare_combat()
+	_synergy_s3_prepare_combat()
 	if eggs_on:
 		EggData.inject_species(eggs_config, combat)
 	if evolutions_on:
@@ -1950,3 +1952,52 @@ func synergy_s2_counts() -> Dictionary:
 	if not synergy_s2_on:
 		return _hud_synergy_counts()
 	return SynergyCounts.compute_counts(board.model.units.values(), synergy_config, effects_cfg, int((synergy_s2_config.get("dragon", {}) as Dictionary).get("threshold", 3)))
+
+# ---- Synergy effects S3. Additive: nothing above is changed.
+var synergy_s3_mode: int = SynergyS3Data.MODE_AUTO  # S3: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var synergy_s3_on: bool = false
+var synergy_s3_config: Dictionary = {}
+
+func _synergy_s3_active() -> bool:
+	if synergy_s3_mode == SynergyS3Data.MODE_ON:
+		return true
+	if synergy_s3_mode == SynergyS3Data.MODE_OFF:
+		return false
+	var s3_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not s3_args.has("--script") and not s3_args.has("-s")
+
+# S3 builds on S2 (enemy-team synergies, Silence), so it only turns on while S2 is on.
+func _setup_synergy_s3() -> void:
+	if not _synergy_s3_active() or synergy_s3_on or not synergy_s2_on:
+		return
+	if synergy_s3_config.is_empty():
+		synergy_s3_config = SynergyS3Data.load_config()
+	if synergy_s3_config.is_empty():
+		return
+	synergy_s3_on = true
+	SynergyS3Data.inject_synergy_config(synergy_s3_config, synergy_config)
+	_refresh_hud()
+
+# Swap the S2 fight model for the S3 wrapper, keeping every S2 setting.
+func _synergy_s3_prepare_combat() -> void:
+	if not synergy_s3_on or combat == null or combat is SynergyS3CombatModel:
+		return
+	if not (combat is SynergyEffectsCombatModel):
+		return
+	var old: SynergyEffectsCombatModel = combat as SynergyEffectsCombatModel
+	var s3: SynergyS3CombatModel = SynergyS3CombatModel.new(old.initial_seed, old.crit_enabled)
+	s3.berries_config = old.berries_config
+	s3.held = old.held
+	s3.effects_config = old.effects_config
+	s3.emera_params = old.emera_params
+	s3.use_synergies = old.use_synergies
+	s3.synergy_config = old.synergy_config
+	s3.synergy_context = old.synergy_context
+	s3.star_stats = old.star_stats
+	s3.star_no_merge = old.star_no_merge
+	s3.star_max_stars = old.star_max_stars
+	s3.s2_config = old.s2_config
+	s3.s2_enemy_synergies = old.s2_enemy_synergies
+	s3.s2_dragon = old.s2_dragon
+	s3.s3_config = synergy_s3_config
+	combat = s3

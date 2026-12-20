@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "Synergy effects S3",
+  "source": "pokemonAutoChess commit 1bbab47: core/effects/synergies.ts, core/simulation.ts, core/pokemon-state.ts, core/pokemon-entity.ts, core/attacking-state.ts, core/board.ts, core/abilities/cast.ts, models/colyseus-models/status.ts, config/game/synergies.ts, config/game/effects.ts, config/game/statuses.ts, config/game/game.ts",
+  "monster": {
+    "thresholds": [2, 4, 6, 8],
+    "atk_per_ko": [3, 6, 10, 10],
+    "ap_per_ko": [10, 20, 30, 30],
+    "max_hp_per_ko_ratio": [0.2, 0.4, 0.6, 0.6],
+    "flinch_chance": 0.30,
+    "flinch_ms": 3000,
+    "flinch_shield_bypass": 0.5,
+    "merciless_tier": 4,
+    "merciless_ally_hp": 10,
+    "last_enemy_atk": 3,
+    "last_enemy_ap": 10,
+    "last_enemy_max_hp": 10,
+    "last_enemy_heal": 10
+  },
+  "fossil": {
+    "thresholds": [2, 4, 6],
+    "hp_ratio": 0.30,
+    "ratio": [0.4, 0.7, 1.0],
+    "trigger_shield_cap": 0.5,
+    "cooldown_ms": 500
+  },
+  "sound": {
+    "thresholds": [2, 4, 6],
+    "atk": [2, 1, 1],
+    "speed": [0, 5, 5],
+    "pp": [0, 0, 3]
+  },
+  "fighting": {
+    "knockback_every": 10
+  },
+  "ice": {
+    "thresholds": [2, 4, 6, 8],
+    "team_spe_def": [4, 12, 25, 50],
+    "freeze_chance": 0.20,
+    "freeze_ms": 2000,
+    "cc_cooldown_ms": 1500,
+    "burn_freeze_factor": 2.0,
+    "sheer_cold_tier": 4,
+    "frozen_damage_bonus": 0.30
+  },
+  "grass4": {
+    "tier": 4,
+    "ap_on_berry": 50
+  },
+  "restore_types": {
+    "swinub": ["ICE"],
+    "piloswine": ["ICE"],
+    "mamoswine": ["ICE"]
+  },
+  "new_types": {
+    "ICE": {"thresholds": [2, 4, 6, 8], "scope": "holders", "tiers": [
+      {"name": "Chilly", "effects": [{"op": "display_only"}]},
+      {"name": "Frosty", "effects": [{"op": "display_only"}]},
+      {"name": "Freezing", "effects": [{"op": "display_only"}]},
+      {"name": "Sheer Cold", "effects": [{"op": "display_only"}]}]}
+  }
+}
