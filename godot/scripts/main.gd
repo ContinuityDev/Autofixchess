@@ -187,6 +187,7 @@ func _ready() -> void:
 	_setup_unique()
 	_setup_synergy_s2()
 	_setup_synergy_s3()
+	_setup_bots_v2()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -306,6 +307,7 @@ func start_fight() -> void:
 		var params := emera.combat_params()
 		if not params.is_empty():
 			combat.emera_params = params
+	_bots_v2_prepare_combat(players, enemies)
 	combat.setup(players,enemies)
 	if eggs_on:
 		EggData.prepare_combat(eggs_config, combat, eggs.melmetal_hp)
@@ -2001,3 +2003,67 @@ func _synergy_s3_prepare_combat() -> void:
 	s3.s2_dragon = old.s2_dragon
 	s3.s3_config = synergy_s3_config
 	combat = s3
+
+# ---- Upgraded PAC-style bots (bots_v2). Additive: nothing above is changed.
+var bots_v2_mode: int = BotsV2Data.MODE_AUTO  # bots_v2: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var bots_v2_on: bool = false
+var bots_v2_config: Dictionary = {}
+
+func _bots_v2_active() -> bool:
+	if bots_v2_mode == BotsV2Data.MODE_ON:
+		return true
+	if bots_v2_mode == BotsV2Data.MODE_OFF:
+		return false
+	var bv2_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not bv2_args.has("--script") and not bv2_args.has("-s")
+
+# Upgraded bots use wave 1, wave 2 and U1 species, so bots_v2 turns on only while lobby, roster and unique are active.
+func _setup_bots_v2() -> void:
+	if not _bots_v2_active() or bots_v2_on or lobby == null or not roster_on or not unique_on:
+		return
+	var b_cfg: Dictionary = berries_config if berries_on and not berries_config.is_empty() else BerryData.load_config()
+	if bots_v2_config.is_empty():
+		bots_v2_config = BotsV2Data.load_bots(BotsV2Data.PATH, roster_config, unique_config, ItemData.load_config(), b_cfg, evolution_config)
+	if bots_v2_config.is_empty():
+		return
+	var v2 := BotsV2LobbyModel.new(int(lobby.rng.seed), lobby.config, bots_v2_config, evolution_config)
+	v2.sim_roster_config = roster_config
+	v2.sim_unique_config = unique_config
+	if eggs_on:
+		v2.sim_eggs_config = eggs_config
+	if evolutions_on:
+		v2.sim_evolutions_config = evolutions_config
+	if item_effects_on:
+		v2.sim_item_effects_config = item_effects_config
+	if berries_on:
+		v2.sim_berries_config = berries_config
+	v2.sim_synergy_config = synergy_config
+	if synergy_s2_on:
+		v2.sim_s2_config = synergy_s2_config
+		v2.sim_s2_enemy_synergies = synergy_s2_enemy_synergies
+	if synergy_s3_on:
+		v2.sim_s3_config = synergy_s3_config
+	lobby = v2
+	bots_v2_on = true
+	_refresh_hud()
+
+func _bots_v2_prepare_combat(players: Array[UnitData], enemies: Array) -> void:
+	if not bots_v2_on or lobby == null or combat == null:
+		return
+	var held_berries: Dictionary = berries.held if berries_on and berries != null else {}
+	lobby.self_board = BotsV2Data.build_self_board(players, combat.stats, held_berries)
+	var opp_enemies: Array = current_opponent.get("enemies", [])
+	for i in range(mini(enemies.size(), opp_enemies.size())):
+		var src: Dictionary = opp_enemies[i]
+		var dst: Dictionary = enemies[i]
+		if src.has("items") and not dst.has("items"):
+			dst["items"] = (src.items as Array).duplicate()
+		if combat is BerryCombatModel and src.has("berry"):
+			var berry := str(src.get("berry", ""))
+			if not berry.is_empty():
+				(combat as BerryCombatModel).held["enemy_%d" % i] = berry
+	if lobby is BotsV2LobbyModel:
+		var v2 := lobby as BotsV2LobbyModel
+		v2.sim_synergy_config = synergy_config
+		v2.sim_s2_enemy_synergies = synergy_s2_enemy_synergies
+		v2.sim_emera_params = combat.emera_params.duplicate(true)
