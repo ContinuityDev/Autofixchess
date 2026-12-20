@@ -185,6 +185,7 @@ func _ready() -> void:
 	_setup_roster_late()
 	_setup_synergy_tooltip()
 	_setup_unique()
+	_setup_synergy_s2()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -286,6 +287,7 @@ func start_fight() -> void:
 	combat.star_stats = evolution_config.get("star_stats", {})
 	combat.star_no_merge = evolution_config.get("no_merge", [])
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
+	_synergy_s2_prepare_combat()
 	if eggs_on:
 		EggData.inject_species(eggs_config, combat)
 	if evolutions_on:
@@ -1299,6 +1301,8 @@ func item_proc_events() -> Array:
 	return (combat as ItemCombatModel).item_events if combat is ItemCombatModel else []
 
 func _hud_synergy_counts() -> Dictionary:
+	if synergy_s2_on:
+		return synergy_s2_counts()
 	if item_effects_on:
 		return ItemEffectsData.compute_counts(board.model.units.values(), synergy_config, item_effects_config)
 	return SynergyModel.compute_counts(board.model.units.values(), synergy_config)
@@ -1893,3 +1897,56 @@ func _on_unique_unit_sold(unit: UnitData) -> void:
 func _unique_advance(delta: float) -> void:
 	if unique_panel != null:
 		unique_panel.advance(delta)
+
+# ---- Synergy effects S2. Additive: nothing above is changed.
+var synergy_s2_mode: int = SynergyEffectsData.MODE_AUTO  # S2: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var synergy_s2_on: bool = false
+var synergy_s2_enemy_synergies: bool = true  # enemy-team synergies toggle (PAC gives both teams their synergies)
+var synergy_s2_config: Dictionary = {}
+
+func _synergy_s2_active() -> bool:
+	if synergy_s2_mode == SynergyEffectsData.MODE_ON:
+		return true
+	if synergy_s2_mode == SynergyEffectsData.MODE_OFF:
+		return false
+	var s2_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not s2_args.has("--script") and not s2_args.has("-s")
+
+func _setup_synergy_s2() -> void:
+	if not _synergy_s2_active() or synergy_s2_on:
+		return
+	if synergy_s2_config.is_empty():
+		synergy_s2_config = SynergyEffectsData.load_config()
+	if synergy_s2_config.is_empty():
+		return
+	synergy_s2_on = true
+	SynergyEffectsData.inject_synergy_config(synergy_s2_config, synergy_config)
+	_refresh_hud()
+
+# Swap the fight model for the S2 wrapper (keeps berry and item settings), after the star settings, before species injection.
+func _synergy_s2_prepare_combat() -> void:
+	if not synergy_s2_on or combat == null or combat is SynergyEffectsCombatModel:
+		return
+	if not (combat is BerryCombatModel):
+		return
+	var old: BerryCombatModel = combat as BerryCombatModel
+	var s2: SynergyEffectsCombatModel = SynergyEffectsCombatModel.new(old.initial_seed, old.crit_enabled)
+	s2.berries_config = old.berries_config
+	s2.held = old.held
+	s2.effects_config = old.effects_config
+	s2.emera_params = old.emera_params
+	s2.use_synergies = old.use_synergies
+	s2.synergy_config = old.synergy_config
+	s2.synergy_context = old.synergy_context
+	s2.star_stats = old.star_stats
+	s2.star_no_merge = old.star_no_merge
+	s2.star_max_stars = old.star_max_stars
+	s2.s2_config = synergy_s2_config
+	s2.s2_enemy_synergies = synergy_s2_enemy_synergies and bool(synergy_s2_config.get("enemy_synergies", true))
+	combat = s2
+
+func synergy_s2_counts() -> Dictionary:
+	var effects_cfg: Dictionary = item_effects_config if item_effects_on else {}
+	if not synergy_s2_on:
+		return _hud_synergy_counts()
+	return SynergyCounts.compute_counts(board.model.units.values(), synergy_config, effects_cfg, int((synergy_s2_config.get("dragon", {}) as Dictionary).get("threshold", 3)))

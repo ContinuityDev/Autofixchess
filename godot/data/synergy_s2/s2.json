@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "title": "Synergy effects S2",
+  "source": "pokemonAutoChess commit 1bbab47: config/game/synergies.ts, config/game/effects.ts, core/simulation.ts, core/pokemon-state.ts, core/pokemon-entity.ts, core/effects/synergies.ts, models/colyseus-models/synergies.ts, models/colyseus-models/status.ts",
+  "enemy_synergies": true,
+  "dark": {
+    "thresholds": [3, 5, 7],
+    "crit_chance": [0.30, 0.40, 0.50],
+    "crit_power": [0.40, 0.60, 1.00]
+  },
+  "fire4": {
+    "tier": 4,
+    "board_burn_at_ms": 10000,
+    "burn_duration_ms": 45000,
+    "speed": 15
+  },
+  "ghost": {
+    "silence_chance": 0.15,
+    "silence_ms": 2000
+  },
+  "wild": {
+    "thresholds": [2, 4, 6, 9],
+    "speed": [20, 40, 40, 40],
+    "base_atk_ratio": [0.0, 0.0, 0.4, 0.4],
+    "wound_chance": 0.25,
+    "wound_ms": 3000,
+    "berserk": {"hp_ratio": 0.30, "shield": 30, "duration_ms": 3000}
+  },
+  "steel": {
+    "thresholds": [2, 4, 6, 8],
+    "team_defense": 3,
+    "true_ratio": [0.33, 0.66, 1.0, 1.25]
+  },
+  "dragon": {
+    "threshold": 3
+  },
+  "restore_types": {
+    "spearow": ["WILD"],
+    "fearow": ["WILD"],
+    "taillow": ["WILD"],
+    "swellow": ["WILD"],
+    "aron": ["STEEL"],
+    "lairon": ["STEEL"],
+    "aggron": ["STEEL"],
+    "absol": ["WILD"],
+    "zangoose": ["WILD"]
+  },
+  "new_types": {
+    "STEEL": {"thresholds": [2, 4, 6, 8], "scope": "team", "tiers": [
+      {"name": "Steel Surge", "effects": [{"op": "display_only"}]},
+      {"name": "Steel Spike", "effects": [{"op": "display_only"}]},
+      {"name": "Corkscrew Crash", "effects": [{"op": "display_only"}]},
+      {"name": "Max Meltdown", "effects": [{"op": "display_only"}]}]},
+    "WILD": {"thresholds": [2, 4, 6, 9], "scope": "holders", "tiers": [
+      {"name": "Quick Feet", "effects": [{"op": "display_only"}]},
+      {"name": "Run Away", "effects": [{"op": "display_only"}]},
+      {"name": "Hustle", "effects": [{"op": "display_only"}]},
+      {"name": "Berserk", "effects": [{"op": "display_only"}]}]}
+  }
+}

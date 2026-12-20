@@ -131,6 +131,7 @@ jobs:
           run_test res://tests/test_synergy_tooltip.gd test_synergy_tooltip
           run_test res://tests/test_directions8.gd test_directions8
           run_test res://tests/test_unique_u1.gd test_unique_u1
+          run_test res://tests/test_synergy_s2.gd test_synergy_s2
 
       - name: Export Web build
         run: |
