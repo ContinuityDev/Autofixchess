@@ -106,13 +106,17 @@ var roster_on: bool = false
 var synergy_tooltip_mode: int = -1  # S1: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
 var synergy_tooltip: SynergyTooltip
 var synergy_tooltip_on: bool = false
+var directions8_mode: int = -1  # 8-direction sprites: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var directions8_on: bool = false
 
 func _ready() -> void:
 	board = $BoardView as BoardView
 	sell_zone_node = $SellZone as SellZone
 	board.set_sell_zone(sell_zone_node)
 	sell_zone_node.z_index = 3
-	combat_view = CombatView.new()
+	_setup_directions8()
+	if not directions8_on:
+		combat_view = CombatView.new()
 	combat_view.z_index = 2
 	add_child(combat_view)
 	combat_view.hide()
@@ -1689,3 +1693,18 @@ func _setup_synergy_tooltip() -> void:
 		return
 	add_child(synergy_tooltip)
 	synergy_tooltip_on = true
+
+func _directions8_active() -> bool:
+	if directions8_mode == 1:
+		return true
+	if directions8_mode == 0:
+		return false
+	var d8_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d8_args.has("--script") and not d8_args.has("-s")
+
+# Creates combat_view as a CombatView8 (8-direction sprites) when the gate is on.
+func _setup_directions8() -> void:
+	if not _directions8_active():
+		return
+	directions8_on = true
+	combat_view = CombatView8.new()

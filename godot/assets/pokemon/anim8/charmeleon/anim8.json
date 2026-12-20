@@ -1,0 +1,408 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 13,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Strike",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "downright": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "right": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "upright": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "up": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "upleft": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "left": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  },
+  "downleft": {
+   "frames": 9,
+   "durations_ms": [
+    333,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    278,
+    111
+   ],
+   "source_anim": "DeepBreath",
+   "source_direction": "0",
+   "oriented": false
+  }
+ }
+}

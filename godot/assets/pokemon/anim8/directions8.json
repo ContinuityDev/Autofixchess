@@ -1,0 +1,537 @@
+{
+ "directions": [
+  "down",
+  "downright",
+  "right",
+  "upright",
+  "up",
+  "upleft",
+  "left",
+  "downleft"
+ ],
+ "format": "pac_directions8_v1",
+ "forms": {
+  "abra": {
+   "index": "0063",
+   "pkm": "ABRA"
+  },
+  "aggron": {
+   "index": "0306",
+   "pkm": "AGGRON"
+  },
+  "alakazam": {
+   "index": "0065",
+   "pkm": "ALAKAZAM"
+  },
+  "ampharos": {
+   "index": "0181",
+   "pkm": "AMPHAROS"
+  },
+  "aron": {
+   "index": "0304",
+   "pkm": "ARON"
+  },
+  "azumarill": {
+   "index": "0184",
+   "pkm": "AZUMARILL"
+  },
+  "azurill": {
+   "index": "0298",
+   "pkm": "AZURILL"
+  },
+  "blastoise": {
+   "index": "0009",
+   "pkm": "BLASTOISE"
+  },
+  "budew": {
+   "index": "0406",
+   "pkm": "BUDEW"
+  },
+  "bulbasaur": {
+   "index": "0001",
+   "pkm": "BULBASAUR"
+  },
+  "butterfree": {
+   "index": "0012",
+   "pkm": "BUTTERFREE"
+  },
+  "caterpie": {
+   "index": "0010",
+   "pkm": "CATERPIE"
+  },
+  "chandelure": {
+   "index": "0609",
+   "pkm": "CHANDELURE"
+  },
+  "charizard": {
+   "index": "0006",
+   "pkm": "CHARIZARD"
+  },
+  "charmander": {
+   "index": "0004",
+   "pkm": "CHARMANDER"
+  },
+  "charmeleon": {
+   "index": "0005",
+   "pkm": "CHARMELEON"
+  },
+  "conkeldurr": {
+   "index": "0534",
+   "pkm": "CONKELDURR"
+  },
+  "crobat": {
+   "index": "0169",
+   "pkm": "CROBAT"
+  },
+  "crocalor": {
+   "index": "0910",
+   "pkm": "CROCALOR"
+  },
+  "duosion": {
+   "index": "0578",
+   "pkm": "DUOSION"
+  },
+  "dusclops": {
+   "index": "0356",
+   "pkm": "DUSCLOPS"
+  },
+  "dusknoir": {
+   "index": "0477",
+   "pkm": "DUSKNOIR"
+  },
+  "duskull": {
+   "index": "0355",
+   "pkm": "DUSKULL"
+  },
+  "eevee": {
+   "index": "0133",
+   "pkm": "EEVEE"
+  },
+  "electabuzz": {
+   "index": "0125",
+   "pkm": "ELECTABUZZ"
+  },
+  "electivire": {
+   "index": "0466",
+   "pkm": "ELECTIVIRE"
+  },
+  "elekid": {
+   "index": "0239",
+   "pkm": "ELEKID"
+  },
+  "espeon": {
+   "index": "0196",
+   "pkm": "ESPEON"
+  },
+  "exploud": {
+   "index": "0295",
+   "pkm": "EXPLOUD"
+  },
+  "fearow": {
+   "index": "0022",
+   "pkm": "FEAROW"
+  },
+  "flaffy": {
+   "index": "0180",
+   "pkm": "FLAFFY"
+  },
+  "flareon": {
+   "index": "0136",
+   "pkm": "FLAREON"
+  },
+  "floragato": {
+   "index": "0907",
+   "pkm": "FLORAGATO"
+  },
+  "flygon": {
+   "index": "0330",
+   "pkm": "FLYGON"
+  },
+  "fuecoco": {
+   "index": "0909",
+   "pkm": "FUECOCO"
+  },
+  "gabite": {
+   "index": "0444",
+   "pkm": "GABITE"
+  },
+  "garchomp": {
+   "index": "0445",
+   "pkm": "GARCHOMP"
+  },
+  "gastly": {
+   "index": "0092",
+   "pkm": "GASTLY"
+  },
+  "gengar": {
+   "index": "0094",
+   "pkm": "GENGAR"
+  },
+  "geodude": {
+   "index": "0074",
+   "pkm": "GEODUDE"
+  },
+  "gible": {
+   "index": "0443",
+   "pkm": "GIBLE"
+  },
+  "glaceon": {
+   "index": "0471",
+   "pkm": "GLACEON"
+  },
+  "golbat": {
+   "index": "0042",
+   "pkm": "GOLBAT"
+  },
+  "golem": {
+   "index": "0076",
+   "pkm": "GOLEM"
+  },
+  "graveler": {
+   "index": "0075",
+   "pkm": "GRAVELER"
+  },
+  "grovyle": {
+   "index": "0253",
+   "pkm": "GROVYLE"
+  },
+  "gurdurr": {
+   "index": "0533",
+   "pkm": "GURDURR"
+  },
+  "gyarados": {
+   "index": "0130",
+   "pkm": "GYARADOS"
+  },
+  "haunter": {
+   "index": "0093",
+   "pkm": "HAUNTER"
+  },
+  "horsea": {
+   "index": "0116",
+   "pkm": "HORSEA"
+  },
+  "igglybuff": {
+   "index": "0174",
+   "pkm": "IGGLYBUFF"
+  },
+  "incineroar": {
+   "index": "0727",
+   "pkm": "INCINEROAR"
+  },
+  "ivysaur": {
+   "index": "0002",
+   "pkm": "IVYSAUR"
+  },
+  "jigglypuff": {
+   "index": "0039",
+   "pkm": "JIGGLYPUFF"
+  },
+  "jolteon": {
+   "index": "0135",
+   "pkm": "JOLTEON"
+  },
+  "kadabra": {
+   "index": "0064",
+   "pkm": "KADABRA"
+  },
+  "kingdra": {
+   "index": "0230",
+   "pkm": "KINGDRA"
+  },
+  "lairon": {
+   "index": "0305",
+   "pkm": "LAIRON"
+  },
+  "lampent": {
+   "index": "0608",
+   "pkm": "LAMPENT"
+  },
+  "larvitar": {
+   "index": "0246",
+   "pkm": "LARVITAR"
+  },
+  "leafeon": {
+   "index": "0470",
+   "pkm": "LEAFEON"
+  },
+  "leavanny": {
+   "index": "0542",
+   "pkm": "LEAVANNY"
+  },
+  "litten": {
+   "index": "0725",
+   "pkm": "LITTEN"
+  },
+  "litwick": {
+   "index": "0607",
+   "pkm": "LITWICK"
+  },
+  "loudred": {
+   "index": "0294",
+   "pkm": "LOUDRED"
+  },
+  "machamp": {
+   "index": "0068",
+   "pkm": "MACHAMP"
+  },
+  "machoke": {
+   "index": "0067",
+   "pkm": "MACHOKE"
+  },
+  "machop": {
+   "index": "0066",
+   "pkm": "MACHOP"
+  },
+  "magby": {
+   "index": "0240",
+   "pkm": "MAGBY"
+  },
+  "magikarp": {
+   "index": "0129",
+   "pkm": "MAGIKARP"
+  },
+  "magmar": {
+   "index": "0126",
+   "pkm": "MAGMAR"
+  },
+  "magmortar": {
+   "index": "0467",
+   "pkm": "MAGMORTAR"
+  },
+  "mamoswine": {
+   "index": "0473",
+   "pkm": "MAMOSWINE"
+  },
+  "mareep": {
+   "index": "0179",
+   "pkm": "MAREEP"
+  },
+  "marill": {
+   "index": "0183",
+   "pkm": "MARILL"
+  },
+  "mega_alakazam": {
+   "index": "0065-0001",
+   "pkm": "MEGA_ALAKAZAM"
+  },
+  "mega_charizard_x": {
+   "index": "0006-0001",
+   "pkm": "MEGA_CHARIZARD_X"
+  },
+  "mega_charizard_y": {
+   "index": "0006-0002",
+   "pkm": "MEGA_CHARIZARD_Y"
+  },
+  "mega_gengar": {
+   "index": "0094-0001",
+   "pkm": "MEGA_GENGAR"
+  },
+  "mega_tyranitar": {
+   "index": "0248-0001",
+   "pkm": "MEGA_TYRANITAR"
+  },
+  "melmetal": {
+   "index": "0809",
+   "pkm": "MELMETAL"
+  },
+  "meowscarada": {
+   "index": "0908",
+   "pkm": "MEOWSCARADA"
+  },
+  "metapod": {
+   "index": "0011",
+   "pkm": "METAPOD"
+  },
+  "omanyte": {
+   "index": "0138",
+   "pkm": "OMANYTE"
+  },
+  "omastar": {
+   "index": "0139",
+   "pkm": "OMASTAR"
+  },
+  "pawmi": {
+   "index": "0921",
+   "pkm": "PAWMI"
+  },
+  "pawmo": {
+   "index": "0922",
+   "pkm": "PAWMO"
+  },
+  "pawmot": {
+   "index": "0923",
+   "pkm": "PAWMOT"
+  },
+  "pichu": {
+   "index": "0172",
+   "pkm": "PICHU"
+  },
+  "pikachu": {
+   "index": "0025",
+   "pkm": "PIKACHU"
+  },
+  "piloswine": {
+   "index": "0221",
+   "pkm": "PILOSWINE"
+  },
+  "pupitar": {
+   "index": "0247",
+   "pkm": "PUPITAR"
+  },
+  "raichu": {
+   "index": "0026",
+   "pkm": "RAICHU"
+  },
+  "reuniclus": {
+   "index": "0579",
+   "pkm": "REUNICLUS"
+  },
+  "roselia": {
+   "index": "0315",
+   "pkm": "ROSELIA"
+  },
+  "roserade": {
+   "index": "0407",
+   "pkm": "ROSERADE"
+  },
+  "sceptile": {
+   "index": "0254",
+   "pkm": "SCEPTILE"
+  },
+  "seadra": {
+   "index": "0117",
+   "pkm": "SEADRA"
+  },
+  "serperior": {
+   "index": "0497",
+   "pkm": "SERPERIOR"
+  },
+  "servine": {
+   "index": "0496",
+   "pkm": "SERVINE"
+  },
+  "sewaddle": {
+   "index": "0540",
+   "pkm": "SEWADDLE"
+  },
+  "skeledirge": {
+   "index": "0911",
+   "pkm": "SKELEDIRGE"
+  },
+  "snivy": {
+   "index": "0495",
+   "pkm": "SNIVY"
+  },
+  "solosis": {
+   "index": "0577",
+   "pkm": "SOLOSIS"
+  },
+  "spearow": {
+   "index": "0021",
+   "pkm": "SPEAROW"
+  },
+  "sprigatito": {
+   "index": "0906",
+   "pkm": "SPRIGATITO"
+  },
+  "squirtle": {
+   "index": "0007",
+   "pkm": "SQUIRTLE"
+  },
+  "swadloon": {
+   "index": "0541",
+   "pkm": "SWADLOON"
+  },
+  "swellow": {
+   "index": "0277",
+   "pkm": "SWELLOW"
+  },
+  "swinub": {
+   "index": "0220",
+   "pkm": "SWINUB"
+  },
+  "sylveon": {
+   "index": "0700",
+   "pkm": "SYLVEON"
+  },
+  "taillow": {
+   "index": "0276",
+   "pkm": "TAILLOW"
+  },
+  "timburr": {
+   "index": "0532",
+   "pkm": "TIMBURR"
+  },
+  "togekiss": {
+   "index": "0468",
+   "pkm": "TOGEKISS"
+  },
+  "togepi": {
+   "index": "0175",
+   "pkm": "TOGEPI"
+  },
+  "togetic": {
+   "index": "0176",
+   "pkm": "TOGETIC"
+  },
+  "torracat": {
+   "index": "0726",
+   "pkm": "TORRACAT"
+  },
+  "trapinch": {
+   "index": "0328",
+   "pkm": "TRAPINCH"
+  },
+  "treecko": {
+   "index": "0252",
+   "pkm": "TREECKO"
+  },
+  "tyranitar": {
+   "index": "0248",
+   "pkm": "TYRANITAR"
+  },
+  "umbreon": {
+   "index": "0197",
+   "pkm": "UMBREON"
+  },
+  "vaporeon": {
+   "index": "0134",
+   "pkm": "VAPOREON"
+  },
+  "venusaur": {
+   "index": "0003",
+   "pkm": "VENUSAUR"
+  },
+  "vibrava": {
+   "index": "0329",
+   "pkm": "VIBRAVA"
+  },
+  "wartortle": {
+   "index": "0008",
+   "pkm": "WARTORTLE"
+  },
+  "whismur": {
+   "index": "0293",
+   "pkm": "WHISMUR"
+  },
+  "wigglytuff": {
+   "index": "0040",
+   "pkm": "WIGGLYTUFF"
+  },
+  "zubat": {
+   "index": "0041",
+   "pkm": "ZUBAT"
+  }
+ },
+ "orientation_codes": {
+  "down": "0",
+  "downleft": "7",
+  "downright": "1",
+  "left": "6",
+  "right": "2",
+  "up": "4",
+  "upleft": "5",
+  "upright": "3"
+ }
+}

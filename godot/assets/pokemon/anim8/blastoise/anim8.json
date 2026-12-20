@@ -1,0 +1,416 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    389,
+    222,
+    389
+   ],
+   "source_anim": "Walk",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 17,
+   "durations_ms": [
+    167,
+    56,
+    56,
+    111,
+    83,
+    56,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Ricochet",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 6,
+   "durations_ms": [
+    111,
+    56,
+    167,
+    56,
+    56,
+    111
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "7",
+   "oriented": true
+  }
+ }
+}

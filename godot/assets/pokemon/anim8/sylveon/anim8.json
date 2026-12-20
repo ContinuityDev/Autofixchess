@@ -1,0 +1,400 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 4,
+   "durations_ms": [
+    278,
+    278,
+    278,
+    278
+   ],
+   "source_anim": "Walk",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 12,
+   "durations_ms": [
+    28,
+    56,
+    167,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 9,
+   "durations_ms": [
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Rotate",
+   "source_direction": "7",
+   "oriented": true
+  }
+ }
+}
