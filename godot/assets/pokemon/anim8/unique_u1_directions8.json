@@ -1,0 +1,73 @@
+{
+ "directions": [
+  "down",
+  "downright",
+  "right",
+  "upright",
+  "up",
+  "upleft",
+  "left",
+  "downleft"
+ ],
+ "format": "pac_unique_u1_directions8_v1",
+ "forms": {
+  "absol": {
+   "index": "0359",
+   "pkm": "ABSOL"
+  },
+  "aerodactyl": {
+   "index": "0142",
+   "pkm": "AERODACTYL"
+  },
+  "bruxish": {
+   "index": "0779",
+   "pkm": "BRUXISH"
+  },
+  "carnivine": {
+   "index": "0455",
+   "pkm": "CARNIVINE"
+  },
+  "farfetch_d": {
+   "index": "0083",
+   "pkm": "FARFETCH_D"
+  },
+  "heracross": {
+   "index": "0214",
+   "pkm": "HERACROSS"
+  },
+  "kubfu": {
+   "index": "0891",
+   "pkm": "KUBFU"
+  },
+  "mimikyu": {
+   "index": "0778",
+   "pkm": "MIMIKYU"
+  },
+  "scyther": {
+   "index": "0123",
+   "pkm": "SCYTHER"
+  },
+  "seviper": {
+   "index": "0336",
+   "pkm": "SEVIPER"
+  },
+  "tyrogue": {
+   "index": "0236",
+   "pkm": "TYROGUE"
+  },
+  "zangoose": {
+   "index": "0335",
+   "pkm": "ZANGOOSE"
+  }
+ },
+ "orientation_codes": {
+  "down": "0",
+  "downleft": "7",
+  "downright": "1",
+  "left": "6",
+  "right": "2",
+  "up": "4",
+  "upleft": "5",
+  "upright": "3"
+ }
+}

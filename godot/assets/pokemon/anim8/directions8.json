@@ -15,6 +15,14 @@
    "index": "0063",
    "pkm": "ABRA"
   },
+  "absol": {
+   "index": "0359",
+   "pkm": "ABSOL"
+  },
+  "aerodactyl": {
+   "index": "0142",
+   "pkm": "AERODACTYL"
+  },
   "aggron": {
    "index": "0306",
    "pkm": "AGGRON"
@@ -43,6 +51,10 @@
    "index": "0009",
    "pkm": "BLASTOISE"
   },
+  "bruxish": {
+   "index": "0779",
+   "pkm": "BRUXISH"
+  },
   "budew": {
    "index": "0406",
    "pkm": "BUDEW"
@@ -54,6 +66,10 @@
   "butterfree": {
    "index": "0012",
    "pkm": "BUTTERFREE"
+  },
+  "carnivine": {
+   "index": "0455",
+   "pkm": "CARNIVINE"
   },
   "caterpie": {
    "index": "0010",
@@ -126,6 +142,10 @@
   "exploud": {
    "index": "0295",
    "pkm": "EXPLOUD"
+  },
+  "farfetch_d": {
+   "index": "0083",
+   "pkm": "FARFETCH_D"
   },
   "fearow": {
    "index": "0022",
@@ -207,6 +227,10 @@
    "index": "0093",
    "pkm": "HAUNTER"
   },
+  "heracross": {
+   "index": "0214",
+   "pkm": "HERACROSS"
+  },
   "horsea": {
    "index": "0116",
    "pkm": "HORSEA"
@@ -238,6 +262,10 @@
   "kingdra": {
    "index": "0230",
    "pkm": "KINGDRA"
+  },
+  "kubfu": {
+   "index": "0891",
+   "pkm": "KUBFU"
   },
   "lairon": {
    "index": "0305",
@@ -343,6 +371,10 @@
    "index": "0011",
    "pkm": "METAPOD"
   },
+  "mimikyu": {
+   "index": "0778",
+   "pkm": "MIMIKYU"
+  },
   "omanyte": {
    "index": "0138",
    "pkm": "OMANYTE"
@@ -399,6 +431,10 @@
    "index": "0254",
    "pkm": "SCEPTILE"
   },
+  "scyther": {
+   "index": "0123",
+   "pkm": "SCYTHER"
+  },
   "seadra": {
    "index": "0117",
    "pkm": "SEADRA"
@@ -410,6 +446,10 @@
   "servine": {
    "index": "0496",
    "pkm": "SERVINE"
+  },
+  "seviper": {
+   "index": "0336",
+   "pkm": "SEVIPER"
   },
   "sewaddle": {
    "index": "0540",
@@ -491,6 +531,10 @@
    "index": "0248",
    "pkm": "TYRANITAR"
   },
+  "tyrogue": {
+   "index": "0236",
+   "pkm": "TYROGUE"
+  },
   "umbreon": {
    "index": "0197",
    "pkm": "UMBREON"
@@ -518,6 +562,10 @@
   "wigglytuff": {
    "index": "0040",
    "pkm": "WIGGLYTUFF"
+  },
+  "zangoose": {
+   "index": "0335",
+   "pkm": "ZANGOOSE"
   },
   "zubat": {
    "index": "0041",

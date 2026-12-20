@@ -1,0 +1,106 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk"
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    222,
+    278,
+    222,
+    278
+   ],
+   "source_anim": "Walk"
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    111,
+    111,
+    28,
+    28,
+    28,
+    56,
+    111,
+    56,
+    28,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "MultiScratch"
+  },
+  "up": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    111,
+    111,
+    28,
+    28,
+    28,
+    56,
+    111,
+    56,
+    28,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "MultiScratch"
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 13,
+   "durations_ms": [
+    28,
+    56,
+    111,
+    56,
+    28,
+    167,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot"
+  },
+  "up": {
+   "frames": 13,
+   "durations_ms": [
+    28,
+    56,
+    111,
+    56,
+    28,
+    167,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Shoot"
+  }
+ }
+}

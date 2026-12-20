@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "wave": "u1",
+ "title": "Unique pool wave U1 (roadmap U1)",
+ "source": "pokemonAutoChess commit 1bbab47 (app/): config/game/pools.ts UniquePool; models/colyseus-models/pokemon.ts class bodies; models/precomputed/tracker.json (names); core/abilities/*.ts; core/pools.ts assignUniquePropositions. Built by tools/build_unique_u1.py. See UNIQUE_U1_SPEC.md.",
+ "order": [
+  "aerodactyl",
+  "absol",
+  "farfetch_d",
+  "scyther",
+  "zangoose",
+  "bruxish",
+  "heracross",
+  "seviper",
+  "mimikyu",
+  "tyrogue",
+  "kubfu",
+  "carnivine"
+ ],
+ "species": {
+  "aerodactyl": {
+   "name": "Aerodactyl",
+   "pac": "AERODACTYL",
+   "dex": "0142",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "ROCK",
+    "FLYING",
+    "FOSSIL"
+   ],
+   "pac_types": [
+    "ROCK",
+    "FLYING",
+    "FOSSIL"
+   ],
+   "combat": {
+    "hp": 200,
+    "atk": 14,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 67,
+    "max_pp": 80,
+    "ability": {
+     "name": "ROCK_SLIDE",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "ROCK_SLIDE",
+   "ability_note": "PAC deals 30 to the target, doubled if the target is FLYING; the FLYING bonus is dropped.",
+   "source": "pokemon.ts L8812 (Aerodactyl)"
+  },
+  "absol": {
+   "name": "Absol",
+   "pac": "ABSOL",
+   "dex": "0359",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "DARK"
+   ],
+   "pac_types": [
+    "WILD",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 200,
+    "atk": 19,
+    "defense": 10,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 49,
+    "max_pp": 100,
+    "ability": {
+     "name": "NIGHT_SLASH",
+     "type": "single",
+     "power": 15,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "NIGHT_SLASH",
+   "ability_note": "PAC deals 15 to the target and can crit by default; the default-crit rule is dropped.",
+   "source": "pokemon.ts L7310 (Absol)"
+  },
+  "farfetch_d": {
+   "name": "Farfetch'd",
+   "pac": "FARFETCH_D",
+   "dex": "0083",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "FLYING",
+    "NORMAL"
+   ],
+   "pac_types": [
+    "FLYING",
+    "GOURMET",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 200,
+    "atk": 20,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 0,
+    "max_pp": 60,
+    "ability": {
+     "name": "RAZOR_WIND",
+     "type": "single",
+     "power": 20,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "RAZOR_WIND",
+   "ability_note": "PAC deals 20 to the target and can crit by default; the default-crit rule is dropped.",
+   "source": "pokemon.ts L6685 (Farfetchd)"
+  },
+  "scyther": {
+   "name": "Scyther",
+   "pac": "SCYTHER",
+   "dex": "0123",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "BUG",
+    "FLYING"
+   ],
+   "pac_types": [
+    "BUG",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 170,
+    "atk": 17,
+    "defense": 10,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 59,
+    "max_pp": 80,
+    "ability": {
+     "name": "X_SCISSOR",
+     "type": "single",
+     "power": 20,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "X_SCISSOR",
+   "ability_note": "PAC hits the target twice for 10 true damage; one 20-power special hit.",
+   "source": "pokemon.ts L726 (Scyther)"
+  },
+  "zangoose": {
+   "name": "Zangoose",
+   "pac": "ZANGOOSE",
+   "dex": "0335",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "NORMAL"
+   ],
+   "pac_types": [
+    "WILD",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 250,
+    "atk": 18,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "FACADE",
+     "type": "single",
+     "power": 20,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "FACADE",
+   "ability_note": "PAC deals 20 to the target, doubled if the caster has a negative status; the doubling is dropped.",
+   "source": "pokemon.ts L6315 (Zangoose)"
+  },
+  "bruxish": {
+   "name": "Bruxish",
+   "pac": "BRUXISH",
+   "dex": "0779",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "WATER",
+    "PSYCHIC"
+   ],
+   "pac_types": [
+    "WATER",
+    "PSYCHIC"
+   ],
+   "combat": {
+    "hp": 200,
+    "atk": 18,
+    "defense": 10,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "PSYCHIC_FANGS",
+     "type": "single",
+     "power": 20,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "PSYCHIC_FANGS",
+   "ability_note": "PAC resets the target's ATK/DEF/SPEDEF boosts, then deals 20; the stat reset is dropped.",
+   "source": "pokemon.ts L14627 (Bruxish)"
+  },
+  "heracross": {
+   "name": "Heracross",
+   "pac": "HERACROSS",
+   "dex": "0214",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "BUG",
+    "FIGHTING"
+   ],
+   "pac_types": [
+    "BUG",
+    "FIGHTING"
+   ],
+   "combat": {
+    "hp": 190,
+    "atk": 21,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 52,
+    "max_pp": 100,
+    "ability": {
+     "name": "CLOSE_COMBAT",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "CLOSE_COMBAT",
+   "ability_note": "PAC deals 30 to the target and lowers the caster's DEF and SPEDEF by 2; the self debuff is dropped.",
+   "source": "pokemon.ts L6300 (Heracross)"
+  },
+  "seviper": {
+   "name": "Seviper",
+   "pac": "SEVIPER",
+   "dex": "0336",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "POISON",
+    "MONSTER"
+   ],
+   "pac_types": [
+    "POISON",
+    "MONSTER"
+   ],
+   "combat": {
+    "hp": 180,
+    "atk": 22,
+    "defense": 8,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 46,
+    "max_pp": 70,
+    "ability": {
+     "name": "VENOSHOCK",
+     "type": "single",
+     "power": 30,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "VENOSHOCK",
+   "ability_note": "PAC deals 30 to the target, doubled if the target is poisoned; the poison bonus is dropped.",
+   "source": "pokemon.ts L6154 (Seviper)"
+  },
+  "mimikyu": {
+   "name": "Mimikyu",
+   "pac": "MIMIKYU",
+   "dex": "0778",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "GHOST",
+    "FAIRY",
+    "AMORPHOUS"
+   ],
+   "pac_types": [
+    "GHOST",
+    "FAIRY",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 180,
+    "atk": 14,
+    "defense": 10,
+    "special_defense": 12,
+    "range": 1,
+    "speed": 56,
+    "max_pp": 40,
+    "ability": {
+     "name": "SHADOW_SNEAK",
+     "type": "single",
+     "power": 25,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "SHADOW_SNEAK",
+   "ability_note": "PAC deals 25 to the target, true damage if the target is silenced; always special damage.",
+   "source": "pokemon.ts L12612 (Mimikyu)"
+  },
+  "tyrogue": {
+   "name": "Tyrogue",
+   "pac": "TYROGUE",
+   "dex": "0236",
+   "tier": "Unique",
+   "pac_stars": 2,
+   "types": [
+    "FIGHTING",
+    "HUMAN",
+    "BABY"
+   ],
+   "pac_types": [
+    "FIGHTING",
+    "HUMAN",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 150,
+    "atk": 11,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 36,
+    "max_pp": 100,
+    "ability": {
+     "name": "MACH_PUNCH",
+     "type": "single",
+     "power": 25,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "MACH_PUNCH",
+   "ability_note": "PAC deals 25 to the target and resets the caster's cooldown to 100 ms; the cooldown reset is dropped.",
+   "source": "pokemon.ts L12525 (Tyrogue)"
+  },
+  "kubfu": {
+   "name": "Kubfu",
+   "pac": "KUBFU",
+   "dex": "0891",
+   "tier": "Unique",
+   "pac_stars": 2,
+   "types": [
+    "FIGHTING",
+    "BABY"
+   ],
+   "pac_types": [
+    "FIGHTING",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 150,
+    "atk": 15,
+    "defense": 8,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 50,
+    "max_pp": 90,
+    "ability": {
+     "name": "MACH_PUNCH",
+     "type": "single",
+     "power": 25,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "MACH_PUNCH",
+   "ability_note": "PAC deals 25 to the target and resets the caster's cooldown to 100 ms; the cooldown reset is dropped.",
+   "source": "pokemon.ts L18888 (Kubfu)"
+  },
+  "carnivine": {
+   "name": "Carnivine",
+   "pac": "CARNIVINE",
+   "dex": "0455",
+   "tier": "Unique",
+   "pac_stars": 3,
+   "types": [
+    "MONSTER",
+    "GRASS",
+    "FLORA"
+   ],
+   "pac_types": [
+    "MONSTER",
+    "GRASS",
+    "FLORA"
+   ],
+   "combat": {
+    "hp": 180,
+    "atk": 21,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 40,
+    "max_pp": 100,
+    "ability": {
+     "name": "POWER_WHIP",
+     "type": "single",
+     "power": 69,
+     "requires_target": true
+    }
+   },
+   "pac_ability": "POWER_WHIP",
+   "ability_note": "PAC deals 15 + 30% of the caster's current HP (180 HP -> 69) to the target; a flat 69 at full HP.",
+   "source": "pokemon.ts L13019 (Carnivine)"
+  }
+ },
+ "dropped_types": {
+  "absol": [
+   "WILD"
+  ],
+  "farfetch_d": [
+   "GOURMET"
+  ],
+  "zangoose": [
+   "WILD"
+  ]
+ },
+ "why": {
+  "aerodactyl": "ROCK/FLYING/FOSSIL; ROCK_SLIDE is a plain single-target hit",
+  "absol": "DARK; NIGHT_SLASH is a plain single-target hit",
+  "farfetch_d": "FLYING/NORMAL; RAZOR_WIND is a plain single-target hit",
+  "scyther": "BUG/FLYING; X_SCISSOR is two small hits on the target",
+  "zangoose": "NORMAL; FACADE is a plain single-target hit",
+  "bruxish": "WATER/PSYCHIC; PSYCHIC_FANGS is a single-target hit",
+  "heracross": "BUG/FIGHTING; CLOSE_COMBAT is a single-target hit",
+  "seviper": "POISON/MONSTER; VENOSHOCK is a single-target hit",
+  "mimikyu": "GHOST/FAIRY/AMORPHOUS; SHADOW_SNEAK is a single-target hit",
+  "tyrogue": "FIGHTING/HUMAN/BABY; MACH_PUNCH is a single-target hit",
+  "kubfu": "FIGHTING/BABY; MACH_PUNCH is a single-target hit",
+  "carnivine": "MONSTER/GRASS/FLORA; POWER_WHIP is a single-target hit; range 2"
+ },
+ "pick": {
+  "stage": 10,
+  "count": 6,
+  "kecleon_rate": 0.0025,
+  "sell_price": 10,
+  "unit_stars": 1
+ }
+}

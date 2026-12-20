@@ -184,6 +184,7 @@ func _ready() -> void:
 	_setup_evolutions()
 	_setup_roster_late()
 	_setup_synergy_tooltip()
+	_setup_unique()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -223,6 +224,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if is_unique_pick_open():
+		unique_pick_auto(UniqueModel.REASON_FORCED)
 	if lobby != null and lobby.is_game_over():
 		return
 	if board.model.phase == BoardModel.PHASE_FIGHT:
@@ -289,6 +292,8 @@ func start_fight() -> void:
 		EvoData.inject_species(evolutions_config, combat)
 	if roster_on:
 		RosterData.inject_species(roster_config, combat)
+	if unique_on:
+		UniqueData.inject_species(unique_config, combat)
 	combat.use_synergies = true
 	combat.synergy_config = synergy_config
 	var round_number := economy.round_number if economy != null else 1
@@ -412,6 +417,7 @@ func _process(delta: float) -> void:
 		weather_overlay.advance(delta)
 	if additional_picks_panel != null:
 		additional_picks_panel.advance(delta)
+	_unique_advance(delta)
 	var carousel_was_open: bool = is_carousel_open()
 	if carousel_view != null:
 		carousel_view.advance(delta)
@@ -1673,6 +1679,7 @@ func _setup_roster_late() -> void:
 	move_child(panel, index)
 	panel.closed.connect(_update_item_hover)
 	unit_detail = panel
+	_setup_unique_detail()
 
 func _synergy_tooltip_active() -> bool:
 	if synergy_tooltip_mode == 1:
@@ -1708,3 +1715,181 @@ func _setup_directions8() -> void:
 		return
 	directions8_on = true
 	combat_view = CombatView8.new()
+
+# ---- Unique pool wave U1 (stage 10 unique pick). Additive: nothing above is changed.
+var unique_mode: int = UniqueModel.MODE_AUTO  # U1: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var unique_on: bool = false
+var unique_config: Dictionary = {}
+var unique: UniqueModel
+var unique_panel: UniquePanel
+var unique_pending: Array[String] = []
+var last_unique_summary: Dictionary = {}
+var _unique_area_seen: String = ""
+var _unique_area_picks_seen: int = 0
+
+func _unique_active() -> bool:
+	if unique_mode == UniqueModel.MODE_ON:
+		return true
+	if unique_mode == UniqueModel.MODE_OFF:
+		return false
+	var u1_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not u1_args.has("--script") and not u1_args.has("-s")
+
+func _setup_unique() -> void:
+	if not _unique_active() or unique_on:
+		return
+	if unique_config.is_empty():
+		unique_config = UniqueData.load_config()
+	if unique_config.is_empty():
+		return
+	unique_on = true
+	UniqueData.inject_types(unique_config, synergy_config)
+	UniqueData.inject_caches(unique_config)
+	unique = UniqueModel.new(1, unique_config)
+	unique_panel = UniquePanel.new()
+	unique_panel.name = "UniquePanel"
+	unique_panel.z_index = 175
+	add_child(unique_panel)
+	unique_panel.card_clicked.connect(_on_unique_card)
+	if area != null:
+		_unique_area_seen = area.current_area_id
+		_unique_area_picks_seen = area.history.size()
+		area.state_changed.connect(_unique_after_area)
+	board.model.unit_sold.connect(_on_unique_unit_sold)
+	board.board_changed.connect(_unique_retry_pending)
+	_setup_unique_detail()
+
+func _setup_unique_detail() -> void:
+	if not unique_on or unit_detail == null or unit_detail is UniqueDetailPanel:
+		return
+	var old: UnitDetailPanel = unit_detail
+	var index: int = old.get_index()
+	var panel := UniqueDetailPanel.new()
+	if old is RosterDetailPanel:
+		panel.roster_config = (old as RosterDetailPanel).roster_config
+	panel.evolution_config = evolution_config
+	panel.synergy_config = synergy_config
+	panel.unique_config = unique_config
+	if old.closed.is_connected(_update_item_hover):
+		old.closed.disconnect(_update_item_hover)
+	remove_child(old)
+	old.free()
+	panel.name = "UnitDetailPanel"
+	add_child(panel)
+	move_child(panel, index)
+	panel.closed.connect(_update_item_hover)
+	unit_detail = panel
+
+func is_unique_pick_open() -> bool:
+	return unique != null and unique.is_open()
+
+# PAC mini-game.ts: after the stage 10 portal (here: area) choice, assignUniquePropositions(player, portal symbols).
+func _unique_after_area() -> void:
+	if not unique_on or area == null:
+		return
+	var current: String = area.current_area_id
+	# U1 fix: count area picks, so choosing the same area again at stage 10 still opens the unique pick.
+	var picks: int = area.history.size()
+	if picks == _unique_area_picks_seen:
+		return
+	_unique_area_picks_seen = picks
+	_unique_area_seen = current
+	if area.is_open() or not unique.is_pick_stage(area.current_round):
+		return
+	begin_unique_pick(area.current_round, unique_area_symbols())
+
+func unique_area_symbols() -> Array[String]:
+	var out: Array[String] = []
+	if area == null:
+		return out
+	for offer in area.offers:
+		if str(offer.get("area_id", "")) == area.current_area_id:
+			for s in offer.get("symbols", []):
+				out.append(str(s))
+			break
+	return out
+
+func begin_unique_pick(round_number: int, portal_synergies: Array) -> bool:
+	if not unique_on or unique == null or _game_over_visible() or _lobby_ended():
+		return false
+	if not unique.begin(round_number, portal_synergies):
+		return false
+	board.cancel_drag()
+	inventory.clear_selection()
+	unit_detail.close()
+	unique_panel.show_offers(unique, unique_config, synergy_config)
+	_refresh_hud()
+	return true
+
+func _on_unique_card(index: int) -> void:
+	unique_pick(index)
+
+func unique_pick(index: int) -> String:
+	if not is_unique_pick_open():
+		return ""
+	var result: Dictionary = unique.pick(index)
+	if result.is_empty():
+		return ""
+	_unique_apply(result)
+	return str(result.species)
+
+func unique_pick_auto(reason: String = UniqueModel.REASON_AUTO) -> Dictionary:
+	if not is_unique_pick_open():
+		return {}
+	var result: Dictionary = unique.auto_pick(reason)
+	if not result.is_empty():
+		_unique_apply(result)
+	return result
+
+func _unique_grant(species: String) -> String:
+	var x: int = shop.bench_slot() if shop != null else -1
+	if x < 0 or board.model.phase != BoardModel.PHASE_PICK:
+		return ""
+	var id := species
+	var suffix := 1
+	while board.model.units.has(id):
+		id = "%s#%d" % [species, suffix]
+		suffix += 1
+	var nm := str(unique_config.species[species].name)
+	var unit := UnitData.new(id, nm, "Unique", int(unique_config.pick.unit_stars), x, 0)
+	return id if board.model.add_unit(unit) else ""
+
+func _unique_apply(result: Dictionary) -> void:
+	var species: String = str(result.species)
+	var id: String = _unique_grant(species)
+	if id.is_empty():
+		unique_pending.append(species)
+	last_unique_summary = result.duplicate(true)
+	last_unique_summary["granted_unit"] = id
+	last_unique_summary["pending"] = id.is_empty()
+	unique_panel.show_result(last_unique_summary)
+	board.refresh()
+	_refresh_hud()
+
+var _unique_retrying := false
+
+func _unique_retry_pending() -> void:
+	# board.refresh() emits board_changed again, so guard against re-entry.
+	if _unique_retrying or unique_pending.is_empty() or board.model.phase != BoardModel.PHASE_PICK:
+		return
+	_unique_retrying = true
+	var granted := false
+	while not unique_pending.is_empty():
+		var id: String = _unique_grant(unique_pending[0])
+		if id.is_empty():
+			break
+		unique_pending.pop_front()
+		granted = true
+	if granted:
+		board.refresh()
+	_unique_retrying = false
+
+func _on_unique_unit_sold(unit: UnitData) -> void:
+	var extra: int = UniqueData.sell_adjust(unique_config, unit)
+	if extra > 0:
+		board.model.gold += extra
+		_refresh_hud()
+
+func _unique_advance(delta: float) -> void:
+	if unique_panel != null:
+		unique_panel.advance(delta)
