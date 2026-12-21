@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "enabled": true,
+  "title": "Pokemon Auto Chess",
+  "subtitle": "Offline Edition - Solo vs Bots",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "settings_path": "user://offline_menu_settings.json",
+  "default_difficulty": "normal",
+  "bot_count": 7,
+  "defaults": {
+    "enemy_synergies": true,
+    "dps_auto_open": true,
+    "phase_timers": true
+  },
+  "difficulties": [
+    {
+      "id": "easy",
+      "label": "Easy",
+      "min_elo": 0,
+      "max_elo": 900,
+      "description": "Relaxed bot boards (Elo 0 - 900)."
+    },
+    {
+      "id": "normal",
+      "label": "Normal",
+      "min_elo": 500,
+      "max_elo": 1160,
+      "description": "Balanced bot boards (Elo 500 - 1160)."
+    },
+    {
+      "id": "hard",
+      "label": "Hard",
+      "min_elo": 850,
+      "max_elo": 1400,
+      "description": "Stronger bot boards (Elo 850 - 1400)."
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "min_elo": 990,
+      "max_elo": 2000,
+      "description": "Top curated bots (Elo 990+)."
+    }
+  ]
+}

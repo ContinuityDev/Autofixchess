@@ -192,6 +192,7 @@ func _ready() -> void:
 	_setup_synergy_s4()
 	_setup_roster_wave3_late()
 	_setup_dps_meter()
+	_setup_offline_menu()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -921,6 +922,8 @@ func _sync_timer_pauses() -> void:
 	stage_timer.set_paused("game_over", _game_over_visible() or _lobby_ended())
 	if carousel != null:
 		stage_timer.set_paused("carousel", is_carousel_open())
+	if offline_menu_on and offline_menu != null:
+		stage_timer.set_paused("offline_menu", offline_menu.menu_open)
 	if additional_picks != null:
 		stage_timer.set_paused("additional_picks", is_additional_picks_open())
 
@@ -2251,3 +2254,68 @@ func _dps_meter_end() -> void:
 	dps_meter.fight_active = false
 	if dps_meter_panel != null:
 		dps_meter_panel.refresh()
+
+# ---- Offline Main Menu (D3). Additive: nothing above is changed.
+var offline_menu_mode: int = OfflineMenuData.MODE_AUTO  # D3: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var offline_menu_on: bool = false
+var offline_menu_config: Dictionary = {}
+var offline_menu: OfflineMenuModel
+var offline_menu_panel: OfflineMenuPanel
+var last_offline_launch: Dictionary = {}
+
+func _offline_menu_active() -> bool:
+	if offline_menu_mode == OfflineMenuData.MODE_ON:
+		return true
+	if offline_menu_mode == OfflineMenuData.MODE_OFF:
+		return false
+	var d3_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d3_args.has("--script") and not d3_args.has("-s")
+
+func _setup_offline_menu() -> void:
+	if not _offline_menu_active() or offline_menu_on:
+		return
+	if offline_menu_config.is_empty():
+		offline_menu_config = OfflineMenuData.load_config()
+	if offline_menu_config.is_empty() or not OfflineMenuData.validate(offline_menu_config):
+		offline_menu_config = {}
+		return
+	var bots_src: Dictionary = BotsV2Data.load_bots()
+	offline_menu_on = true
+	offline_menu = OfflineMenuModel.new(offline_menu_config, bots_src, evolution_config)
+	offline_menu.load_settings()
+	offline_menu.menu_open = true
+	offline_menu.has_active_run = false
+	offline_menu_panel = OfflineMenuPanel.new(offline_menu_config, offline_menu)
+	add_child(offline_menu_panel)
+	offline_menu_panel.new_game_requested.connect(_on_offline_new_game)
+	offline_menu_panel.resume_requested.connect(_on_offline_resume)
+	offline_menu_panel.quit_requested.connect(_on_offline_quit)
+	offline_menu_panel.menu_opened.connect(_sync_timer_pauses)
+	offline_menu_panel.menu_closed.connect(_sync_timer_pauses)
+	_sync_timer_pauses()
+
+func _on_offline_new_game(opts: Dictionary) -> void:
+	last_offline_launch = opts.duplicate(false)
+	synergy_s2_enemy_synergies = bool(opts.get("enemy_synergies", true))
+	if dps_meter_panel != null:
+		dps_meter_panel.user_closed = not bool(opts.get("dps_auto_open", true))
+	var chosen_seed: int = maxi(1, int(opts.get("seed", 1)))
+	var chosen_bots: Dictionary = opts.get("bots_data", {}) as Dictionary
+	if lobby != null and not chosen_bots.is_empty():
+		lobby.bots_data = chosen_bots
+		lobby.reset(chosen_seed)
+		if lobby is BotsV2LobbyModel:
+			(lobby as BotsV2LobbyModel).sim_s2_enemy_synergies = synergy_s2_enemy_synergies
+	if stage_timer != null:
+		var want_timers: bool = bool(opts.get("phase_timers", true))
+		stage_timer.set_paused("offline_timers_off", not want_timers)
+	_sync_timer_pauses()
+	_refresh_hud()
+
+func _on_offline_resume() -> void:
+	_sync_timer_pauses()
+	_refresh_hud()
+
+func _on_offline_quit() -> void:
+	if not OS.has_feature("web") and get_tree() != null:
+		get_tree().quit()
