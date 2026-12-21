@@ -35,6 +35,10 @@
    "index": "0181",
    "pkm": "AMPHAROS"
   },
+  "ariados": {
+   "index": "0168",
+   "pkm": "ARIADOS"
+  },
   "aron": {
    "index": "0304",
    "pkm": "ARON"
@@ -47,9 +51,21 @@
    "index": "0298",
    "pkm": "AZURILL"
   },
+  "beedrill": {
+   "index": "0015",
+   "pkm": "BEEDRILL"
+  },
+  "beldum": {
+   "index": "0374",
+   "pkm": "BELDUM"
+  },
   "blastoise": {
    "index": "0009",
    "pkm": "BLASTOISE"
+  },
+  "bounsweet": {
+   "index": "0761",
+   "pkm": "BOUNSWEET"
   },
   "bruxish": {
    "index": "0779",
@@ -102,6 +118,18 @@
   "crocalor": {
    "index": "0910",
    "pkm": "CROCALOR"
+  },
+  "darmanitan": {
+   "index": "0555",
+   "pkm": "DARMANITAN"
+  },
+  "darumaka": {
+   "index": "0554",
+   "pkm": "DARUMAKA"
+  },
+  "donphan": {
+   "index": "0232",
+   "pkm": "DONPHAN"
   },
   "duosion": {
    "index": "0578",
@@ -211,6 +239,10 @@
    "index": "0075",
    "pkm": "GRAVELER"
   },
+  "grookey": {
+   "index": "0810",
+   "pkm": "GROOKEY"
+  },
   "grovyle": {
    "index": "0253",
    "pkm": "GROVYLE"
@@ -259,6 +291,10 @@
    "index": "0064",
    "pkm": "KADABRA"
   },
+  "kakuna": {
+   "index": "0014",
+   "pkm": "KAKUNA"
+  },
   "kingdra": {
    "index": "0230",
    "pkm": "KINGDRA"
@@ -299,6 +335,10 @@
    "index": "0294",
    "pkm": "LOUDRED"
   },
+  "lycanroc_day": {
+   "index": "0745",
+   "pkm": "LYCANROC_DAY"
+  },
   "machamp": {
    "index": "0068",
    "pkm": "MACHAMP"
@@ -326,6 +366,18 @@
   "magmortar": {
    "index": "0467",
    "pkm": "MAGMORTAR"
+  },
+  "magnemite": {
+   "index": "0081",
+   "pkm": "MAGNEMITE"
+  },
+  "magneton": {
+   "index": "0082",
+   "pkm": "MAGNETON"
+  },
+  "magnezone": {
+   "index": "0462",
+   "pkm": "MAGNEZONE"
   },
   "mamoswine": {
    "index": "0473",
@@ -367,6 +419,14 @@
    "index": "0908",
    "pkm": "MEOWSCARADA"
   },
+  "metagross": {
+   "index": "0376",
+   "pkm": "METAGROSS"
+  },
+  "metang": {
+   "index": "0375",
+   "pkm": "METANG"
+  },
   "metapod": {
    "index": "0011",
    "pkm": "METAPOD"
@@ -395,6 +455,10 @@
    "index": "0923",
    "pkm": "PAWMOT"
   },
+  "phanpy": {
+   "index": "0231",
+   "pkm": "PHANPY"
+  },
   "pichu": {
    "index": "0172",
    "pkm": "PICHU"
@@ -411,6 +475,18 @@
    "index": "0247",
    "pkm": "PUPITAR"
   },
+  "quaquaval": {
+   "index": "0914",
+   "pkm": "QUAQUAVAL"
+  },
+  "quaxly": {
+   "index": "0912",
+   "pkm": "QUAXLY"
+  },
+  "quaxwell": {
+   "index": "0913",
+   "pkm": "QUAXWELL"
+  },
   "raichu": {
    "index": "0026",
    "pkm": "RAICHU"
@@ -418,6 +494,14 @@
   "reuniclus": {
    "index": "0579",
    "pkm": "REUNICLUS"
+  },
+  "rillaboom": {
+   "index": "0812",
+   "pkm": "RILLABOOM"
+  },
+  "rockruff": {
+   "index": "0744",
+   "pkm": "ROCKRUFF"
   },
   "roselia": {
    "index": "0315",
@@ -471,6 +555,10 @@
    "index": "0021",
    "pkm": "SPEAROW"
   },
+  "spinarak": {
+   "index": "0167",
+   "pkm": "SPINARAK"
+  },
   "sprigatito": {
    "index": "0906",
    "pkm": "SPRIGATITO"
@@ -478,6 +566,10 @@
   "squirtle": {
    "index": "0007",
    "pkm": "SQUIRTLE"
+  },
+  "steenee": {
+   "index": "0762",
+   "pkm": "STEENEE"
   },
   "swadloon": {
    "index": "0541",
@@ -498,6 +590,10 @@
   "taillow": {
    "index": "0276",
    "pkm": "TAILLOW"
+  },
+  "thwackey": {
+   "index": "0811",
+   "pkm": "THWACKEY"
   },
   "timburr": {
    "index": "0532",
@@ -527,6 +623,10 @@
    "index": "0252",
    "pkm": "TREECKO"
   },
+  "tsareena": {
+   "index": "0763",
+   "pkm": "TSAREENA"
+  },
   "tyranitar": {
    "index": "0248",
    "pkm": "TYRANITAR"
@@ -554,6 +654,10 @@
   "wartortle": {
    "index": "0008",
    "pkm": "WARTORTLE"
+  },
+  "weedle": {
+   "index": "0013",
+   "pkm": "WEEDLE"
   },
   "whismur": {
    "index": "0293",

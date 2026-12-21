@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "wave": 3,
+  "title": "Roster wave 3 \u2014 10 families (26 forms) with S2/S3/S4 synergies (WILD, STEEL, AQUATIC)",
+  "source": "pokemonAutoChess commit 1bbab47 (app/): models/colyseus-models/pokemon.ts (class bodies) cross-checked with models/precomputed/pokemons-data.csv; models/precomputed/tracker.json (names); core/abilities/*.ts (see ability_note). Built by tools/build_roster_wave.py 3. See ROSTER_WAVE3_SPEC.md.",
+  "order": [
+    "weedle",
+    "spinarak",
+    "bounsweet",
+    "darumaka",
+    "beldum",
+    "phanpy",
+    "quaxly",
+    "rockruff",
+    "grookey",
+    "magnemite"
+  ],
+  "species": {
+    "weedle": {
+      "name": "Weedle",
+      "names": [
+        "Weedle",
+        "Kakuna",
+        "Beedrill"
+      ],
+      "forms": [
+        "weedle",
+        "kakuna",
+        "beedrill"
+      ],
+      "pac": [
+        "WEEDLE",
+        "KAKUNA",
+        "BEEDRILL"
+      ],
+      "dex": [
+        "0013",
+        "0014",
+        "0015"
+      ],
+      "tier": "Common",
+      "types": [
+        "BUG",
+        "POISON"
+      ],
+      "combat": {
+        "hp": 60,
+        "atk": 5,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 49,
+        "max_pp": 100,
+        "ability": {
+          "name": "BUG_BUZZ",
+          "type": "single",
+          "power": 20,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.83,
+          "atk": 2.0,
+          "defense": 1.5,
+          "special_defense": 1.0
+        },
+        "3": {
+          "hp": 2.83,
+          "atk": 3.4,
+          "defense": 1.5,
+          "special_defense": 1.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 60,
+          "atk": 5,
+          "def": 4,
+          "speDef": 4,
+          "speed": 49,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 110,
+          "atk": 10,
+          "def": 6,
+          "speDef": 4,
+          "speed": 35,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 170,
+          "atk": 17,
+          "def": 4,
+          "speDef": 4,
+          "speed": 49,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "BUG_BUZZ",
+      "ability_note": "PAC deals 20 to the target, doubled if the target is paralysed; the 20-power hit only, no paralysis bonus.",
+      "source": "pokemon.ts L5151 (Weedle), L5166, L5181; core/abilities/bug-buzz.ts"
+    },
+    "spinarak": {
+      "name": "Spinarak",
+      "names": [
+        "Spinarak",
+        "Ariados",
+        "Ariados"
+      ],
+      "forms": [
+        "spinarak",
+        "ariados",
+        "ariados"
+      ],
+      "pac": [
+        "SPINARAK",
+        "ARIADOS"
+      ],
+      "dex": [
+        "0167",
+        "0168"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "BUG",
+        "POISON",
+        "WILD"
+      ],
+      "combat": {
+        "hp": 60,
+        "atk": 6,
+        "defense": 2,
+        "special_defense": 2,
+        "range": 2,
+        "speed": 38,
+        "max_pp": 70,
+        "ability": {
+          "name": "STRING_SHOT",
+          "type": "single",
+          "power": 10,
+          "status": "paralysis",
+          "status_ms": 5000,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.5,
+          "atk": 2.5,
+          "defense": 2.0,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.5,
+          "atk": 2.5,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 60,
+          "atk": 6,
+          "def": 2,
+          "speDef": 2,
+          "speed": 38,
+          "maxPP": 70,
+          "range": 2
+        },
+        {
+          "hp": 150,
+          "atk": 15,
+          "def": 4,
+          "speDef": 4,
+          "speed": 38,
+          "maxPP": 70,
+          "range": 2
+        }
+      ],
+      "pac_ability": "STRING_SHOT",
+      "ability_note": "Same as PAC at 1 star (10 special damage to the target, paralysed for 5 s), as Caterpie's STRING_SHOT.",
+      "source": "pokemon.ts L15274 (Spinarak), L15289; core/abilities/string-shot.ts"
+    },
+    "bounsweet": {
+      "name": "Bounsweet",
+      "names": [
+        "Bounsweet",
+        "Steenee",
+        "Tsareena"
+      ],
+      "forms": [
+        "bounsweet",
+        "steenee",
+        "tsareena"
+      ],
+      "pac": [
+        "BOUNSWEET",
+        "STEENEE",
+        "TSAREENA"
+      ],
+      "dex": [
+        "0761",
+        "0762",
+        "0763"
+      ],
+      "tier": "Epic",
+      "types": [
+        "GRASS",
+        "FIGHTING"
+      ],
+      "combat": {
+        "hp": 85,
+        "atk": 10,
+        "defense": 8,
+        "special_defense": 8,
+        "range": 1,
+        "speed": 48,
+        "max_pp": 90,
+        "ability": {
+          "name": "TROP_KICK",
+          "type": "single",
+          "power": 50,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.88,
+          "atk": 1.9,
+          "defense": 1.25,
+          "special_defense": 1.25
+        },
+        "3": {
+          "hp": 3.76,
+          "atk": 3.3,
+          "defense": 1.5,
+          "special_defense": 1.5
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 85,
+          "atk": 10,
+          "def": 8,
+          "speDef": 8,
+          "speed": 48,
+          "maxPP": 90,
+          "range": 1
+        },
+        {
+          "hp": 160,
+          "atk": 19,
+          "def": 10,
+          "speDef": 10,
+          "speed": 48,
+          "maxPP": 90,
+          "range": 1
+        },
+        {
+          "hp": 320,
+          "atk": 33,
+          "def": 12,
+          "speDef": 12,
+          "speed": 48,
+          "maxPP": 90,
+          "range": 1
+        }
+      ],
+      "pac_ability": "TROP_KICK",
+      "ability_note": "PAC deals 50 to the target and lowers its ATK by 3; the 50-power hit only.",
+      "source": "pokemon.ts L786 (Bounsweet), L805, L824; core/abilities/trop-kick.ts"
+    },
+    "darumaka": {
+      "name": "Darumaka",
+      "names": [
+        "Darumaka",
+        "Darmanitan",
+        "Darmanitan"
+      ],
+      "forms": [
+        "darumaka",
+        "darmanitan",
+        "darmanitan"
+      ],
+      "pac": [
+        "DARUMAKA",
+        "DARMANITAN"
+      ],
+      "dex": [
+        "0554",
+        "0555"
+      ],
+      "tier": "Epic",
+      "types": [
+        "FIRE",
+        "PSYCHIC",
+        "WILD"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 11,
+        "defense": 2,
+        "special_defense": 2,
+        "range": 1,
+        "speed": 55,
+        "max_pp": 100,
+        "ability": {
+          "name": "HEADBUTT",
+          "type": "single",
+          "power": 20,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.75,
+          "atk": 2.18,
+          "defense": 2.0,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.75,
+          "atk": 2.18,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 11,
+          "def": 2,
+          "speDef": 2,
+          "speed": 55,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 220,
+          "atk": 24,
+          "def": 4,
+          "speDef": 4,
+          "speed": 61,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "HEADBUTT",
+      "ability_note": "PAC deals 20 to the target (doubled if the target has a shield) and flinches it for 5 s; the 20-power hit only.",
+      "source": "pokemon.ts L17347 (Darumaka), L17362; core/abilities/headbutt.ts"
+    },
+    "beldum": {
+      "name": "Beldum",
+      "names": [
+        "Beldum",
+        "Metang",
+        "Metagross"
+      ],
+      "forms": [
+        "beldum",
+        "metang",
+        "metagross"
+      ],
+      "pac": [
+        "BELDUM",
+        "METANG",
+        "METAGROSS"
+      ],
+      "dex": [
+        "0374",
+        "0375",
+        "0376"
+      ],
+      "tier": "Epic",
+      "types": [
+        "PSYCHIC",
+        "STEEL"
+      ],
+      "combat": {
+        "hp": 110,
+        "atk": 5,
+        "defense": 12,
+        "special_defense": 8,
+        "range": 1,
+        "speed": 47,
+        "max_pp": 100,
+        "ability": {
+          "name": "METEOR_MASH",
+          "type": "single",
+          "power": 15,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.73,
+          "atk": 1.8,
+          "defense": 1.5,
+          "special_defense": 1.5
+        },
+        "3": {
+          "hp": 2.91,
+          "atk": 4.0,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 110,
+          "atk": 5,
+          "def": 12,
+          "speDef": 8,
+          "speed": 47,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 190,
+          "atk": 9,
+          "def": 18,
+          "speDef": 12,
+          "speed": 47,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 320,
+          "atk": 20,
+          "def": 24,
+          "speDef": 16,
+          "speed": 47,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "METEOR_MASH",
+      "ability_note": "PAC hits the target 3 times (4 in a psychic field) for 100% of ATK each (Beldum's ATK is 5) and gains +2 ATK per hit; one 15-power hit, no ATK gain.",
+      "source": "pokemon.ts L1210 (Beldum), L1229, L1248; core/abilities/meteor-mash.ts"
+    },
+    "phanpy": {
+      "name": "Phanpy",
+      "names": [
+        "Phanpy",
+        "Donphan",
+        "Donphan"
+      ],
+      "forms": [
+        "phanpy",
+        "donphan",
+        "donphan"
+      ],
+      "pac": [
+        "PHANPY",
+        "DONPHAN"
+      ],
+      "dex": [
+        "0231",
+        "0232"
+      ],
+      "tier": "Rare",
+      "types": [
+        "GROUND",
+        "BABY",
+        "WILD"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 6,
+        "defense": 8,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 41,
+        "max_pp": 100,
+        "ability": {
+          "name": "RAPID_SPIN",
+          "type": "single",
+          "power": 20,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.5,
+          "atk": 2.33,
+          "defense": 1.5,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.5,
+          "atk": 2.33,
+          "defense": 1.5,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 6,
+          "def": 8,
+          "speDef": 4,
+          "speed": 41,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 200,
+          "atk": 14,
+          "def": 12,
+          "speDef": 8,
+          "speed": 41,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "RAPID_SPIN",
+      "ability_note": "PAC deals 20 to the target and gives the caster +50% of ATK Defense and Special Defense; the 20-power hit only.",
+      "source": "pokemon.ts L15968 (Phanpy), L15983; core/abilities/rapid-spin.ts"
+    },
+    "quaxly": {
+      "name": "Quaxly",
+      "names": [
+        "Quaxly",
+        "Quaxwell",
+        "Quaquaval"
+      ],
+      "forms": [
+        "quaxly",
+        "quaxwell",
+        "quaquaval"
+      ],
+      "pac": [
+        "QUAXLY",
+        "QUAXWELL",
+        "QUAQUAVAL"
+      ],
+      "dex": [
+        "0912",
+        "0913",
+        "0914"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "FIGHTING",
+        "FLYING",
+        "AQUATIC"
+      ],
+      "combat": {
+        "hp": 60,
+        "atk": 6,
+        "defense": 5,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 55,
+        "max_pp": 100,
+        "ability": {
+          "name": "AQUA_STEP",
+          "type": "single",
+          "power": 25,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.0,
+          "atk": 2.0,
+          "defense": 1.2,
+          "special_defense": 1.25
+        },
+        "3": {
+          "hp": 3.33,
+          "atk": 4.0,
+          "defense": 1.6,
+          "special_defense": 1.75
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 60,
+          "atk": 6,
+          "def": 5,
+          "speDef": 4,
+          "speed": 55,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 120,
+          "atk": 12,
+          "def": 6,
+          "speDef": 5,
+          "speed": 55,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 200,
+          "atk": 24,
+          "def": 8,
+          "speDef": 7,
+          "speed": 55,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "AQUA_STEP",
+      "ability_note": "PAC steps toward the target, deals 25 and gains 10 speed; the 25-power hit only, no step or speed gain.",
+      "source": "pokemon.ts L21373 (Quaxly), L21392, L21411; core/abilities/aqua-step.ts"
+    },
+    "rockruff": {
+      "name": "Rockruff",
+      "names": [
+        "Rockruff",
+        "Lycanroc",
+        "Lycanroc"
+      ],
+      "forms": [
+        "rockruff",
+        "lycanroc_day",
+        "lycanroc_day"
+      ],
+      "pac": [
+        "ROCKRUFF",
+        "LYCANROC_DAY"
+      ],
+      "dex": [
+        "0744",
+        "0745"
+      ],
+      "tier": "Epic",
+      "types": [
+        "ROCK",
+        "WILD"
+      ],
+      "combat": {
+        "hp": 90,
+        "atk": 12,
+        "defense": 2,
+        "special_defense": 2,
+        "range": 1,
+        "speed": 61,
+        "max_pp": 100,
+        "ability": {
+          "name": "ACCELEROCK",
+          "type": "single",
+          "power": 12,
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.11,
+          "atk": 1.83,
+          "defense": 2.0,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.11,
+          "atk": 1.83,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 90,
+          "atk": 12,
+          "def": 2,
+          "speDef": 2,
+          "speed": 61,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 190,
+          "atk": 22,
+          "def": 4,
+          "speDef": 4,
+          "speed": 61,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "ACCELEROCK",
+      "ability_note": "PAC jumps next to the farthest enemy, deals 100% of ATK (Rockruff's ATK is 12) and trades Defense for speed; the 12-power hit on the target only, no jump.",
+      "source": "pokemon.ts L15303 (Rockruff), L15370; core/abilities/accelerock.ts"
+    },
+    "grookey": {
+      "name": "Grookey",
+      "names": [
+        "Grookey",
+        "Thwackey",
+        "Rillaboom"
+      ],
+      "forms": [
+        "grookey",
+        "thwackey",
+        "rillaboom"
+      ],
+      "pac": [
+        "GROOKEY",
+        "THWACKEY",
+        "RILLABOOM"
+      ],
+      "dex": [
+        "0810",
+        "0811",
+        "0812"
+      ],
+      "tier": "Ultra",
+      "types": [
+        "SOUND",
+        "GRASS"
+      ],
+      "combat": {
+        "hp": 120,
+        "atk": 17,
+        "defense": 8,
+        "special_defense": 6,
+        "range": 1,
+        "speed": 58,
+        "max_pp": 60,
+        "ability": {
+          "name": "DRUM_BEATING",
+          "type": "area",
+          "power": 10,
+          "radius": 8,
+          "origin": "self",
+          "requires_target": false
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.08,
+          "atk": 1.71,
+          "defense": 1.75,
+          "special_defense": 1.83
+        },
+        "3": {
+          "hp": 3.33,
+          "atk": 2.35,
+          "defense": 2.5,
+          "special_defense": 2.67
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 120,
+          "atk": 17,
+          "def": 8,
+          "speDef": 6,
+          "speed": 58,
+          "maxPP": 60,
+          "range": 1
+        },
+        {
+          "hp": 250,
+          "atk": 29,
+          "def": 14,
+          "speDef": 11,
+          "speed": 58,
+          "maxPP": 60,
+          "range": 1
+        },
+        {
+          "hp": 400,
+          "atk": 40,
+          "def": 20,
+          "speDef": 16,
+          "speed": 58,
+          "maxPP": 60,
+          "range": 1
+        }
+      ],
+      "pac_ability": "DRUM_BEATING",
+      "ability_note": "PAC cycles through three beats: +10 speed to the whole team, +10 shield to the whole team, then 10 damage to every enemy. Every cast is the damage beat: one 10-power hit on every enemy, no team speed or shield.",
+      "source": "pokemon.ts L18841 (Grookey), L18857, L18873; core/abilities/drum-beating.ts"
+    },
+    "magnemite": {
+      "name": "Magnemite",
+      "names": [
+        "Magnemite",
+        "Magneton",
+        "Magnezone"
+      ],
+      "forms": [
+        "magnemite",
+        "magneton",
+        "magnezone"
+      ],
+      "pac": [
+        "MAGNEMITE",
+        "MAGNETON",
+        "MAGNEZONE"
+      ],
+      "dex": [
+        "0081",
+        "0082",
+        "0462"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 5,
+        "defense": 2,
+        "special_defense": 2,
+        "range": 2,
+        "speed": 44,
+        "max_pp": 100,
+        "ability": {
+          "name": "MAGNET_BOMB",
+          "type": "area",
+          "power": 20,
+          "radius": 1,
+          "origin": "target",
+          "requires_target": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.88,
+          "atk": 1.8,
+          "defense": 1.0,
+          "special_defense": 1.0
+        },
+        "3": {
+          "hp": 3.12,
+          "atk": 4.0,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 5,
+          "def": 2,
+          "speDef": 2,
+          "speed": 44,
+          "maxPP": 100,
+          "range": 2
+        },
+        {
+          "hp": 150,
+          "atk": 9,
+          "def": 2,
+          "speDef": 2,
+          "speed": 44,
+          "maxPP": 100,
+          "range": 2
+        },
+        {
+          "hp": 250,
+          "atk": 20,
+          "def": 4,
+          "speDef": 4,
+          "speed": 44,
+          "maxPP": 100,
+          "range": 2
+        }
+      ],
+      "pac_ability": "MAGNET_BOMB",
+      "ability_note": "PAC deals 20 to the target and 10 to the enemies next to it, locks them for 1.5 s and pulls enemies two cells away one cell closer; a 20-power area hit on the target and its neighbours, no lock or pull.",
+      "source": "pokemon.ts L3579 (Magnemite), L3594, L3609; core/abilities/magnet-bomb.ts"
+    }
+  },
+  "hatch": true,
+  "why": {
+    "weedle": "BUG (3 after wave 2) and POISON; a Common 3-stage line with BUG_BUZZ, a single-target hit (the paralysis bonus is dropped)",
+    "spinarak": "BUG; an Uncommon 2-stage line with STRING_SHOT, exactly PAC's hit plus paralysis, as Caterpie's",
+    "bounsweet": "FIGHTING (3 after wave 2) and GRASS for B10 berry trees; an Epic 3-stage line with TROP_KICK, a single-target hit (the ATK drop is dropped)",
+    "darumaka": "PSYCHIC (2 after wave 2) and FIRE; an Epic 2-stage line with HEADBUTT, a single-target hit (the flinch is dropped)",
+    "beldum": "PSYCHIC; an Epic 3-stage line with METEOR_MASH, three hits folded into one single-target hit",
+    "phanpy": "BABY for B11 eggs and GROUND; a Rare 2-stage line with RAPID_SPIN, a single-target hit (the self-buff is dropped)",
+    "quaxly": "FIGHTING and FLYING (both 3 after wave 2); an Uncommon 3-stage line with AQUA_STEP, a single-target hit (the step and speed gain are dropped)",
+    "rockruff": "ROCK (3 after wave 2); an Epic 2-stage line with ACCELEROCK, a single-target hit (the jump is dropped)",
+    "grookey": "SOUND (3 after wave 2) and GRASS for berries; an Ultra 3-stage line. DRUM_BEATING needs an approximation (its damage beat), the largest in this wave",
+    "magnemite": "ELECTRIC; an Uncommon 3-stage line with MAGNET_BOMB, an area hit around the target (the lock and pull are dropped)"
+  },
+  "dropped_types": {
+    "bounsweet": [
+      "GOURMET"
+    ],
+    "beldum": [
+      "ARTIFICIAL"
+    ]
+  },
+  "stage_types": {
+    "weedle": {
+      "beedrill": [
+        "BUG",
+        "POISON",
+        "FLYING"
+      ]
+    },
+    "phanpy": {
+      "donphan": [
+        "WILD",
+        "GROUND"
+      ]
+    },
+    "rockruff": {
+      "lycanroc_day": [
+        "WILD",
+        "ROCK",
+        "LIGHT"
+      ]
+    }
+  },
+  "star_clamps": [
+    "weedle 3 defense 1.00->1.50"
+  ],
+  "not_ported": [
+    "per-star type changes (stage_types): a species keeps its 1-star types at every star",
+    "ability power scaling by star (CombatModel keeps the 1-star power, as for every existing unit)",
+    "the PAC ability effects listed per species in ability_note (sleep, burn, shields, armor or special-defense breaks, flinch, multi-hit timing)",
+    "lobby ghost boards and bots: bots never field wave species, and wave species are left out of the player's ghost board",
+    "LazyTeam reads the pinned combat_stats.json, so a wave species placed by the lazy-team rule uses the melee rows"
+  ]
+}

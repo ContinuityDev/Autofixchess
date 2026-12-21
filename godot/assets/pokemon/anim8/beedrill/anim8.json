@@ -1,0 +1,488 @@
+{
+ "walk": {
+  "down": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 4,
+   "durations_ms": [
+    111,
+    111,
+    111,
+    111
+   ],
+   "source_anim": "Walk",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 14,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "Jab",
+   "source_direction": "7",
+   "oriented": true
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "0",
+   "oriented": true
+  },
+  "downright": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "1",
+   "oriented": true
+  },
+  "right": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "2",
+   "oriented": true
+  },
+  "upright": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "3",
+   "oriented": true
+  },
+  "up": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "4",
+   "oriented": true
+  },
+  "upleft": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "5",
+   "oriented": true
+  },
+  "left": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "6",
+   "oriented": true
+  },
+  "downleft": {
+   "frames": 18,
+   "durations_ms": [
+    56,
+    56,
+    111,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    28
+   ],
+   "source_anim": "Attack",
+   "source_direction": "7",
+   "oriented": true
+  }
+ }
+}

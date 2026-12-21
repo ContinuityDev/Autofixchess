@@ -1,0 +1,96 @@
+{
+ "walk": {
+  "down": {
+   "frames": 8,
+   "durations_ms": [
+    222,
+    222,
+    222,
+    222,
+    222,
+    222,
+    222,
+    222
+   ],
+   "source_anim": "Walk"
+  },
+  "up": {
+   "frames": 8,
+   "durations_ms": [
+    222,
+    222,
+    222,
+    222,
+    222,
+    222,
+    222,
+    222
+   ],
+   "source_anim": "Walk"
+  }
+ },
+ "attack": {
+  "down": {
+   "frames": 7,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    111,
+    56
+   ],
+   "source_anim": "Shoot"
+  },
+  "up": {
+   "frames": 7,
+   "durations_ms": [
+    56,
+    56,
+    167,
+    28,
+    56,
+    111,
+    56
+   ],
+   "source_anim": "Shoot"
+  }
+ },
+ "ability": {
+  "down": {
+   "frames": 11,
+   "durations_ms": [
+    56,
+    167,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "SpAttack"
+  },
+  "up": {
+   "frames": 11,
+   "durations_ms": [
+    56,
+    167,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "source_anim": "SpAttack"
+  }
+ }
+}

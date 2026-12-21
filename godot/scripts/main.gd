@@ -137,6 +137,7 @@ func _ready() -> void:
 	hud.phase_changed.connect(_on_phase_changed)
 	var config := EconomyData.load_config()
 	_setup_roster(config)
+	_setup_roster_wave3(config)
 	if not config.is_empty():
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
@@ -189,6 +190,7 @@ func _ready() -> void:
 	_setup_synergy_s3()
 	_setup_bots_v2()
 	_setup_synergy_s4()
+	_setup_roster_wave3_late()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -472,6 +474,7 @@ func _refresh_hud() -> void:
 			hud.update_economy(economy.xp, economy.xp_needed(), economy.round_number, economy.streak_type, economy.streak_value)
 	if shop_view != null:
 		shop_view.refresh()
+		_roster_wave3_fix_shop()
 	if additional_picks_badge != null:
 		additional_picks_badge.render(additional_picks)
 	if berries_on:
@@ -2134,3 +2137,48 @@ func _synergy_s4_after_fight() -> void:
 	synergy_s4_last_nest = SynergyS4Data.bug_nest_spawn(synergy_s4_config, board.model, synergy_config, no_merge, bug_count)
 	if not synergy_s4_last_nest.is_empty():
 		board.refresh()
+
+# ---- Roster wave 3 (C1) + 1-star shop portrait fix. Additive: nothing above is changed.
+var roster_wave3_mode: int = RosterWave3Data.MODE_AUTO  # C1: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var roster_wave3_on: bool = false
+var roster_wave3_config: Dictionary = {}
+
+func _roster_wave3_active() -> bool:
+	if roster_wave3_mode == RosterWave3Data.MODE_ON:
+		return true
+	if roster_wave3_mode == RosterWave3Data.MODE_OFF:
+		return false
+	var w3_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not w3_args.has("--script") and not w3_args.has("-s")
+
+func _setup_roster_wave3(economy_config: Dictionary) -> void:
+	if not _roster_wave3_active() or roster_wave3_on or not roster_on:
+		return
+	if roster_wave3_config.is_empty():
+		roster_wave3_config = RosterWave3Data.load_config()
+	if roster_wave3_config.is_empty() or not RosterWave3Data.validate(roster_wave3_config):
+		roster_wave3_config = {}
+		return
+	roster_wave3_on = true
+	RosterWave3Data.merge_into(roster_wave3_config, roster_config)
+	if not economy_config.is_empty():
+		RosterData.inject_economy(roster_wave3_config, economy_config)
+	RosterData.inject_types(roster_wave3_config, synergy_config)
+	RosterData.inject_evolution(roster_wave3_config, evolution_config)
+	RosterData.inject_caches(roster_wave3_config)
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	RosterData.inject_hatch(roster_wave3_config, eggs_config)
+
+func _setup_roster_wave3_late() -> void:
+	if not roster_wave3_on:
+		return
+	if shop_view != null:
+		shop_view.refresh_button.pressed.connect(_roster_wave3_fix_shop)
+		shop_view.xp_button.pressed.connect(_roster_wave3_fix_shop)
+		_roster_wave3_fix_shop()
+
+func _roster_wave3_fix_shop() -> void:
+	if not roster_wave3_on or shop_view == null:
+		return
+	RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
