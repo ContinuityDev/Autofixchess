@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title_victory": "Victory!",
+  "title_finish": "Match Complete",
+  "background_path": "res://assets/backgrounds/crystal_cave1.png",
+  "history_path": "user://after_game_history.json",
+  "max_history": 20,
+  "max_team_portraits": 8,
+  "top_cut": 4,
+  "tabs": [
+    { "id": "standings", "label": "Standings" },
+    { "id": "recap", "label": "Round Recap" },
+    { "id": "history", "label": "Career & History" }
+  ],
+  "result_labels": {
+    "WIN": "WIN",
+    "LOSS": "LOSS",
+    "DRAW": "DRAW"
+  },
+  "actions": {
+    "play_again": "Play Again",
+    "main_menu": "Main Menu",
+    "close": "Close",
+    "reopen": "Summary"
+  }
+}

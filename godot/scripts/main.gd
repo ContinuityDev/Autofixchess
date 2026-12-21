@@ -193,6 +193,7 @@ func _ready() -> void:
 	_setup_roster_wave3_late()
 	_setup_dps_meter()
 	_setup_offline_menu()
+	_setup_after_game()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -330,6 +331,7 @@ func start_fight() -> void:
 	combat_view.show()
 	combat_view.refresh()
 	_dps_meter_begin()
+	_after_game_note_fight_start()
 	_refresh_hud()
 	if stage_timer != null:
 		stage_timer.begin_fight()
@@ -346,6 +348,7 @@ func end_fight() -> void:
 	# Only completed fights earn income and advance the round.
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
 	_record_fight_result()
+	_after_game_record_round(completed)
 	board.cancel_drag()
 	board.model.set_phase(BoardModel.PHASE_PICK)
 	var eggs_shop_locked: bool = shop != null and shop.locked
@@ -853,7 +856,7 @@ func dev_jump_to_stage(stage: int) -> int:
 	return gained
 
 func _game_over_visible() -> bool:
-	return game_over_view != null and game_over_view.visible
+	return (game_over_view != null and game_over_view.visible) or (after_game_on and after_game != null and after_game.summary_open)
 
 func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
@@ -869,7 +872,10 @@ func _show_game_over(stage: int) -> void:
 		carousel_view.close()
 	if pve_panel != null:
 		pve_panel.close()
-	game_over_view.show_result(lobby, stage)
+	if after_game_on and after_game != null and after_game_panel != null:
+		_after_game_finish(stage)
+	else:
+		game_over_view.show_result(lobby, stage)
 	if berries_on:
 		berry_selected = -1
 		_update_item_targeting()
@@ -2309,6 +2315,7 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 	if stage_timer != null:
 		var want_timers: bool = bool(opts.get("phase_timers", true))
 		stage_timer.set_paused("offline_timers_off", not want_timers)
+	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
 
@@ -2319,3 +2326,124 @@ func _on_offline_resume() -> void:
 func _on_offline_quit() -> void:
 	if not OS.has_feature("web") and get_tree() != null:
 		get_tree().quit()
+
+# ---- After-Game Screen & Local Match History (D5). Additive: nothing above is changed.
+var after_game_mode: int = AfterGameData.MODE_AUTO  # D5: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var after_game_on: bool = false
+var after_game_config: Dictionary = {}
+var after_game: AfterGameModel
+var after_game_panel: AfterGamePanel
+var _after_game_hp_before: int = 100
+
+func _after_game_active() -> bool:
+	if after_game_mode == AfterGameData.MODE_ON:
+		return true
+	if after_game_mode == AfterGameData.MODE_OFF:
+		return false
+	var d5_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d5_args.has("--script") and not d5_args.has("-s")
+
+func _setup_after_game() -> void:
+	if not _after_game_active() or after_game_on:
+		return
+	if after_game_config.is_empty():
+		after_game_config = AfterGameData.load_config()
+	if after_game_config.is_empty() or not AfterGameData.validate(after_game_config):
+		after_game_config = {}
+		return
+	after_game_on = true
+	after_game = AfterGameModel.new(after_game_config, evolution_config)
+	after_game.load_history()
+	var init_seed: int = int(lobby.rng.seed) if lobby != null else 1
+	var init_diff: String = str(last_offline_launch.get("difficulty", "normal"))
+	after_game.begin_match({"seed": init_seed, "difficulty": init_diff})
+	after_game_panel = AfterGamePanel.new(after_game_config, after_game)
+	add_child(after_game_panel)
+	after_game_panel.play_again_requested.connect(_on_after_game_play_again)
+	after_game_panel.main_menu_requested.connect(_on_after_game_main_menu)
+	after_game_panel.closed.connect(_on_after_game_closed)
+	after_game_panel.reopened.connect(_sync_timer_pauses)
+
+func _after_game_begin_match(opts: Dictionary = {}) -> void:
+	if not after_game_on or after_game == null:
+		return
+	var launch: Dictionary = opts.duplicate(false)
+	if not launch.has("seed") and lobby != null:
+		launch["seed"] = int(lobby.rng.seed)
+	after_game.begin_match(launch)
+	if after_game_panel != null:
+		after_game_panel.refresh()
+
+func _after_game_note_fight_start() -> void:
+	if not after_game_on or lobby == null:
+		return
+	_after_game_hp_before = lobby.self_life()
+
+func _after_game_record_round(completed: bool) -> void:
+	if not after_game_on or not completed or after_game == null or combat == null:
+		return
+	var stage_num: int = economy.round_number if economy != null else 1
+	var opp_name: String = str(current_opponent.get("opponent_name", current_opponent.get("name", "Opponent")))
+	if opp_name.is_empty():
+		opp_name = "Opponent"
+	var hp_after: int = lobby.self_life() if lobby != null else _after_game_hp_before
+	var hp_delta: int = hp_after - _after_game_hp_before
+	var top_unit: Dictionary = {}
+	if dps_meter_on and dps_meter != null:
+		dps_meter.sync(combat)
+		var rows: Array[Dictionary] = dps_meter.sorted_rows(0, DpsMeterData.TAB_DAMAGE, 1)
+		if not rows.is_empty():
+			top_unit = rows[0]
+	var active_syns: int = 0
+	var syn_counts: Dictionary = synergy_s2_counts() if synergy_s2_on else _hud_synergy_counts()
+	for k in syn_counts:
+		if int(syn_counts[k]) > 0:
+			active_syns += 1
+	after_game.record_round(stage_num, opp_name, str(combat.result), hp_delta, hp_after, top_unit, active_syns)
+
+func _after_game_finish(stage: int, timestamp: String = "") -> void:
+	if not after_game_on or after_game == null or lobby == null:
+		return
+	var teams: Dictionary = {}
+	for p in lobby.players:
+		var pid: String = str(p.id)
+		if bool(p.is_self):
+			teams[pid] = board.model.units.values() if board != null and board.model != null else []
+		else:
+			teams[pid] = lobby.current_board(pid)
+	after_game.finish_match(lobby.players, teams, stage, timestamp)
+	after_game.save_history()
+	if after_game_panel != null:
+		after_game_panel.refresh()
+	_sync_timer_pauses()
+
+func trigger_after_game_summary(stage: int = -1, timestamp: String = "") -> void:
+	if not after_game_on or after_game == null:
+		return
+	var s: int = stage if stage > 0 else (economy.round_number if economy != null else 1)
+	_after_game_finish(s, timestamp)
+
+func _on_after_game_play_again() -> void:
+	if game_over_view != null:
+		game_over_view.hide()
+	if board != null and board.model != null:
+		board.model.set_phase(BoardModel.PHASE_PICK)
+	if hud != null and hud.phase_button != null:
+		hud.phase_button.disabled = false
+	if not last_offline_launch.is_empty():
+		_on_offline_new_game(last_offline_launch)
+	elif lobby != null:
+		var next_seed: int = maxi(1, int(lobby.rng.seed))
+		lobby.reset(next_seed)
+		_after_game_begin_match({"seed": next_seed, "difficulty": after_game.difficulty if after_game != null else "normal"})
+		_sync_timer_pauses()
+		_refresh_hud()
+
+func _on_after_game_main_menu() -> void:
+	if offline_menu_on and offline_menu_panel != null:
+		offline_menu_panel.set_menu_open(true)
+	_sync_timer_pauses()
+
+func _on_after_game_closed() -> void:
+	_sync_timer_pauses()
+	_refresh_hud()

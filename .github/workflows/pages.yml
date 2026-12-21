@@ -138,6 +138,7 @@ jobs:
           run_test res://tests/test_roster_wave3.gd test_roster_wave3
           run_test res://tests/test_dps_meter.gd test_dps_meter
           run_test res://tests/test_offline_menu.gd test_offline_menu
+          run_test res://tests/test_after_game.gd test_after_game
 
       - name: Export Web build
         run: |
