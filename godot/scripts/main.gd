@@ -188,6 +188,7 @@ func _ready() -> void:
 	_setup_synergy_s2()
 	_setup_synergy_s3()
 	_setup_bots_v2()
+	_setup_synergy_s4()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -291,6 +292,7 @@ func start_fight() -> void:
 	combat.star_max_stars = int(evolution_config.get("max_stars", 3))
 	_synergy_s2_prepare_combat()
 	_synergy_s3_prepare_combat()
+	_synergy_s4_prepare_combat()
 	if eggs_on:
 		EggData.inject_species(eggs_config, combat)
 	if evolutions_on:
@@ -362,6 +364,7 @@ func end_fight() -> void:
 			emera.on_round_entered(economy.round_number)
 		if lobby != null:
 			lobby.advance_stage(economy.round_number)
+		_synergy_s4_after_fight()
 	if berries_on:
 		_berries_after_fight(completed)
 	if eggs_on:
@@ -2067,3 +2070,67 @@ func _bots_v2_prepare_combat(players: Array[UnitData], enemies: Array) -> void:
 		v2.sim_synergy_config = synergy_config
 		v2.sim_s2_enemy_synergies = synergy_s2_enemy_synergies
 		v2.sim_emera_params = combat.emera_params.duplicate(true)
+
+# ---- Synergy effects S4. Additive: nothing above is changed.
+var synergy_s4_mode: int = SynergyS4Data.MODE_AUTO  # S4: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var synergy_s4_on: bool = false
+var synergy_s4_config: Dictionary = {}
+var synergy_s4_last_nest: Dictionary = {}
+
+func _synergy_s4_active() -> bool:
+	if synergy_s4_mode == SynergyS4Data.MODE_ON:
+		return true
+	if synergy_s4_mode == SynergyS4Data.MODE_OFF:
+		return false
+	var s4_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not s4_args.has("--script") and not s4_args.has("-s")
+
+# S4 builds on S3, so it only turns on while S3 is on. Also upgrades BotsV2LobbyModel if active.
+func _setup_synergy_s4() -> void:
+	if not _synergy_s4_active() or synergy_s4_on or not synergy_s3_on:
+		return
+	if synergy_s4_config.is_empty():
+		synergy_s4_config = SynergyS4Data.load_config()
+	if synergy_s4_config.is_empty():
+		return
+	synergy_s4_on = true
+	SynergyS4Data.inject_synergy_config(synergy_s4_config, synergy_config)
+	if lobby is BotsV2LobbyModel:
+		var v2_lobby: BotsV2LobbyModel = lobby as BotsV2LobbyModel
+		v2_lobby.sim_synergy_config = synergy_config
+		lobby = SynergyS4CombatModel.upgrade_lobby(v2_lobby, synergy_s4_config)
+	_refresh_hud()
+
+func _synergy_s4_prepare_combat() -> void:
+	if not synergy_s4_on or combat == null or combat is SynergyS4CombatModel:
+		return
+	if not (combat is SynergyS3CombatModel):
+		return
+	var old: SynergyS3CombatModel = combat as SynergyS3CombatModel
+	var s4 := SynergyS4CombatModel.new(old.initial_seed, old.crit_enabled)
+	s4.berries_config = old.berries_config
+	s4.held = old.held
+	s4.effects_config = old.effects_config
+	s4.emera_params = old.emera_params
+	s4.use_synergies = old.use_synergies
+	s4.synergy_config = old.synergy_config
+	s4.synergy_context = old.synergy_context
+	s4.star_stats = old.star_stats
+	s4.star_no_merge = old.star_no_merge
+	s4.star_max_stars = old.star_max_stars
+	s4.s2_config = old.s2_config
+	s4.s2_enemy_synergies = old.s2_enemy_synergies
+	s4.s2_dragon = old.s2_dragon
+	s4.s3_config = old.s3_config
+	s4.s4_config = synergy_s4_config
+	combat = s4
+
+func _synergy_s4_after_fight() -> void:
+	if not synergy_s4_on or board == null or board.model == null:
+		return
+	var counts: Dictionary = _hud_synergy_counts()
+	var bug_count := int(counts.get("BUG", 0))
+	var no_merge: Array[String] = BotsV2Data.no_merge_species(evolution_config, unique_config)
+	synergy_s4_last_nest = SynergyS4Data.bug_nest_spawn(synergy_s4_config, board.model, synergy_config, no_merge, bug_count)
+	if not synergy_s4_last_nest.is_empty():
+		board.refresh()

@@ -134,6 +134,7 @@ jobs:
           run_test res://tests/test_synergy_s2.gd test_synergy_s2
           run_test res://tests/test_synergy_s3.gd test_synergy_s3
           run_test res://tests/test_bots_v2.gd test_bots_v2
+          run_test res://tests/test_synergy_s4.gd test_synergy_s4
 
       - name: Export Web build
         run: |

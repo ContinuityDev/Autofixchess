@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "bug": {
+    "thresholds": [2, 4, 6, 8],
+    "copies": [1, 2, 3, 4],
+    "nest_tier": 4
+  },
+  "flying": {
+    "thresholds": [2, 4, 6, 8],
+    "protections": [1, 1, 2, 2],
+    "first_hp_ratio": 0.5,
+    "last_hp_ratio": 0.2,
+    "dodge_tier": 2,
+    "dodge_ms": 2000,
+    "skydive_tier": 4,
+    "skydive_land_ms": 1000,
+    "skydive_cooldown_ms": 1500,
+    "skydive_damage_ratio": 2.0
+  },
+  "aquatic": {
+    "thresholds": [2, 4, 6, 8],
+    "status_reduction": [0.3, 0.5, 0.7, 0.7],
+    "wave_level": [1, 2, 3, 3],
+    "first_wave_ms": 7000,
+    "wave_interval_ms": 7000,
+    "second_wave_tier": 3,
+    "repeat_wave_tier": 4,
+    "heal_per_level_ratio": 0.1,
+    "damage_per_level_ratio": 0.05,
+    "knockback_cooldown_ms": 500
+  },
+  "new_types": {
+    "AQUATIC": {
+      "thresholds": [2, 4, 6, 8],
+      "scope": "holders",
+      "tiers": [
+        {"name": "Swift Swim", "effects": [{"op": "display_only"}]},
+        {"name": "Hydration", "effects": [{"op": "display_only"}]},
+        {"name": "Water Veil", "effects": [{"op": "display_only"}]},
+        {"name": "Surge Surfer", "effects": [{"op": "display_only"}]}
+      ]
+    }
+  }
+}
