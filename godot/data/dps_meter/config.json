@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "enabled": true,
+  "max_rows_ally": 6,
+  "max_rows_enemy": 5,
+  "max_log_entries": 200,
+  "tabs": [
+    {
+      "id": "damage",
+      "label": "Damage",
+      "subtitle": "Damage Dealt (Phys / Spec / True)",
+      "icon": "res://assets/ui/detail/ATK.png"
+    },
+    {
+      "id": "heal",
+      "label": "Heal",
+      "subtitle": "Heal & Shield (Heal / Shield)",
+      "icon": "res://assets/ui/detail/HP.png"
+    },
+    {
+      "id": "log",
+      "label": "Log",
+      "subtitle": "Combat Log",
+      "icon": "res://assets/ui/detail/PP.png"
+    }
+  ],
+  "colors": {
+    "physical": "#e05a3a",
+    "special": "#4ea8de",
+    "true_damage": "#f0e6d2",
+    "heal": "#76c442",
+    "shield": "#a8b2c1",
+    "log_damage": "#f4a261",
+    "log_cast": "#6ec6ff",
+    "log_death": "#ff6b6b",
+    "log_heal": "#76c442",
+    "log_shield": "#cbd5e1",
+    "log_synergy": "#d8b4fe",
+    "log_item": "#fde047"
+  }
+}

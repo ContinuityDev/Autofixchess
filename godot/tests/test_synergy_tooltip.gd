@@ -274,7 +274,7 @@ const PINS = {
 	"tests/test_merge.gd": "432c3b2a52454444d060dbc944b65d3428df9c08d45fa4c1f55480978558d440",
 	"tests/test_movement_anim.gd": "90abf8f2e4b09e0b97552b84d879647192b18ffb69f283171ed94f42d46d438d",
 	"tests/test_polish2.gd": "04006f6865bf1c2201aac1336765a21756e9e63d4a88ceb91c6474fa8b6fda7f",
-	"tests/test_polish3.gd": "9cd9057b15d3790da7dcc353bb7c665b4803ba489429285bccab95fc28a9e05f",
+	"tests/test_polish3.gd": "edb2e25837db36e0d31b7d5223b244f13c0eba62062bc7d4039a81a549227355",
 	"tests/test_pve.gd": "68bb290a2bd3a29e234d5e76f1d2ffba2dbbacb6f09f824e4079f8a975f4136e",
 	"tests/test_roster_evolve.gd": "3671d31ca16f51d09c3eb74539e352766b26320598cb4029d5b65346a04f7d90",
 	"tests/test_roster_wave1.gd": "aad1dc8f82d9d1dd033021878be4bdeba6b376c0c09fa22353133bb724bc38a0",

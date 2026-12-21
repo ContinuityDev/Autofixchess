@@ -191,6 +191,7 @@ func _ready() -> void:
 	_setup_bots_v2()
 	_setup_synergy_s4()
 	_setup_roster_wave3_late()
+	_setup_dps_meter()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -327,6 +328,7 @@ func start_fight() -> void:
 	combat_view.model = combat
 	combat_view.show()
 	combat_view.refresh()
+	_dps_meter_begin()
 	_refresh_hud()
 	if stage_timer != null:
 		stage_timer.begin_fight()
@@ -376,6 +378,7 @@ func end_fight() -> void:
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
+	_dps_meter_end()
 	combat_view.model = null
 	combat = null
 	fight_accumulator = 0.0
@@ -405,6 +408,7 @@ func advance_fight(ms: int) -> void:
 	if weather_overlay != null and combat != null and weather != null:
 		weather_overlay.render(weather, combat.time_ms)
 	_item_effects_render()
+	_dps_meter_sync()
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -421,6 +425,7 @@ func _record_fight_result() -> void:
 	if lobby != null:
 		lobby.self_level = board.model.level
 		lobby.resolve_round(combat.result, LobbyModel.survivors(combat, 1), LobbyModel.survivors(combat, 0))
+	_dps_meter_sync()
 	combat_view.refresh()
 
 func _process(delta: float) -> void:
@@ -1637,7 +1642,7 @@ func _on_evo_unit_sold(unit: UnitData) -> void:
 	evolutions.forget(unit.id)
 
 func _evo_panel_visible() -> bool:
-	return board.model.phase == BoardModel.PHASE_PICK and not _game_over_visible() and not (area != null and area.is_open()) and not (atlas_panel != null and atlas_panel.visible)
+	return board.model.phase == BoardModel.PHASE_PICK and not _game_over_visible() and not (area != null and area.is_open()) and not (atlas_panel != null and atlas_panel.visible) and not (dps_meter_panel != null and dps_meter_panel.panel_open)
 
 func _evolutions_refresh() -> void:
 	if not evolutions_on or evo_panel == null or evo_badges == null:
@@ -2182,3 +2187,67 @@ func _roster_wave3_fix_shop() -> void:
 	if not roster_wave3_on or shop_view == null:
 		return
 	RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+
+# ---- DPS meter & combat log (D2). Additive: nothing above is changed.
+var dps_meter_mode: int = DpsMeterData.MODE_AUTO  # D2: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var dps_meter_on: bool = false
+var dps_meter_config: Dictionary = {}
+var dps_meter: DpsMeterModel
+var dps_meter_panel: DpsMeterPanel
+
+func _dps_meter_active() -> bool:
+	if dps_meter_mode == DpsMeterData.MODE_ON:
+		return true
+	if dps_meter_mode == DpsMeterData.MODE_OFF:
+		return false
+	var d2_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d2_args.has("--script") and not d2_args.has("-s")
+
+func _setup_dps_meter() -> void:
+	if not _dps_meter_active() or dps_meter_on:
+		return
+	if dps_meter_config.is_empty():
+		dps_meter_config = DpsMeterData.load_config()
+	if dps_meter_config.is_empty() or not DpsMeterData.validate(dps_meter_config):
+		dps_meter_config = {}
+		return
+	dps_meter_on = true
+	dps_meter = DpsMeterModel.new(dps_meter_config)
+	dps_meter_panel = DpsMeterPanel.new(dps_meter_config)
+	dps_meter_panel.model = dps_meter
+	add_child(dps_meter_panel)
+	dps_meter_panel.toggled.connect(_on_dps_meter_toggled)
+
+func _on_dps_meter_toggled(_is_open: bool) -> void:
+	if evolutions_on and evo_panel != null:
+		evo_panel.visible = _evo_panel_visible()
+
+func _dps_meter_begin() -> void:
+	if not dps_meter_on or dps_meter == null or combat == null:
+		return
+	var opp_name: String = str(current_opponent.get("name", "Opponent"))
+	if opp_name.is_empty():
+		opp_name = "Opponent"
+	dps_meter.begin(combat, evolution_config, opp_name)
+	if dps_meter_panel != null:
+		dps_meter_panel.set_model(dps_meter)
+		if not dps_meter_panel.user_closed:
+			dps_meter_panel.set_panel_open(true, false)
+		else:
+			dps_meter_panel.refresh()
+
+func _dps_meter_sync() -> void:
+	if not dps_meter_on or dps_meter == null or combat == null:
+		return
+	dps_meter.sync(combat)
+	if dps_meter_panel != null and dps_meter_panel.panel_open:
+		dps_meter_panel.refresh()
+
+func _dps_meter_end() -> void:
+	if not dps_meter_on or dps_meter == null:
+		return
+	if combat != null:
+		dps_meter.sync(combat)
+	dps_meter.fight_active = false
+	if dps_meter_panel != null:
+		dps_meter_panel.refresh()

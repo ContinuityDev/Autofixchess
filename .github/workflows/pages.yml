@@ -136,6 +136,7 @@ jobs:
           run_test res://tests/test_bots_v2.gd test_bots_v2
           run_test res://tests/test_synergy_s4.gd test_synergy_s4
           run_test res://tests/test_roster_wave3.gd test_roster_wave3
+          run_test res://tests/test_dps_meter.gd test_dps_meter
 
       - name: Export Web build
         run: |
