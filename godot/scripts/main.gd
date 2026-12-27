@@ -205,6 +205,7 @@ func _ready() -> void:
 			_begin_pick_timer()
 	if stage_timer == null:
 		hud.update_timeline({})
+	_setup_local_save()
 	_refresh_hud()
 
 func _on_level_changed(delta: int) -> void:
@@ -234,6 +235,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if local_save_on and local_save != null and local_save.menu_open:
+		return
 	if is_unique_pick_open():
 		unique_pick_auto(UniqueModel.REASON_FORCED)
 	if lobby != null and lobby.is_game_over():
@@ -339,6 +342,8 @@ func start_fight() -> void:
 		_refresh_hud()
 
 func end_fight() -> void:
+	if local_save_on and local_save != null and local_save.menu_open:
+		return
 	if _game_over_visible():
 		return
 	unit_detail.close()
@@ -400,6 +405,8 @@ func end_fight() -> void:
 	if stage_timer != null:
 		_begin_pick_timer()
 		_refresh_hud()
+	if local_save_on:
+		_local_save_after_round(completed)
 
 func is_fight_running() -> bool:
 	return combat != null and not combat.finished
@@ -552,6 +559,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if local_save_on and local_save != null and local_save.menu_open:
+		return
 	if _game_over_visible():
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -687,6 +696,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if local_save_on and local_save != null and local_save.menu_open:
+		return
 	if eggs_on and handle_egg_drop(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -866,6 +877,8 @@ func _lobby_ended() -> bool:
 	return lobby != null and lobby.is_game_over()
 
 func _show_game_over(stage: int) -> void:
+	if local_save_on and local_save != null:
+		_local_save_finish()
 	if weather != null:
 		_weather_end()
 	if item_proc_overlay != null:
@@ -926,6 +939,11 @@ func _begin_pick_timer() -> void:
 	_sync_timer_pauses()
 
 func _sync_timer_pauses() -> void:
+	if local_save_on and local_save != null:
+		if stage_timer != null:
+			stage_timer.set_paused("local_save", local_save.menu_open)
+		if local_save_panel != null:
+			local_save_panel.sync_triggers()
 	if stage_timer == null:
 		return
 	stage_timer.set_paused("area", area != null and area.is_open())
@@ -2325,6 +2343,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
+	if local_save_on:
+		_local_save_autosave(LocalSaveData.TRIGGER_PICK)
 
 func _on_offline_resume() -> void:
 	_sync_timer_pauses()
@@ -2445,6 +2465,8 @@ func _on_after_game_play_again() -> void:
 		_after_game_begin_match({"seed": next_seed, "difficulty": after_game.difficulty if after_game != null else "normal"})
 		_sync_timer_pauses()
 		_refresh_hud()
+		if local_save_on:
+			_local_save_autosave(LocalSaveData.TRIGGER_PICK)
 
 func _on_after_game_main_menu() -> void:
 	if offline_menu_on and offline_menu_panel != null:
@@ -2495,6 +2517,8 @@ func _setup_pause_menu() -> void:
 	_pause_menu_sync_trigger()
 
 func _pause_menu_can_open() -> bool:
+	if local_save_on and local_save != null and local_save.menu_open:
+		return false
 	if not pause_menu_on or pause_menu == null or pause_menu_panel == null:
 		return false
 	if _game_over_visible() or _lobby_ended():
@@ -2594,3 +2618,65 @@ func _on_pause_settings_changed(snap: Dictionary) -> void:
 		if offline_menu_panel != null:
 			offline_menu_panel.refresh()
 	_sync_timer_pauses()
+
+# ---- Local Save & Resume (D6). Additive: nothing above is changed.
+var local_save_mode: int = LocalSaveData.MODE_AUTO  # D6: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var local_save_on: bool = false
+var local_save_config: Dictionary = {}
+var local_save: LocalSaveModel
+var local_save_panel: LocalSavePanel
+
+func _local_save_active() -> bool:
+	if local_save_mode == LocalSaveData.MODE_ON:
+		return true
+	if local_save_mode == LocalSaveData.MODE_OFF:
+		return false
+	var d6_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d6_args.has("--script") and not d6_args.has("-s")
+
+func _setup_local_save() -> void:
+	if not _local_save_active() or local_save_on:
+		return
+	if local_save_config.is_empty():
+		local_save_config = LocalSaveData.load_config()
+	if local_save_config.is_empty() or not LocalSaveData.validate_config(local_save_config):
+		local_save_config = {}
+		return
+	local_save_on = true
+	local_save = LocalSaveModel.new(local_save_config, self)
+	local_save_panel = LocalSavePanel.new(local_save_config, local_save)
+	add_child(local_save_panel)
+	# Preserve an existing autosave while the launch menu is waiting for Continue.
+	if not offline_menu_on:
+		_local_save_autosave(LocalSaveData.TRIGGER_PICK)
+	_sync_timer_pauses()
+
+func _local_save_autosave(trigger: String) -> bool:
+	if not local_save_on or local_save == null or local_save.restoring:
+		return false
+	if offline_menu_on and offline_menu != null and not offline_menu.has_active_run:
+		return false
+	if not local_save.can_save():
+		return false
+	var ok: bool = local_save.autosave(trigger)
+	if local_save_panel != null:
+		local_save_panel.notify_storage_changed()
+	return ok
+
+func _local_save_after_round(completed: bool) -> void:
+	if not local_save_on or local_save == null:
+		return
+	if _game_over_visible() or _lobby_ended():
+		return
+	if completed:
+		_local_save_autosave(LocalSaveData.TRIGGER_ROUND_END)
+	_local_save_autosave(LocalSaveData.TRIGGER_PICK)
+
+func _local_save_finish() -> void:
+	if local_save == null:
+		return
+	if not local_save.read_only:
+		local_save.delete_slot(LocalSaveData.AUTOSAVE)
+		local_save.status_message = ""
+	if local_save_panel != null:
+		local_save_panel.notify_storage_changed()

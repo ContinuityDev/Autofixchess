@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "title": "Save & Resume",
+  "subtitle": "Offline Run - Autosave & Local Save Slots",
+  "autosave_path": "user://autosave_run.json",
+  "manual_slot_count": 3,
+  "manual_slot_paths": [
+    "user://save_slot_1.json",
+    "user://save_slot_2.json",
+    "user://save_slot_3.json"
+  ],
+  "autosave_triggers": ["pick_phase_start", "round_end"],
+  "background_path": "res://assets/backgrounds/crystal_cave1.png",
+  "max_file_bytes": 8388608
+}

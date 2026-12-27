@@ -140,6 +140,7 @@ jobs:
           run_test res://tests/test_offline_menu.gd test_offline_menu
           run_test res://tests/test_after_game.gd test_after_game
           run_test res://tests/test_pause_menu.gd test_pause_menu
+          run_test res://tests/test_local_save.gd test_local_save
 
       - name: Export Web build
         run: |
