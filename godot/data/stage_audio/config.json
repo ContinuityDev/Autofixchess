@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "title": "Now Playing",
+  "subtitle": "Original synthesized soundtrack",
+  "provenance": "Original audio synthesized at runtime for this Godot port. PAC track names and sound filenames are catalog references only; no PAC music or sound recordings are bundled by D7.",
+  "sample_rate": 11025,
+  "music_steps": 16,
+  "crossfade_ms": 800,
+  "pause_duck_db": -8,
+  "sfx_duck_db": -4,
+  "sfx_duck_ms": 500,
+  "max_sfx_voices": 6,
+  "max_queue": 16,
+  "music_cache_limit": 3,
+  "areas": {
+    "magma_cavern3": "area_magma_cavern3",
+    "tiny_woods": "area_tiny_woods",
+    "amp_plains": "area_amp_plains",
+    "mt_travail": "area_mt_travail",
+    "grass_maze": "area_grass_maze",
+    "northwind_field": "area_northwind_field",
+    "barren_valley": "area_barren_valley",
+    "crystal_cave1": "area_crystal_cave1",
+    "beach_cave": "area_beach_cave",
+    "mt_blaze": "area_mt_blaze",
+    "forest_path": "area_forest_path",
+    "murky_cave": "area_murky_cave",
+    "craggy_coast": "area_craggy_coast",
+    "waterfall_cave": "area_waterfall_cave"
+  },
+  "tracks": {
+    "area_magma_cavern3": {
+      "title": "Magma Cavern",
+      "pac_reference": "Magma Cavern Pit",
+      "root": 45,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2
+      ]
+    },
+    "area_tiny_woods": {
+      "title": "Tiny Woods",
+      "pac_reference": "Tiny Woods",
+      "root": 60,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    "area_amp_plains": {
+      "title": "Amp Plains",
+      "pac_reference": "Amp Plains",
+      "root": 57,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        2,
+        0,
+        3,
+        1,
+        4,
+        2,
+        0,
+        3
+      ]
+    },
+    "area_mt_travail": {
+      "title": "Mt. Travail",
+      "pac_reference": "Mt. Travail",
+      "root": 52,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0
+      ]
+    },
+    "area_grass_maze": {
+      "title": "Grass Maze",
+      "pac_reference": "Makuhita Dojo",
+      "root": 62,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    "area_northwind_field": {
+      "title": "Northwind Field",
+      "pac_reference": "Through the Sea of Time",
+      "root": 55,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        0,
+        3,
+        1
+      ]
+    },
+    "area_barren_valley": {
+      "title": "Barren Valley",
+      "pac_reference": "Barren Valley",
+      "root": 50,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "area_crystal_cave1": {
+      "title": "Crystal Cave",
+      "pac_reference": "Crystal Cave",
+      "root": 64,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1
+      ]
+    },
+    "area_beach_cave": {
+      "title": "Beach Cave",
+      "pac_reference": "Beach Cave",
+      "root": 53,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        3,
+        1,
+        4,
+        2,
+        0,
+        3,
+        1,
+        4
+      ]
+    },
+    "area_mt_blaze": {
+      "title": "Mt. Blaze",
+      "pac_reference": "Mt. Blaze",
+      "root": 47,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1
+      ]
+    },
+    "area_forest_path": {
+      "title": "Forest Path",
+      "pac_reference": "Sky Peak Forest",
+      "root": 59,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4
+      ]
+    },
+    "area_murky_cave": {
+      "title": "Murky Cave",
+      "pac_reference": "Monster House!",
+      "root": 48,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        1,
+        4,
+        2,
+        0,
+        3,
+        1,
+        4,
+        2
+      ]
+    },
+    "area_craggy_coast": {
+      "title": "Craggy Coast",
+      "pac_reference": "Craggy Coast",
+      "root": 58,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "area_waterfall_cave": {
+      "title": "Waterfall Cave",
+      "pac_reference": "Marowak Dojo",
+      "root": 51,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    "menu": {
+      "title": "Main Menu",
+      "pac_reference": "Top Menu Theme",
+      "root": 60,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4
+      ]
+    },
+    "town_early": {
+      "title": "Town - Early",
+      "pac_reference": "Treasure Town Stage 0",
+      "root": 62,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    "town_mid": {
+      "title": "Town - Middle",
+      "pac_reference": "Treasure Town Stage 10",
+      "root": 64,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1
+      ]
+    },
+    "town_late": {
+      "title": "Town - Late",
+      "pac_reference": "Treasure Town Stage 20",
+      "root": 65,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    "carousel": {
+      "title": "Carousel",
+      "pac_reference": "Treasure Town",
+      "root": 67,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    "pve": {
+      "title": "Wild Encounter",
+      "pac_reference": "Monster House!",
+      "root": 55,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4
+      ]
+    },
+    "boss": {
+      "title": "Boss Battle",
+      "pac_reference": "Boss Battle!",
+      "root": 45,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    "battle": {
+      "title": "Trainer Battle",
+      "pac_reference": "Versus Boss",
+      "root": 52,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1
+      ]
+    },
+    "victory": {
+      "title": "Victory",
+      "pac_reference": "At the End of the Day",
+      "root": 60,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        3,
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    "defeat": {
+      "title": "Defeat",
+      "pac_reference": "In the Hands of Fate",
+      "root": 45,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern": [
+        4,
+        1,
+        3,
+        0,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    "after_game": {
+      "title": "After the Match",
+      "pac_reference": "At the End of the Day",
+      "root": 57,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "pattern": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        4
+      ]
+    }
+  },
+  "sfx": {
+    "buy": {
+      "notes": [
+        72,
+        76
+      ],
+      "duration_ms": 160,
+      "cooldown_ms": 80,
+      "max_instances": 2,
+      "priority": 1
+    },
+    "sell": {
+      "notes": [
+        76,
+        71
+      ],
+      "duration_ms": 160,
+      "cooldown_ms": 80,
+      "max_instances": 2,
+      "priority": 1
+    },
+    "reroll": {
+      "notes": [
+        67,
+        72,
+        74
+      ],
+      "duration_ms": 150,
+      "cooldown_ms": 100,
+      "max_instances": 2,
+      "priority": 1
+    },
+    "level_up": {
+      "notes": [
+        60,
+        64,
+        67,
+        72
+      ],
+      "duration_ms": 400,
+      "cooldown_ms": 150,
+      "max_instances": 1,
+      "priority": 2
+    },
+    "merge": {
+      "notes": [
+        64,
+        67,
+        72,
+        76
+      ],
+      "duration_ms": 360,
+      "cooldown_ms": 120,
+      "max_instances": 2,
+      "priority": 2
+    },
+    "equip": {
+      "notes": [
+        69,
+        73
+      ],
+      "duration_ms": 160,
+      "cooldown_ms": 80,
+      "max_instances": 2,
+      "priority": 1
+    },
+    "craft": {
+      "notes": [
+        65,
+        69,
+        72,
+        77
+      ],
+      "duration_ms": 320,
+      "cooldown_ms": 120,
+      "max_instances": 2,
+      "priority": 2
+    },
+    "click": {
+      "notes": [
+        84
+      ],
+      "duration_ms": 45,
+      "cooldown_ms": 60,
+      "max_instances": 2,
+      "priority": 0
+    },
+    "pick_start": {
+      "notes": [
+        60,
+        67
+      ],
+      "duration_ms": 220,
+      "cooldown_ms": 200,
+      "max_instances": 1,
+      "priority": 1
+    },
+    "fight_start": {
+      "notes": [
+        55,
+        62,
+        67
+      ],
+      "duration_ms": 300,
+      "cooldown_ms": 200,
+      "max_instances": 1,
+      "priority": 2
+    },
+    "hit": {
+      "notes": [
+        48,
+        43
+      ],
+      "duration_ms": 70,
+      "cooldown_ms": 90,
+      "max_instances": 3,
+      "priority": 0
+    },
+    "ko": {
+      "notes": [
+        60,
+        53,
+        45
+      ],
+      "duration_ms": 220,
+      "cooldown_ms": 120,
+      "max_instances": 2,
+      "priority": 1
+    },
+    "victory": {
+      "notes": [
+        60,
+        64,
+        67,
+        72,
+        76
+      ],
+      "duration_ms": 650,
+      "cooldown_ms": 300,
+      "max_instances": 1,
+      "priority": 3
+    },
+    "defeat": {
+      "notes": [
+        67,
+        63,
+        60,
+        55
+      ],
+      "duration_ms": 650,
+      "cooldown_ms": 300,
+      "max_instances": 1,
+      "priority": 3
+    },
+    "carousel": {
+      "notes": [
+        72,
+        74,
+        79
+      ],
+      "duration_ms": 300,
+      "cooldown_ms": 200,
+      "max_instances": 1,
+      "priority": 1
+    }
+  },
+  "events": {
+    "buy": "buy",
+    "sell": "sell",
+    "reroll": "reroll",
+    "level_up": "level_up",
+    "merge": "merge",
+    "equip": "equip",
+    "craft": "craft",
+    "click": "click",
+    "pick_start": "pick_start",
+    "fight_start": "fight_start",
+    "hit": "hit",
+    "ko": "ko",
+    "victory": "victory",
+    "defeat": "defeat",
+    "carousel": "carousel",
+    "buy_unit": "buy",
+    "sell_unit": "sell",
+    "refresh": "reroll",
+    "level": "level_up",
+    "combine": "craft",
+    "button_click": "click",
+    "damage": "hit",
+    "death": "ko",
+    "WIN": "victory",
+    "LOSS": "defeat"
+  },
+  "pac_sounds": {
+    "click": "buttonclick.ogg",
+    "reroll": "refresh.ogg",
+    "merge": "evolutiont2.ogg",
+    "fight_start": "startgame.ogg",
+    "carousel": "carouselunlock.ogg",
+    "victory": "finish1.ogg",
+    "defeat": "finish8.ogg"
+  },
+  "boss_stages": [
+    9,
+    14,
+    19,
+    24,
+    28,
+    32,
+    36,
+    40
+  ]
+}

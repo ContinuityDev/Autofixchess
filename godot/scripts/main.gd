@@ -207,6 +207,7 @@ func _ready() -> void:
 		hud.update_timeline({})
 	_setup_local_save()
 	_refresh_hud()
+	_setup_stage_audio()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -336,6 +337,8 @@ func start_fight() -> void:
 	combat_view.refresh()
 	_dps_meter_begin()
 	_after_game_note_fight_start()
+	if stage_audio_on:
+		stage_audio_player.tick(0.0)
 	_refresh_hud()
 	if stage_timer != null:
 		stage_timer.begin_fight()
@@ -355,6 +358,8 @@ func end_fight() -> void:
 	var completed := board.model.phase == BoardModel.PHASE_FIGHT and combat != null and combat.finished
 	_record_fight_result()
 	_after_game_record_round(completed)
+	if stage_audio_on:
+		stage_audio_player.sync_combat()
 	board.cancel_drag()
 	board.model.set_phase(BoardModel.PHASE_PICK)
 	var eggs_shop_locked: bool = shop != null and shop.locked
@@ -424,6 +429,8 @@ func advance_fight(ms: int) -> void:
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
+	if stage_audio_on:
+		stage_audio_player.sync_combat()
 	if combat != null:
 		combat_view.refresh()
 	_refresh_hud()
@@ -616,6 +623,8 @@ func _equip_item(unit_id: String, index: int) -> bool:
 		return false
 	var result := inventory.equip(board.model.get_unit(unit_id), index)
 	if result.ok:
+		if stage_audio_on:
+			stage_audio_player.emit_sfx("craft" if not str(result.combined).is_empty() else "equip")
 		var view := board.unit_nodes.get(unit_id) as UnitView
 		if view != null:
 			view.queue_redraw()
@@ -2680,3 +2689,34 @@ func _local_save_finish() -> void:
 		local_save.status_message = ""
 	if local_save_panel != null:
 		local_save_panel.notify_storage_changed()
+
+# ---- Stage Sound & Music (D7). Additive: nothing above is changed.
+var stage_audio_mode: int = StageAudioData.MODE_AUTO  # D7: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var stage_audio_on: bool = false
+var stage_audio_config: Dictionary = {}
+var stage_audio: StageAudioModel
+var stage_audio_player: StageAudioPlayer
+var stage_audio_panel: StageAudioPanel
+
+func _stage_audio_active() -> bool:
+	if stage_audio_mode == StageAudioData.MODE_ON:
+		return true
+	if stage_audio_mode == StageAudioData.MODE_OFF:
+		return false
+	var d7_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d7_args.has("--script") and not d7_args.has("-s")
+
+func _setup_stage_audio() -> void:
+	if not _stage_audio_active() or stage_audio_on:
+		return
+	if stage_audio_config.is_empty():
+		stage_audio_config = StageAudioData.load_config()
+	if stage_audio_config.is_empty() or not StageAudioData.validate_config(stage_audio_config):
+		stage_audio_config = {}
+		return
+	stage_audio_on = true
+	stage_audio = StageAudioModel.new(stage_audio_config)
+	stage_audio_player = StageAudioPlayer.new(stage_audio_config, stage_audio)
+	add_child(stage_audio_player)
+	stage_audio_panel = StageAudioPanel.new(stage_audio_config, stage_audio)
+	add_child(stage_audio_panel)
