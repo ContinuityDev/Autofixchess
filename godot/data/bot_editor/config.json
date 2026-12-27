@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "title": "Bot Editor",
+  "subtitle": "Create, save, and play against your own offline bots",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "storage_path": "user://bot_editor/custom_bots.json",
+  "default_author": "Local Player",
+  "default_avatar": "pikachu",
+  "default_elo": 1000,
+  "min_elo": 500,
+  "max_elo": 1600,
+  "max_steps": 31,
+  "max_rounds": 30,
+  "max_team": 9,
+  "max_items": 3,
+  "max_bots": 50
+}

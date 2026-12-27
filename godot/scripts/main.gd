@@ -208,6 +208,7 @@ func _ready() -> void:
 	_setup_local_save()
 	_refresh_hud()
 	_setup_stage_audio()
+	_setup_bot_editor()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -236,6 +237,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
+		return
 	if local_save_on and local_save != null and local_save.menu_open:
 		return
 	if is_unique_pick_open():
@@ -566,6 +569,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
+		return
 	if local_save_on and local_save != null and local_save.menu_open:
 		return
 	if _game_over_visible():
@@ -705,6 +710,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
+		return
 	if local_save_on and local_save != null and local_save.menu_open:
 		return
 	if eggs_on and handle_egg_drop(event):
@@ -966,6 +973,8 @@ func _sync_timer_pauses() -> void:
 	_pause_menu_sync_trigger()
 	if additional_picks != null:
 		stage_timer.set_paused("additional_picks", is_additional_picks_open())
+	if bot_editor_on and bot_editor != null:
+		stage_timer.set_paused("bot_editor", bot_editor.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -2341,6 +2350,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 		dps_meter_panel.user_closed = not bool(opts.get("dps_auto_open", true))
 	var chosen_seed: int = maxi(1, int(opts.get("seed", 1)))
 	var chosen_bots: Dictionary = opts.get("bots_data", {}) as Dictionary
+	if bot_editor_on and bot_editor != null:
+		chosen_bots = bot_editor.launch_bots(opts, chosen_bots)
 	if lobby != null and not chosen_bots.is_empty():
 		lobby.bots_data = chosen_bots
 		lobby.reset(chosen_seed)
@@ -2720,3 +2731,34 @@ func _setup_stage_audio() -> void:
 	add_child(stage_audio_player)
 	stage_audio_panel = StageAudioPanel.new(stage_audio_config, stage_audio)
 	add_child(stage_audio_panel)
+
+# ---- Offline Bot Editor (D8). Additive: nothing above is changed.
+var bot_editor_mode: int = BotEditorData.MODE_AUTO  # D8: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var bot_editor_on: bool = false
+var bot_editor_config: Dictionary = {}
+var bot_editor: BotEditorModel
+var bot_editor_panel: BotEditorPanel
+
+func _bot_editor_active() -> bool:
+	if bot_editor_mode == BotEditorData.MODE_ON:
+		return true
+	if bot_editor_mode == BotEditorData.MODE_OFF:
+		return false
+	var d8_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d8_args.has("--script") and not d8_args.has("-s")
+
+func _setup_bot_editor() -> void:
+	if not _bot_editor_active() or bot_editor_on:
+		return
+	if bot_editor_config.is_empty():
+		bot_editor_config = BotEditorData.load_config()
+	if bot_editor_config.is_empty() or not BotEditorData.validate_config(bot_editor_config):
+		bot_editor_config = {}
+		return
+	bot_editor_on = true
+	bot_editor = BotEditorModel.new(bot_editor_config, self)
+	bot_editor_panel = BotEditorPanel.new(bot_editor_config, bot_editor)
+	add_child(bot_editor_panel)
+	bot_editor.apply_initial_lobby()
+	bot_editor.sync_menu(true)
+	_refresh_hud()

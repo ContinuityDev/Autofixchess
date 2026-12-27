@@ -142,6 +142,7 @@ jobs:
           run_test res://tests/test_pause_menu.gd test_pause_menu
           run_test res://tests/test_local_save.gd test_local_save
           run_test res://tests/test_stage_audio.gd test_stage_audio
+          run_test res://tests/test_bot_editor.gd test_bot_editor
 
       - name: Export Web build
         run: |

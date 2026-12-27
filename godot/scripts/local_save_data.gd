@@ -252,7 +252,7 @@ static func _check_lobby(l: Dictionary, hp: int) -> bool:
 		if not BotData.validate(l.bots_data):
 			return false
 	elif format == "pac_bot_steps_v2":
-		if not BotsV2Data.validate(l.bots_data):
+		if not BotsV2Data.validate(l.bots_data) and not BotEditorSaveCompat.validate(l.bots_data):
 			return false
 	else:
 		return false
