@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "title": "Paused",
+  "subtitle": "Offline Run - Pause, Audio & Hotkeys",
+  "background_path": "res://assets/backgrounds/crystal_cave1.png",
+  "settings_path": "user://pause_menu_settings.json",
+  "tabs": [
+    { "id": "pause", "label": "Pause" },
+    { "id": "audio", "label": "Audio" },
+    { "id": "hotkeys", "label": "Hotkeys" }
+  ],
+  "audio": {
+    "master": 80,
+    "music": 30,
+    "sfx": 30,
+    "muted": false,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "min_db": -60
+  },
+  "gameplay": {
+    "enemy_synergies": true,
+    "phase_timers": true
+  },
+  "hotkeys": [
+    { "id": "toggle_pause", "label": "Pause / Resume", "default": "Escape" },
+    { "id": "reroll_shop", "label": "Reroll Shop", "default": "D" },
+    { "id": "buy_xp", "label": "Buy XP", "default": "F" },
+    { "id": "lock_shop", "label": "Lock / Unlock Shop", "default": "L" },
+    { "id": "toggle_dps", "label": "Toggle Battle Stats", "default": "Tab" },
+    { "id": "start_fight", "label": "Start Fight", "default": "Space" }
+  ],
+  "reserved_keys": ["Enter", "KP Enter", "Print", "SysReq"],
+  "actions": {
+    "resume": "Resume",
+    "restart": "Restart Match",
+    "main_menu": "Main Menu",
+    "save": "Save Settings",
+    "reset": "Reset Defaults",
+    "pause_btn": "Pause"
+  }
+}

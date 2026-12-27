@@ -194,6 +194,7 @@ func _ready() -> void:
 	_setup_dps_meter()
 	_setup_offline_menu()
 	_setup_after_game()
+	_setup_pause_menu()
 	if _phase_timers_active():
 		stages_config = StagesData.load_config()
 		if not stages_config.is_empty():
@@ -554,6 +555,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _game_over_visible():
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if _pause_menu_handle_key(event as InputEventKey):
+			get_viewport().set_input_as_handled()
+			return
 		if event.keycode == KEY_ESCAPE:
 			if atlas_panel != null and atlas_panel.is_open():
 				atlas_panel.close()
@@ -930,6 +934,9 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("carousel", is_carousel_open())
 	if offline_menu_on and offline_menu != null:
 		stage_timer.set_paused("offline_menu", offline_menu.menu_open)
+	if pause_menu_on and pause_menu != null:
+		stage_timer.set_paused("pause_menu", pause_menu.menu_open)
+	_pause_menu_sync_trigger()
 	if additional_picks != null:
 		stage_timer.set_paused("additional_picks", is_additional_picks_open())
 
@@ -2447,3 +2454,143 @@ func _on_after_game_main_menu() -> void:
 func _on_after_game_closed() -> void:
 	_sync_timer_pauses()
 	_refresh_hud()
+
+# ---- Pause Menu, Audio Volume, Hotkeys & Local Settings (D4). Additive: nothing above is changed.
+var pause_menu_mode: int = PauseMenuData.MODE_AUTO  # D4: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var pause_menu_on: bool = false
+var pause_menu_config: Dictionary = {}
+var pause_menu: PauseMenuModel
+var pause_menu_panel: PauseMenuPanel
+
+func _pause_menu_active() -> bool:
+	if pause_menu_mode == PauseMenuData.MODE_ON:
+		return true
+	if pause_menu_mode == PauseMenuData.MODE_OFF:
+		return false
+	var d4_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d4_args.has("--script") and not d4_args.has("-s")
+
+func _setup_pause_menu() -> void:
+	if not _pause_menu_active() or pause_menu_on:
+		return
+	if pause_menu_config.is_empty():
+		pause_menu_config = PauseMenuData.load_config()
+	if pause_menu_config.is_empty() or not PauseMenuData.validate(pause_menu_config):
+		pause_menu_config = {}
+		return
+	pause_menu_on = true
+	pause_menu = PauseMenuModel.new(pause_menu_config)
+	pause_menu.load_settings()
+	if offline_menu_on and offline_menu != null:
+		pause_menu.enemy_synergies = offline_menu.enemy_synergies
+		pause_menu.phase_timers = offline_menu.phase_timers
+	pause_menu.apply_audio()
+	pause_menu_panel = PauseMenuPanel.new(pause_menu_config, pause_menu)
+	add_child(pause_menu_panel)
+	pause_menu_panel.resumed.connect(_on_pause_resumed)
+	pause_menu_panel.restart_requested.connect(_on_pause_restart)
+	pause_menu_panel.main_menu_requested.connect(_on_pause_main_menu)
+	pause_menu_panel.settings_changed.connect(_on_pause_settings_changed)
+	pause_menu_panel.hotkey_triggered.connect(dispatch_pause_hotkey)
+	_pause_menu_sync_trigger()
+
+func _pause_menu_can_open() -> bool:
+	if not pause_menu_on or pause_menu == null or pause_menu_panel == null:
+		return false
+	if _game_over_visible() or _lobby_ended():
+		return false
+	if offline_menu_on and offline_menu != null and offline_menu.menu_open:
+		return false
+	if after_game_on and after_game != null and after_game.summary_open:
+		return false
+	return true
+
+func _pause_menu_sync_trigger() -> void:
+	if not pause_menu_on or pause_menu_panel == null:
+		return
+	var allowed: bool = _pause_menu_can_open()
+	if not allowed and pause_menu != null and pause_menu.menu_open:
+		pause_menu_panel.set_menu_open(false)
+	pause_menu_panel.set_trigger_visible(allowed)
+
+func _pause_menu_handle_key(event: InputEventKey) -> bool:
+	if not _pause_menu_can_open():
+		return false
+	if not pause_menu.menu_open and event.keycode == KEY_ESCAPE:
+		if atlas_panel != null and atlas_panel.is_open():
+			return false
+		if unit_detail != null and unit_detail.is_open():
+			return false
+	var handled: bool = pause_menu_panel.handle_key_event(event)
+	if handled:
+		_sync_timer_pauses()
+		_pause_menu_sync_trigger()
+	return handled
+
+func dispatch_pause_hotkey(action_id: String) -> bool:
+	if not _pause_menu_can_open():
+		return false
+	if action_id == "toggle_pause":
+		pause_menu_panel.set_menu_open(not pause_menu.menu_open)
+		_sync_timer_pauses()
+		_pause_menu_sync_trigger()
+		return true
+	if pause_menu.menu_open:
+		return false
+	if action_id == "reroll_shop":
+		if shop_view != null and shop_view.refresh_button != null and not shop_view.refresh_button.disabled:
+			shop_view.refresh_button.pressed.emit()
+			return true
+		return false
+	if action_id == "buy_xp":
+		if shop_view != null and shop_view.xp_button != null and not shop_view.xp_button.disabled:
+			shop_view.xp_button.pressed.emit()
+			return true
+		return false
+	if action_id == "lock_shop":
+		if shop_view != null and shop_view.lock_button != null and not shop_view.lock_button.disabled:
+			shop_view.lock_button.pressed.emit()
+			return true
+		return false
+	if action_id == "toggle_dps":
+		if dps_meter_on and dps_meter_panel != null and dps_meter_panel.toggle_button != null:
+			dps_meter_panel.toggle_button.pressed.emit()
+			return true
+		return false
+	if action_id == "start_fight":
+		if board != null and board.model != null and board.model.phase == BoardModel.PHASE_PICK:
+			start_fight()
+			return true
+		return false
+	return false
+
+func _on_pause_resumed() -> void:
+	_sync_timer_pauses()
+	_pause_menu_sync_trigger()
+	_refresh_hud()
+
+func _on_pause_restart() -> void:
+	_on_after_game_play_again()
+	_sync_timer_pauses()
+	_pause_menu_sync_trigger()
+
+func _on_pause_main_menu() -> void:
+	if offline_menu_on and offline_menu_panel != null:
+		offline_menu_panel.set_menu_open(true)
+	_sync_timer_pauses()
+	_pause_menu_sync_trigger()
+
+func _on_pause_settings_changed(snap: Dictionary) -> void:
+	var want_enemy: bool = bool(snap.get("enemy_synergies", true))
+	var want_timers: bool = bool(snap.get("phase_timers", true))
+	synergy_s2_enemy_synergies = want_enemy
+	if lobby != null and lobby is BotsV2LobbyModel:
+		(lobby as BotsV2LobbyModel).sim_s2_enemy_synergies = want_enemy
+	if stage_timer != null:
+		stage_timer.set_paused("offline_timers_off", not want_timers)
+	if offline_menu_on and offline_menu != null:
+		offline_menu.enemy_synergies = want_enemy
+		offline_menu.phase_timers = want_timers
+		if offline_menu_panel != null:
+			offline_menu_panel.refresh()
+	_sync_timer_pauses()
