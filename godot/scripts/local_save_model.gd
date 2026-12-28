@@ -152,6 +152,8 @@ func capture(game: Object = null) -> Dictionary:
 		game.get("side_mechanics").persist()
 	if game != null and game.get("synergy_s5_on") == true and game.get("synergy_s5") != null:
 		game.get("synergy_s5").persist()
+	if game != null and game.get("alt_forms_on") == true and game.get("alt_forms") != null:
+		game.get("alt_forms").persist()
 	if not can_save(game):
 		return {}
 	var board: Array[Dictionary] = []
@@ -225,6 +227,9 @@ func _preflight(s: Dictionary, game: Object) -> bool:
 			return false
 	if game != null and game.get("synergy_s5_on") == true and game.get("synergy_s5") != null:
 		if not game.get("synergy_s5").preflight(s):
+			return false
+	if game != null and game.get("alt_forms_on") == true and game.get("alt_forms") != null:
+		if not game.get("alt_forms").preflight(s):
 			return false
 	if not LocalSaveData.validate_snapshot(s) or not can_load(game):
 		return false
@@ -513,6 +518,8 @@ func restore(snapshot: Dictionary, game: Object = null) -> bool:
 		game.get("side_mechanics").after_restore(snapshot)
 	if game.get("synergy_s5_on") == true and game.get("synergy_s5") != null:
 		game.get("synergy_s5").after_restore(snapshot)
+	if game.get("alt_forms_on") == true and game.get("alt_forms") != null:
+		game.get("alt_forms").after_restore(snapshot)
 	restoring = false
 	# If the Save/Load modal owns D3's paused mode, its panel closes the
 	# modal first, then resumes D3. Direct Continue needs no such handoff.
