@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave5/wave5.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "order": [
+    "IRON_DEFENSE",
+    "LAVA_PLUME",
+    "NIGHT_SHADE",
+    "COTTON_GUARD",
+    "POLLEN_PUFF",
+    "SPIRIT_BREAK",
+    "DRAGON_CLAW",
+    "GROWL",
+    "BLAZE_KICK",
+    "HORN_DRILL"
+  ],
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "abilities": {
+    "IRON_DEFENSE": {
+      "species": "shieldon",
+      "name": "Iron Defense",
+      "source": "app/core/abilities/iron-defense.ts",
+      "pattern": "row_shield",
+      "requires_target": false,
+      "description": "Gives every ally in the caster's row, including itself, {power} shield.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "LAVA_PLUME": {
+      "species": "slugma",
+      "name": "Lava Plume",
+      "source": "app/core/abilities/lava-plume.ts",
+      "pattern": "lava_cone",
+      "requires_target": true,
+      "description": "Deals {power} special damage to enemies in the three cells in front and leaves embers for {duration} s. Embers deal 10 special damage per second and burn non-Fire, non-Flying enemies.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        10,
+        10,
+        10
+      ],
+      "count": [
+        2,
+        2,
+        2
+      ],
+      "radius": 1,
+      "interval_ms": 1000,
+      "duration_ms": 2200,
+      "status": "burn"
+    },
+    "NIGHT_SHADE": {
+      "species": "misdreavus",
+      "name": "Night Shade",
+      "source": "app/core/abilities/night-shade.ts",
+      "pattern": "max_hp_true",
+      "requires_target": true,
+      "description": "Deals true damage equal to {power}% of the target's maximum HP.",
+      "power": [
+        25,
+        33,
+        50
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "COTTON_GUARD": {
+      "species": "gossifleur",
+      "name": "Cotton Guard",
+      "source": "app/core/abilities/cotton-guard.ts",
+      "pattern": "cotton_cone",
+      "requires_target": true,
+      "description": "Gains {power} shield and {secondary} Defense, and puts enemies in the three cells in front to sleep for {duration} s.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        3,
+        3,
+        3
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 1000,
+      "status": "sleep"
+    },
+    "POLLEN_PUFF": {
+      "species": "cutiefly",
+      "name": "Pollen Puff",
+      "source": "app/core/abilities/pollen-puff.ts",
+      "pattern": "lowest_heal",
+      "requires_target": false,
+      "description": "Heals the ally with the lowest current HP for {power}.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "SPIRIT_BREAK": {
+      "species": "impidimp",
+      "name": "Spirit Break",
+      "source": "app/core/abilities/spirit-break.ts",
+      "pattern": "ap_break",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and reduces its AP by {secondary}.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        20,
+        20,
+        20
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "DRAGON_CLAW": {
+      "species": "bagon",
+      "name": "Dragon Claw",
+      "source": "app/core/abilities/dragon-claw.ts",
+      "pattern": "lowest_claw",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the adjacent enemy with the lowest HP, or the target, and wounds it for {duration} s.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 4000,
+      "status": "wound"
+    },
+    "GROWL": {
+      "species": "poochyena",
+      "name": "Growl",
+      "source": "app/core/abilities/growl.ts",
+      "pattern": "adjacent_growl",
+      "requires_target": false,
+      "description": "Makes adjacent enemies flinch for {duration} s and reduces their Attack by {power}.",
+      "power": [
+        3,
+        5,
+        7
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "flinch"
+    },
+    "BLAZE_KICK": {
+      "species": "torchic",
+      "name": "Blaze Kick",
+      "source": "app/core/abilities/blaze-kick.ts",
+      "pattern": "burning_kick",
+      "requires_target": true,
+      "description": "Deals {power} special damage, 30% more to a burning target, burns it for {duration} s, and knocks it back.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        130,
+        130,
+        130
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "burn"
+    },
+    "HORN_DRILL": {
+      "species": "rhyhorn",
+      "name": "Horn Drill",
+      "source": "app/core/abilities/horn-drill.ts",
+      "pattern": "execute_drill",
+      "requires_target": true,
+      "description": "Deals {power} special damage ({base_percent}% of Attack), with a {secondary}% chance to execute the target.",
+      "power": [
+        300,
+        400,
+        500
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}

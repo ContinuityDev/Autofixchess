@@ -139,6 +139,7 @@ func _ready() -> void:
 	_setup_roster(config)
 	_setup_roster_wave3(config)
 	_setup_abilities_wave4(config)
+	_setup_abilities_wave5(config)
 	if not config.is_empty():
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
@@ -218,6 +219,7 @@ func _ready() -> void:
 	_setup_synergy_s5()
 	_setup_alt_forms()
 	_setup_abilities_wave4_late()
+	_setup_abilities_wave5_late()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -380,6 +382,7 @@ func start_fight() -> void:
 	if alt_forms_on and alt_forms != null:
 		alt_forms.begin_combat()
 	_abilities_wave4_begin_combat()
+	_abilities_wave5_begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -624,6 +627,8 @@ func _refresh_hud() -> void:
 		_roster_wave3_fix_shop()
 		if abilities_wave4_on:
 			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+		if abilities_wave5_on:
+			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
 	if additional_picks_badge != null:
 		additional_picks_badge.render(additional_picks)
 	if berries_on:
@@ -847,6 +852,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 	if abilities_wave4_on:
 		_abilities_wave4_sync()
+	if abilities_wave5_on:
+		_abilities_wave5_sync()
 
 func _input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
@@ -874,6 +881,8 @@ func _input(event: InputEvent) -> void:
 	if handle_inspect_input(event):
 		if abilities_wave4_on:
 			_abilities_wave4_sync()
+		if abilities_wave5_on:
+			_abilities_wave5_sync()
 		get_viewport().set_input_as_handled()
 
 func handle_inspect_input(event: InputEvent) -> bool:
@@ -3224,3 +3233,74 @@ func _abilities_wave4_sync() -> void:
 		w4_detail.call("decorate",unit_detail,abilities_wave4_config,roster_config,evolution_config,synergy_config)
 	if abilities_wave4_watcher != null:
 		abilities_wave4_watcher.call("bind",unit_detail)
+
+# ---- Roster wave 4 (C1) + PAC abilities (C2). Additive hooks only.
+var abilities_wave5_mode: int = -1  # AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var abilities_wave5_on: bool = false
+var abilities_wave5_config: Dictionary = {}
+var roster_wave5_config: Dictionary = {}
+var abilities_wave5_watcher: Node = null
+
+func _abilities_wave5_active() -> bool:
+	if abilities_wave5_mode == 1:
+		return true
+	if abilities_wave5_mode == 0:
+		return false
+	var w5_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not w5_args.has("--script") and not w5_args.has("-s")
+
+func _setup_abilities_wave5(economy_config: Dictionary) -> void:
+	if not _abilities_wave5_active() or abilities_wave5_on or not roster_on:
+		return
+	var w5_data: Script = load("res://scripts/abilities_wave5_data.gd") as Script
+	if w5_data == null:
+		return
+	var w5_abilities: Dictionary = w5_data.call("load_config")
+	var w5_roster: Dictionary = w5_data.call("load_roster")
+	if w5_abilities.is_empty() or w5_roster.is_empty():
+		return
+	for w5_id in w5_roster.order:
+		if roster_config.get("species",{}).has(w5_id):
+			return
+	abilities_wave5_config = w5_abilities
+	roster_wave5_config = w5_roster
+	abilities_wave5_on = true
+	w5_data.call("merge_into", roster_wave5_config, roster_config)
+	if not economy_config.is_empty():
+		RosterData.inject_economy(roster_wave5_config, economy_config)
+	RosterData.inject_types(roster_wave5_config, synergy_config)
+	RosterData.inject_evolution(roster_wave5_config, evolution_config)
+	RosterData.inject_caches(roster_wave5_config)
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	RosterData.inject_hatch(roster_wave5_config, eggs_config)
+
+func _setup_abilities_wave5_late() -> void:
+	if not abilities_wave5_on:
+		return
+	var w5_background: TextureRect = get_node_or_null("Background") as TextureRect
+	if w5_background != null:
+		w5_background.texture = load(str(abilities_wave5_config.background)) as Texture2D
+	var w5_detail: Script = load("res://scripts/abilities_wave5_detail.gd") as Script
+	if w5_detail != null and w5_detail.has_method("make_watcher"):
+		abilities_wave5_watcher = w5_detail.call("make_watcher",self)
+		if abilities_wave5_watcher != null:
+			add_child(abilities_wave5_watcher)
+	if shop_view != null:
+		RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+
+func _abilities_wave5_begin_combat() -> void:
+	if not abilities_wave5_on or combat == null:
+		return
+	var w5_engine: Script = load("res://scripts/abilities_wave5_engine.gd") as Script
+	if w5_engine != null:
+		w5_engine.call("attach",combat,abilities_wave5_config,roster_wave5_config)
+
+func _abilities_wave5_sync() -> void:
+	if not abilities_wave5_on or unit_detail == null:
+		return
+	var w5_detail: Script = load("res://scripts/abilities_wave5_detail.gd") as Script
+	if w5_detail != null:
+		w5_detail.call("decorate",unit_detail,abilities_wave5_config,roster_config,evolution_config,synergy_config)
+	if abilities_wave5_watcher != null:
+		abilities_wave5_watcher.call("bind",unit_detail)

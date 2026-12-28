@@ -1,0 +1,889 @@
+{
+ "version": 1,
+ "wave": 5,
+ "title": "Roster Wave 5 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "shieldon",
+  "slugma",
+  "misdreavus",
+  "gossifleur",
+  "cutiefly",
+  "impidimp",
+  "bagon",
+  "poochyena",
+  "torchic",
+  "rhyhorn"
+ ],
+ "species": {
+  "shieldon": {
+   "name": "Shieldon",
+   "names": [
+    "Shieldon",
+    "Bastiodon",
+    "Bastiodon"
+   ],
+   "forms": [
+    "shieldon",
+    "bastiodon",
+    "bastiodon"
+   ],
+   "pac": [
+    "SHIELDON",
+    "BASTIODON"
+   ],
+   "dex": [
+    "0410",
+    "0411"
+   ],
+   "tier": "Rare",
+   "types": [
+    "ROCK",
+    "FOSSIL",
+    "STEEL"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 7,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "IRON_DEFENSE",
+     "type": "buff",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.78,
+     "atk": 1.57,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.78,
+     "atk": 1.57,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 7,
+     "def": 6,
+     "speDef": 4,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 11,
+     "def": 12,
+     "speDef": 8,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "IRON_DEFENSE",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L8482 (Shieldon), L8498; core/abilities/iron-defense.ts"
+  },
+  "slugma": {
+   "name": "Slugma",
+   "names": [
+    "Slugma",
+    "Magcargo",
+    "Magcargo"
+   ],
+   "forms": [
+    "slugma",
+    "magcargo",
+    "magcargo"
+   ],
+   "pac": [
+    "SLUGMA",
+    "MAGCARGO"
+   ],
+   "dex": [
+    "0218",
+    "0219"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIRE",
+    "ROCK",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 7,
+    "defense": 8,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "LAVA_PLUME",
+     "type": "area",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.57,
+     "atk": 2.29,
+     "defense": 2.0,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.57,
+     "atk": 2.29,
+     "defense": 2.0,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 7,
+     "def": 8,
+     "speDef": 6,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 16,
+     "def": 16,
+     "speDef": 10,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "LAVA_PLUME",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L10233 (Slugma), L10253; core/abilities/lava-plume.ts"
+  },
+  "misdreavus": {
+   "name": "Misdreavus",
+   "names": [
+    "Misdreavus",
+    "Mismagius",
+    "Mismagius"
+   ],
+   "forms": [
+    "misdreavus",
+    "mismagius",
+    "mismagius"
+   ],
+   "pac": [
+    "MISDREAVUS",
+    "MISMAGIUS"
+   ],
+   "dex": [
+    "0200",
+    "0429"
+   ],
+   "tier": "Epic",
+   "types": [
+    "GHOST",
+    "FAIRY",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 3,
+    "speed": 59,
+    "max_pp": 100,
+    "ability": {
+     "name": "NIGHT_SHADE",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 3.0,
+     "defense": 1.0,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 3.0,
+     "defense": 1.0,
+     "special_defense": 1.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 4,
+     "speDef": 6,
+     "speed": 59,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 160,
+     "atk": 18,
+     "def": 4,
+     "speDef": 8,
+     "speed": 59,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "NIGHT_SHADE",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L13752 (Misdreavus), L13772; core/abilities/night-shade.ts"
+  },
+  "gossifleur": {
+   "name": "Gossifleur",
+   "names": [
+    "Gossifleur",
+    "Eldegoss",
+    "Eldegoss"
+   ],
+   "forms": [
+    "gossifleur",
+    "eldegoss",
+    "eldegoss"
+   ],
+   "pac": [
+    "GOSSIFLEUR",
+    "ELDEGOSS"
+   ],
+   "dex": [
+    "0829",
+    "0830"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "FLORA",
+    "SOUND"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 5,
+    "defense": 6,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 50,
+    "max_pp": 100,
+    "ability": {
+     "name": "COTTON_GUARD",
+     "type": "buff",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.8,
+     "defense": 1.67,
+     "special_defense": 1.75
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 1.8,
+     "defense": 1.67,
+     "special_defense": 1.75
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 5,
+     "def": 6,
+     "speDef": 8,
+     "speed": 50,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 140,
+     "atk": 9,
+     "def": 10,
+     "speDef": 14,
+     "speed": 50,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "COTTON_GUARD",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L19306 (Gossifleur), L19322; core/abilities/cotton-guard.ts"
+  },
+  "cutiefly": {
+   "name": "Cutiefly",
+   "names": [
+    "Cutiefly",
+    "Ribombee",
+    "Ribombee"
+   ],
+   "forms": [
+    "cutiefly",
+    "ribombee",
+    "ribombee"
+   ],
+   "pac": [
+    "CUTIEFLY",
+    "RIBOMBEE"
+   ],
+   "dex": [
+    "0742",
+    "0743"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "FAIRY",
+    "FLORA"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 65,
+    "max_pp": 40,
+    "ability": {
+     "name": "POLLEN_PUFF",
+     "type": "heal",
+     "power": 30,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.27,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.27,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 65,
+     "maxPP": 40,
+     "range": 2
+    },
+    {
+     "hp": 170,
+     "atk": 10,
+     "def": 4,
+     "speDef": 4,
+     "speed": 65,
+     "maxPP": 40,
+     "range": 2
+    }
+   ],
+   "pac_ability": "POLLEN_PUFF",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L615 (Cutiefly), L631; core/abilities/pollen-puff.ts"
+  },
+  "impidimp": {
+   "name": "Impidimp",
+   "names": [
+    "Impidimp",
+    "Morgrem",
+    "Grimmsnarl"
+   ],
+   "forms": [
+    "impidimp",
+    "morgrem",
+    "grimmsnarl"
+   ],
+   "pac": [
+    "IMPIDIMP",
+    "MORGREM",
+    "GRIMMSNARL"
+   ],
+   "dex": [
+    "0859",
+    "0860",
+    "0861"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "DARK",
+    "FAIRY",
+    "HUMAN"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 44,
+    "max_pp": 70,
+    "ability": {
+     "name": "SPIRIT_BREAK",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.83,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.33,
+     "atk": 4.33,
+     "defense": 3.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 2,
+     "speDef": 4,
+     "speed": 44,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 110,
+     "atk": 12,
+     "def": 4,
+     "speDef": 6,
+     "speed": 44,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 26,
+     "def": 6,
+     "speDef": 8,
+     "speed": 44,
+     "maxPP": 70,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SPIRIT_BREAK",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L15525 (Impidimp), L15545, L15565; core/abilities/spirit-break.ts"
+  },
+  "bagon": {
+   "name": "Bagon",
+   "names": [
+    "Bagon",
+    "Shelgon",
+    "Salamence"
+   ],
+   "forms": [
+    "bagon",
+    "shelgon",
+    "salamence"
+   ],
+   "pac": [
+    "BAGON",
+    "SHELGON",
+    "SALAMENCE"
+   ],
+   "dex": [
+    "0371",
+    "0372",
+    "0373"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "DRAGON",
+    "MONSTER"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 5,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "DRAGON_CLAW",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.86,
+     "atk": 2.2,
+     "defense": 1.67,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 4.0,
+     "defense": 1.67,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 5,
+     "def": 6,
+     "speDef": 6,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 11,
+     "def": 10,
+     "speDef": 6,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 210,
+     "atk": 20,
+     "def": 10,
+     "speDef": 6,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DRAGON_CLAW",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L1326 (Bagon), L1342, L1358; core/abilities/dragon-claw.ts"
+  },
+  "poochyena": {
+   "name": "Poochyena",
+   "names": [
+    "Poochyena",
+    "Mightyena",
+    "Mightyena"
+   ],
+   "forms": [
+    "poochyena",
+    "mightyena",
+    "mightyena"
+   ],
+   "pac": [
+    "POOCHYENA",
+    "MIGHTYENA"
+   ],
+   "dex": [
+    "0261",
+    "0262"
+   ],
+   "tier": "Rare",
+   "types": [
+    "WILD",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 9,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 75,
+    "ability": {
+     "name": "GROWL",
+     "type": "area",
+     "power": 3,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.38,
+     "atk": 2.11,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.38,
+     "atk": 2.11,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 9,
+     "def": 4,
+     "speDef": 4,
+     "speed": 47,
+     "maxPP": 75,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 19,
+     "def": 8,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 75,
+     "range": 1
+    }
+   ],
+   "pac_ability": "GROWL",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L10467 (Poochyena), L10482; core/abilities/growl.ts"
+  },
+  "torchic": {
+   "name": "Torchic",
+   "names": [
+    "Torchic",
+    "Combusken",
+    "Blaziken"
+   ],
+   "forms": [
+    "torchic",
+    "combusken",
+    "blaziken"
+   ],
+   "pac": [
+    "TORCHIC",
+    "COMBUSKEN",
+    "BLAZIKEN"
+   ],
+   "dex": [
+    "0255",
+    "0256",
+    "0257"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIRE",
+    "FIGHTING",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "BLAZE_KICK",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 1.83,
+     "defense": 1.33,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 3.83,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 6,
+     "speDef": 6,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 11,
+     "def": 8,
+     "speDef": 8,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 23,
+     "def": 10,
+     "speDef": 10,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "BLAZE_KICK",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L4246 (Torchic), L4265, L4284; core/abilities/blaze-kick.ts"
+  },
+  "rhyhorn": {
+   "name": "Rhyhorn",
+   "names": [
+    "Rhyhorn",
+    "Rhydon",
+    "Rhyperior"
+   ],
+   "forms": [
+    "rhyhorn",
+    "rhydon",
+    "rhyperior"
+   ],
+   "pac": [
+    "RHYHORN",
+    "RHYDON",
+    "RHYPERIOR"
+   ],
+   "dex": [
+    "0111",
+    "0112",
+    "0464"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "GROUND",
+    "MONSTER",
+    "ROCK"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 14,
+    "defense": 12,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 38,
+    "max_pp": 120,
+    "ability": {
+     "name": "HORN_DRILL",
+     "type": "single",
+     "power": 300,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.64,
+     "defense": 1.67,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.17,
+     "atk": 2.57,
+     "defense": 2.5,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 14,
+     "def": 12,
+     "speDef": 4,
+     "speed": 38,
+     "maxPP": 120,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 23,
+     "def": 20,
+     "speDef": 6,
+     "speed": 38,
+     "maxPP": 120,
+     "range": 1
+    },
+    {
+     "hp": 380,
+     "atk": 36,
+     "def": 30,
+     "speDef": 8,
+     "speed": 38,
+     "maxPP": 120,
+     "range": 1
+    }
+   ],
+   "pac_ability": "HORN_DRILL",
+   "ability_note": "C2 ability defined in data/abilities_wave5/config.json.",
+   "source": "pokemon.ts L2955 (Rhyhorn), L2974, L2993; core/abilities/horn-drill.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "shieldon": "Adds ROCK, FOSSIL, STEEL with the PAC ability IRON_DEFENSE.",
+  "slugma": "Adds FIRE, ROCK, AMORPHOUS with the PAC ability LAVA_PLUME.",
+  "misdreavus": "Adds GHOST, FAIRY, AMORPHOUS with the PAC ability NIGHT_SHADE.",
+  "gossifleur": "Adds FLORA, SOUND with the PAC ability COTTON_GUARD.",
+  "cutiefly": "Adds BUG, FAIRY, FLORA with the PAC ability POLLEN_PUFF.",
+  "impidimp": "Adds DARK, FAIRY, HUMAN with the PAC ability SPIRIT_BREAK.",
+  "bagon": "Adds DRAGON, MONSTER with the PAC ability DRAGON_CLAW.",
+  "poochyena": "Adds WILD, DARK with the PAC ability GROWL.",
+  "torchic": "Adds FIRE, FIGHTING, FLYING with the PAC ability BLAZE_KICK.",
+  "rhyhorn": "Adds GROUND, MONSTER, ROCK with the PAC ability HORN_DRILL."
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "bagon": {
+   "salamence": [
+    "DRAGON",
+    "MONSTER",
+    "FLYING"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 5 species"
+ ]
+}

@@ -2,6 +2,7 @@ extends RefCounted
 class_name CombatModel
 
 var abilities_wave4: RefCounted = null
+var abilities_wave5: RefCounted = null
 var emera_params: Dictionary = {}
 var emera_gold := 0
 var time_ms := 0
@@ -39,6 +40,8 @@ func _init(seed: int = 1, crit_enabled := true) -> void:
 func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 	if abilities_wave4 != null:
 		abilities_wave4.reset()
+	if abilities_wave5 != null:
+		abilities_wave5.reset()
 	emera_gold = 0
 	entities.clear()
 	events.clear()
@@ -168,6 +171,8 @@ func _emit(kind: String, src: CombatEntity, dst: CombatEntity, amount: int = 0) 
 func _finish_check() -> bool:
 	if abilities_wave4 != null:
 		abilities_wave4.tick()
+	if abilities_wave5 != null:
+		abilities_wave5.tick()
 	var p := false
 	var e := false
 	for u in entities:
@@ -212,6 +217,8 @@ func _target(u: CombatEntity, enemies: Array[CombatEntity]) -> CombatEntity:
 func _can_cast(u: CombatEntity) -> bool:
 	if abilities_wave4 != null and (abilities_wave4.has_status(u, "silence") or abilities_wave4.blocked_action(u)):
 		return false
+	if abilities_wave5 != null and (abilities_wave5.has_status(u, "silence") or abilities_wave5.blocked_action(u)):
+		return false
 	var ability_type := str(u.ability.get("type", "none"))
 	return (
 		u.max_pp > 0
@@ -222,6 +229,8 @@ func _can_cast(u: CombatEntity) -> bool:
 
 func _update(u: CombatEntity) -> void:
 	if abilities_wave4 != null and abilities_wave4.blocked_action(u):
+		return
+	if abilities_wave5 != null and abilities_wave5.blocked_action(u):
 		return
 	if use_synergies:
 		_tick_synergy(u)
@@ -343,6 +352,8 @@ func damage(src: CombatEntity, dst: CombatEntity, power: int, special := false) 
 
 func cast(u: CombatEntity, target: CombatEntity) -> void:
 	if abilities_wave4 != null and abilities_wave4.cast(u, target):
+		return
+	if abilities_wave5 != null and abilities_wave5.cast(u, target):
 		return
 	u.pp = maxi(0, u.pp-u.max_pp)
 	var emit_dst := target if target != null else u

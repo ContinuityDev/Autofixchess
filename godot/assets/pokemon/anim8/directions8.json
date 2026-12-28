@@ -51,6 +51,14 @@
    "index": "0298",
    "pkm": "AZURILL"
   },
+  "bagon": {
+   "index": "0371",
+   "pkm": "BAGON"
+  },
+  "bastiodon": {
+   "index": "0411",
+   "pkm": "BASTIODON"
+  },
   "beedrill": {
    "index": "0015",
    "pkm": "BEEDRILL"
@@ -62,6 +70,10 @@
   "blastoise": {
    "index": "0009",
    "pkm": "BLASTOISE"
+  },
+  "blaziken": {
+   "index": "0257",
+   "pkm": "BLAZIKEN"
   },
   "boldore": {
    "index": "0525",
@@ -111,6 +123,10 @@
    "index": "0005",
    "pkm": "CHARMELEON"
   },
+  "combusken": {
+   "index": "0256",
+   "pkm": "COMBUSKEN"
+  },
   "conkeldurr": {
    "index": "0534",
    "pkm": "CONKELDURR"
@@ -122,6 +138,10 @@
   "crocalor": {
    "index": "0910",
    "pkm": "CROCALOR"
+  },
+  "cutiefly": {
+   "index": "0742",
+   "pkm": "CUTIEFLY"
   },
   "darmanitan": {
    "index": "0555",
@@ -158,6 +178,10 @@
   "eevee": {
    "index": "0133",
    "pkm": "EEVEE"
+  },
+  "eldegoss": {
+   "index": "0830",
+   "pkm": "ELDEGOSS"
   },
   "electabuzz": {
    "index": "0125",
@@ -259,9 +283,17 @@
    "index": "0076",
    "pkm": "GOLEM"
   },
+  "gossifleur": {
+   "index": "0829",
+   "pkm": "GOSSIFLEUR"
+  },
   "graveler": {
    "index": "0075",
    "pkm": "GRAVELER"
+  },
+  "grimmsnarl": {
+   "index": "0861",
+   "pkm": "GRIMMSNARL"
   },
   "grookey": {
    "index": "0810",
@@ -310,6 +342,10 @@
   "igglybuff": {
    "index": "0174",
    "pkm": "IGGLYBUFF"
+  },
+  "impidimp": {
+   "index": "0859",
+   "pkm": "IMPIDIMP"
   },
   "incineroar": {
    "index": "0727",
@@ -415,6 +451,10 @@
    "index": "0240",
    "pkm": "MAGBY"
   },
+  "magcargo": {
+   "index": "0219",
+   "pkm": "MAGCARGO"
+  },
   "magikarp": {
    "index": "0129",
    "pkm": "MAGIKARP"
@@ -491,9 +531,25 @@
    "index": "0011",
    "pkm": "METAPOD"
   },
+  "mightyena": {
+   "index": "0262",
+   "pkm": "MIGHTYENA"
+  },
   "mimikyu": {
    "index": "0778",
    "pkm": "MIMIKYU"
+  },
+  "misdreavus": {
+   "index": "0200",
+   "pkm": "MISDREAVUS"
+  },
+  "mismagius": {
+   "index": "0429",
+   "pkm": "MISMAGIUS"
+  },
+  "morgrem": {
+   "index": "0860",
+   "pkm": "MORGREM"
   },
   "nacli": {
    "index": "0932",
@@ -551,6 +607,10 @@
    "index": "0221",
    "pkm": "PILOSWINE"
   },
+  "poochyena": {
+   "index": "0261",
+   "pkm": "POOCHYENA"
+  },
   "porygon": {
    "index": "0137",
    "pkm": "PORYGON"
@@ -587,6 +647,22 @@
    "index": "0579",
    "pkm": "REUNICLUS"
   },
+  "rhydon": {
+   "index": "0112",
+   "pkm": "RHYDON"
+  },
+  "rhyhorn": {
+   "index": "0111",
+   "pkm": "RHYHORN"
+  },
+  "rhyperior": {
+   "index": "0464",
+   "pkm": "RHYPERIOR"
+  },
+  "ribombee": {
+   "index": "0743",
+   "pkm": "RIBOMBEE"
+  },
   "rillaboom": {
    "index": "0812",
    "pkm": "RILLABOOM"
@@ -606,6 +682,10 @@
   "roserade": {
    "index": "0407",
    "pkm": "ROSERADE"
+  },
+  "salamence": {
+   "index": "0373",
+   "pkm": "SALAMENCE"
   },
   "sceptile": {
    "index": "0254",
@@ -639,6 +719,14 @@
    "index": "0540",
    "pkm": "SEWADDLE"
   },
+  "shelgon": {
+   "index": "0372",
+   "pkm": "SHELGON"
+  },
+  "shieldon": {
+   "index": "0410",
+   "pkm": "SHIELDON"
+  },
   "shinx": {
    "index": "0403",
    "pkm": "SHINX"
@@ -646,6 +734,10 @@
   "skeledirge": {
    "index": "0911",
    "pkm": "SKELEDIRGE"
+  },
+  "slugma": {
+   "index": "0218",
+   "pkm": "SLUGMA"
   },
   "snivy": {
    "index": "0495",
@@ -722,6 +814,10 @@
   "togetic": {
    "index": "0176",
    "pkm": "TOGETIC"
+  },
+  "torchic": {
+   "index": "0255",
+   "pkm": "TORCHIC"
   },
   "torracat": {
    "index": "0726",
