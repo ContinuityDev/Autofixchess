@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave9/wave9.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "RAZOR_LEAF",
+    "AQUA_TAIL",
+    "OVERDRIVE",
+    "MUDDY_WATER",
+    "TAILWIND",
+    "DEFENSE_CURL",
+    "DYNAMIC_PUNCH",
+    "ROCK_HEAD",
+    "WATERFALL",
+    "MUD_SHOT"
+  ],
+  "abilities": {
+    "RAZOR_LEAF": {
+      "species": "seedot",
+      "name": "Razor Leaf",
+      "source": "app/core/abilities/razor-leaf.ts",
+      "pattern": "leaf_ray",
+      "requires_target": true,
+      "description": "Deals {power} special damage to every enemy along a ray through the target.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "AQUA_TAIL": {
+      "species": "oshawott",
+      "name": "Aqua Tail",
+      "source": "app/core/abilities/aqua-tail.ts",
+      "pattern": "aqua_shield",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and gains {secondary} shield.",
+      "power": [
+        30,
+        60,
+        100
+      ],
+      "secondary": [
+        30,
+        60,
+        100
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "OVERDRIVE": {
+      "species": "toxel",
+      "name": "Overdrive",
+      "source": "app/core/abilities/overdrive.ts",
+      "pattern": "overdrive_area",
+      "requires_target": true,
+      "description": "Deals up to {power} special damage to enemies near the target, decreasing with distance from the caster.",
+      "power": [
+        120,
+        120,
+        150
+      ],
+      "secondary": [
+        20,
+        20,
+        20
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 3,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "MUDDY_WATER": {
+      "species": "shellos_west_sea",
+      "name": "Muddy Water",
+      "source": "app/core/abilities/muddy-water.ts",
+      "pattern": "muddy_front",
+      "requires_target": true,
+      "description": "Deals {power} special damage to enemies in front, reducing their armor and wounding them for {duration} s.",
+      "power": [
+        40,
+        80,
+        160
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 4000,
+      "status": "armor_reduction"
+    },
+    "TAILWIND": {
+      "species": "drifloon",
+      "name": "Tailwind",
+      "source": "app/core/abilities/tailwind.ts",
+      "pattern": "team_tailwind",
+      "requires_target": false,
+      "description": "Gives every living ally {power} Speed.",
+      "power": [
+        5,
+        10,
+        15
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "DEFENSE_CURL": {
+      "species": "bronzor",
+      "name": "Defense Curl",
+      "source": "app/core/abilities/defense-curl.ts",
+      "pattern": "defense_curl",
+      "requires_target": false,
+      "description": "Gains {power} Defense and Special Defense and resets its cooldown to a short delay.",
+      "power": [
+        5,
+        10,
+        20
+      ],
+      "secondary": [
+        250,
+        250,
+        250
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "DYNAMIC_PUNCH": {
+      "species": "makuhita",
+      "name": "Dynamic Punch",
+      "source": "app/core/abilities/dynamic-punch.ts",
+      "pattern": "dynamic_confuse",
+      "requires_target": true,
+      "description": "Confuses the target for {secondary} s and deals {power} special damage.",
+      "power": [
+        40,
+        80,
+        160
+      ],
+      "secondary": [
+        2000,
+        4000,
+        6000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "confusion"
+    },
+    "ROCK_HEAD": {
+      "species": "tyrunt",
+      "name": "Rock Head",
+      "source": "app/core/abilities/rock-head.ts",
+      "pattern": "rock_head_sum",
+      "requires_target": true,
+      "description": "Deals {power} special damage based on Attack plus Defense.",
+      "power": [
+        120,
+        120,
+        150
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "WATERFALL": {
+      "species": "goldeen",
+      "name": "Waterfall",
+      "source": "app/core/abilities/waterfall.ts",
+      "pattern": "waterfall_cleanse",
+      "requires_target": false,
+      "description": "Gains {power} shield and removes its own negative statuses.",
+      "power": [
+        50,
+        100,
+        150
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "MUD_SHOT": {
+      "species": "wooper",
+      "name": "Mud Shot",
+      "source": "app/core/abilities/mud-shot.ts",
+      "pattern": "mud_slow",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and reduces its Speed by {secondary}.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        10,
+        20,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}

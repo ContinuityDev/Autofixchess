@@ -119,6 +119,14 @@
    "index": "0761",
    "pkm": "BOUNSWEET"
   },
+  "bronzong": {
+   "index": "0437",
+   "pkm": "BRONZONG"
+  },
+  "bronzor": {
+   "index": "0436",
+   "pkm": "BRONZOR"
+  },
   "bruxish": {
    "index": "0779",
    "pkm": "BRUXISH"
@@ -203,6 +211,10 @@
    "index": "0633",
    "pkm": "DEINO"
   },
+  "dewott": {
+   "index": "0502",
+   "pkm": "DEWOTT"
+  },
   "donphan": {
    "index": "0232",
    "pkm": "DONPHAN"
@@ -210,6 +222,14 @@
   "doublade": {
    "index": "0680",
    "pkm": "DOUBLADE"
+  },
+  "drifblim": {
+   "index": "0426",
+   "pkm": "DRIFBLIM"
+  },
+  "drifloon": {
+   "index": "0425",
+   "pkm": "DRIFLOON"
   },
   "drizzile": {
    "index": "0817",
@@ -323,6 +343,10 @@
    "index": "0092",
    "pkm": "GASTLY"
   },
+  "gastrodon_west_sea": {
+   "index": "0423",
+   "pkm": "GASTRODON_WEST_SEA"
+  },
   "gengar": {
    "index": "0094",
    "pkm": "GENGAR"
@@ -350,6 +374,10 @@
   "golbat": {
    "index": "0042",
    "pkm": "GOLBAT"
+  },
+  "goldeen": {
+   "index": "0118",
+   "pkm": "GOLDEEN"
   },
   "golem": {
    "index": "0076",
@@ -390,6 +418,10 @@
   "happiny": {
    "index": "0440",
    "pkm": "HAPPINY"
+  },
+  "hariyama": {
+   "index": "0297",
+   "pkm": "HARIYAMA"
   },
   "hatenna": {
    "index": "0856",
@@ -639,6 +671,10 @@
    "index": "0462",
    "pkm": "MAGNEZONE"
   },
+  "makuhita": {
+   "index": "0296",
+   "pkm": "MAKUHITA"
+  },
   "mamoswine": {
    "index": "0473",
    "pkm": "MAMOSWINE"
@@ -747,6 +783,10 @@
    "index": "0164",
    "pkm": "NOCTOWL"
   },
+  "nuzleaf": {
+   "index": "0274",
+   "pkm": "NUZLEAF"
+  },
   "omanyte": {
    "index": "0138",
    "pkm": "OMANYTE"
@@ -754,6 +794,10 @@
   "omastar": {
    "index": "0139",
    "pkm": "OMASTAR"
+  },
+  "oshawott": {
+   "index": "0501",
+   "pkm": "OSHAWOTT"
   },
   "palossand": {
    "index": "0770",
@@ -851,6 +895,10 @@
    "index": "0509",
    "pkm": "PURRLOIN"
   },
+  "quagsire": {
+   "index": "0195",
+   "pkm": "QUAGSIRE"
+  },
   "quaquaval": {
    "index": "0914",
    "pkm": "QUAQUAVAL"
@@ -939,9 +987,17 @@
    "index": "0117",
    "pkm": "SEADRA"
   },
+  "seaking": {
+   "index": "0119",
+   "pkm": "SEAKING"
+  },
   "sealeo": {
    "index": "0364",
    "pkm": "SEALEO"
+  },
+  "seedot": {
+   "index": "0273",
+   "pkm": "SEEDOT"
   },
   "serperior": {
    "index": "0497",
@@ -963,9 +1019,17 @@
    "index": "0372",
    "pkm": "SHELGON"
   },
+  "shellos_west_sea": {
+   "index": "0422",
+   "pkm": "SHELLOS_WEST_SEA"
+  },
   "shieldon": {
    "index": "0410",
    "pkm": "SHIELDON"
+  },
+  "shiftry": {
+   "index": "0275",
+   "pkm": "SHIFTRY"
   },
   "shinx": {
    "index": "0403",
@@ -1091,6 +1155,14 @@
    "index": "0726",
    "pkm": "TORRACAT"
   },
+  "toxel": {
+   "index": "0848",
+   "pkm": "TOXEL"
+  },
+  "toxtricity": {
+   "index": "0849",
+   "pkm": "TOXTRICITY"
+  },
   "trapinch": {
    "index": "0328",
    "pkm": "TRAPINCH"
@@ -1107,9 +1179,17 @@
    "index": "0248",
    "pkm": "TYRANITAR"
   },
+  "tyrantrum": {
+   "index": "0697",
+   "pkm": "TYRANTRUM"
+  },
   "tyrogue": {
    "index": "0236",
    "pkm": "TYROGUE"
+  },
+  "tyrunt": {
+   "index": "0696",
+   "pkm": "TYRUNT"
   },
   "umbreon": {
    "index": "0197",
@@ -1154,6 +1234,10 @@
   "wigglytuff": {
    "index": "0040",
    "pkm": "WIGGLYTUFF"
+  },
+  "wooper": {
+   "index": "0194",
+   "pkm": "WOOPER"
   },
   "yanma": {
    "index": "0193",

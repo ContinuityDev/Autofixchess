@@ -1,0 +1,861 @@
+{
+ "version": 1,
+ "wave": 9,
+ "title": "Roster Wave 9 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "seedot",
+  "oshawott",
+  "toxel",
+  "shellos_west_sea",
+  "drifloon",
+  "bronzor",
+  "makuhita",
+  "tyrunt",
+  "goldeen",
+  "wooper"
+ ],
+ "species": {
+  "seedot": {
+   "name": "Seedot",
+   "names": [
+    "Seedot",
+    "Nuzleaf",
+    "Shiftry"
+   ],
+   "forms": [
+    "seedot",
+    "nuzleaf",
+    "shiftry"
+   ],
+   "pac": [
+    "SEEDOT",
+    "NUZLEAF",
+    "SHIFTRY"
+   ],
+   "dex": [
+    "0273",
+    "0274",
+    "0275"
+   ],
+   "tier": "Common",
+   "types": [
+    "GRASS",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "RAZOR_LEAF",
+     "type": "line",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.5,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.33,
+     "atk": 3.5,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 9,
+     "def": 6,
+     "speDef": 6,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 21,
+     "def": 8,
+     "speDef": 8,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "RAZOR_LEAF",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L5295 (Seedot), L5315, L5335; core/abilities/razor-leaf.ts"
+  },
+  "oshawott": {
+   "name": "Oshawott",
+   "names": [
+    "Oshawott",
+    "Dewott",
+    "Dewott"
+   ],
+   "forms": [
+    "oshawott",
+    "dewott",
+    "dewott"
+   ],
+   "pac": [
+    "OSHAWOTT",
+    "DEWOTT"
+   ],
+   "dex": [
+    "0501",
+    "0502"
+   ],
+   "tier": "Epic",
+   "types": [
+    "WATER",
+    "FIELD",
+    "FIGHTING"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 8,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 100,
+    "ability": {
+     "name": "AQUA_TAIL",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.7,
+     "atk": 1.88,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 1.7,
+     "atk": 1.88,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 8,
+     "def": 8,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 15,
+     "def": 12,
+     "speDef": 12,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AQUA_TAIL",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L1721 (Oshawott), L1740; core/abilities/aqua-tail.ts"
+  },
+  "toxel": {
+   "name": "Toxel",
+   "names": [
+    "Toxel",
+    "Toxtricity",
+    "Toxtricity"
+   ],
+   "forms": [
+    "toxel",
+    "toxtricity",
+    "toxtricity"
+   ],
+   "pac": [
+    "TOXEL",
+    "TOXTRICITY"
+   ],
+   "dex": [
+    "0848",
+    "0849"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BABY",
+    "ELECTRIC",
+    "POISON"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 49,
+    "max_pp": 90,
+    "ability": {
+     "name": "OVERDRIVE",
+     "type": "area",
+     "power": 120,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.5,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.5,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 4,
+     "speDef": 4,
+     "speed": 49,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 160,
+     "atk": 20,
+     "def": 6,
+     "speDef": 6,
+     "speed": 49,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "OVERDRIVE",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L14731 (Toxel), L14751; core/abilities/overdrive.ts"
+  },
+  "shellos_west_sea": {
+   "name": "Shellos",
+   "names": [
+    "Shellos",
+    "Gastrodon",
+    "Gastrodon"
+   ],
+   "forms": [
+    "shellos_west_sea",
+    "gastrodon_west_sea",
+    "gastrodon_west_sea"
+   ],
+   "pac": [
+    "SHELLOS_WEST_SEA",
+    "GASTRODON_WEST_SEA"
+   ],
+   "dex": [
+    "0422",
+    "0423"
+   ],
+   "tier": "Epic",
+   "types": [
+    "WATER",
+    "GROUND",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 9,
+    "defense": 6,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 38,
+    "max_pp": 100,
+    "ability": {
+     "name": "MUDDY_WATER",
+     "type": "area",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 2.11,
+     "defense": 1.67,
+     "special_defense": 1.2
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 2.11,
+     "defense": 1.67,
+     "special_defense": 1.2
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 9,
+     "def": 6,
+     "speDef": 10,
+     "speed": 38,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 270,
+     "atk": 19,
+     "def": 10,
+     "speDef": 12,
+     "speed": 38,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "MUDDY_WATER",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L16218 (ShellosWestSea), L16245; core/abilities/muddy-water.ts"
+  },
+  "drifloon": {
+   "name": "Drifloon",
+   "names": [
+    "Drifloon",
+    "Drifblim",
+    "Drifblim"
+   ],
+   "forms": [
+    "drifloon",
+    "drifblim",
+    "drifblim"
+   ],
+   "pac": [
+    "DRIFLOON",
+    "DRIFBLIM"
+   ],
+   "dex": [
+    "0425",
+    "0426"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GHOST",
+    "FLYING",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 2,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "TAILWIND",
+     "type": "buff",
+     "power": 5,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 1.8,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 1.8,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 5,
+     "def": 4,
+     "speDef": 4,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 250,
+     "atk": 9,
+     "def": 6,
+     "speDef": 6,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "TAILWIND",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L10531 (Drifloon), L10551; core/abilities/tailwind.ts"
+  },
+  "bronzor": {
+   "name": "Bronzor",
+   "names": [
+    "Bronzor",
+    "Bronzong",
+    "Bronzong"
+   ],
+   "forms": [
+    "bronzor",
+    "bronzong",
+    "bronzong"
+   ],
+   "pac": [
+    "BRONZOR",
+    "BRONZONG"
+   ],
+   "dex": [
+    "0436",
+    "0437"
+   ],
+   "tier": "Rare",
+   "types": [
+    "STEEL",
+    "PSYCHIC"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 6,
+    "defense": 12,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 36,
+    "max_pp": 80,
+    "ability": {
+     "name": "DEFENSE_CURL",
+     "type": "buff",
+     "power": 5,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 2.33
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 2.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 6,
+     "def": 12,
+     "speDef": 6,
+     "speed": 36,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 12,
+     "def": 18,
+     "speDef": 14,
+     "speed": 36,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DEFENSE_CURL",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L10496 (Bronzor), L10512; core/abilities/defense-curl.ts"
+  },
+  "makuhita": {
+   "name": "Makuhita",
+   "names": [
+    "Makuhita",
+    "Hariyama",
+    "Hariyama"
+   ],
+   "forms": [
+    "makuhita",
+    "hariyama",
+    "hariyama"
+   ],
+   "pac": [
+    "MAKUHITA",
+    "HARIYAMA"
+   ],
+   "dex": [
+    "0296",
+    "0297"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIGHTING",
+    "MONSTER"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 100,
+    "ability": {
+     "name": "DYNAMIC_PUNCH",
+     "type": "single",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 2.88,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 2.88,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 6,
+     "speDef": 6,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 23,
+     "def": 10,
+     "speDef": 10,
+     "speed": 41,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DYNAMIC_PUNCH",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L9599 (Makuhita), L9614; core/abilities/dynamic-punch.ts"
+  },
+  "tyrunt": {
+   "name": "Tyrunt",
+   "names": [
+    "Tyrunt",
+    "Tyrantrum",
+    "Tyrantrum"
+   ],
+   "forms": [
+    "tyrunt",
+    "tyrantrum",
+    "tyrantrum"
+   ],
+   "pac": [
+    "TYRUNT",
+    "TYRANTRUM"
+   ],
+   "dex": [
+    "0696",
+    "0697"
+   ],
+   "tier": "Rare",
+   "types": [
+    "DRAGON",
+    "ROCK",
+    "FOSSIL"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 8,
+    "defense": 8,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 48,
+    "max_pp": 70,
+    "ability": {
+     "name": "ROCK_HEAD",
+     "type": "single",
+     "power": 120,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.43,
+     "atk": 2.25,
+     "defense": 1.5,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.43,
+     "atk": 2.25,
+     "defense": 1.5,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 8,
+     "def": 8,
+     "speDef": 2,
+     "speed": 48,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 18,
+     "def": 12,
+     "speDef": 4,
+     "speed": 48,
+     "maxPP": 70,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ROCK_HEAD",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L8781 (Tyrunt), L8797; core/abilities/rock-head.ts"
+  },
+  "goldeen": {
+   "name": "Goldeen",
+   "names": [
+    "Goldeen",
+    "Seaking",
+    "Seaking"
+   ],
+   "forms": [
+    "goldeen",
+    "seaking",
+    "seaking"
+   ],
+   "pac": [
+    "GOLDEEN",
+    "SEAKING"
+   ],
+   "dex": [
+    "0118",
+    "0119"
+   ],
+   "tier": "Rare",
+   "types": [
+    "WATER",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 8,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 100,
+    "ability": {
+     "name": "WATERFALL",
+     "type": "buff",
+     "power": 50,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.78,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.78,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 8,
+     "def": 4,
+     "speDef": 4,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 16,
+     "def": 8,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "WATERFALL",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L16584 (Goldeen), L16600; core/abilities/waterfall.ts"
+  },
+  "wooper": {
+   "name": "Wooper",
+   "names": [
+    "Wooper",
+    "Quagsire",
+    "Quagsire"
+   ],
+   "forms": [
+    "wooper",
+    "quagsire",
+    "quagsire"
+   ],
+   "pac": [
+    "WOOPER",
+    "QUAGSIRE"
+   ],
+   "dex": [
+    "0194",
+    "0195"
+   ],
+   "tier": "Rare",
+   "types": [
+    "AQUATIC",
+    "GROUND"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 10,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 31,
+    "max_pp": 100,
+    "ability": {
+     "name": "MUD_SHOT",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.38,
+     "atk": 2.62,
+     "defense": 1.5,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.38,
+     "atk": 2.62,
+     "defense": 1.5,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 10,
+     "speDef": 6,
+     "speed": 31,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 21,
+     "def": 15,
+     "speDef": 10,
+     "speed": 31,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "MUD_SHOT",
+   "ability_note": "C2 ability defined in data/abilities_wave9/config.json.",
+   "source": "pokemon.ts L15849 (Wooper), L15865; core/abilities/mud-shot.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "seedot": "Adds GRASS, DARK with the PAC ability RAZOR_LEAF.",
+  "oshawott": "Adds WATER, FIELD, FIGHTING with the PAC ability AQUA_TAIL.",
+  "toxel": "Adds BABY, ELECTRIC, POISON with the PAC ability OVERDRIVE.",
+  "shellos_west_sea": "Adds WATER, GROUND, AMORPHOUS with the PAC ability MUDDY_WATER.",
+  "drifloon": "Adds GHOST, FLYING, AMORPHOUS with the PAC ability TAILWIND.",
+  "bronzor": "Adds STEEL, PSYCHIC with the PAC ability DEFENSE_CURL.",
+  "makuhita": "Adds FIGHTING, MONSTER with the PAC ability DYNAMIC_PUNCH.",
+  "tyrunt": "Adds DRAGON, ROCK, FOSSIL with the PAC ability ROCK_HEAD.",
+  "goldeen": "Adds WATER, NORMAL with the PAC ability WATERFALL.",
+  "wooper": "Adds AQUATIC, GROUND with the PAC ability MUD_SHOT."
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "toxel": {
+   "toxtricity": [
+    "SOUND",
+    "ELECTRIC",
+    "POISON"
+   ]
+  },
+  "bronzor": {
+   "bronzong": [
+    "STEEL",
+    "PSYCHIC",
+    "SOUND"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 9 species"
+ ]
+}
