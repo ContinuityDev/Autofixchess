@@ -214,6 +214,7 @@ func _ready() -> void:
 	_setup_combat_rules()
 	_setup_town_encounters()
 	_setup_side_mechanics()
+	_setup_synergy_s5()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -246,6 +247,8 @@ func start_fight() -> void:
 		return
 	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
 		return
+	if synergy_s5_on and synergy_s5 != null and synergy_s5.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
@@ -272,6 +275,8 @@ func start_fight() -> void:
 		special_rules.before_fight()
 	if town_encounters_on and town_encounters != null:
 		town_encounters.before_fight()
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.before_fight()
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.before_fight()
 	if pve != null:
@@ -363,6 +368,8 @@ func start_fight() -> void:
 		town_encounters.begin_combat()
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.begin_combat()
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -382,6 +389,8 @@ func end_fight() -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
 		return
 	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
+		return
+	if synergy_s5_on and synergy_s5 != null and synergy_s5.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -424,6 +433,8 @@ func end_fight() -> void:
 		if lobby != null:
 			lobby.advance_stage(economy.round_number)
 		_synergy_s4_after_fight()
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.refresh_systems()
 	if berries_on:
 		_berries_after_fight(completed)
 	if eggs_on:
@@ -434,8 +445,12 @@ func end_fight() -> void:
 		special_rules.after_round(economy.round_number - 1)
 	if completed and economy != null and town_encounters_on and town_encounters != null:
 		town_encounters.after_round(economy.round_number - 1)
+	if completed and economy != null and synergy_s5_on and synergy_s5 != null:
+		synergy_s5.prepare_round()
 	if completed and economy != null and side_mechanics_on and side_mechanics != null:
 		side_mechanics.after_round(economy.round_number - 1)
+	if completed and economy != null and synergy_s5_on and synergy_s5 != null:
+		synergy_s5.after_round(economy.round_number - 1)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -469,6 +484,8 @@ func advance_fight(ms: int) -> void:
 		return
 	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
 		return
+	if synergy_s5_on and synergy_s5 != null and synergy_s5.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if is_fight_running():
@@ -484,6 +501,8 @@ func advance_fight(ms: int) -> void:
 		special_rules.sync_combat()
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.sync_combat()
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.sync_combat()
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -501,6 +520,8 @@ func _record_fight_result() -> void:
 		special_rules.sync_combat()
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.sync_combat()
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.sync_combat()
 	if economy != null and not _pve_round_active:
 		economy.record_result(combat.result)
 	if lobby != null:
@@ -542,6 +563,8 @@ func _process(delta: float) -> void:
 		special_rules.sync()
 	if town_encounters_on and town_encounters != null:
 		town_encounters.sync(delta)
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.sync(delta)
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.sync(delta)
 	_refresh_hud()
@@ -551,6 +574,8 @@ func _process(delta: float) -> void:
 		combat_rules_overlay.refresh()
 
 func _refresh_hud() -> void:
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.refresh_systems()
 	if hud != null and board != null and board.model != null:
 		hud.update_values(board.model.level, board.model.phase, board.model.gold, board.model.team_size(), board.model.max_team_size())
 		hud.update_synergies(_hud_synergy_counts(), synergy_config)
@@ -639,6 +664,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
 		return
 	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
+		return
+	if synergy_s5_on and synergy_s5 != null and synergy_s5.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -788,6 +815,8 @@ func _input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
 		return
 	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
+		return
+	if synergy_s5_on and synergy_s5 != null and synergy_s5.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -1069,6 +1098,8 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("town_encounters", town_encounters.menu_open)
 	if side_mechanics_on and side_mechanics != null:
 		stage_timer.set_paused("side_mechanics", side_mechanics.menu_open)
+	if synergy_s5_on and synergy_s5 != null:
+		stage_timer.set_paused("synergy_s5", synergy_s5.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -2462,6 +2493,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 		town_encounters.start_match(chosen_seed)
 	if side_mechanics_on and side_mechanics != null:
 		side_mechanics.start_match(chosen_seed)
+	if synergy_s5_on and synergy_s5 != null:
+		synergy_s5.start_match(chosen_seed)
 	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
@@ -3019,3 +3052,31 @@ func _setup_side_mechanics() -> void:
 	side_mechanics = SideMechanicsModel.new(side_mechanics_config, self)
 	side_mechanics_overlay = SideMechanicsOverlay.new(side_mechanics_config, side_mechanics)
 	add_child(side_mechanics_overlay)
+
+# ---- Synergy S5. Additive: nothing above is changed.
+var synergy_s5_mode: int = SynergyS5Data.MODE_AUTO  # S5: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var synergy_s5_on: bool = false
+var synergy_s5_config: Dictionary = {}
+var synergy_s5: SynergyS5Model
+var synergy_s5_overlay: SynergyS5Overlay
+
+func _synergy_s5_active() -> bool:
+	if synergy_s5_mode == SynergyS5Data.MODE_ON:
+		return true
+	if synergy_s5_mode == SynergyS5Data.MODE_OFF:
+		return false
+	var s5_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not s5_args.has("--script") and not s5_args.has("-s")
+
+func _setup_synergy_s5() -> void:
+	if not _synergy_s5_active() or synergy_s5_on:
+		return
+	if synergy_s5_config.is_empty():
+		synergy_s5_config = SynergyS5Data.load_config()
+	if synergy_s5_config.is_empty() or not SynergyS5Data.validate_config(synergy_s5_config):
+		synergy_s5_config = {}
+		return
+	synergy_s5_on = true
+	synergy_s5 = SynergyS5Model.new(synergy_s5_config, self)
+	synergy_s5_overlay = SynergyS5Overlay.new(synergy_s5_config, synergy_s5)
+	add_child(synergy_s5_overlay)

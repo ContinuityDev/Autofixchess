@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "title": "Synergy Systems",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "hotkey": "Ctrl+Y",
+  "order": [
+    "LIGHT",
+    "GROUND",
+    "FLORA",
+    "FAIRY",
+    "ARTIFICIAL",
+    "GOURMET",
+    "STELLAR",
+    "NORMAL",
+    "GRASS",
+    "BABY"
+  ],
+  "synergies": {
+    "LIGHT": {
+      "name": "Light",
+      "description": "Place any ally in the spotlight before combat. The spotlight moves after each round.",
+      "icon": "res://assets/types/LIGHT.png",
+      "tiers": [
+        {
+          "threshold": 2,
+          "name": "Shining Ray",
+          "text": "Spotlight unit gains +20 AP and +20% ATK. It and nearby allies heal and gain shield."
+        },
+        {
+          "threshold": 3,
+          "name": "Light Pulse",
+          "text": "Spotlight unit also gains +8 PP per second."
+        },
+        {
+          "threshold": 4,
+          "name": "Eternal Light",
+          "text": "Also +50% DEF and SPE DEF, and Safeguard for 8 seconds."
+        },
+        {
+          "threshold": 5,
+          "name": "Max Illumination",
+          "text": "Also +100 shield and one resurrection with full HP."
+        }
+      ]
+    },
+    "GROUND": {
+      "name": "Ground",
+      "description": "Ground Pokémon dig their cells between rounds and uncover C6 buried items.",
+      "icon": "res://assets/types/GROUND.png",
+      "tiers": [
+        {
+          "threshold": 2,
+          "name": "Tiller",
+          "text": "Dig C6 holes. Gain +1 DEF and SPE DEF per depth; +3 ATK at depth 5."
+        },
+        {
+          "threshold": 4,
+          "name": "Digger",
+          "text": "Gain +2 DEF and SPE DEF per depth; +5 ATK at depth 5."
+        },
+        {
+          "threshold": 6,
+          "name": "Driller",
+          "text": "Gain +3 DEF and SPE DEF per depth; +8 ATK at depth 5."
+        },
+        {
+          "threshold": 8,
+          "name": "Deep Miner",
+          "text": "Also +5 DEF and SPE DEF per fully dug row; +8 ATK if all rows are dug."
+        }
+      ]
+    },
+    "FLORA": {
+      "name": "Flora",
+      "description": "Grow C6 flower pots and collect mulch. Fully grown pots bloom in combat.",
+      "icon": "res://assets/types/FLORA.png",
+      "tiers": [
+        {
+          "threshold": 3,
+          "name": "Cottonweed",
+          "text": "Unlock the Hoppip pot. Flora gains +20 HP per pot growth stage."
+        },
+        {
+          "threshold": 4,
+          "name": "Flycatcher",
+          "text": "Unlock the Bellsprout pot. Flora also gains +5 AP per growth stage."
+        },
+        {
+          "threshold": 5,
+          "name": "Fragrant",
+          "text": "Unlock the Chikorita pot. Flora gains extra mulch after each round."
+        },
+        {
+          "threshold": 6,
+          "name": "Flower Power",
+          "text": "Unlock Oddish, and Bellossom when all pots bloom. Bloomed pots give shields."
+        }
+      ]
+    },
+    "FAIRY": {
+      "name": "Fairy",
+      "description": "Choose C6 fairy wands and give charms to strengthen your Fairy Pokémon.",
+      "icon": "res://assets/types/FAIRY.png",
+      "tiers": [
+        {
+          "threshold": 2,
+          "name": "Aromatic Mist",
+          "text": "Choose one of 3 C6 wands. Fairy gains +20 shield and +5% critical chance."
+        },
+        {
+          "threshold": 4,
+          "name": "Fairy Aura",
+          "text": "Choose another wand. Fairy gains +40 shield and +10% critical chance."
+        },
+        {
+          "threshold": 6,
+          "name": "Pixilate",
+          "text": "Choose another wand. Fairy gains +60 shield and +15% critical chance."
+        },
+        {
+          "threshold": 8,
+          "name": "Moon Force",
+          "text": "Choose a final wand. Fairy gains +80 shield, +20% critical chance and +5 luck."
+        }
+      ]
+    },
+    "ARTIFICIAL": {
+      "name": "Artificial",
+      "description": "Artificial Pokémon receive tools and gain strength from held items.",
+      "icon": "res://assets/types/ARTIFICIAL.png",
+      "tiers": [
+        {
+          "threshold": 2,
+          "name": "Dubious Disc",
+          "text": "Get a C6 tool. Synergy tools are removed when their tier is lost."
+        },
+        {
+          "threshold": 4,
+          "name": "Link Cable",
+          "text": "Get another tool. Per held item: +5% ATK, +5 AP and shield of 5% max HP."
+        },
+        {
+          "threshold": 6,
+          "name": "Goggle Specs",
+          "text": "Get a third tool. Per held item: +10% ATK, +10 AP and shield of 10% max HP."
+        }
+      ]
+    },
+    "GOURMET": {
+      "name": "Gourmet",
+      "description": "Chefs cook C6 dishes after every round and feed nearby allies.",
+      "icon": "res://assets/types/GOURMET.png",
+      "tiers": [
+        {
+          "threshold": 3,
+          "name": "Appetizer",
+          "text": "Get 1 Chef Hat. After each round, cook 1 dish for the strongest adjacent ally."
+        },
+        {
+          "threshold": 4,
+          "name": "Lunch Break",
+          "text": "Each chef cooks 2 dishes and feeds the 2 strongest adjacent allies."
+        },
+        {
+          "threshold": 5,
+          "name": "Banquet",
+          "text": "Get 2 Chef Hats. Each chef cooks and feeds 2 adjacent allies."
+        }
+      ]
+    },
+    "STELLAR": {
+      "name": "Stellar",
+      "description": "Stellar Pokémon count as every type and strengthen all active synergies.",
+      "icon": "res://assets/types/STELLAR.png",
+      "tiers": [
+        {
+          "threshold": 1,
+          "name": "Terastal",
+          "text": "Stellar units have all types. Add +1 to every active synergy."
+        },
+        {
+          "threshold": 2,
+          "name": "Tera Raid",
+          "text": "Add +2 to every active synergy."
+        },
+        {
+          "threshold": 3,
+          "name": "Terastal Festival",
+          "text": "Activate every synergy at its highest tier."
+        }
+      ]
+    },
+    "NORMAL": {
+      "name": "Normal",
+      "description": "Equip Silk Scarves or craft them into other scarves.",
+      "icon": "res://assets/types/NORMAL.png",
+      "tiers": [
+        {
+          "threshold": 3,
+          "name": "Stamina",
+          "text": "Normal and adjacent allies gain 15 shield. Get 1 Silk Scarf."
+        },
+        {
+          "threshold": 5,
+          "name": "Strength",
+          "text": "Normal and adjacent allies gain 20 shield. Get 2 Silk Scarves."
+        },
+        {
+          "threshold": 7,
+          "name": "Endure",
+          "text": "Normal and adjacent allies gain 25 shield. Get 3 Silk Scarves."
+        },
+        {
+          "threshold": 9,
+          "name": "Pure Power",
+          "text": "Gain 30 shield and 4 scarves. Normal scarf holders gain +30% ATK and +30 AP."
+        }
+      ]
+    },
+    "GRASS": {
+      "name": "Grass",
+      "description": "Berry trees unlock at 3, 5 and 7 Grass and turn golden at 9 Grass.",
+      "icon": "res://assets/types/GRASS.png",
+      "tiers": [
+        {
+          "threshold": 3,
+          "name": "Ingrain",
+          "text": "Grass heals 5 HP every 2 seconds. Unlock 1 berry tree."
+        },
+        {
+          "threshold": 5,
+          "name": "Growth",
+          "text": "Grass heals 15 HP every 2 seconds. Unlock 2 berry trees."
+        },
+        {
+          "threshold": 7,
+          "name": "Spore",
+          "text": "Grass heals 25 HP every 2 seconds. Unlock 3 berry trees."
+        },
+        {
+          "threshold": 9,
+          "name": "Overgrow",
+          "text": "Berry trees turn golden. Eating a berry grants +50 AP."
+        }
+      ]
+    },
+    "BABY": {
+      "name": "Baby",
+      "description": "Baby egg tiers activate at 3, 5 and 7 Baby Pokémon.",
+      "icon": "res://assets/types/BABY.png",
+      "tiers": [
+        {
+          "threshold": 3,
+          "name": "Hatcher",
+          "text": "After a defeat, each Baby has a 10% chance to find an egg."
+        },
+        {
+          "threshold": 5,
+          "name": "Breeder",
+          "text": "Find at least 1 egg after a defeat. Eggs hatch 1 stage earlier."
+        },
+        {
+          "threshold": 7,
+          "name": "Golden Eggs",
+          "text": "Babies can find golden eggs, worth 10 gold or 1 Emera when hatched."
+        }
+      ]
+    }
+  },
+  "all_thresholds": {
+    "NORMAL": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "GRASS": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "FIRE": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "WATER": [
+      3,
+      6,
+      9
+    ],
+    "ELECTRIC": [
+      3,
+      5,
+      7
+    ],
+    "FIGHTING": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "PSYCHIC": [
+      3,
+      5,
+      7
+    ],
+    "DARK": [
+      3,
+      5,
+      7
+    ],
+    "STEEL": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "GROUND": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "POISON": [
+      3,
+      5,
+      7
+    ],
+    "DRAGON": [
+      3,
+      5,
+      7
+    ],
+    "FIELD": [
+      3,
+      6,
+      9
+    ],
+    "MONSTER": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "HUMAN": [
+      2,
+      4,
+      6
+    ],
+    "AQUATIC": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "BUG": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "FLYING": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "FLORA": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "ROCK": [
+      2,
+      4,
+      6
+    ],
+    "GHOST": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "FAIRY": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "ICE": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "FOSSIL": [
+      2,
+      4,
+      6
+    ],
+    "SOUND": [
+      2,
+      4,
+      6
+    ],
+    "ARTIFICIAL": [
+      2,
+      4,
+      6
+    ],
+    "BABY": [
+      3,
+      5,
+      7
+    ],
+    "LIGHT": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "WILD": [
+      2,
+      4,
+      6,
+      9
+    ],
+    "AMORPHOUS": [
+      3,
+      5,
+      7
+    ],
+    "GOURMET": [
+      3,
+      4,
+      5
+    ],
+    "STELLAR": [
+      1,
+      2,
+      3
+    ]
+  },
+  "memory": {
+    "cost": 2
+  },
+  "light": {
+    "ap": 20,
+    "atk_pct": 20,
+    "pp_per_sec": 8,
+    "def_pct": 50,
+    "safeguard_ms": 8000,
+    "shield": 100,
+    "heal": [
+      0,
+      10,
+      15,
+      20,
+      25
+    ],
+    "near_ap": 10,
+    "near_shield": [
+      0,
+      10,
+      15,
+      20,
+      30
+    ],
+    "near_heal": 5,
+    "interval_ms": 2000,
+    "move_cost": 1
+  },
+  "ground": {
+    "max_depth": 5,
+    "defense": [
+      0,
+      1,
+      2,
+      3,
+      3
+    ],
+    "attack": [
+      0,
+      3,
+      5,
+      8,
+      8
+    ],
+    "row_defense": 5,
+    "full_attack": 8,
+    "armor": [
+      0,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "flora": {
+    "grass_counts": false,
+    "hp_per_growth": 20,
+    "ap_per_growth": [
+      0,
+      0,
+      5,
+      5,
+      5
+    ],
+    "extra_mulch": [
+      0,
+      0,
+      0,
+      2,
+      3
+    ],
+    "bloom_shield": 25
+  },
+  "fairy": {
+    "shield": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "crit": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "luck": 5,
+    "charm_per_tier": 1
+  },
+  "artificial": {
+    "item_pct": [
+      0,
+      0,
+      5,
+      10
+    ]
+  },
+  "gourmet": {
+    "hats": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "dishes": [
+      0,
+      1,
+      2,
+      2
+    ]
+  },
+  "stellar": {
+    "bonus": [
+      0,
+      1,
+      2,
+      99
+    ],
+    "hp_per_star": 20,
+    "ap_per_star": 10
+  },
+  "normal": {
+    "shield": [
+      0,
+      15,
+      20,
+      25,
+      30
+    ],
+    "atk_pct": 30,
+    "ap": 30,
+    "scarves": {
+      "SILK_SCARF": {
+        "name": "Silk Scarf",
+        "description": "Holder gains 10 shield.",
+        "stats": {
+          "shield": 10
+        }
+      },
+      "FRIEND_BOW": {
+        "name": "Friend Bow",
+        "description": "Holder gains the Normal type.",
+        "stats": {}
+      },
+      "BLACK_BELT": {
+        "name": "Black Belt",
+        "description": "Holder gains +10% critical chance.",
+        "stats": {
+          "crit": 10
+        }
+      },
+      "MACH_RIBBON": {
+        "name": "Mach Ribbon",
+        "description": "Holder gains +20 speed.",
+        "stats": {
+          "speed": 20
+        }
+      },
+      "LUCKY_RIBBON": {
+        "name": "Lucky Ribbon",
+        "description": "Holder gains +20 luck and +10% dodge.",
+        "stats": {
+          "luck": 20,
+          "dodge": 10
+        }
+      },
+      "COVER_BAND": {
+        "name": "Cover Band",
+        "description": "Holder gains +5 DEF and SPE DEF.",
+        "stats": {
+          "def": 5,
+          "spe_def": 5
+        }
+      }
+    },
+    "craft_cost": 1
+  },
+  "grass": {
+    "heal": [
+      0,
+      5,
+      15,
+      25,
+      25
+    ],
+    "interval_ms": 2000,
+    "overheal_pct": 40,
+    "berry_ap": 50
+  },
+  "baby": {
+    "egg_pct": 10,
+    "hatch_stages": 5,
+    "earlier": 1,
+    "golden_sell": 10,
+    "golden_emera": 1
+  },
+  "art": {
+    "LIGHT_CELL": "res://assets/synergy_s5/light_cell.png",
+    "SILK_SCARF": "res://assets/synergy_s5/silk_scarf.png",
+    "FRIEND_BOW": "res://assets/synergy_s5/friend_bow.png",
+    "BLACK_BELT": "res://assets/synergy_s5/black_belt.png",
+    "MACH_RIBBON": "res://assets/synergy_s5/mach_ribbon.png",
+    "LUCKY_RIBBON": "res://assets/synergy_s5/lucky_ribbon.png",
+    "COVER_BAND": "res://assets/synergy_s5/cover_band.png",
+    "CHEF_HAT": "res://assets/synergy_s5/chef_hat.png",
+    "STELLAR_SHARD": "res://assets/synergy_s5/stellar_shard.png",
+    "MEMORY_DISCS": "res://assets/synergy_s5/memory_discs.png",
+    "HOLE": "res://assets/side_mechanics/hole3.png",
+    "FLOWER": "res://assets/side_mechanics/pot_pink.png",
+    "WAND": "res://assets/side_mechanics/item_blast_wand.png",
+    "BERRY": "res://assets/berries/oran_berry.png",
+    "GOLDEN_BERRY": "res://assets/berries/golden_razz_berry.png",
+    "EGG": "res://assets/eggs/egg_for_sell.png"
+  },
+  "art_sources": {
+    "res://assets/synergy_s5/light_cell.png": "pac-src/app/public/src/assets/abilities{tps}/LIGHT_CELL/004.png",
+    "res://assets/synergy_s5/silk_scarf.png": "pac-src/app/public/src/assets/item{tps}/SILK_SCARF.png",
+    "res://assets/synergy_s5/friend_bow.png": "pac-src/app/public/src/assets/item{tps}/FRIEND_BOW.png",
+    "res://assets/synergy_s5/black_belt.png": "pac-src/app/public/src/assets/item{tps}/BLACK_BELT.png",
+    "res://assets/synergy_s5/mach_ribbon.png": "pac-src/app/public/src/assets/item{tps}/MACH_RIBBON.png",
+    "res://assets/synergy_s5/lucky_ribbon.png": "pac-src/app/public/src/assets/item{tps}/LUCKY_RIBBON.png",
+    "res://assets/synergy_s5/cover_band.png": "pac-src/app/public/src/assets/item{tps}/COVER_BAND.png",
+    "res://assets/synergy_s5/chef_hat.png": "pac-src/app/public/src/assets/item{tps}/CHEF_HAT.png",
+    "res://assets/synergy_s5/stellar_shard.png": "pac-src/app/public/src/assets/item{tps}/STELLAR_SHARD.png",
+    "res://assets/synergy_s5/memory_discs.png": "pac-src/app/public/src/assets/item{tps}/MEMORY_DISCS.png"
+  },
+  "palette": {
+    "text": "#f5f7ff",
+    "muted": "#c2cfe8",
+    "card": "#171f30",
+    "row": "#212b42",
+    "button": "#33425e",
+    "selected": "#2b6bad",
+    "active": "#1f635c",
+    "border": "#4f6182"
+  },
+  "layout": {
+    "card": [
+      160,
+      60,
+      1600,
+      960
+    ],
+    "hud": [
+      1400,
+      748,
+      156,
+      60
+    ],
+    "badge": [
+      1400,
+      814,
+      156,
+      40
+    ],
+    "controls": {
+      "Title": [
+        24,
+        18,
+        1320,
+        54
+      ],
+      "Close": [
+        1400,
+        18,
+        176,
+        54
+      ],
+      "Subtitle": [
+        24,
+        80,
+        1552,
+        36
+      ],
+      "Info": [
+        340,
+        126,
+        1236,
+        110
+      ],
+      "ActionsTitle": [
+        340,
+        498,
+        1236,
+        34
+      ],
+      "PrevUnit": [
+        340,
+        842,
+        230,
+        48
+      ],
+      "NextUnit": [
+        582,
+        842,
+        230,
+        48
+      ],
+      "Memory": [
+        824,
+        842,
+        300,
+        48
+      ],
+      "Prev": [
+        1136,
+        842,
+        140,
+        48
+      ],
+      "Page": [
+        1288,
+        842,
+        136,
+        48
+      ],
+      "Next": [
+        1436,
+        842,
+        140,
+        48
+      ],
+      "Status": [
+        24,
+        902,
+        1552,
+        40
+      ],
+      "TabLIGHT": [
+        24,
+        126,
+        300,
+        68
+      ],
+      "TabGROUND": [
+        24,
+        202,
+        300,
+        68
+      ],
+      "TabFLORA": [
+        24,
+        278,
+        300,
+        68
+      ],
+      "TabFAIRY": [
+        24,
+        354,
+        300,
+        68
+      ],
+      "TabARTIFICIAL": [
+        24,
+        430,
+        300,
+        68
+      ],
+      "TabGOURMET": [
+        24,
+        506,
+        300,
+        68
+      ],
+      "TabSTELLAR": [
+        24,
+        582,
+        300,
+        68
+      ],
+      "TabNORMAL": [
+        24,
+        658,
+        300,
+        68
+      ],
+      "TabGRASS": [
+        24,
+        734,
+        300,
+        68
+      ],
+      "TabBABY": [
+        24,
+        810,
+        300,
+        68
+      ],
+      "Tier0": [
+        340,
+        248,
+        300,
+        240
+      ],
+      "Tier1": [
+        652,
+        248,
+        300,
+        240
+      ],
+      "Tier2": [
+        964,
+        248,
+        300,
+        240
+      ],
+      "Tier3": [
+        1276,
+        248,
+        300,
+        240
+      ],
+      "Card0": [
+        340,
+        542,
+        404,
+        140
+      ],
+      "Card1": [
+        756,
+        542,
+        404,
+        140
+      ],
+      "Card2": [
+        1172,
+        542,
+        404,
+        140
+      ],
+      "Card3": [
+        340,
+        692,
+        404,
+        140
+      ],
+      "Card4": [
+        756,
+        692,
+        404,
+        140
+      ],
+      "Card5": [
+        1172,
+        692,
+        404,
+        140
+      ]
+    },
+    "info": {
+      "Image": [
+        14,
+        15,
+        80,
+        80
+      ],
+      "Name": [
+        110,
+        10,
+        1110,
+        38
+      ],
+      "Description": [
+        110,
+        56,
+        1110,
+        42
+      ]
+    },
+    "tier": {
+      "Heading": [
+        12,
+        12,
+        276,
+        40
+      ],
+      "Status": [
+        12,
+        60,
+        276,
+        32
+      ],
+      "Text": [
+        12,
+        100,
+        276,
+        128
+      ]
+    },
+    "entry": {
+      "Image": [
+        12,
+        10,
+        44,
+        44
+      ],
+      "Name": [
+        68,
+        10,
+        324,
+        44
+      ],
+      "Description": [
+        12,
+        60,
+        380,
+        30
+      ],
+      "Action": [
+        12,
+        96,
+        380,
+        36
+      ]
+    },
+    "board": {
+      "origin_x": 672,
+      "origin_y": 664,
+      "pitch": 96,
+      "size": 90
+    }
+  }
+}
