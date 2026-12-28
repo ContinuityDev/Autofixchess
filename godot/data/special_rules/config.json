@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "title": "Special Game Rules",
+  "subtitle": "Choose one offline rule before starting a match",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "source": "pokemonAutoChess commit 1bbab47: app/types/enum/SpecialGameRule.ts and app/public/dist/client/locales/en/translation.json",
+  "hotkey": "F10",
+  "default_selection": "NONE",
+  "random_selection": "RANDOM",
+  "random_salt": "pac-c7-special-rule",
+  "order": [
+    "EVERYONE_IS_HERE",
+    "UNIQUE_STARTER",
+    "OMELETTE_COOK",
+    "DITTO_PARTY",
+    "CROWDED",
+    "FREE_MARKET",
+    "FIRST_PARTNER",
+    "SLAMINGO",
+    "BLOOD_MONEY",
+    "HIGH_ROLLER",
+    "GO_BIG_OR_GO_HOME",
+    "CHOSEN_ONES"
+  ],
+  "rules": {
+    "EVERYONE_IS_HERE": {
+      "name": "Everyone is here !",
+      "description": "All the additional picks are available immediately",
+      "category": "Shop",
+      "icon": "res://assets/hud/pokeball.png",
+      "params": {
+        "copies_mode": "tier_and_stages"
+      },
+      "details": [
+        "At match start, add copies of every additional-pick Pokémon to the shop pool.",
+        "All three additional-pick rounds open at the start of the match, one after another."
+      ]
+    },
+    "UNIQUE_STARTER": {
+      "name": "Unique Starter",
+      "description": "Get a random Unique at stage 1",
+      "category": "Starting setup",
+      "icon": "res://assets/portraits/absol.png",
+      "params": {
+        "stage": 1,
+        "stars": 1
+      },
+      "details": [
+        "Grant one random Unique Pokémon at the start of stage 1.",
+        "The choice is determined by the lobby seed."
+      ]
+    },
+    "OMELETTE_COOK": {
+      "name": "Omelette Cook",
+      "description": "Get a Pokémon Egg after stage 1, 2 and 3",
+      "category": "Starting setup",
+      "icon": "res://assets/eggs/egg_for_sell.png",
+      "params": {
+        "after_stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "details": [
+        "After stages 1, 2 and 3, add one Pokémon Egg to the bench.",
+        "Eggs hatch through the existing egg system. If the bench is full, the egg is lost, as in PAC."
+      ]
+    },
+    "DITTO_PARTY": {
+      "name": "Ditto Party",
+      "description": "Start with 5 Ditto on your bench. Ditto cannot be found in the shop and cannot be sold.",
+      "category": "Starting setup",
+      "icon": "res://assets/portraits/ditto.png",
+      "params": {
+        "count": 5,
+        "species": "ditto"
+      },
+      "details": [
+        "Start with 5 Ditto on the bench.",
+        "Ditto cannot be sold and is removed from special shop offers.",
+        "Starting Pokémon are deployed or replaced as needed to fit all 5 Ditto."
+      ]
+    },
+    "CROWDED": {
+      "name": "Crowded Board",
+      "description": "+3 units max on board",
+      "category": "Team",
+      "icon": "res://assets/types/FIELD.png",
+      "params": {
+        "team_size_bonus": 3
+      },
+      "details": [
+        "Maximum active team size is the normal level-based limit plus 3.",
+        "The board still has 24 active cells and 8 bench cells."
+      ]
+    },
+    "FREE_MARKET": {
+      "name": "Free Market",
+      "description": "Pokémon are bought and sold for 0 GOLD",
+      "category": "Economy",
+      "icon": "res://assets/hud/money.png",
+      "params": {
+        "buy_price": 0,
+        "sell_price": 0,
+        "preserve_eggs": true
+      },
+      "details": [
+        "Buy and sell Pokémon for 0 gold, including special shop offers.",
+        "Eggs keep their existing selling price. Rerolls and XP purchases keep their normal costs."
+      ]
+    },
+    "FIRST_PARTNER": {
+      "name": "First Partner",
+      "description": "Choose your starter Pokémon. You get a copy of this unit every stage up to stage 10.",
+      "category": "Starting setup",
+      "icon": "res://assets/portraits/pichu.png",
+      "params": {
+        "choice_count": 3,
+        "first_copy_stage": 2,
+        "last_copy_stage": 9
+      },
+      "details": [
+        "Choose a starter before or at the beginning of the match.",
+        "Receive one copy at the start of each stage from 2 through 9. Copies wait if the bench is full."
+      ]
+    },
+    "SLAMINGO": {
+      "name": "Slamingo",
+      "description": "All items are dropped when a Pokémon is put on the bench. Starts with 4 random components.",
+      "category": "Items",
+      "icon": "res://assets/items/magnet.png",
+      "params": {
+        "starting_components": 4,
+        "components": [
+          "miracle_seed",
+          "mystic_water",
+          "heart_scale",
+          "never_melt_ice",
+          "charcoal",
+          "magnet",
+          "black_glasses",
+          "twisted_spoon"
+        ],
+        "keep_items": [
+          "rare_candy"
+        ]
+      },
+      "details": [
+        "Start with 4 additional random components.",
+        "Moving a Pokémon onto the bench returns its held items to the inventory."
+      ]
+    },
+    "BLOOD_MONEY": {
+      "name": "Blood Money",
+      "description": "Every KO gives 1 GOLD (excluding clones and spawns). No extra income from interests.",
+      "category": "Economy",
+      "icon": "res://assets/types/DARK.png",
+      "params": {
+        "gold_per_ko": 1,
+        "max_interest": 0
+      },
+      "details": [
+        "Each enemy Pokémon knocked out by your team gives 1 gold during combat.",
+        "Clones and summoned units do not give gold. Round income includes no interest."
+      ]
+    },
+    "HIGH_ROLLER": {
+      "name": "High Roller",
+      "description": "Shops have a chance to contain Hatch at stages 0-10, Unique at stages 10-20 and Legendary after stage 20.",
+      "category": "Shop",
+      "icon": "res://assets/types/ARTIFICIAL.png",
+      "params": {
+        "chance_percent": 2,
+        "unique_from_stage": 10,
+        "legendary_from_stage": 20,
+        "prices": {
+          "Hatch": 9,
+          "Unique": 10,
+          "Legendary": 20
+        },
+        "legendary": [
+          "melmetal"
+        ]
+      },
+      "details": [
+        "Each shop slot roll has a 2% chance to create a special offer.",
+        "Before stage 10: a Pokémon from the egg hatch pool. Stages 10–19: Unique. Stage 20 onward: Legendary.",
+        "Buy the special offer in the Special Rules viewer (F10)."
+      ]
+    },
+    "GO_BIG_OR_GO_HOME": {
+      "name": "Go big or go home",
+      "description": "Units gain 5 max HP and grow in size at every stage.",
+      "category": "Team",
+      "icon": "res://assets/types/NORMAL.png",
+      "params": {
+        "hp_per_stage": 5,
+        "scale_percent_per_stage": 2,
+        "max_scale_percent": 140
+      },
+      "details": [
+        "Every owned Pokémon gains 5 max HP whenever a new stage begins.",
+        "Growth is stored per Pokémon and increases its board sprite size."
+      ]
+    },
+    "CHOSEN_ONES": {
+      "name": "The Chosen Ones",
+      "description": "The add picks you choose evolve immediately and gain bonus stats.",
+      "category": "Team",
+      "icon": "res://assets/types/FAIRY.png",
+      "params": {
+        "bonus": {
+          "Uncommon": {
+            "hp": 50,
+            "atk": 5,
+            "ap": 15
+          },
+          "Rare": {
+            "hp": 100,
+            "atk": 10,
+            "ap": 30
+          },
+          "Epic": {
+            "hp": 150,
+            "atk": 15,
+            "ap": 45
+          },
+          "Ultra": {
+            "hp": 150,
+            "atk": 15,
+            "ap": 45
+          },
+          "default": {
+            "hp": 50,
+            "atk": 5,
+            "ap": 15
+          }
+        }
+      },
+      "details": [
+        "Additional picks immediately advance to 2 stars.",
+        "They gain bonus HP, attack and ability power based on rarity."
+      ]
+    }
+  },
+  "excluded": {
+    "GOTTA_CATCH_EM_ALL": "Requires catchable wandering Pokémon, part of the unported C5 town encounters.",
+    "TECHNOLOGIC": "Requires artificial tools and gadgets, which are not fully ported (C6).",
+    "SHINY_HUNTER": "Requires shiny forms (C8).",
+    "DO_IT_ALL_YOURSELF": "Requires spawning a playable copy of the player's avatar.",
+    "TOWN_FESTIVAL": "Requires town encounters (C5).",
+    "REGIONAL_SPECIALTIES": "Requires regional bonus synergies and dishes (C6).",
+    "FAMILY_OUTING": "Deferred: the shipped combat synergy variants each compute family counts internally; not included in this offline set.",
+    "UNOWN_SPELL": "Requires Unown spectator spells, which are not ported."
+  },
+  "palette": {
+    "text": "#f5f7ff",
+    "muted": "#c2cfe8",
+    "card": "#171f30",
+    "row": "#212b42",
+    "button": "#33425e",
+    "selected": "#2b6bad",
+    "active": "#1f635c",
+    "border": "#4f6182"
+  },
+  "layout": {
+    "overlay": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "card": [
+      40,
+      30,
+      1840,
+      1020
+    ],
+    "menu_button": [
+      1500,
+      672,
+      300,
+      56
+    ],
+    "game_button": [
+      0,
+      520,
+      80,
+      160
+    ],
+    "controls": {
+      "Title": [
+        28,
+        14,
+        1400,
+        52
+      ],
+      "Subtitle": [
+        28,
+        68,
+        1400,
+        30
+      ],
+      "Close": [
+        1640,
+        24,
+        172,
+        56
+      ],
+      "Normal": [
+        28,
+        116,
+        340,
+        54
+      ],
+      "Random": [
+        380,
+        116,
+        340,
+        54
+      ],
+      "ModeInfo": [
+        732,
+        116,
+        1080,
+        54
+      ],
+      "List": [
+        28,
+        184,
+        850,
+        770
+      ],
+      "Detail": [
+        894,
+        184,
+        918,
+        770
+      ],
+      "Status": [
+        28,
+        966,
+        1784,
+        36
+      ]
+    },
+    "list": {
+      "Rule0": [
+        16,
+        16,
+        402,
+        112
+      ],
+      "Rule1": [
+        16,
+        140,
+        402,
+        112
+      ],
+      "Rule2": [
+        16,
+        264,
+        402,
+        112
+      ],
+      "Rule3": [
+        16,
+        388,
+        402,
+        112
+      ],
+      "Rule4": [
+        16,
+        512,
+        402,
+        112
+      ],
+      "Rule5": [
+        16,
+        636,
+        402,
+        112
+      ],
+      "Rule6": [
+        432,
+        16,
+        402,
+        112
+      ],
+      "Rule7": [
+        432,
+        140,
+        402,
+        112
+      ],
+      "Rule8": [
+        432,
+        264,
+        402,
+        112
+      ],
+      "Rule9": [
+        432,
+        388,
+        402,
+        112
+      ],
+      "Rule10": [
+        432,
+        512,
+        402,
+        112
+      ],
+      "Rule11": [
+        432,
+        636,
+        402,
+        112
+      ]
+    },
+    "detail": {
+      "Icon": [
+        24,
+        24,
+        96,
+        96
+      ],
+      "Name": [
+        140,
+        24,
+        754,
+        52
+      ],
+      "Category": [
+        140,
+        80,
+        754,
+        40
+      ],
+      "Description": [
+        24,
+        140,
+        870,
+        80
+      ],
+      "Select": [
+        24,
+        236,
+        870,
+        54
+      ],
+      "BreakdownTitle": [
+        24,
+        310,
+        870,
+        40
+      ],
+      "Breakdown": [
+        24,
+        358,
+        870,
+        150
+      ],
+      "ActionTitle": [
+        24,
+        526,
+        870,
+        40
+      ],
+      "Action0": [
+        24,
+        576,
+        282,
+        100
+      ],
+      "Action1": [
+        318,
+        576,
+        282,
+        100
+      ],
+      "Action2": [
+        612,
+        576,
+        282,
+        100
+      ],
+      "ActionPrev": [
+        24,
+        690,
+        140,
+        54
+      ],
+      "ActionPage": [
+        176,
+        690,
+        180,
+        54
+      ],
+      "ActionNext": [
+        368,
+        690,
+        140,
+        54
+      ],
+      "ActionInfo": [
+        520,
+        690,
+        374,
+        54
+      ]
+    }
+  }
+}

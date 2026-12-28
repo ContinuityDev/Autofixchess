@@ -144,6 +144,7 @@ jobs:
           run_test res://tests/test_stage_audio.gd test_stage_audio
           run_test res://tests/test_bot_editor.gd test_bot_editor
           run_test res://tests/test_team_planner.gd test_team_planner
+          run_test res://tests/test_special_rules.gd test_special_rules
 
       - name: Export Web build
         run: |

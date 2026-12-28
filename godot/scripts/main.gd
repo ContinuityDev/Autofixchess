@@ -210,6 +210,7 @@ func _ready() -> void:
 	_setup_stage_audio()
 	_setup_bot_editor()
 	_setup_team_planner()
+	_setup_special_rules()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -238,6 +239,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if special_rules_on and special_rules != null and special_rules.menu_open:
+		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
 		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
@@ -258,6 +261,8 @@ func start_fight() -> void:
 		additional_picks_skip()
 	if additional_picks_panel != null:
 		additional_picks_panel.close()
+	if special_rules_on and special_rules != null:
+		special_rules.before_fight()
 	if pve != null:
 		_pve_before_fight()
 	unit_detail.close()
@@ -326,6 +331,8 @@ func start_fight() -> void:
 		if not params.is_empty():
 			combat.emera_params = params
 	_bots_v2_prepare_combat(players, enemies)
+	if special_rules_on and special_rules != null:
+		special_rules.prepare_combat()
 	combat.setup(players,enemies)
 	if eggs_on:
 		EggData.prepare_combat(eggs_config, combat, eggs.melmetal_hp)
@@ -335,6 +342,8 @@ func start_fight() -> void:
 		_weather_begin()
 	if item_proc_overlay != null:
 		_item_effects_begin()
+	if special_rules_on and special_rules != null:
+		special_rules.begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -351,6 +360,8 @@ func start_fight() -> void:
 		_refresh_hud()
 
 func end_fight() -> void:
+	if special_rules_on and special_rules != null and special_rules.menu_open:
+		return
 	if local_save_on and local_save != null and local_save.menu_open:
 		return
 	if _game_over_visible():
@@ -396,6 +407,8 @@ func end_fight() -> void:
 		_eggs_after_fight(completed, eggs_shop_locked)
 	if evolutions_on:
 		_evolutions_after_fight(completed)
+	if completed and economy != null and special_rules_on and special_rules != null:
+		special_rules.after_round(economy.round_number - 1)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -423,6 +436,8 @@ func is_fight_running() -> bool:
 	return combat != null and not combat.finished
 
 func advance_fight(ms: int) -> void:
+	if special_rules_on and special_rules != null and special_rules.menu_open:
+		return
 	if is_fight_running():
 		if weather != null and weather.active:
 			weather.step(combat, ms)
@@ -432,6 +447,8 @@ func advance_fight(ms: int) -> void:
 		weather_overlay.render(weather, combat.time_ms)
 	_item_effects_render()
 	_dps_meter_sync()
+	if special_rules_on and special_rules != null:
+		special_rules.sync_combat()
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -445,6 +462,8 @@ func _record_fight_result() -> void:
 	if combat == null or not combat.finished or _result_recorded:
 		return
 	_result_recorded = true
+	if special_rules_on and special_rules != null:
+		special_rules.sync_combat()
 	if economy != null and not _pve_round_active:
 		economy.record_result(combat.result)
 	if lobby != null:
@@ -482,6 +501,8 @@ func _process(delta: float) -> void:
 	_record_fight_result()
 	if stage_timer != null:
 		advance_phase_timer(0.0 if pick_was_paused else minf(delta, 0.25))
+	if special_rules_on and special_rules != null:
+		special_rules.sync()
 	_refresh_hud()
 	_update_item_hover()
 	_refresh_unit_detail()
@@ -572,6 +593,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if special_rules_on and special_rules != null and special_rules.menu_open:
+		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
 		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
@@ -715,6 +738,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if special_rules_on and special_rules != null and special_rules.menu_open:
+		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
 		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
@@ -984,6 +1009,8 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("bot_editor", bot_editor.menu_open)
 	if team_planner_on and team_planner != null:
 		stage_timer.set_paused("team_planner", team_planner.menu_open)
+	if special_rules_on and special_rules != null:
+		stage_timer.set_paused("special_rules", special_rules.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -1274,6 +1301,8 @@ func _additional_apply(result: Dictionary) -> void:
 	last_additional_summary["granted_item"] = str(result.item)
 	last_additional_summary["pool_after"] = int(shop.pool.get(species,0))
 	last_additional_summary["inventory_size"] = inventory.items.size()
+	if special_rules_on and special_rules != null:
+		special_rules.apply_chosen(result)
 	additional_picks_panel.show_result(last_additional_summary)
 	_sync_timer_pauses()
 	_refresh_hud()
@@ -2369,6 +2398,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 	if stage_timer != null:
 		var want_timers: bool = bool(opts.get("phase_timers", true))
 		stage_timer.set_paused("offline_timers_off", not want_timers)
+	if special_rules_on and special_rules != null:
+		special_rules.start_match(chosen_seed)
 	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
@@ -2799,3 +2830,31 @@ func _setup_team_planner() -> void:
 	team_planner = TeamPlannerModel.new(team_planner_config, self)
 	team_planner_panel = TeamPlannerPanel.new(team_planner_config, team_planner)
 	add_child(team_planner_panel)
+
+# ---- Special Game Rules (C7). Additive: nothing above is changed.
+var special_rules_mode: int = SpecialRulesData.MODE_AUTO  # C7: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var special_rules_on: bool = false
+var special_rules_config: Dictionary = {}
+var special_rules: SpecialRulesModel
+var special_rules_panel: SpecialRulesPanel
+
+func _special_rules_active() -> bool:
+	if special_rules_mode == SpecialRulesData.MODE_ON:
+		return true
+	if special_rules_mode == SpecialRulesData.MODE_OFF:
+		return false
+	var c7_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not c7_args.has("--script") and not c7_args.has("-s")
+
+func _setup_special_rules() -> void:
+	if not _special_rules_active() or special_rules_on:
+		return
+	if special_rules_config.is_empty():
+		special_rules_config = SpecialRulesData.load_config()
+	if special_rules_config.is_empty() or not SpecialRulesData.validate_config(special_rules_config):
+		special_rules_config = {}
+		return
+	special_rules_on = true
+	special_rules = SpecialRulesModel.new(special_rules_config, self)
+	special_rules_panel = SpecialRulesPanel.new(special_rules_config, special_rules)
+	add_child(special_rules_panel)
