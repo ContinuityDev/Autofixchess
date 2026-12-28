@@ -1,0 +1,893 @@
+{
+ "version": 1,
+ "wave": 8,
+ "title": "Roster Wave 8 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "cyndaquil",
+  "mudkip",
+  "rattata",
+  "larvesta",
+  "mankey",
+  "sobble",
+  "lillipup",
+  "zigzagoon",
+  "aipom",
+  "pawniard"
+ ],
+ "species": {
+  "cyndaquil": {
+   "name": "Cyndaquil",
+   "names": [
+    "Cyndaquil",
+    "Quilava",
+    "Quilava"
+   ],
+   "forms": [
+    "cyndaquil",
+    "quilava",
+    "quilava"
+   ],
+   "pac": [
+    "CYNDAQUIL",
+    "QUILAVA"
+   ],
+   "dex": [
+    "0155",
+    "0156"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "FIRE",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 7,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "WHEEL_OF_FIRE",
+     "type": "line",
+     "power": 10,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.71,
+     "atk": 1.71,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 1.71,
+     "atk": 1.71,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 7,
+     "def": 2,
+     "speDef": 2,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 120,
+     "atk": 12,
+     "def": 4,
+     "speDef": 4,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "WHEEL_OF_FIRE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L4346 (Cyndaquil), L4361; core/abilities/wheel-of-fire.ts"
+  },
+  "mudkip": {
+   "name": "Mudkip",
+   "names": [
+    "Mudkip",
+    "Marshtomp",
+    "Swampert"
+   ],
+   "forms": [
+    "mudkip",
+    "marshtomp",
+    "swampert"
+   ],
+   "pac": [
+    "MUDKIP",
+    "MARSHTOMP",
+    "SWAMPERT"
+   ],
+   "dex": [
+    "0258",
+    "0259",
+    "0260"
+   ],
+   "tier": "Common",
+   "types": [
+    "WATER",
+    "GROUND"
+   ],
+   "combat": {
+    "hp": 65,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 44,
+    "max_pp": 60,
+    "ability": {
+     "name": "MUD_BUBBLE",
+     "type": "heal",
+     "power": 10,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.8,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.08,
+     "atk": 4.0,
+     "defense": 2.5,
+     "special_defense": 2.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 65,
+     "atk": 5,
+     "def": 4,
+     "speDef": 4,
+     "speed": 44,
+     "maxPP": 60,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 9,
+     "def": 6,
+     "speDef": 6,
+     "speed": 44,
+     "maxPP": 60,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 20,
+     "def": 10,
+     "speDef": 10,
+     "speed": 44,
+     "maxPP": 60,
+     "range": 1
+    }
+   ],
+   "pac_ability": "MUD_BUBBLE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L4172 (Mudkip), L4197, L4222; core/abilities/mud-bubble.ts"
+  },
+  "rattata": {
+   "name": "Rattata",
+   "names": [
+    "Rattata",
+    "Raticate",
+    "Raticate"
+   ],
+   "forms": [
+    "rattata",
+    "raticate",
+    "raticate"
+   ],
+   "pac": [
+    "RATTATA",
+    "RATICATE"
+   ],
+   "dex": [
+    "0019",
+    "0020"
+   ],
+   "tier": "Common",
+   "types": [
+    "WILD",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 50,
+    "atk": 4,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 56,
+    "max_pp": 100,
+    "ability": {
+     "name": "AGILITY",
+     "type": "buff",
+     "power": 10,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.2,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.2,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 50,
+     "atk": 4,
+     "def": 2,
+     "speDef": 2,
+     "speed": 56,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 110,
+     "atk": 9,
+     "def": 4,
+     "speDef": 4,
+     "speed": 56,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AGILITY",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L5562 (Rattata), L5577; core/abilities/agility.ts"
+  },
+  "larvesta": {
+   "name": "Larvesta",
+   "names": [
+    "Larvesta",
+    "Volcarona",
+    "Volcarona"
+   ],
+   "forms": [
+    "larvesta",
+    "volcarona",
+    "volcarona"
+   ],
+   "pac": [
+    "LARVESTA",
+    "VOLCARONA"
+   ],
+   "dex": [
+    "0636",
+    "0637"
+   ],
+   "tier": "Epic",
+   "types": [
+    "FIRE",
+    "BUG"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 11,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "FIERY_DANCE",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.91,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 1.91,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 11,
+     "def": 4,
+     "speDef": 4,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 200,
+     "atk": 21,
+     "def": 4,
+     "speDef": 4,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "FIERY_DANCE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L6640 (Larvesta), L6656; core/abilities/fiery-dance.ts"
+  },
+  "mankey": {
+   "name": "Mankey",
+   "names": [
+    "Mankey",
+    "Primeape",
+    "Annihilape"
+   ],
+   "forms": [
+    "mankey",
+    "primeape",
+    "annihilape"
+   ],
+   "pac": [
+    "MANKEY",
+    "PRIMEAPE",
+    "ANNIHILAPE"
+   ],
+   "dex": [
+    "0056",
+    "0057",
+    "0979"
+   ],
+   "tier": "Epic",
+   "types": [
+    "WILD",
+    "FIGHTING"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 7,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 54,
+    "max_pp": 90,
+    "ability": {
+     "name": "THRASH",
+     "type": "buff",
+     "power": 100,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.86,
+     "defense": 2.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 2.67,
+     "atk": 4.29,
+     "defense": 2.0,
+     "special_defense": 3.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 7,
+     "def": 6,
+     "speDef": 4,
+     "speed": 54,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 20,
+     "def": 12,
+     "speDef": 4,
+     "speed": 54,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 320,
+     "atk": 30,
+     "def": 12,
+     "speDef": 14,
+     "speed": 54,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "THRASH",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L8246 (Mankey), L8261, L8279; core/abilities/thrash.ts"
+  },
+  "sobble": {
+   "name": "Sobble",
+   "names": [
+    "Sobble",
+    "Drizzile",
+    "Inteleon"
+   ],
+   "forms": [
+    "sobble",
+    "drizzile",
+    "inteleon"
+   ],
+   "pac": [
+    "SOBBLE",
+    "DRIZZILE",
+    "INTELEON"
+   ],
+   "dex": [
+    "0816",
+    "0817",
+    "0818"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "WATER",
+    "AQUATIC"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 12,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 63,
+    "max_pp": 100,
+    "ability": {
+     "name": "SNIPE_SHOT",
+     "type": "line",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.67,
+     "atk": 1.83,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 2.83,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 12,
+     "def": 4,
+     "speDef": 4,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 200,
+     "atk": 22,
+     "def": 8,
+     "speDef": 8,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 360,
+     "atk": 34,
+     "def": 12,
+     "speDef": 12,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "SNIPE_SHOT",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L14440 (Sobble), L14455, L14470; core/abilities/snipe-shot.ts"
+  },
+  "lillipup": {
+   "name": "Lillipup",
+   "names": [
+    "Lillipup",
+    "Herdier",
+    "Stoutland"
+   ],
+   "forms": [
+    "lillipup",
+    "herdier",
+    "stoutland"
+   ],
+   "pac": [
+    "LILLIPUP",
+    "HERDIER",
+    "STOUTLAND"
+   ],
+   "dex": [
+    "0506",
+    "0507",
+    "0508"
+   ],
+   "tier": "Common",
+   "types": [
+    "NORMAL",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "RETALIATE",
+     "type": "single",
+     "power": 150,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.83,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.67,
+     "atk": 3.5,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 11,
+     "def": 6,
+     "speDef": 6,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 220,
+     "atk": 21,
+     "def": 8,
+     "speDef": 8,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "RETALIATE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L14500 (Lillipup), L14515, L14530; core/abilities/retaliate.ts"
+  },
+  "zigzagoon": {
+   "name": "Zigzagoon",
+   "names": [
+    "Zigzagoon",
+    "Linoone",
+    "Linoone"
+   ],
+   "forms": [
+    "zigzagoon",
+    "linoone",
+    "linoone"
+   ],
+   "pac": [
+    "ZIGZAGOON",
+    "LINOONE"
+   ],
+   "dex": [
+    "0263",
+    "0264"
+   ],
+   "tier": "Rare",
+   "types": [
+    "WILD",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 8,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 50,
+    "ability": {
+     "name": "SLASH",
+     "type": "single",
+     "power": 10,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 2.71,
+     "defense": 1.5,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 2.71,
+     "defense": 1.5,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 8,
+     "speDef": 4,
+     "speed": 57,
+     "maxPP": 50,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 19,
+     "def": 12,
+     "speDef": 8,
+     "speed": 57,
+     "maxPP": 50,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SLASH",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L13991 (Zigzagoon), L14007; core/abilities/slash.ts"
+  },
+  "aipom": {
+   "name": "Aipom",
+   "names": [
+    "Aipom",
+    "Ambipom",
+    "Ambipom"
+   ],
+   "forms": [
+    "aipom",
+    "ambipom",
+    "ambipom"
+   ],
+   "pac": [
+    "AIPOM",
+    "AMBIPOM"
+   ],
+   "dex": [
+    "0190",
+    "0424"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "WILD",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 62,
+    "max_pp": 80,
+    "ability": {
+     "name": "TICKLE",
+     "type": "area",
+     "power": 3,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.86,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 1.86,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 62,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 12,
+     "def": 8,
+     "speDef": 8,
+     "speed": 62,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "TICKLE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L15045 (Aipom), L15060; core/abilities/tickle.ts"
+  },
+  "pawniard": {
+   "name": "Pawniard",
+   "names": [
+    "Pawniard",
+    "Bisharp",
+    "Kingambit"
+   ],
+   "forms": [
+    "pawniard",
+    "bisharp",
+    "kingambit"
+   ],
+   "pac": [
+    "PAWNIARD",
+    "BISHARP",
+    "KINGAMBIT"
+   ],
+   "dex": [
+    "0624",
+    "0625",
+    "0983"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "DARK",
+    "STEEL"
+   ],
+   "combat": {
+    "hp": 130,
+    "atk": 18,
+    "defense": 10,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 60,
+    "ability": {
+     "name": "KOWTOW_CLEAVE",
+     "type": "single",
+     "power": 150,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.92,
+     "atk": 1.72,
+     "defense": 1.6,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 3.08,
+     "atk": 2.44,
+     "defense": 2.4,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 130,
+     "atk": 18,
+     "def": 10,
+     "speDef": 6,
+     "speed": 41,
+     "maxPP": 60,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 31,
+     "def": 16,
+     "speDef": 8,
+     "speed": 41,
+     "maxPP": 60,
+     "range": 1
+    },
+    {
+     "hp": 400,
+     "atk": 44,
+     "def": 24,
+     "speDef": 12,
+     "speed": 41,
+     "maxPP": 60,
+     "range": 1
+    }
+   ],
+   "pac_ability": "KOWTOW_CLEAVE",
+   "ability_note": "C2 ability defined in data/abilities_wave8/config.json.",
+   "source": "pokemon.ts L14784 (Pawniard), L14799, L14814; core/abilities/kowtow-cleave.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "cyndaquil": "Adds FIRE, FIELD with the PAC ability WHEEL_OF_FIRE.",
+  "mudkip": "Adds WATER, GROUND with the PAC ability MUD_BUBBLE.",
+  "rattata": "Adds WILD, NORMAL with the PAC ability AGILITY.",
+  "larvesta": "Adds FIRE, BUG with the PAC ability FIERY_DANCE.",
+  "mankey": "Adds WILD, FIGHTING with the PAC ability THRASH.",
+  "sobble": "Adds WATER, AQUATIC with the PAC ability SNIPE_SHOT.",
+  "lillipup": "Adds NORMAL, FIELD with the PAC ability RETALIATE.",
+  "zigzagoon": "Adds WILD, FIELD with the PAC ability SLASH.",
+  "aipom": "Adds WILD, NORMAL with the PAC ability TICKLE.",
+  "pawniard": "Adds DARK, STEEL with the PAC ability KOWTOW_CLEAVE."
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "mankey": {
+   "annihilape": [
+    "WILD",
+    "FIGHTING",
+    "GHOST"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 8 species"
+ ]
+}

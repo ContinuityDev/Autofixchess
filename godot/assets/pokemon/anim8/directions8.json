@@ -31,13 +31,25 @@
    "index": "0306",
    "pkm": "AGGRON"
   },
+  "aipom": {
+   "index": "0190",
+   "pkm": "AIPOM"
+  },
   "alakazam": {
    "index": "0065",
    "pkm": "ALAKAZAM"
   },
+  "ambipom": {
+   "index": "0424",
+   "pkm": "AMBIPOM"
+  },
   "ampharos": {
    "index": "0181",
    "pkm": "AMPHAROS"
+  },
+  "annihilape": {
+   "index": "0979",
+   "pkm": "ANNIHILAPE"
   },
   "anorith": {
    "index": "0347",
@@ -82,6 +94,10 @@
   "beldum": {
    "index": "0374",
    "pkm": "BELDUM"
+  },
+  "bisharp": {
+   "index": "0625",
+   "pkm": "BISHARP"
   },
   "blastoise": {
    "index": "0009",
@@ -171,6 +187,10 @@
    "index": "0742",
    "pkm": "CUTIEFLY"
   },
+  "cyndaquil": {
+   "index": "0155",
+   "pkm": "CYNDAQUIL"
+  },
   "darmanitan": {
    "index": "0555",
    "pkm": "DARMANITAN"
@@ -190,6 +210,10 @@
   "doublade": {
    "index": "0680",
    "pkm": "DOUBLADE"
+  },
+  "drizzile": {
+   "index": "0817",
+   "pkm": "DRIZZILE"
   },
   "drowzee": {
    "index": "0096",
@@ -395,6 +419,10 @@
    "index": "0214",
    "pkm": "HERACROSS"
   },
+  "herdier": {
+   "index": "0507",
+   "pkm": "HERDIER"
+  },
   "honedge": {
    "index": "0679",
    "pkm": "HONEDGE"
@@ -427,6 +455,10 @@
    "index": "0727",
    "pkm": "INCINEROAR"
   },
+  "inteleon": {
+   "index": "0818",
+   "pkm": "INTELEON"
+  },
   "ivysaur": {
    "index": "0002",
    "pkm": "IVYSAUR"
@@ -454,6 +486,10 @@
   "kakuna": {
    "index": "0014",
    "pkm": "KAKUNA"
+  },
+  "kingambit": {
+   "index": "0983",
+   "pkm": "KINGAMBIT"
   },
   "kingdra": {
    "index": "0230",
@@ -487,6 +523,10 @@
    "index": "0608",
    "pkm": "LAMPENT"
   },
+  "larvesta": {
+   "index": "0636",
+   "pkm": "LARVESTA"
+  },
   "larvitar": {
    "index": "0246",
    "pkm": "LARVITAR"
@@ -510,6 +550,14 @@
   "liepard": {
    "index": "0510",
    "pkm": "LIEPARD"
+  },
+  "lillipup": {
+   "index": "0506",
+   "pkm": "LILLIPUP"
+  },
+  "linoone": {
+   "index": "0264",
+   "pkm": "LINOONE"
   },
   "litten": {
    "index": "0725",
@@ -595,6 +643,10 @@
    "index": "0473",
    "pkm": "MAMOSWINE"
   },
+  "mankey": {
+   "index": "0056",
+   "pkm": "MANKEY"
+  },
   "mareep": {
    "index": "0179",
    "pkm": "MAREEP"
@@ -602,6 +654,10 @@
   "marill": {
    "index": "0183",
    "pkm": "MARILL"
+  },
+  "marshtomp": {
+   "index": "0259",
+   "pkm": "MARSHTOMP"
   },
   "mega_alakazam": {
    "index": "0065-0001",
@@ -663,6 +719,10 @@
    "index": "0860",
    "pkm": "MORGREM"
   },
+  "mudkip": {
+   "index": "0258",
+   "pkm": "MUDKIP"
+  },
   "nacli": {
    "index": "0932",
    "pkm": "NACLI"
@@ -710,6 +770,10 @@
   "pawmot": {
    "index": "0923",
    "pkm": "PAWMOT"
+  },
+  "pawniard": {
+   "index": "0624",
+   "pkm": "PAWNIARD"
   },
   "phanpy": {
    "index": "0231",
@@ -771,6 +835,10 @@
    "index": "0474",
    "pkm": "PORYGON_Z"
   },
+  "primeape": {
+   "index": "0057",
+   "pkm": "PRIMEAPE"
+  },
   "prinplup": {
    "index": "0394",
    "pkm": "PRINPLUP"
@@ -795,9 +863,21 @@
    "index": "0913",
    "pkm": "QUAXWELL"
   },
+  "quilava": {
+   "index": "0156",
+   "pkm": "QUILAVA"
+  },
   "raichu": {
    "index": "0026",
    "pkm": "RAICHU"
+  },
+  "raticate": {
+   "index": "0020",
+   "pkm": "RATICATE"
+  },
+  "rattata": {
+   "index": "0019",
+   "pkm": "RATTATA"
   },
   "reuniclus": {
    "index": "0579",
@@ -923,6 +1003,10 @@
    "index": "0361",
    "pkm": "SNORUNT"
   },
+  "sobble": {
+   "index": "0816",
+   "pkm": "SOBBLE"
+  },
   "solosis": {
    "index": "0577",
    "pkm": "SOLOSIS"
@@ -951,9 +1035,17 @@
    "index": "0762",
    "pkm": "STEENEE"
   },
+  "stoutland": {
+   "index": "0508",
+   "pkm": "STOUTLAND"
+  },
   "swadloon": {
    "index": "0541",
    "pkm": "SWADLOON"
+  },
+  "swampert": {
+   "index": "0260",
+   "pkm": "SWAMPERT"
   },
   "swellow": {
    "index": "0277",
@@ -1039,6 +1131,10 @@
    "index": "0288",
    "pkm": "VIGOROTH"
   },
+  "volcarona": {
+   "index": "0637",
+   "pkm": "VOLCARONA"
+  },
   "walrein": {
    "index": "0365",
    "pkm": "WALREIN"
@@ -1070,6 +1166,10 @@
   "zangoose": {
    "index": "0335",
    "pkm": "ZANGOOSE"
+  },
+  "zigzagoon": {
+   "index": "0263",
+   "pkm": "ZIGZAGOON"
   },
   "zubat": {
    "index": "0041",
