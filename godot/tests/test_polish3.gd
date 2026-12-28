@@ -282,7 +282,7 @@ func _test_pins() -> void:
 		"scripts/combat_view.gd":"87ec92758204c144f7f504b4ced36aeaa35dff154eb910e1f066afb2072b3200",
 		"scripts/item_dock.gd":"2134d8887b5e32feb0b9526f0cadecd323a4d43d52396be8bac5255002d563ad",
 		"scripts/inventory_model.gd":"54e5bf0244daf18bdfbc54c318c927b6fba0455fb491478c77684e58b4bddeba",
-		"scripts/main.gd":"660b2594b0e3b6f90c80ee435a45e0894a1b55c2c6d34d0f96d036fed1e7045e",
+		"scripts/main.gd":"e4e3bf5ba125f99ad3c0fcbff1b0d6a8d4040427821293edba99182ef56145e7",
 		"data/areas.json":"f1b3de6478213f8e56d05110a2563f0277367e0b04fc939ef299c0b334ee3cbf",
 	}
 	for path in hashes:

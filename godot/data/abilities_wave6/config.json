@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave6/wave6.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "LICK",
+    "KING_SHIELD",
+    "PARABOLIC_CHARGE",
+    "SOAK",
+    "TORMENT",
+    "HURRICANE",
+    "DREAM_EATER",
+    "SOFT_BOILED",
+    "CLANGOROUS_SOUL",
+    "SLACK_OFF"
+  ],
+  "abilities": {
+    "LICK": {
+      "species": "lickitung",
+      "name": "Lick",
+      "source": "app/core/abilities/lick.ts",
+      "pattern": "lick_control",
+      "requires_target": true,
+      "description": "Confuses and paralyzes the target for {duration} s, then deals {power} special damage.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "confusion"
+    },
+    "KING_SHIELD": {
+      "species": "honedge",
+      "name": "King's Shield",
+      "source": "app/core/abilities/king-shield.ts",
+      "pattern": "king_swap",
+      "requires_target": false,
+      "description": "Gains Protect for {duration} s and {power} shield, then swaps places with the farthest enemy.",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        10,
+        10,
+        10
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 1500,
+      "status": "protect"
+    },
+    "PARABOLIC_CHARGE": {
+      "species": "helioptile",
+      "name": "Parabolic Charge",
+      "source": "app/core/abilities/parabolic-charge.ts",
+      "pattern": "overflow_charge",
+      "requires_target": true,
+      "description": "Heals itself for {secondary} HP and deals {power} special damage, plus any excess healing.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        25,
+        50,
+        75
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "SOAK": {
+      "species": "poliwag",
+      "name": "Soak",
+      "source": "app/core/abilities/soak.ts",
+      "pattern": "soak_pp",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and gives every ally {secondary} PP.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        10,
+        10,
+        10
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "TORMENT": {
+      "species": "lotad",
+      "name": "Torment",
+      "source": "app/core/abilities/torment.ts",
+      "pattern": "torment_speed",
+      "requires_target": false,
+      "description": "Gains {power} Speed and resets its cooldown.",
+      "power": [
+        20,
+        35,
+        50
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 500,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "HURRICANE": {
+      "species": "pidgey",
+      "name": "Hurricane",
+      "source": "app/core/abilities/hurricane.ts",
+      "pattern": "hurricane_line",
+      "requires_target": true,
+      "description": "Paralyzes enemies in a line for {duration} s and deals {power} special damage.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "paralysis"
+    },
+    "DREAM_EATER": {
+      "species": "drowzee",
+      "name": "Dream Eater",
+      "source": "app/core/abilities/dream-eater.ts",
+      "pattern": "dream_drain",
+      "requires_target": true,
+      "description": "Puts an enemy to sleep and refills its own PP. Against a sleeping enemy, moves beside it, deals {power} special damage, and heals for the damage dealt.",
+      "power": [
+        45,
+        90,
+        150
+      ],
+      "secondary": [
+        3000,
+        4000,
+        5000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "sleep"
+    },
+    "SOFT_BOILED": {
+      "species": "happiny",
+      "name": "Soft-Boiled",
+      "source": "app/core/abilities/soft-boiled.ts",
+      "pattern": "team_cleanse",
+      "requires_target": false,
+      "description": "Gives every ally {power} shield and removes their negative statuses.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "CLANGOROUS_SOUL": {
+      "species": "jangmo_o",
+      "name": "Clangorous Soul",
+      "source": "app/core/abilities/clangorous-soul.ts",
+      "pattern": "adjacent_soul",
+      "requires_target": false,
+      "description": "Gives itself and adjacent allies {power} Attack, Defense, and Special Defense.",
+      "power": [
+        2,
+        4,
+        8
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "SLACK_OFF": {
+      "species": "slakoth",
+      "name": "Slack Off",
+      "source": "app/core/abilities/slack-off.ts",
+      "pattern": "rest_heal",
+      "requires_target": false,
+      "description": "Removes its negative statuses, heals {power} HP, then sleeps for {duration} s.",
+      "power": [
+        30,
+        30,
+        30
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "sleep"
+    }
+  }
+}

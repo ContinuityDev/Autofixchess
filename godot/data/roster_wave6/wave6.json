@@ -1,0 +1,917 @@
+{
+ "version": 1,
+ "wave": 6,
+ "title": "Roster Wave 6 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "lickitung",
+  "honedge",
+  "helioptile",
+  "poliwag",
+  "lotad",
+  "pidgey",
+  "drowzee",
+  "happiny",
+  "jangmo_o",
+  "slakoth"
+ ],
+ "species": {
+  "lickitung": {
+   "name": "Lickitung",
+   "names": [
+    "Lickitung",
+    "Lickilicky",
+    "Lickilicky"
+   ],
+   "forms": [
+    "lickitung",
+    "lickilicky",
+    "lickilicky"
+   ],
+   "pac": [
+    "LICKITUNG",
+    "LICKILICKY"
+   ],
+   "dex": [
+    "0108",
+    "0463"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "WILD",
+    "NORMAL",
+    "GOURMET"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 90,
+    "ability": {
+     "name": "LICK",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.14,
+     "atk": 2.0,
+     "defense": 1.75,
+     "special_defense": 1.75
+    },
+    "3": {
+     "hp": 2.14,
+     "atk": 2.0,
+     "defense": 1.75,
+     "special_defense": 1.75
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 5,
+     "def": 4,
+     "speDef": 4,
+     "speed": 41,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 10,
+     "def": 7,
+     "speDef": 7,
+     "speed": 41,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "LICK",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L14906 (Lickitung), L14925; core/abilities/lick.ts"
+  },
+  "honedge": {
+   "name": "Honedge",
+   "names": [
+    "Honedge",
+    "Doublade",
+    "Aegislash"
+   ],
+   "forms": [
+    "honedge",
+    "doublade",
+    "aegislash"
+   ],
+   "pac": [
+    "HONEDGE",
+    "DOUBLADE",
+    "AEGISLASH"
+   ],
+   "dex": [
+    "0679",
+    "0680",
+    "0681"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GHOST",
+    "STEEL",
+    "ARTIFICIAL"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 44,
+    "max_pp": 100,
+    "ability": {
+     "name": "KING_SHIELD",
+     "type": "buff",
+     "power": 10,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.6,
+     "atk": 2.17,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.8,
+     "atk": 3.83,
+     "defense": 3.5,
+     "special_defense": 3.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 120,
+     "atk": 13,
+     "def": 8,
+     "speDef": 8,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 210,
+     "atk": 23,
+     "def": 14,
+     "speDef": 14,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "KING_SHIELD",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L1645 (Honedge), L1664, L1683; core/abilities/king-shield.ts"
+  },
+  "helioptile": {
+   "name": "Helioptile",
+   "names": [
+    "Helioptile",
+    "Heliolisk",
+    "Heliolisk"
+   ],
+   "forms": [
+    "helioptile",
+    "heliolisk",
+    "heliolisk"
+   ],
+   "pac": [
+    "HELIOPTILE",
+    "HELIOLISK"
+   ],
+   "dex": [
+    "0694",
+    "0695"
+   ],
+   "tier": "Epic",
+   "types": [
+    "NORMAL",
+    "ELECTRIC",
+    "LIGHT"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 60,
+    "max_pp": 80,
+    "ability": {
+     "name": "PARABOLIC_CHARGE",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.27,
+     "atk": 2.43,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.27,
+     "atk": 2.43,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 7,
+     "def": 4,
+     "speDef": 4,
+     "speed": 60,
+     "maxPP": 80,
+     "range": 3
+    },
+    {
+     "hp": 170,
+     "atk": 17,
+     "def": 6,
+     "speDef": 6,
+     "speed": 60,
+     "maxPP": 80,
+     "range": 3
+    }
+   ],
+   "pac_ability": "PARABOLIC_CHARGE",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L13208 (Helioptile), L13229; core/abilities/parabolic-charge.ts"
+  },
+  "poliwag": {
+   "name": "Poliwag",
+   "names": [
+    "Poliwag",
+    "Poliwhirl",
+    "Poliwhirl"
+   ],
+   "forms": [
+    "poliwag",
+    "poliwhirl",
+    "poliwhirl"
+   ],
+   "pac": [
+    "POLIWAG",
+    "POLIWHIRL"
+   ],
+   "dex": [
+    "0060",
+    "0061"
+   ],
+   "tier": "Common",
+   "types": [
+    "WATER",
+    "AQUATIC",
+    "FIGHTING"
+   ],
+   "combat": {
+    "hp": 65,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "SOAK",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.85,
+     "atk": 1.6,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 1.85,
+     "atk": 1.6,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 65,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 120,
+     "atk": 8,
+     "def": 2,
+     "speDef": 2,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "SOAK",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L2304 (Poliwag), L2323; core/abilities/soak.ts"
+  },
+  "lotad": {
+   "name": "Lotad",
+   "names": [
+    "Lotad",
+    "Lombre",
+    "Ludicolo"
+   ],
+   "forms": [
+    "lotad",
+    "lombre",
+    "ludicolo"
+   ],
+   "pac": [
+    "LOTAD",
+    "LOMBRE",
+    "LUDICOLO"
+   ],
+   "dex": [
+    "0270",
+    "0271",
+    "0272"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GRASS",
+    "AQUATIC",
+    "SOUND"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 47,
+    "max_pp": 80,
+    "ability": {
+     "name": "TORMENT",
+     "type": "buff",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.83,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.67,
+     "atk": 3.67,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 2,
+     "speDef": 2,
+     "speed": 47,
+     "maxPP": 80,
+     "range": 3
+    },
+    {
+     "hp": 110,
+     "atk": 12,
+     "def": 4,
+     "speDef": 4,
+     "speed": 47,
+     "maxPP": 80,
+     "range": 3
+    },
+    {
+     "hp": 220,
+     "atk": 22,
+     "def": 6,
+     "speDef": 6,
+     "speed": 47,
+     "maxPP": 80,
+     "range": 3
+    }
+   ],
+   "pac_ability": "TORMENT",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L2844 (Lotad), L2864, L2884; core/abilities/torment.ts"
+  },
+  "pidgey": {
+   "name": "Pidgey",
+   "names": [
+    "Pidgey",
+    "Pidgeotto",
+    "Pidgeot"
+   ],
+   "forms": [
+    "pidgey",
+    "pidgeotto",
+    "pidgeot"
+   ],
+   "pac": [
+    "PIDGEY",
+    "PIDGEOTTO",
+    "PIDGEOT"
+   ],
+   "dex": [
+    "0016",
+    "0017",
+    "0018"
+   ],
+   "tier": "Common",
+   "types": [
+    "NORMAL",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 4,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "HURRICANE",
+     "type": "line",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.83,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.33,
+     "atk": 4.0,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 4,
+     "def": 2,
+     "speDef": 2,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 110,
+     "atk": 8,
+     "def": 4,
+     "speDef": 4,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 200,
+     "atk": 16,
+     "def": 6,
+     "speDef": 6,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "HURRICANE",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L5195 (Pidgey), L5214, L5233; core/abilities/hurricane.ts"
+  },
+  "drowzee": {
+   "name": "Drowzee",
+   "names": [
+    "Drowzee",
+    "Hypno",
+    "Hypno"
+   ],
+   "forms": [
+    "drowzee",
+    "hypno",
+    "hypno"
+   ],
+   "pac": [
+    "DROWZEE",
+    "HYPNO"
+   ],
+   "dex": [
+    "0096",
+    "0097"
+   ],
+   "tier": "Epic",
+   "types": [
+    "PSYCHIC",
+    "HUMAN",
+    "MONSTER"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 46,
+    "max_pp": 100,
+    "ability": {
+     "name": "DREAM_EATER",
+     "type": "single",
+     "power": 45,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 7,
+     "def": 4,
+     "speDef": 6,
+     "speed": 46,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 250,
+     "atk": 14,
+     "def": 8,
+     "speDef": 12,
+     "speed": 46,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "DREAM_EATER",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L15584 (Drowzee), L15604; core/abilities/dream-eater.ts"
+  },
+  "happiny": {
+   "name": "Happiny",
+   "names": [
+    "Happiny",
+    "Chansey",
+    "Blissey"
+   ],
+   "forms": [
+    "happiny",
+    "chansey",
+    "blissey"
+   ],
+   "pac": [
+    "HAPPINY",
+    "CHANSEY",
+    "BLISSEY"
+   ],
+   "dex": [
+    "0440",
+    "0113",
+    "0242"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "NORMAL",
+    "FAIRY",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 150,
+    "atk": 8,
+    "defense": 10,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 43,
+    "max_pp": 120,
+    "ability": {
+     "name": "SOFT_BOILED",
+     "type": "buff",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.62,
+     "defense": 1.2,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.2,
+     "atk": 3.25,
+     "defense": 2.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 150,
+     "atk": 8,
+     "def": 10,
+     "speDef": 10,
+     "speed": 43,
+     "maxPP": 120,
+     "range": 1
+    },
+    {
+     "hp": 300,
+     "atk": 21,
+     "def": 12,
+     "speDef": 20,
+     "speed": 43,
+     "maxPP": 120,
+     "range": 1
+    },
+    {
+     "hp": 480,
+     "atk": 26,
+     "def": 20,
+     "speDef": 30,
+     "speed": 43,
+     "maxPP": 120,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SOFT_BOILED",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L9105 (Happiny), L9120, L9139; core/abilities/soft-boiled.ts"
+  },
+  "jangmo_o": {
+   "name": "Jangmo-o",
+   "names": [
+    "Jangmo-o",
+    "Hakamo-o",
+    "Kommo-o"
+   ],
+   "forms": [
+    "jangmo_o",
+    "hakamo_o",
+    "kommo_o"
+   ],
+   "pac": [
+    "JANGMO_O",
+    "HAKAMO_O",
+    "KOMMO_O"
+   ],
+   "dex": [
+    "0782",
+    "0783",
+    "0784"
+   ],
+   "tier": "Epic",
+   "types": [
+    "DRAGON",
+    "FIGHTING",
+    "SOUND"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 6,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 52,
+    "max_pp": 90,
+    "ability": {
+     "name": "CLANGOROUS_SOUL",
+     "type": "buff",
+     "power": 2,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.6,
+     "atk": 2.0,
+     "defense": 1.25,
+     "special_defense": 1.25
+    },
+    "3": {
+     "hp": 2.8,
+     "atk": 3.83,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 6,
+     "def": 8,
+     "speDef": 8,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 160,
+     "atk": 12,
+     "def": 10,
+     "speDef": 10,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 280,
+     "atk": 23,
+     "def": 16,
+     "speDef": 16,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "CLANGOROUS_SOUL",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L1866 (JangmoO), L1886, L1906; core/abilities/clangorous-soul.ts"
+  },
+  "slakoth": {
+   "name": "Slakoth",
+   "names": [
+    "Slakoth",
+    "Vigoroth",
+    "Slaking"
+   ],
+   "forms": [
+    "slakoth",
+    "vigoroth",
+    "slaking"
+   ],
+   "pac": [
+    "SLAKOTH",
+    "VIGOROTH",
+    "SLAKING"
+   ],
+   "dex": [
+    "0287",
+    "0288",
+    "0289"
+   ],
+   "tier": "Epic",
+   "types": [
+    "NORMAL",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 130,
+    "atk": 5,
+    "defense": 10,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 57,
+    "max_pp": 100,
+    "ability": {
+     "name": "SLACK_OFF",
+     "type": "heal",
+     "power": 30,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.69,
+     "atk": 3.2,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 2.92,
+     "atk": 6.0,
+     "defense": 1.4,
+     "special_defense": 1.25
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 130,
+     "atk": 5,
+     "def": 10,
+     "speDef": 8,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 220,
+     "atk": 16,
+     "def": 10,
+     "speDef": 8,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 380,
+     "atk": 30,
+     "def": 14,
+     "speDef": 10,
+     "speed": 57,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SLACK_OFF",
+   "ability_note": "C2 ability defined in data/abilities_wave6/config.json.",
+   "source": "pokemon.ts L1596 (Slakoth), L1612, L1629; core/abilities/slack-off.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "lickitung": "Adds WILD, NORMAL, GOURMET with the PAC ability LICK.",
+  "honedge": "Adds GHOST, STEEL, ARTIFICIAL with the PAC ability KING_SHIELD.",
+  "helioptile": "Adds NORMAL, ELECTRIC, LIGHT with the PAC ability PARABOLIC_CHARGE.",
+  "poliwag": "Adds WATER, AQUATIC, FIGHTING with the PAC ability SOAK.",
+  "lotad": "Adds GRASS, AQUATIC, SOUND with the PAC ability TORMENT.",
+  "pidgey": "Adds NORMAL, FLYING with the PAC ability HURRICANE.",
+  "drowzee": "Adds PSYCHIC, HUMAN, MONSTER with the PAC ability DREAM_EATER.",
+  "happiny": "Adds NORMAL, FAIRY, BABY with the PAC ability SOFT_BOILED.",
+  "jangmo_o": "Adds DRAGON, FIGHTING, SOUND with the PAC ability CLANGOROUS_SOUL.",
+  "slakoth": "Adds NORMAL, FIELD with the PAC ability SLACK_OFF."
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "happiny": {
+   "chansey": [
+    "NORMAL",
+    "FAIRY",
+    "GOURMET"
+   ],
+   "blissey": [
+    "NORMAL",
+    "FAIRY",
+    "GOURMET"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 6 species"
+ ]
+}

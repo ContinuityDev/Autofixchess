@@ -19,6 +19,10 @@
    "index": "0359",
    "pkm": "ABSOL"
   },
+  "aegislash": {
+   "index": "0681",
+   "pkm": "AEGISLASH"
+  },
   "aerodactyl": {
    "index": "0142",
    "pkm": "AERODACTYL"
@@ -75,6 +79,10 @@
    "index": "0257",
    "pkm": "BLAZIKEN"
   },
+  "blissey": {
+   "index": "0242",
+   "pkm": "BLISSEY"
+  },
   "boldore": {
    "index": "0525",
    "pkm": "BOLDORE"
@@ -110,6 +118,10 @@
   "chandelure": {
    "index": "0609",
    "pkm": "CHANDELURE"
+  },
+  "chansey": {
+   "index": "0113",
+   "pkm": "CHANSEY"
   },
   "charizard": {
    "index": "0006",
@@ -158,6 +170,14 @@
   "donphan": {
    "index": "0232",
    "pkm": "DONPHAN"
+  },
+  "doublade": {
+   "index": "0680",
+   "pkm": "DOUBLADE"
+  },
+  "drowzee": {
+   "index": "0096",
+   "pkm": "DROWZEE"
   },
   "duosion": {
    "index": "0578",
@@ -311,6 +331,14 @@
    "index": "0130",
    "pkm": "GYARADOS"
   },
+  "hakamo_o": {
+   "index": "0783",
+   "pkm": "HAKAMO_O"
+  },
+  "happiny": {
+   "index": "0440",
+   "pkm": "HAPPINY"
+  },
   "hatenna": {
    "index": "0856",
    "pkm": "HATENNA"
@@ -327,9 +355,21 @@
    "index": "0093",
    "pkm": "HAUNTER"
   },
+  "heliolisk": {
+   "index": "0695",
+   "pkm": "HELIOLISK"
+  },
+  "helioptile": {
+   "index": "0694",
+   "pkm": "HELIOPTILE"
+  },
   "heracross": {
    "index": "0214",
    "pkm": "HERACROSS"
+  },
+  "honedge": {
+   "index": "0679",
+   "pkm": "HONEDGE"
   },
   "horsea": {
    "index": "0116",
@@ -338,6 +378,10 @@
   "hydreigon": {
    "index": "0635",
    "pkm": "HYDREIGON"
+  },
+  "hypno": {
+   "index": "0097",
+   "pkm": "HYPNO"
   },
   "igglybuff": {
    "index": "0174",
@@ -354,6 +398,10 @@
   "ivysaur": {
    "index": "0002",
    "pkm": "IVYSAUR"
+  },
+  "jangmo_o": {
+   "index": "0782",
+   "pkm": "JANGMO_O"
   },
   "jigglypuff": {
    "index": "0039",
@@ -387,6 +435,10 @@
    "index": "0601",
    "pkm": "KLINKLANG"
   },
+  "kommo_o": {
+   "index": "0784",
+   "pkm": "KOMMO_O"
+  },
   "kubfu": {
    "index": "0891",
    "pkm": "KUBFU"
@@ -411,6 +463,14 @@
    "index": "0542",
    "pkm": "LEAVANNY"
   },
+  "lickilicky": {
+   "index": "0463",
+   "pkm": "LICKILICKY"
+  },
+  "lickitung": {
+   "index": "0108",
+   "pkm": "LICKITUNG"
+  },
   "litten": {
    "index": "0725",
    "pkm": "LITTEN"
@@ -419,9 +479,21 @@
    "index": "0607",
    "pkm": "LITWICK"
   },
+  "lombre": {
+   "index": "0271",
+   "pkm": "LOMBRE"
+  },
+  "lotad": {
+   "index": "0270",
+   "pkm": "LOTAD"
+  },
   "loudred": {
    "index": "0294",
    "pkm": "LOUDRED"
+  },
+  "ludicolo": {
+   "index": "0272",
+   "pkm": "LUDICOLO"
   },
   "luxio": {
    "index": "0404",
@@ -599,6 +671,18 @@
    "index": "0172",
    "pkm": "PICHU"
   },
+  "pidgeot": {
+   "index": "0018",
+   "pkm": "PIDGEOT"
+  },
+  "pidgeotto": {
+   "index": "0017",
+   "pkm": "PIDGEOTTO"
+  },
+  "pidgey": {
+   "index": "0016",
+   "pkm": "PIDGEY"
+  },
   "pikachu": {
    "index": "0025",
    "pkm": "PIKACHU"
@@ -606,6 +690,14 @@
   "piloswine": {
    "index": "0221",
    "pkm": "PILOSWINE"
+  },
+  "poliwag": {
+   "index": "0060",
+   "pkm": "POLIWAG"
+  },
+  "poliwhirl": {
+   "index": "0061",
+   "pkm": "POLIWHIRL"
   },
   "poochyena": {
    "index": "0261",
@@ -735,6 +827,14 @@
    "index": "0911",
    "pkm": "SKELEDIRGE"
   },
+  "slaking": {
+   "index": "0289",
+   "pkm": "SLAKING"
+  },
+  "slakoth": {
+   "index": "0287",
+   "pkm": "SLAKOTH"
+  },
   "slugma": {
    "index": "0218",
    "pkm": "SLUGMA"
@@ -858,6 +958,10 @@
   "vibrava": {
    "index": "0329",
    "pkm": "VIBRAVA"
+  },
+  "vigoroth": {
+   "index": "0288",
+   "pkm": "VIGOROTH"
   },
   "walrein": {
    "index": "0365",

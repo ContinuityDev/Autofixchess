@@ -3,6 +3,7 @@ class_name CombatModel
 
 var abilities_wave4: RefCounted = null
 var abilities_wave5: RefCounted = null
+var abilities_wave6: RefCounted = null
 var emera_params: Dictionary = {}
 var emera_gold := 0
 var time_ms := 0
@@ -42,6 +43,8 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 		abilities_wave4.reset()
 	if abilities_wave5 != null:
 		abilities_wave5.reset()
+	if abilities_wave6 != null:
+		abilities_wave6.reset()
 	emera_gold = 0
 	entities.clear()
 	events.clear()
@@ -173,6 +176,8 @@ func _finish_check() -> bool:
 		abilities_wave4.tick()
 	if abilities_wave5 != null:
 		abilities_wave5.tick()
+	if abilities_wave6 != null:
+		abilities_wave6.tick()
 	var p := false
 	var e := false
 	for u in entities:
@@ -219,6 +224,8 @@ func _can_cast(u: CombatEntity) -> bool:
 		return false
 	if abilities_wave5 != null and (abilities_wave5.has_status(u, "silence") or abilities_wave5.blocked_action(u)):
 		return false
+	if abilities_wave6 != null and (abilities_wave6.has_status(u, "silence") or abilities_wave6.blocked_action(u)):
+		return false
 	var ability_type := str(u.ability.get("type", "none"))
 	return (
 		u.max_pp > 0
@@ -231,6 +238,8 @@ func _update(u: CombatEntity) -> void:
 	if abilities_wave4 != null and abilities_wave4.blocked_action(u):
 		return
 	if abilities_wave5 != null and abilities_wave5.blocked_action(u):
+		return
+	if abilities_wave6 != null and abilities_wave6.blocked_action(u):
 		return
 	if use_synergies:
 		_tick_synergy(u)
@@ -337,6 +346,8 @@ func _move(u: CombatEntity, enemies: Array[CombatEntity]) -> void:
 				queue.append(n)
 
 func damage(src: CombatEntity, dst: CombatEntity, power: int, special := false) -> int:
+	if abilities_wave6 != null and abilities_wave6.fallback_protected(dst):
+		return 0
 	if use_synergies:
 		return _synergy_damage(src, dst, power, special, false)
 	if dst.hp <= 0 or power <= 0:
@@ -354,6 +365,8 @@ func cast(u: CombatEntity, target: CombatEntity) -> void:
 	if abilities_wave4 != null and abilities_wave4.cast(u, target):
 		return
 	if abilities_wave5 != null and abilities_wave5.cast(u, target):
+		return
+	if abilities_wave6 != null and abilities_wave6.cast(u, target):
 		return
 	u.pp = maxi(0, u.pp-u.max_pp)
 	var emit_dst := target if target != null else u
@@ -635,6 +648,8 @@ func _heal_synergy(unit: CombatEntity, power: int, overheal := 0.0) -> void:
 		_emit("heal", unit, unit, healed + extra)
 
 func _synergy_damage(src: CombatEntity, dst: CombatEntity, power: int, special: bool, true_damage: bool) -> int:
+	if abilities_wave6 != null and abilities_wave6.fallback_protected(dst):
+		return 0
 	if dst.hp <= 0 or power <= 0:
 		return 0
 	var amount := power
