@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "tick_ms": 20,
+  "cc_cooldown_ms": 1500,
+  "order": [
+    "burn",
+    "poison",
+    "paralysis",
+    "fatigue",
+    "freeze",
+    "sleep",
+    "silence",
+    "wound",
+    "charm",
+    "confusion",
+    "flinch",
+    "armor_reduction",
+    "curse",
+    "curse_vulnerability",
+    "curse_weakness",
+    "curse_torment",
+    "curse_fate",
+    "locked",
+    "blinded",
+    "rune_protect",
+    "protect",
+    "rage"
+  ],
+  "statuses": {
+    "burn": {
+      "name": "Burn",
+      "short": "BRN",
+      "kind": "negative",
+      "duration_ms": 5000,
+      "refresh": "max",
+      "color": "#ff8a4c",
+      "icon": "res://assets/types/FIRE.png",
+      "description": "Loses 5% max HP each second; healing is halved and freeze thaws twice as fast."
+    },
+    "poison": {
+      "name": "Poison",
+      "short": "PSN",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "stack",
+      "color": "#c77dff",
+      "icon": "res://assets/types/POISON.png",
+      "description": "Loses 5% max HP per stack each second, up to 3 stacks."
+    },
+    "paralysis": {
+      "name": "Paralysis",
+      "short": "PAR",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "max",
+      "color": "#ffe066",
+      "icon": "res://assets/types/ELECTRIC.png",
+      "description": "Speed is halved and the unit cannot dodge."
+    },
+    "fatigue": {
+      "name": "Fatigue",
+      "short": "FTG",
+      "kind": "negative",
+      "duration_ms": 5000,
+      "refresh": "max",
+      "color": "#a8b3c7",
+      "icon": "res://assets/types/NORMAL.png",
+      "description": "PP gain is reduced by 50%."
+    },
+    "freeze": {
+      "name": "Freeze",
+      "short": "FRZ",
+      "kind": "negative",
+      "duration_ms": 2000,
+      "refresh": "none",
+      "color": "#8ee7ff",
+      "icon": "res://assets/types/ICE.png",
+      "description": "Cannot move, attack, or cast. Burn thaws it twice as fast."
+    },
+    "sleep": {
+      "name": "Sleep",
+      "short": "SLP",
+      "kind": "negative",
+      "duration_ms": 2000,
+      "refresh": "none",
+      "color": "#b8a9ff",
+      "icon": "res://assets/types/PSYCHIC.png",
+      "description": "Cannot move, attack, or cast. Each damaging hit shortens sleep by 300 ms."
+    },
+    "silence": {
+      "name": "Silence",
+      "short": "SIL",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "max",
+      "color": "#d9d9e8",
+      "icon": "res://assets/types/SOUND.png",
+      "description": "Cannot cast abilities or gain PP."
+    },
+    "wound": {
+      "name": "Wound",
+      "short": "WND",
+      "kind": "negative",
+      "duration_ms": 4000,
+      "refresh": "max",
+      "color": "#ff6b81",
+      "icon": "res://assets/types/DARK.png",
+      "description": "Cannot receive healing."
+    },
+    "charm": {
+      "name": "Charm",
+      "short": "CHM",
+      "kind": "negative",
+      "duration_ms": 2000,
+      "refresh": "none",
+      "color": "#ff9ed8",
+      "icon": "res://assets/types/FAIRY.png",
+      "description": "Walks toward the charmer and does not attack. The charmer's hits shorten charm by 500 ms."
+    },
+    "confusion": {
+      "name": "Confusion",
+      "short": "CNF",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "none",
+      "color": "#f0a6ff",
+      "icon": "res://assets/types/PSYCHIC.png",
+      "description": "50% chance to attack normally; otherwise may attack an ally or itself."
+    },
+    "flinch": {
+      "name": "Flinch",
+      "short": "FLN",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "max",
+      "color": "#ffcf70",
+      "icon": "res://assets/types/MONSTER.png",
+      "description": "Interrupts actions for the first second; 50% of damage bypasses shields."
+    },
+    "armor_reduction": {
+      "name": "Armor Reduction",
+      "short": "ARM",
+      "kind": "negative",
+      "duration_ms": 4000,
+      "refresh": "max",
+      "color": "#e0b080",
+      "icon": "res://assets/types/ROCK.png",
+      "description": "Defense and special defense are halved."
+    },
+    "curse": {
+      "name": "Curse",
+      "short": "CRS",
+      "kind": "negative",
+      "duration_ms": 10000,
+      "refresh": "curse",
+      "color": "#9f7aea",
+      "icon": "res://assets/types/GHOST.png",
+      "description": "Defeated when the curse expires. A second curse triggers it immediately."
+    },
+    "curse_vulnerability": {
+      "name": "Curse Vulnerability",
+      "short": "CVL",
+      "kind": "negative",
+      "duration_ms": 30000,
+      "refresh": "max",
+      "color": "#ffb86c",
+      "icon": "res://assets/types/GHOST.png",
+      "description": "Continuously flinches while cursed with vulnerability."
+    },
+    "curse_weakness": {
+      "name": "Curse Weakness",
+      "short": "CWK",
+      "kind": "negative",
+      "duration_ms": 30000,
+      "refresh": "max",
+      "color": "#d6c56b",
+      "icon": "res://assets/types/GHOST.png",
+      "description": "Continuously paralyzed while cursed with weakness."
+    },
+    "curse_torment": {
+      "name": "Curse Torment",
+      "short": "CTR",
+      "kind": "negative",
+      "duration_ms": 30000,
+      "refresh": "max",
+      "color": "#b7a0d8",
+      "icon": "res://assets/types/GHOST.png",
+      "description": "Continuously fatigued while cursed with torment."
+    },
+    "curse_fate": {
+      "name": "Curse Fate",
+      "short": "CFT",
+      "kind": "negative",
+      "duration_ms": 8100,
+      "refresh": "max",
+      "color": "#8c6bd6",
+      "icon": "res://assets/types/GHOST.png",
+      "description": "Applies an 8100 ms lethal curse."
+    },
+    "locked": {
+      "name": "Locked",
+      "short": "LCK",
+      "kind": "negative",
+      "duration_ms": 3000,
+      "refresh": "none",
+      "color": "#c9a27e",
+      "icon": "res://assets/types/STEEL.png",
+      "description": "Cannot move, range becomes 1, and cannot dodge."
+    },
+    "blinded": {
+      "name": "Blinded",
+      "short": "BLD",
+      "kind": "negative",
+      "duration_ms": 5000,
+      "refresh": "none",
+      "color": "#a0a0b8",
+      "icon": "res://assets/types/DARK.png",
+      "description": "Attacks are 50% more likely to miss."
+    },
+    "rune_protect": {
+      "name": "Rune Protect",
+      "short": "RUN",
+      "kind": "positive",
+      "duration_ms": 5000,
+      "refresh": "max",
+      "color": "#7ee0c3",
+      "icon": "res://assets/types/LIGHT.png",
+      "description": "Cleanses negative statuses and blocks new ones."
+    },
+    "protect": {
+      "name": "Protect",
+      "short": "PRO",
+      "kind": "positive",
+      "duration_ms": 2000,
+      "refresh": "max",
+      "color": "#8ef59a",
+      "icon": "res://assets/types/STEEL.png",
+      "description": "Blocks all incoming damage."
+    },
+    "rage": {
+      "name": "Rage",
+      "short": "RAG",
+      "kind": "positive",
+      "duration_ms": 10000,
+      "refresh": "max",
+      "color": "#ff5e5e",
+      "icon": "res://assets/types/FIGHTING.png",
+      "description": "+80 speed, double damage, halved healing and crowd control."
+    }
+  },
+  "pac_status_configs": {
+    "ARMOR_BREAK": {
+      "effectivenessReductionPercent": 50
+    },
+    "BLINDED": {
+      "accuracyReductionPercent": 50
+    },
+    "BURN": {
+      "maxHpDamagePercent": 5,
+      "reductionPercent": 50,
+      "intervalSeconds": 1
+    },
+    "CHARM": {
+      "damageDurationReductionMs": 500
+    },
+    "CONFUSION": {
+      "bypassChancePercent": 50
+    },
+    "CURSE": {
+      "cleanseDelayMs": 2000
+    },
+    "ELECTRIC_FIELD": {
+      "damageBonusPercent": 20
+    },
+    "FAIRY_FIELD": {
+      "damageBonusPercent": 20
+    },
+    "FATIGUE": {
+      "ppGainReductionPercent": 50
+    },
+    "FLINCH": {
+      "shieldBypassPercent": 50
+    },
+    "GRASS_FIELD": {
+      "damageBonusPercent": 20
+    },
+    "LOCKED": {
+      "range": 1
+    },
+    "PARALYSIS": {
+      "speedReductionPercent": 50
+    },
+    "POISONED": {
+      "maxHpDamagePercent": 5,
+      "maxStacks": 3,
+      "intervalSeconds": 1
+    },
+    "POKERUS": {
+      "intervalSeconds": 3,
+      "attackGain": 1,
+      "abilityPowerGain": 10,
+      "adjacentAllies": 2
+    },
+    "PSYCHIC_FIELD": {
+      "damageBonusPercent": 20
+    },
+    "RAGE": {
+      "speedBonus": 80,
+      "automaticDelaySeconds": 35,
+      "damageMultiplier": 2,
+      "reductionPercent": 50
+    },
+    "RESURRECTING": {
+      "delayMs": 2000
+    },
+    "SLEEP": {
+      "damageDurationReductionMs": 300
+    }
+  },
+  "aliases": {
+    "armorReduction": "armor_reduction",
+    "armor_break": "armor_reduction",
+    "poisoned": "poison",
+    "safeguard": "rune_protect",
+    "runeProtect": "rune_protect",
+    "curseVulnerability": "curse_vulnerability",
+    "curseWeakness": "curse_weakness",
+    "curseTorment": "curse_torment",
+    "curseFate": "curse_fate",
+    "enraged": "rage"
+  },
+  "interactions": {
+    "action_blockers": [
+      "freeze",
+      "sleep",
+      "flinch"
+    ],
+    "move_blockers": [
+      "freeze",
+      "sleep",
+      "flinch",
+      "locked"
+    ],
+    "hard_cc": [
+      "freeze",
+      "sleep",
+      "locked"
+    ],
+    "rage_shortens": [
+      "freeze",
+      "sleep",
+      "confusion",
+      "charm",
+      "locked",
+      "blinded"
+    ],
+    "skydiving_blocks": [
+      "freeze",
+      "sleep",
+      "locked"
+    ],
+    "burn_freeze_factor": 2,
+    "fire_burn_multiplier": 0.5,
+    "flinch_halt_ms": 1000,
+    "curse_damage": 9999,
+    "curse_fate_ms": 8100,
+    "curse_substatus_ms": 30000,
+    "curse_links": {
+      "curse_vulnerability": "flinch",
+      "curse_weakness": "paralysis",
+      "curse_torment": "fatigue",
+      "curse_fate": "curse"
+    },
+    "wound_heal_multiplier": 0,
+    "protect_blocks_healing": true,
+    "silence_blocks_pp": true
+  },
+  "crit": {
+    "chance_percent": 10,
+    "power": 2,
+    "legacy_chance_percent": 12,
+    "legacy_power": 1.5,
+    "negate_items": [
+      "rocky_helmet"
+    ]
+  },
+  "dodge": {
+    "cap_percent": 90,
+    "disabled_by": [
+      "paralysis",
+      "sleep",
+      "freeze",
+      "locked"
+    ],
+    "ignore_items": [
+      "xray_vision"
+    ],
+    "blinded_bonus_percent": 50,
+    "basic_attacks_only": true
+  },
+  "attack": {
+    "base_projectile_speed": 4,
+    "default_speed": 50,
+    "duration_base_ms": 1000,
+    "speed_base": 0.4,
+    "speed_factor": 0.007,
+    "default_hit_frame": 18,
+    "default_total_frames": 36,
+    "max_windup_ratio": 0.5,
+    "ranged_min_range": 2,
+    "delay_melee": false,
+    "armor_factor": 0.05
+  },
+  "triggers": {
+    "enabled": true,
+    "on_cast": true,
+    "basic_every": 4,
+    "basic_chance_percent": 35,
+    "type_order": [
+      "ICE",
+      "FIRE",
+      "POISON",
+      "ELECTRIC",
+      "FAIRY",
+      "PSYCHIC",
+      "GHOST",
+      "DARK",
+      "MONSTER",
+      "GROUND",
+      "ROCK",
+      "FIGHTING",
+      "WILD",
+      "GRASS",
+      "FLORA",
+      "SOUND",
+      "BUG",
+      "FIELD",
+      "NORMAL",
+      "WATER",
+      "DRAGON",
+      "STEEL",
+      "LIGHT",
+      "FOSSIL",
+      "FLYING",
+      "AQUATIC",
+      "ARTIFICIAL",
+      "HUMAN",
+      "BABY",
+      "AMORPHOUS",
+      "GOURMET",
+      "STELLAR"
+    ],
+    "by_type": {
+      "ICE": "freeze",
+      "FIRE": "burn",
+      "POISON": "poison",
+      "ELECTRIC": "paralysis",
+      "FAIRY": "charm",
+      "PSYCHIC": "confusion",
+      "GHOST": "curse_vulnerability",
+      "DARK": "silence",
+      "MONSTER": "flinch",
+      "GROUND": "armor_reduction",
+      "ROCK": "armor_reduction",
+      "FIGHTING": "wound",
+      "WILD": "wound",
+      "GRASS": "sleep",
+      "FLORA": "sleep",
+      "SOUND": "fatigue",
+      "BUG": "locked",
+      "FIELD": "blinded",
+      "NORMAL": "blinded",
+      "WATER": "fatigue",
+      "DRAGON": "curse_vulnerability",
+      "STEEL": "protect",
+      "LIGHT": "rune_protect",
+      "FOSSIL": "armor_reduction",
+      "FLYING": "blinded",
+      "AQUATIC": "fatigue",
+      "ARTIFICIAL": "silence",
+      "HUMAN": "wound",
+      "BABY": "charm",
+      "AMORPHOUS": "confusion",
+      "GOURMET": "fatigue",
+      "STELLAR": "armor_reduction"
+    },
+    "cast_overrides": {
+      "GHOST": "curse"
+    },
+    "species_overrides": {}
+  },
+  "weather": {
+    "BLOODMOON": {
+      "wound": 1.3
+    },
+    "DROUGHT": {
+      "freeze": 0.7
+    },
+    "MISTY": {
+      "charm": 1.3
+    },
+    "MURKY": {
+      "silence": 1.3
+    },
+    "NIGHT": {
+      "sleep": 1.3
+    },
+    "SANDSTORM": {
+      "confusion": 1.3
+    },
+    "SMOG": {
+      "poison": 1.3
+    },
+    "SNOW": {
+      "freeze": 1.3
+    },
+    "STORM": {
+      "paralysis": 1.3
+    },
+    "ZENITH": {
+      "sleep": 0.7
+    }
+  },
+  "palette": {
+    "text": "#f5f7ff",
+    "muted": "#c2cfe8",
+    "card": "#171f30",
+    "row": "#212b42",
+    "button": "#33425e",
+    "selected": "#2b6bad",
+    "active": "#1f635c",
+    "border": "#4f6182",
+    "ap": "#d172ff",
+    "crit": "#ffd95a",
+    "dodge": "#8ee7ff",
+    "ally": "#c89bff",
+    "enemy": "#ff9e7a"
+  },
+  "layout": {
+    "viewport": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "board": [
+      624,
+      136,
+      768,
+      576
+    ],
+    "badge_area": [
+      616,
+      112,
+      784,
+      640
+    ],
+    "hp_bar": [
+      -35,
+      28,
+      70,
+      8
+    ],
+    "pp_bar": [
+      -35,
+      36,
+      70,
+      5
+    ],
+    "badge_size": [
+      31,
+      18
+    ],
+    "badge_gap": 2,
+    "max_badges": 3,
+    "badge_offsets": [
+      [
+        -48,
+        -56
+      ],
+      [
+        -48,
+        43
+      ],
+      [
+        -48,
+        -76
+      ],
+      [
+        -48,
+        62
+      ],
+      [
+        48,
+        -48
+      ],
+      [
+        -144,
+        -48
+      ]
+    ],
+    "float_size": [
+      92,
+      24
+    ],
+    "float_offsets": [
+      [
+        -100,
+        -28
+      ],
+      [
+        -46,
+        43
+      ],
+      [
+        -46,
+        -78
+      ],
+      [
+        48,
+        -30
+      ],
+      [
+        -140,
+        -4
+      ],
+      [
+        48,
+        -2
+      ],
+      [
+        -46,
+        64
+      ],
+      [
+        -46,
+        -100
+      ]
+    ],
+    "float_ms": 900,
+    "projectile_size": 18,
+    "projectile_lift": 12,
+    "detail_candidates": [
+      [
+        332,
+        530,
+        284,
+        292
+      ],
+      [
+        1416,
+        150,
+        284,
+        292
+      ],
+      [
+        1416,
+        430,
+        284,
+        292
+      ],
+      [
+        332,
+        140,
+        284,
+        292
+      ]
+    ],
+    "detail_controls": {
+      "Title": [
+        10,
+        6,
+        224,
+        28
+      ],
+      "Close": [
+        240,
+        6,
+        34,
+        28
+      ],
+      "Stats": [
+        10,
+        36,
+        264,
+        54
+      ],
+      "AP": [
+        10,
+        90,
+        264,
+        22
+      ],
+      "Rows": [
+        10,
+        114,
+        264,
+        120
+      ],
+      "Prev": [
+        10,
+        238,
+        60,
+        24
+      ],
+      "Page": [
+        74,
+        238,
+        136,
+        24
+      ],
+      "Next": [
+        214,
+        238,
+        60,
+        24
+      ],
+      "Summary": [
+        10,
+        266,
+        264,
+        22
+      ]
+    },
+    "detail_rows": 4,
+    "detail_row_height": 30,
+    "detail_size": [
+      284,
+      292
+    ],
+    "sprite_body": [
+      -25,
+      -38,
+      50,
+      64
+    ]
+  }
+}

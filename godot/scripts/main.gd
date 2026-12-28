@@ -211,6 +211,7 @@ func _ready() -> void:
 	_setup_bot_editor()
 	_setup_team_planner()
 	_setup_special_rules()
+	_setup_combat_rules()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -344,6 +345,8 @@ func start_fight() -> void:
 		_item_effects_begin()
 	if special_rules_on and special_rules != null:
 		special_rules.begin_combat()
+	if combat_rules_on:
+		_begin_combat_rules()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -412,6 +415,8 @@ func end_fight() -> void:
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
+	if combat_rules_on:
+		_end_combat_rules()
 	_dps_meter_end()
 	combat_view.model = null
 	combat = null
@@ -506,6 +511,8 @@ func _process(delta: float) -> void:
 	_refresh_hud()
 	_update_item_hover()
 	_refresh_unit_detail()
+	if combat_rules_on and combat_rules_overlay != null:
+		combat_rules_overlay.refresh()
 
 func _refresh_hud() -> void:
 	if hud != null and board != null and board.model != null:
@@ -747,6 +754,9 @@ func _input(event: InputEvent) -> void:
 	if local_save_on and local_save != null and local_save.menu_open:
 		return
 	if eggs_on and handle_egg_drop(event):
+		get_viewport().set_input_as_handled()
+		return
+	if combat_rules_on and combat_rules_overlay != null and combat_rules_overlay.handle_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if handle_inspect_input(event):
@@ -2858,3 +2868,46 @@ func _setup_special_rules() -> void:
 	special_rules = SpecialRulesModel.new(special_rules_config, self)
 	special_rules_panel = SpecialRulesPanel.new(special_rules_config, special_rules)
 	add_child(special_rules_panel)
+
+# ---- Combat Rules (C4). Additive: nothing above is changed.
+var combat_rules_mode: int = CombatRulesData.MODE_AUTO  # C4: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var combat_rules_on: bool = false
+var combat_rules_config: Dictionary = {}
+var combat_rules: CombatRulesModel
+var combat_rules_overlay: CombatRulesOverlay
+
+func _combat_rules_active() -> bool:
+	if combat_rules_mode == CombatRulesData.MODE_ON:
+		return true
+	if combat_rules_mode == CombatRulesData.MODE_OFF:
+		return false
+	var c4_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not c4_args.has("--script") and not c4_args.has("-s")
+
+func _setup_combat_rules() -> void:
+	if not _combat_rules_active() or combat_rules_on:
+		return
+	if combat_rules_config.is_empty():
+		combat_rules_config = CombatRulesData.load_config()
+	if combat_rules_config.is_empty() or not CombatRulesData.validate_config(combat_rules_config):
+		combat_rules_config = {}
+		return
+	combat_rules_on = true
+	combat_rules_overlay = CombatRulesOverlay.new(combat_rules_config,self)
+	add_child(combat_rules_overlay)
+
+func _begin_combat_rules() -> void:
+	if combat == null:
+		return
+	combat_rules = CombatRulesModel.new(combat_rules_config,self)
+	if not combat_rules.attach(combat):
+		combat_rules = null
+	if combat_rules_overlay != null:
+		combat_rules_overlay.bind(combat_rules)
+
+func _end_combat_rules() -> void:
+	if combat_rules != null:
+		combat_rules.finish()
+	if combat_rules_overlay != null:
+		combat_rules_overlay.bind(null)
+	combat_rules = null
