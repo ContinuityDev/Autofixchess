@@ -11,6 +11,10 @@
  ],
  "format": "pac_directions8_v1",
  "forms": {
+  "abomasnow": {
+   "index": "0460",
+   "pkm": "ABOMASNOW"
+  },
   "abra": {
    "index": "0063",
    "pkm": "ABRA"
@@ -119,6 +123,10 @@
    "index": "0257",
    "pkm": "BLAZIKEN"
   },
+  "blipbug": {
+   "index": "0824",
+   "pkm": "BLIPBUG"
+  },
   "blissey": {
    "index": "0242",
    "pkm": "BLISSEY"
@@ -191,6 +199,14 @@
    "index": "0005",
    "pkm": "CHARMELEON"
   },
+  "chesnaught": {
+   "index": "0652",
+   "pkm": "CHESNAUGHT"
+  },
+  "chespin": {
+   "index": "0650",
+   "pkm": "CHESPIN"
+  },
   "cloyster": {
    "index": "0091",
    "pkm": "CLOYSTER"
@@ -210,6 +226,10 @@
   "crabrawler": {
    "index": "0739",
    "pkm": "CRABRAWLER"
+  },
+  "cranidos": {
+   "index": "0408",
+   "pkm": "CRANIDOS"
   },
   "crobat": {
    "index": "0169",
@@ -246,6 +266,10 @@
   "donphan": {
    "index": "0232",
    "pkm": "DONPHAN"
+  },
+  "dottler": {
+   "index": "0825",
+   "pkm": "DOTTLER"
   },
   "doublade": {
    "index": "0680",
@@ -567,6 +591,10 @@
    "index": "0230",
    "pkm": "KINGDRA"
   },
+  "kingler": {
+   "index": "0099",
+   "pkm": "KINGLER"
+  },
   "klang": {
    "index": "0600",
    "pkm": "KLANG"
@@ -582,6 +610,10 @@
   "kommo_o": {
    "index": "0784",
    "pkm": "KOMMO_O"
+  },
+  "krabby": {
+   "index": "0098",
+   "pkm": "KRABBY"
   },
   "kricketot": {
    "index": "0401",
@@ -771,6 +803,10 @@
    "index": "0908",
    "pkm": "MEOWSCARADA"
   },
+  "meowth": {
+   "index": "0052",
+   "pkm": "MEOWTH"
+  },
   "metagross": {
    "index": "0376",
    "pkm": "METAGROSS"
@@ -815,6 +851,10 @@
    "index": "0258",
    "pkm": "MUDKIP"
   },
+  "munchlax": {
+   "index": "0446",
+   "pkm": "MUNCHLAX"
+  },
   "nacli": {
    "index": "0932",
    "pkm": "NACLI"
@@ -851,6 +891,10 @@
    "index": "0139",
    "pkm": "OMASTAR"
   },
+  "orbeetle": {
+   "index": "0826",
+   "pkm": "ORBEETLE"
+  },
   "oshawott": {
    "index": "0501",
    "pkm": "OSHAWOTT"
@@ -858,6 +902,10 @@
   "palossand": {
    "index": "0770",
    "pkm": "PALOSSAND"
+  },
+  "patrat": {
+   "index": "0504",
+   "pkm": "PATRAT"
   },
   "pawmi": {
    "index": "0921",
@@ -874,6 +922,10 @@
   "pawniard": {
    "index": "0624",
    "pkm": "PAWNIARD"
+  },
+  "persian": {
+   "index": "0053",
+   "pkm": "PERSIAN"
   },
   "phanpy": {
    "index": "0231",
@@ -971,9 +1023,17 @@
    "index": "0156",
    "pkm": "QUILAVA"
   },
+  "quilladin": {
+   "index": "0651",
+   "pkm": "QUILLADIN"
+  },
   "raichu": {
    "index": "0026",
    "pkm": "RAICHU"
+  },
+  "rampardos": {
+   "index": "0409",
+   "pkm": "RAMPARDOS"
   },
   "raticate": {
    "index": "0020",
@@ -1135,9 +1195,17 @@
    "index": "0495",
    "pkm": "SNIVY"
   },
+  "snorlax": {
+   "index": "0143",
+   "pkm": "SNORLAX"
+  },
   "snorunt": {
    "index": "0361",
    "pkm": "SNORUNT"
+  },
+  "snover": {
+   "index": "0459",
+   "pkm": "SNOVER"
   },
   "sobble": {
    "index": "0816",
@@ -1166,6 +1234,18 @@
   "squirtle": {
    "index": "0007",
    "pkm": "SQUIRTLE"
+  },
+  "staraptor": {
+   "index": "0398",
+   "pkm": "STARAPTOR"
+  },
+  "staravia": {
+   "index": "0397",
+   "pkm": "STARAVIA"
+  },
+  "starly": {
+   "index": "0396",
+   "pkm": "STARLY"
   },
   "steenee": {
    "index": "0762",
@@ -1206,6 +1286,10 @@
   "tangrowth": {
    "index": "0465",
    "pkm": "TANGROWTH"
+  },
+  "teddiursa": {
+   "index": "0216",
+   "pkm": "TEDDIURSA"
   },
   "thwackey": {
    "index": "0811",
@@ -1275,6 +1359,14 @@
    "index": "0197",
    "pkm": "UMBREON"
   },
+  "ursaluna": {
+   "index": "0901",
+   "pkm": "URSALUNA"
+  },
+  "ursaring": {
+   "index": "0217",
+   "pkm": "URSARING"
+  },
   "vaporeon": {
    "index": "0134",
    "pkm": "VAPOREON"
@@ -1302,6 +1394,10 @@
   "wartortle": {
    "index": "0008",
    "pkm": "WARTORTLE"
+  },
+  "watchog": {
+   "index": "0505",
+   "pkm": "WATCHOG"
   },
   "weedle": {
    "index": "0013",
