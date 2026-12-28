@@ -1,0 +1,847 @@
+{
+ "version": 1,
+ "wave": 7,
+ "title": "Roster Wave 7 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "sinistea",
+  "anorith",
+  "yanma",
+  "piplup",
+  "ekans",
+  "sizzlipede",
+  "hoothoot",
+  "purrloin",
+  "sandygast",
+  "joltik"
+ ],
+ "species": {
+  "sinistea": {
+   "name": "Sinistea",
+   "names": [
+    "Sinistea",
+    "Polteageist",
+    "Polteageist"
+   ],
+   "forms": [
+    "sinistea",
+    "polteageist",
+    "polteageist"
+   ],
+   "pac": [
+    "SINISTEA",
+    "POLTEAGEIST"
+   ],
+   "dex": [
+    "0854",
+    "0855"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "GHOST",
+    "ARTIFICIAL",
+    "GOURMET"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 4,
+    "defense": 3,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 47,
+    "max_pp": 100,
+    "ability": {
+     "name": "TEA_TIME",
+     "type": "heal",
+     "power": 15,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 2.25,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 2.25,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 4,
+     "def": 3,
+     "speDef": 6,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 150,
+     "atk": 9,
+     "def": 5,
+     "speDef": 10,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "TEA_TIME",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L16028 (Sinistea), L16048; core/abilities/tea-time.ts"
+  },
+  "anorith": {
+   "name": "Anorith",
+   "names": [
+    "Anorith",
+    "Armaldo",
+    "Armaldo"
+   ],
+   "forms": [
+    "anorith",
+    "armaldo",
+    "armaldo"
+   ],
+   "pac": [
+    "ANORITH",
+    "ARMALDO"
+   ],
+   "dex": [
+    "0347",
+    "0348"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "FOSSIL",
+    "BUG",
+    "AQUATIC"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 39,
+    "max_pp": 80,
+    "ability": {
+     "name": "HARDEN",
+     "type": "buff",
+     "power": 4,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.17,
+     "atk": 2.67,
+     "defense": 1.5,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.17,
+     "atk": 2.67,
+     "defense": 1.5,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 4,
+     "speDef": 2,
+     "speed": 39,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 16,
+     "def": 6,
+     "speDef": 4,
+     "speed": 39,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "HARDEN",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L8301 (Anorith), L8317; core/abilities/harden.ts"
+  },
+  "yanma": {
+   "name": "Yanma",
+   "names": [
+    "Yanma",
+    "Yanmega",
+    "Yanmega"
+   ],
+   "forms": [
+    "yanma",
+    "yanmega",
+    "yanmega"
+   ],
+   "pac": [
+    "YANMA",
+    "YANMEGA"
+   ],
+   "dex": [
+    "0193",
+    "0469"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "FOSSIL",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 8,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 2,
+    "speed": 55,
+    "max_pp": 100,
+    "ability": {
+     "name": "AERIAL_ACE",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.29,
+     "atk": 1.88,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.29,
+     "atk": 1.88,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 8,
+     "def": 2,
+     "speDef": 2,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 160,
+     "atk": 15,
+     "def": 4,
+     "speDef": 4,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "AERIAL_ACE",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L13175 (Yanma), L13192; core/abilities/aerial-ace.ts"
+  },
+  "piplup": {
+   "name": "Piplup",
+   "names": [
+    "Piplup",
+    "Prinplup",
+    "Empoleon"
+   ],
+   "forms": [
+    "piplup",
+    "prinplup",
+    "empoleon"
+   ],
+   "pac": [
+    "PIPLUP",
+    "PRINPLUP",
+    "EMPOLEON"
+   ],
+   "dex": [
+    "0393",
+    "0394",
+    "0395"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "WATER",
+    "ICE",
+    "STEEL"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 44,
+    "max_pp": 100,
+    "ability": {
+     "name": "WAVE_SPLASH",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.17,
+     "atk": 2.0,
+     "defense": 1.33,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 4.0,
+     "atk": 4.0,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 6,
+     "speDef": 6,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 12,
+     "def": 8,
+     "speDef": 8,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 24,
+     "def": 10,
+     "speDef": 10,
+     "speed": 44,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "WAVE_SPLASH",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L4069 (Piplup), L4084, L4099; core/abilities/wave-splash.ts"
+  },
+  "ekans": {
+   "name": "Ekans",
+   "names": [
+    "Ekans",
+    "Arbok",
+    "Arbok"
+   ],
+   "forms": [
+    "ekans",
+    "arbok",
+    "arbok"
+   ],
+   "pac": [
+    "EKANS",
+    "ARBOK"
+   ],
+   "dex": [
+    "0023",
+    "0024"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "POISON",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 8,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 90,
+    "ability": {
+     "name": "COIL",
+     "type": "single",
+     "power": 3,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.17,
+     "atk": 2.12,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.17,
+     "atk": 2.12,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 8,
+     "def": 4,
+     "speDef": 4,
+     "speed": 51,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 17,
+     "def": 8,
+     "speDef": 8,
+     "speed": 51,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "COIL",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L12363 (Ekans), L12379; core/abilities/coil.ts"
+  },
+  "sizzlipede": {
+   "name": "Sizzlipede",
+   "names": [
+    "Sizzlipede",
+    "Centiskorch",
+    "Centiskorch"
+   ],
+   "forms": [
+    "sizzlipede",
+    "centiskorch",
+    "centiskorch"
+   ],
+   "pac": [
+    "SIZZLIPEDE",
+    "CENTISKORCH"
+   ],
+   "dex": [
+    "0850",
+    "0851"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "FIRE",
+    "BUG"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 9,
+    "defense": 2,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 46,
+    "max_pp": 90,
+    "ability": {
+     "name": "BURN_UP",
+     "type": "single",
+     "power": 50,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.87,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.33
+    },
+    "3": {
+     "hp": 1.87,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 9,
+     "def": 2,
+     "speDef": 6,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 140,
+     "atk": 18,
+     "def": 2,
+     "speDef": 8,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "BURN_UP",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L17559 (Sizzlipede), L17575; core/abilities/burn-up.ts"
+  },
+  "hoothoot": {
+   "name": "Hoothoot",
+   "names": [
+    "Hoothoot",
+    "Noctowl",
+    "Noctowl"
+   ],
+   "forms": [
+    "hoothoot",
+    "noctowl",
+    "noctowl"
+   ],
+   "pac": [
+    "HOOTHOOT",
+    "NOCTOWL"
+   ],
+   "dex": [
+    "0163",
+    "0164"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "NORMAL",
+    "FLYING",
+    "PSYCHIC"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 90,
+    "ability": {
+     "name": "HYPNOSIS",
+     "type": "single",
+     "power": 1000,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.27,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.27,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 5,
+     "def": 4,
+     "speDef": 6,
+     "speed": 47,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 10,
+     "def": 6,
+     "speDef": 10,
+     "speed": 47,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "HYPNOSIS",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L9822 (Hoothoot), L9842; core/abilities/hypnosis.ts"
+  },
+  "purrloin": {
+   "name": "Purrloin",
+   "names": [
+    "Purrloin",
+    "Liepard",
+    "Liepard"
+   ],
+   "forms": [
+    "purrloin",
+    "liepard",
+    "liepard"
+   ],
+   "pac": [
+    "PURRLOIN",
+    "LIEPARD"
+   ],
+   "dex": [
+    "0509",
+    "0510"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "DARK",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 7,
+    "defense": 3,
+    "special_defense": 3,
+    "range": 1,
+    "speed": 59,
+    "max_pp": 90,
+    "ability": {
+     "name": "FAKE_OUT",
+     "type": "single",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.14,
+     "atk": 2.71,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.14,
+     "atk": 2.71,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 7,
+     "def": 3,
+     "speDef": 3,
+     "speed": 59,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 19,
+     "def": 5,
+     "speDef": 5,
+     "speed": 59,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "FAKE_OUT",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L13401 (Purrloin), L13417; core/abilities/fake-out.ts"
+  },
+  "sandygast": {
+   "name": "Sandygast",
+   "names": [
+    "Sandygast",
+    "Palossand",
+    "Palossand"
+   ],
+   "forms": [
+    "sandygast",
+    "palossand",
+    "palossand"
+   ],
+   "pac": [
+    "SANDYGAST",
+    "PALOSSAND"
+   ],
+   "dex": [
+    "0769",
+    "0770"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "GHOST",
+    "GROUND",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 36,
+    "max_pp": 90,
+    "ability": {
+     "name": "SHORE_UP",
+     "type": "heal",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 1.83,
+     "defense": 1.33,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 1.83,
+     "defense": 1.33,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 6,
+     "def": 6,
+     "speDef": 2,
+     "speed": 36,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 11,
+     "def": 8,
+     "speDef": 4,
+     "speed": 36,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SHORE_UP",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L17277 (Sandygast), L17297; core/abilities/shore-up.ts"
+  },
+  "joltik": {
+   "name": "Joltik",
+   "names": [
+    "Joltik",
+    "Galvantula",
+    "Galvantula"
+   ],
+   "forms": [
+    "joltik",
+    "galvantula",
+    "galvantula"
+   ],
+   "pac": [
+    "JOLTIK",
+    "GALVANTULA"
+   ],
+   "dex": [
+    "0595",
+    "0596"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "ELECTRIC"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 60,
+    "max_pp": 100,
+    "ability": {
+     "name": "ELECTRO_WEB",
+     "type": "area",
+     "power": 15,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 2.43,
+     "defense": 1.67,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 2.43,
+     "defense": 1.67,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 6,
+     "speDef": 4,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 17,
+     "def": 10,
+     "speDef": 6,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ELECTRO_WEB",
+   "ability_note": "C2 ability defined in data/abilities_wave7/config.json.",
+   "source": "pokemon.ts L9667 (Joltik), L9682; core/abilities/electro-web.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "sinistea": "Adds GHOST, ARTIFICIAL, GOURMET with the PAC ability TEA_TIME.",
+  "anorith": "Adds FOSSIL, BUG, AQUATIC with the PAC ability HARDEN.",
+  "yanma": "Adds BUG, FOSSIL, FLYING with the PAC ability AERIAL_ACE.",
+  "piplup": "Adds WATER, ICE, STEEL with the PAC ability WAVE_SPLASH.",
+  "ekans": "Adds POISON, DARK with the PAC ability COIL.",
+  "sizzlipede": "Adds FIRE, BUG with the PAC ability BURN_UP.",
+  "hoothoot": "Adds NORMAL, FLYING, PSYCHIC with the PAC ability HYPNOSIS.",
+  "purrloin": "Adds DARK, FIELD with the PAC ability FAKE_OUT.",
+  "sandygast": "Adds GHOST, GROUND, AMORPHOUS with the PAC ability SHORE_UP.",
+  "joltik": "Adds BUG, ELECTRIC with the PAC ability ELECTRO_WEB."
+ },
+ "dropped_types": {},
+ "stage_types": {},
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 7 species"
+ ]
+}

@@ -4,6 +4,7 @@ class_name CombatModel
 var abilities_wave4: RefCounted = null
 var abilities_wave5: RefCounted = null
 var abilities_wave6: RefCounted = null
+var abilities_wave7: RefCounted = null
 var emera_params: Dictionary = {}
 var emera_gold := 0
 var time_ms := 0
@@ -45,6 +46,8 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 		abilities_wave5.reset()
 	if abilities_wave6 != null:
 		abilities_wave6.reset()
+	if abilities_wave7 != null:
+		abilities_wave7.reset()
 	emera_gold = 0
 	entities.clear()
 	events.clear()
@@ -178,6 +181,8 @@ func _finish_check() -> bool:
 		abilities_wave5.tick()
 	if abilities_wave6 != null:
 		abilities_wave6.tick()
+	if abilities_wave7 != null:
+		abilities_wave7.tick()
 	var p := false
 	var e := false
 	for u in entities:
@@ -226,6 +231,8 @@ func _can_cast(u: CombatEntity) -> bool:
 		return false
 	if abilities_wave6 != null and (abilities_wave6.has_status(u, "silence") or abilities_wave6.blocked_action(u)):
 		return false
+	if abilities_wave7 != null and (abilities_wave7.has_status(u, "silence") or abilities_wave7.blocked_action(u)):
+		return false
 	var ability_type := str(u.ability.get("type", "none"))
 	return (
 		u.max_pp > 0
@@ -240,6 +247,8 @@ func _update(u: CombatEntity) -> void:
 	if abilities_wave5 != null and abilities_wave5.blocked_action(u):
 		return
 	if abilities_wave6 != null and abilities_wave6.blocked_action(u):
+		return
+	if abilities_wave7 != null and abilities_wave7.blocked_action(u):
 		return
 	if use_synergies:
 		_tick_synergy(u)
@@ -323,6 +332,8 @@ func _single_basic_attack(u: CombatEntity, target: CombatEntity) -> void:
 
 # Breadth-first search finds the shortest legal route to any attack cell.
 func _move(u: CombatEntity, enemies: Array[CombatEntity]) -> void:
+	if abilities_wave7 != null and abilities_wave7.fallback_locked(u):
+		return
 	var start := u.cell()
 	var queue: Array[Vector2i] = [start]
 	var first := {start: start}
@@ -367,6 +378,8 @@ func cast(u: CombatEntity, target: CombatEntity) -> void:
 	if abilities_wave5 != null and abilities_wave5.cast(u, target):
 		return
 	if abilities_wave6 != null and abilities_wave6.cast(u, target):
+		return
+	if abilities_wave7 != null and abilities_wave7.cast(u, target):
 		return
 	u.pp = maxi(0, u.pp-u.max_pp)
 	var emit_dst := target if target != null else u

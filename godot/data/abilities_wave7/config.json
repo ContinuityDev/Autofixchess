@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave7/wave7.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "TEA_TIME",
+    "HARDEN",
+    "AERIAL_ACE",
+    "WAVE_SPLASH",
+    "COIL",
+    "BURN_UP",
+    "HYPNOSIS",
+    "FAKE_OUT",
+    "SHORE_UP",
+    "ELECTRO_WEB"
+  ],
+  "abilities": {
+    "TEA_TIME": {
+      "species": "sinistea",
+      "name": "Tea Time",
+      "source": "app/core/abilities/tea-time.ts",
+      "pattern": "tea_party",
+      "requires_target": false,
+      "description": "Heals every ally for {power} HP, and each ally eats its held berry.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "HARDEN": {
+      "species": "anorith",
+      "name": "Harden",
+      "source": "app/core/abilities/harden.ts",
+      "pattern": "self_harden",
+      "requires_target": false,
+      "description": "Gains {power} Defense.",
+      "power": [
+        4,
+        8,
+        12
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "AERIAL_ACE": {
+      "species": "yanma",
+      "name": "Aerial Ace",
+      "source": "app/core/abilities/aerial-ace.ts",
+      "pattern": "aerial_true",
+      "requires_target": true,
+      "description": "Deals {power} true damage to the target.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "WAVE_SPLASH": {
+      "species": "piplup",
+      "name": "Wave Splash",
+      "source": "app/core/abilities/wave-splash.ts",
+      "pattern": "wave_shield",
+      "requires_target": true,
+      "description": "Gains {power} shield and deals {power} special damage to the target, based on 20% of maximum HP.",
+      "power": [
+        20,
+        20,
+        20
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "COIL": {
+      "species": "ekans",
+      "name": "Coil",
+      "source": "app/core/abilities/coil.ts",
+      "pattern": "coil_lock",
+      "requires_target": true,
+      "description": "Locks and paralyzes the target for {duration} s, and gains {power} Attack and Defense.",
+      "power": [
+        3,
+        5,
+        10
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "locked"
+    },
+    "BURN_UP": {
+      "species": "sizzlipede",
+      "name": "Burn Up",
+      "source": "app/core/abilities/burn-up.ts",
+      "pattern": "burn_self",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target, then burns itself for {duration} s.",
+      "power": [
+        50,
+        100,
+        200
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "burn"
+    },
+    "HYPNOSIS": {
+      "species": "hoothoot",
+      "name": "Hypnosis",
+      "source": "app/core/abilities/hypnosis.ts",
+      "pattern": "far_hypnosis",
+      "requires_target": false,
+      "description": "Puts the farthest enemy to sleep for {power} ms.",
+      "power": [
+        1000,
+        1750,
+        3000
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "sleep"
+    },
+    "FAKE_OUT": {
+      "species": "purrloin",
+      "name": "Fake Out",
+      "source": "app/core/abilities/fake-out.ts",
+      "pattern": "fake_flinch",
+      "requires_target": true,
+      "description": "Makes the target flinch for {duration} s if the caster has nonnegative AP, deals {power} special damage, and loses {secondary} AP.",
+      "power": [
+        40,
+        80,
+        150
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "flinch"
+    },
+    "SHORE_UP": {
+      "species": "sandygast",
+      "name": "Shore Up",
+      "source": "app/core/abilities/shore-up.ts",
+      "pattern": "sand_heal",
+      "requires_target": false,
+      "description": "Heals itself for {power} HP. Heals an additional 10% of maximum HP during a sandstorm.",
+      "power": [
+        20,
+        25,
+        40
+      ],
+      "secondary": [
+        10,
+        10,
+        10
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "ELECTRO_WEB": {
+      "species": "joltik",
+      "name": "Electro Web",
+      "source": "app/core/abilities/electro-web.ts",
+      "pattern": "web_steal",
+      "requires_target": false,
+      "description": "Deals {power} special damage to adjacent enemies and steals {secondary} Speed from each one.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        15,
+        30,
+        60
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}
