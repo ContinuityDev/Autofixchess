@@ -212,6 +212,7 @@ func _ready() -> void:
 	_setup_team_planner()
 	_setup_special_rules()
 	_setup_combat_rules()
+	_setup_town_encounters()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -240,6 +241,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
@@ -264,6 +267,8 @@ func start_fight() -> void:
 		additional_picks_panel.close()
 	if special_rules_on and special_rules != null:
 		special_rules.before_fight()
+	if town_encounters_on and town_encounters != null:
+		town_encounters.before_fight()
 	if pve != null:
 		_pve_before_fight()
 	unit_detail.close()
@@ -334,6 +339,8 @@ func start_fight() -> void:
 	_bots_v2_prepare_combat(players, enemies)
 	if special_rules_on and special_rules != null:
 		special_rules.prepare_combat()
+	if town_encounters_on and town_encounters != null:
+		town_encounters.prepare_combat()
 	combat.setup(players,enemies)
 	if eggs_on:
 		EggData.prepare_combat(eggs_config, combat, eggs.melmetal_hp)
@@ -347,6 +354,8 @@ func start_fight() -> void:
 		special_rules.begin_combat()
 	if combat_rules_on:
 		_begin_combat_rules()
+	if town_encounters_on and town_encounters != null:
+		town_encounters.begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -363,6 +372,8 @@ func start_fight() -> void:
 		_refresh_hud()
 
 func end_fight() -> void:
+	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if local_save_on and local_save != null and local_save.menu_open:
@@ -412,6 +423,8 @@ func end_fight() -> void:
 		_evolutions_after_fight(completed)
 	if completed and economy != null and special_rules_on and special_rules != null:
 		special_rules.after_round(economy.round_number - 1)
+	if completed and economy != null and town_encounters_on and town_encounters != null:
+		town_encounters.after_round(economy.round_number - 1)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -441,6 +454,8 @@ func is_fight_running() -> bool:
 	return combat != null and not combat.finished
 
 func advance_fight(ms: int) -> void:
+	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if is_fight_running():
@@ -508,6 +523,8 @@ func _process(delta: float) -> void:
 		advance_phase_timer(0.0 if pick_was_paused else minf(delta, 0.25))
 	if special_rules_on and special_rules != null:
 		special_rules.sync()
+	if town_encounters_on and town_encounters != null:
+		town_encounters.sync(delta)
 	_refresh_hud()
 	_update_item_hover()
 	_refresh_unit_detail()
@@ -600,6 +617,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
@@ -745,6 +764,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
@@ -1021,6 +1042,8 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("team_planner", team_planner.menu_open)
 	if special_rules_on and special_rules != null:
 		stage_timer.set_paused("special_rules", special_rules.menu_open)
+	if town_encounters_on and town_encounters != null:
+		stage_timer.set_paused("town_encounters", town_encounters.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -2410,6 +2433,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 		stage_timer.set_paused("offline_timers_off", not want_timers)
 	if special_rules_on and special_rules != null:
 		special_rules.start_match(chosen_seed)
+	if town_encounters_on and town_encounters != null:
+		town_encounters.start_match(chosen_seed)
 	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
@@ -2911,3 +2936,31 @@ func _end_combat_rules() -> void:
 	if combat_rules_overlay != null:
 		combat_rules_overlay.bind(null)
 	combat_rules = null
+
+# ---- Town Encounters (C5). Additive: nothing above is changed.
+var town_encounters_mode: int = TownEncountersData.MODE_AUTO  # C5: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var town_encounters_on: bool = false
+var town_encounters_config: Dictionary = {}
+var town_encounters: TownEncountersModel
+var town_encounters_overlay: TownEncountersOverlay
+
+func _town_encounters_active() -> bool:
+	if town_encounters_mode == TownEncountersData.MODE_ON:
+		return true
+	if town_encounters_mode == TownEncountersData.MODE_OFF:
+		return false
+	var c5_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not c5_args.has("--script") and not c5_args.has("-s")
+
+func _setup_town_encounters() -> void:
+	if not _town_encounters_active() or town_encounters_on:
+		return
+	if town_encounters_config.is_empty():
+		town_encounters_config = TownEncountersData.load_config()
+	if town_encounters_config.is_empty() or not TownEncountersData.validate_config(town_encounters_config):
+		town_encounters_config = {}
+		return
+	town_encounters_on = true
+	town_encounters = TownEncountersModel.new(town_encounters_config, self)
+	town_encounters_overlay = TownEncountersOverlay.new(town_encounters_config, town_encounters)
+	add_child(town_encounters_overlay)

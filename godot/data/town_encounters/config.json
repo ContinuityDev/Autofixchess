@@ -1,0 +1,3359 @@
+{
+  "schema_version": 1,
+  "title": "Gift Shop & Town Encounters",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "hotkey": "Ctrl+T",
+  "gift_stages": [
+    16,
+    18,
+    21,
+    23
+  ],
+  "atlas_unlock_stage": 20,
+  "gift_tiers": [
+    [
+      "BERRIES_GIFT",
+      "SWEETS_GIFT",
+      "DITTO_GIFT",
+      "TICKET_BUNDLE",
+      "HATCH_BUNDLE",
+      "REGIONAL_TOUR",
+      "BANQUET",
+      "SMALL_EXP_GIFT",
+      "EMERA"
+    ],
+    [
+      "GEMS_BUNDLE",
+      "POTION",
+      "FORAGE_BAG",
+      "PRETTY_BOX",
+      "COLLECTION_BOX",
+      "LARGE_EXP_GIFT",
+      "UNCOMMON_GIFT",
+      "RARE_GIFT",
+      "GOLDEN_EMERA"
+    ],
+    [
+      "COMMON_GIFT",
+      "EPIC_GIFT",
+      "ULTRA_GIFT",
+      "UNIQUE_GIFT",
+      "LEGENDARY_GIFT",
+      "STAR_GIFT",
+      "TOOLBOX",
+      "DELUXE_BOX"
+    ]
+  ],
+  "gifts": {
+    "BERRIES_GIFT": {
+      "name": "Berries",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift 7 random $t(item.BERRIES) to your partner.",
+      "description": "Receive 7 random berries. Berries beyond the pouch capacity become 1 gold each.",
+      "effects": [
+        {
+          "type": "items",
+          "pool": "berries",
+          "count": 7
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_berries_gift.png"
+    },
+    "SWEETS_GIFT": {
+      "name": "Sweets",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift 7 random $t(item.SWEETS) to your partner.",
+      "description": "Seven sweets each give a random Pokémon +10 HP and +1 ATK.",
+      "effects": [
+        {
+          "type": "sweets",
+          "count": 7,
+          "hp": 10,
+          "atk": 1
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_sweets_gift.png"
+    },
+    "DITTO_GIFT": {
+      "name": "Ditto Gift",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift a Ditto to your partner.",
+      "description": "Receive a Ditto. If Ditto is unavailable, receive another copy of one of your Pokémon.",
+      "effects": [
+        {
+          "type": "ditto"
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_ditto_gift.png"
+    },
+    "TICKET_BUNDLE": {
+      "name": "Ticket Bundle",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift a bundle containing a $t(item.EXCHANGE_TICKET), a $t(item.RECYCLE_TICKET) and a $t(item.BRONZE_DOJO_TICKET) to your partner.",
+      "description": "Receive an exchange ticket and a recycle ticket. A random Pokémon gains +50 HP, +5 ATK and +15 AP after 3 stages.",
+      "effects": [
+        {
+          "type": "ticket",
+          "ticket": "exchange",
+          "count": 1
+        },
+        {
+          "type": "ticket",
+          "ticket": "recycle",
+          "count": 1
+        },
+        {
+          "type": "train",
+          "hp": 50,
+          "atk": 5,
+          "ap": 15,
+          "delay": 3
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_ticket_bundle.png"
+    },
+    "HATCH_BUNDLE": {
+      "name": "Hatch Bundle",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift 2 random Hatch Pokémon to your partner. 10% chance to receive a Golden Egg instead.",
+      "description": "Receive 2 Hatch Pokémon with +50 HP, +5 ATK and +15 AP, or a Golden Egg with a 10% chance.",
+      "effects": [
+        {
+          "type": "hatch",
+          "count": 2,
+          "chance": 10,
+          "hp": 50,
+          "atk": 5,
+          "ap": 15
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_hatch_bundle.png"
+    },
+    "REGIONAL_TOUR": {
+      "name": "Regional Tour",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Gift a $t(item.LAPRAS_PASSPORT) to your partner and 10 free shop rolls.",
+      "description": "Receive a Lapras Travel Pass and 10 free shop rerolls.",
+      "effects": [
+        {
+          "type": "ticket",
+          "ticket": "passport",
+          "count": 1
+        },
+        {
+          "type": "rerolls",
+          "count": 10
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_regional_tour.png"
+    },
+    "BANQUET": {
+      "name": "Banquet",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Give a random dish to every Pokémon on your partner's board and bench. On top of that get one mushroom of each type and a picnic set. Bon appétit!",
+      "description": "Every Pokémon gains +45 HP, +4 ATK and +15 AP from the offline banquet.",
+      "effects": [
+        {
+          "type": "team",
+          "hp": 30,
+          "atk": 3,
+          "ap": 10,
+          "def": 0,
+          "spe_def": 0,
+          "speed": 0
+        },
+        {
+          "type": "team",
+          "hp": 15,
+          "atk": 1,
+          "ap": 5,
+          "def": 0,
+          "spe_def": 0,
+          "speed": 0
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_banquet.png"
+    },
+    "SMALL_EXP_GIFT": {
+      "name": "Small Exp Gift",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "Your partner gains 8 XP. Excess XP at max level is given as GOLD.",
+      "description": "Gain 8 XP. Excess XP at maximum level becomes gold.",
+      "effects": [
+        {
+          "type": "xp",
+          "count": 8
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_small_exp_gift.png"
+    },
+    "EMERA": {
+      "name": "Emera",
+      "tier": 1,
+      "price": 0,
+      "pac_description": "+1 EMERA when obtained",
+      "description": "Gain 1 Emera.",
+      "effects": [
+        {
+          "type": "emera",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_emera.png"
+    },
+    "GEMS_BUNDLE": {
+      "name": "Gems Bundle",
+      "tier": 2,
+      "price": 5,
+      "pac_description": "Gift 3 random synergy gems to your partner.",
+      "description": "Choose 3 synergies from your team. Pokémon of each chosen type gain +20 HP, +2 ATK and +5 AP.",
+      "effects": [
+        {
+          "type": "gems",
+          "count": 3,
+          "hp": 20,
+          "atk": 2,
+          "ap": 5
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_gems_bundle.png"
+    },
+    "POTION": {
+      "name": "Potion",
+      "tier": 2,
+      "price": 5,
+      "pac_description": "A potion that heals 10 player HP of the team",
+      "description": "Restore 10 player HP, up to 100.",
+      "effects": [
+        {
+          "type": "heal",
+          "count": 10
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_potion.png"
+    },
+    "FORAGE_BAG": {
+      "name": "Forage Bag",
+      "tier": 2,
+      "price": 15,
+      "pac_description": "Gift 3 random item components",
+      "description": "Receive 3 random item components.",
+      "effects": [
+        {
+          "type": "items",
+          "pool": "components",
+          "count": 3
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_forage_bag.png"
+    },
+    "PRETTY_BOX": {
+      "name": "Pretty Box",
+      "tier": 2,
+      "price": 15,
+      "pac_description": "Gift 2 random completed items to your partner.",
+      "description": "Receive 2 random completed items.",
+      "effects": [
+        {
+          "type": "items",
+          "pool": "crafted",
+          "count": 2
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_pretty_box.png"
+    },
+    "COLLECTION_BOX": {
+      "name": "Collection Box",
+      "tier": 2,
+      "price": 20,
+      "pac_description": "Gift 1 SILK_SCARF, 1 random craftable item, 1 random tool, 2 berries and an apple.",
+      "description": "Receive Silk Scarf, a completed item, a tool and 2 berries. A random Pokémon gains +30 HP and +3 ATK.",
+      "effects": [
+        {
+          "type": "random",
+          "hp": 30,
+          "atk": 3,
+          "ap": 0,
+          "def": 0,
+          "spe_def": 0,
+          "speed": 0
+        },
+        {
+          "type": "item",
+          "id": "silk_scarf"
+        },
+        {
+          "type": "items",
+          "pool": "crafted",
+          "count": 1
+        },
+        {
+          "type": "items",
+          "pool": "tools",
+          "count": 1
+        },
+        {
+          "type": "items",
+          "pool": "berries",
+          "count": 2
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_collection_box.png"
+    },
+    "LARGE_EXP_GIFT": {
+      "name": "Large Exp Gift",
+      "tier": 2,
+      "price": 10,
+      "pac_description": "Your partner gains 24 XP. Excess XP at max level is given as GOLD.",
+      "description": "Gain 24 XP. Excess XP at maximum level becomes gold.",
+      "effects": [
+        {
+          "type": "xp",
+          "count": 24
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_large_exp_gift.png"
+    },
+    "UNCOMMON_GIFT": {
+      "name": "Uncommon Gift",
+      "tier": 2,
+      "price": 8,
+      "pac_description": "Gift a random 2 STAR Additional or Regional Uncommon Pokémon to your partner. It will match your partner's highest active synergy.",
+      "description": "Receive a 2★ Uncommon Pokémon, preferably matching your team's most common type.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Uncommon",
+          "stars": 2
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_uncommon_gift.png"
+    },
+    "RARE_GIFT": {
+      "name": "Rare Gift",
+      "tier": 2,
+      "price": 10,
+      "pac_description": "Gift a random 2 STAR Additional or Regional Rare Pokémon to your partner. It will match your partner's highest active synergy.",
+      "description": "Receive a 2★ Rare Pokémon, preferably matching your team's most common type.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Rare",
+          "stars": 2
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_rare_gift.png"
+    },
+    "GOLDEN_EMERA": {
+      "name": "Golden Emera",
+      "tier": 2,
+      "price": 10,
+      "pac_description": "+3 EMERA when obtained",
+      "description": "Gain 3 Emera.",
+      "effects": [
+        {
+          "type": "emera",
+          "count": 3
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_golden_emera.png"
+    },
+    "COMMON_GIFT": {
+      "name": "Common Gift",
+      "tier": 3,
+      "price": 15,
+      "pac_description": "Gift a random 3 STAR Common Pokémon to your partner. It will match your partner's highest active synergy.",
+      "description": "Receive a 3★ Common Pokémon, preferably matching your team's most common type.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Common",
+          "stars": 3
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_common_gift.png"
+    },
+    "EPIC_GIFT": {
+      "name": "Epic Gift",
+      "tier": 3,
+      "price": 15,
+      "pac_description": "Gift a random 2 STAR Additional or Regional Epic Pokémon to your partner. It will have your partner's highest active synergy.",
+      "description": "Receive a 2★ Epic Pokémon, preferably matching your team's most common type.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Epic",
+          "stars": 2
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_epic_gift.png"
+    },
+    "ULTRA_GIFT": {
+      "name": "Ultra Gift",
+      "tier": 3,
+      "price": 10,
+      "pac_description": "Gift a random 1 STAR Ultra Pokémon to your partner. It will have one of your partner's 2 highest active synergies.",
+      "description": "Receive a 1★ Ultra Pokémon, preferably matching your team's most common type.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Ultra",
+          "stars": 1
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_ultra_gift.png"
+    },
+    "UNIQUE_GIFT": {
+      "name": "Unique Gift",
+      "tier": 3,
+      "price": 15,
+      "pac_description": "Gift a random Unique Pokémon to your partner. It will have your partner's highest active synergy.",
+      "description": "Receive a Unique Pokémon when Unique Pokémon are enabled; otherwise receive an Epic Pokémon.",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Unique",
+          "stars": 1
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_unique_gift.png"
+    },
+    "LEGENDARY_GIFT": {
+      "name": "Legendary Gift",
+      "tier": 3,
+      "price": 40,
+      "pac_description": "Gift a random Legendary Pokémon to your partner. It will have one of your partner's 2 highest active synergies.",
+      "description": "Receive Melmetal when eggs are enabled; otherwise receive a 3★ Ultra Pokémon.",
+      "effects": [
+        {
+          "type": "legendary"
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_legendary_gift.png"
+    },
+    "STAR_GIFT": {
+      "name": "Star Gift",
+      "tier": 3,
+      "price": 15,
+      "pac_description": "Evolve one random Pokémon from your partner's board. If no Pokémon on the board can evolve, one of them will receive a big stat boost.",
+      "description": "Evolve a random deployed Pokémon. If none can evolve, one gains +200 HP, +10 ATK, +50 AP, +5 DEF, +5 SP DEF and +20 speed.",
+      "effects": [
+        {
+          "type": "evolve"
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_star_gift.png"
+    },
+    "TOOLBOX": {
+      "name": "Toolbox",
+      "tier": 3,
+      "price": 20,
+      "pac_description": "Gift 3 random tools to your partner.",
+      "description": "Receive 3 random tools.",
+      "effects": [
+        {
+          "type": "items",
+          "pool": "tools",
+          "count": 3
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_toolbox.png"
+    },
+    "DELUXE_BOX": {
+      "name": "Deluxe Box",
+      "tier": 3,
+      "price": 40,
+      "pac_description": "Gift 1 random Atlas Item to your partner.",
+      "description": "Receive a completed Atlas reward item and 1 Emera.",
+      "effects": [
+        {
+          "type": "items",
+          "pool": "atlas",
+          "count": 1
+        },
+        {
+          "type": "emera",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/town_encounters/gift_deluxe_box.png"
+    }
+  },
+  "encounter_schedule": {
+    "0": [
+      {
+        "id": "azurill",
+        "num": 1,
+        "den": 5
+      },
+      {
+        "id": "bidoof",
+        "num": 1,
+        "den": 5
+      },
+      {
+        "id": "loudred",
+        "num": 1,
+        "den": 5
+      }
+    ],
+    "4": [
+      {
+        "id": "wigglytuff",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "chansey",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "meowth",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "duskull",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "cinccino",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "marowak",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "makuhita",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "magnezone",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "lapras",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "ludicolo",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "spinda",
+        "num": 1,
+        "den": 20
+      }
+    ],
+    "12": [
+      {
+        "id": "kangaskhan",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "wobbuffet",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "kecleon",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "electivire",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "xatu",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "lapras",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "cinccino",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "marowak",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "sableye",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "makuhita",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "omanyte",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "spinda",
+        "num": 1,
+        "den": 20
+      }
+    ],
+    "17": [
+      {
+        "id": "wobbuffet",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "croagunk",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "electivire",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "marowak",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "sableye",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "makuhita",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "chimecho",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "grovyle",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "kecleon",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "regirock",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "munchlax",
+        "num": 1,
+        "den": 20
+      },
+      {
+        "id": "kingambit",
+        "num": 1,
+        "den": 20
+      }
+    ],
+    "20": [
+      {
+        "id": "ampharos",
+        "num": 1,
+        "den": 1
+      }
+    ],
+    "22": [
+      {
+        "id": "dusknoir",
+        "num": 1,
+        "den": 10
+      },
+      {
+        "id": "celebi",
+        "num": 1,
+        "den": 10
+      }
+    ]
+  },
+  "stage_zero_maps_to": 1,
+  "portal_stages": [
+    1,
+    10,
+    20
+  ],
+  "item_carousel_stages": [
+    4,
+    12,
+    17,
+    22,
+    27,
+    34
+  ],
+  "encounters": {
+    "kecleon": {
+      "name": "Kecleon",
+      "pac_description": "Kecleon sells Synergy items for {{cost}} GOLD",
+      "description": "Buy one item related to your team for 10 gold.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/kecleon.png",
+      "price": 10,
+      "pool": "synergy_items"
+    },
+    "chansey": {
+      "name": "Chansey",
+      "pac_description": "Chansey sells EGG_FOR_SELL for {{cost}} GOLD",
+      "description": "Buy an egg for 7 gold. If eggs are disabled, receive a Hatch Pokémon instead.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/chansey.png",
+      "price": 7,
+      "pool": "egg"
+    },
+    "electivire": {
+      "name": "Electivire",
+      "pac_description": "Electivire sells tools for {{cost}} GOLD",
+      "description": "Buy one tool for 10 gold.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/electivire.png",
+      "price": 10,
+      "pool": "tools"
+    },
+    "xatu": {
+      "name": "Xatu",
+      "pac_description": "Xatu gives a TREASURE_BOX to all players. You wonder what's inside.",
+      "description": "Receive a treasure box. It opens when your player HP is 40 or less.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "treasure"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/xatu.png",
+      "price": 0
+    },
+    "kangaskhan": {
+      "name": "Kangaskhan",
+      "pac_description": "Kangashkhan sells complete craftable items for {{cost}} GOLD",
+      "description": "Buy one completed item for 10 gold.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/kangaskhan.png",
+      "price": 10,
+      "pool": "full_items"
+    },
+    "duskull": {
+      "name": "Duskull",
+      "pac_description": "Duskull proposes coins that increase your long term money income",
+      "description": "Receive 5 gold and 1 extra gold after each completed round.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "gold",
+          "count": 5
+        },
+        {
+          "type": "income",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/duskull.png",
+      "price": 0
+    },
+    "meowth": {
+      "name": "Meowth",
+      "pac_description": "Meowth proposes AMULET_COIN that let you earn GOLD from kills but reduce your max interest",
+      "description": "Receive 3 gold. After each won fight, gain 2 gold; maximum interest is reduced by 1.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "gold",
+          "count": 3
+        },
+        {
+          "type": "flag",
+          "flag": "amulet"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/meowth.png",
+      "price": 0
+    },
+    "marowak": {
+      "name": "Marowak",
+      "pac_description": "Marowak makes the next PvE fight more difficult",
+      "description": "The next wild Pokémon fight is harder: enemy Pokémon gain 25% HP and 3 ATK.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "marowak"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/marowak.png",
+      "price": 0
+    },
+    "wobbuffet": {
+      "name": "Wobbuffet",
+      "pac_description": "Wobbuffet let you recycle the items hold by a Pokémon into their base components",
+      "description": "Receive a recycle ticket. Use it to turn a completed inventory item into two components.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "ticket",
+          "ticket": "recycle",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/wobbuffet.png",
+      "price": 0
+    },
+    "croagunk": {
+      "name": "Croagunk",
+      "pac_description": "Croagunk let you swap an unused item to another one of the same category",
+      "description": "Receive an exchange ticket. Use it to exchange an inventory item for another of the same kind.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "ticket",
+          "ticket": "exchange",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/croagunk.png",
+      "price": 0
+    },
+    "spinda": {
+      "name": "Spinda",
+      "pac_description": "Spinda changes the direction of rotation of the carousel randomly",
+      "description": "Reverse the town carousel direction, refresh the shop for free, and gain 3 free shop rerolls.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "refresh"
+        },
+        {
+          "type": "rerolls",
+          "count": 3
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/spinda.png",
+      "price": 0
+    },
+    "regirock": {
+      "name": "Regirock",
+      "pac_description": "Regirock grants all players 15 additional HP",
+      "description": "Gain 15 player HP.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "heal_uncapped",
+          "count": 15
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/regirock.png",
+      "price": 0
+    },
+    "munchlax": {
+      "name": "Munchlax",
+      "pac_description": "Munchlax brought a PICNIC_SET for everyone",
+      "description": "Enjoy a picnic. Your team gains +30 HP and +3 ATK for the next fight.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "next_fight",
+          "hp": 30,
+          "atk": 3
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/munchlax.png",
+      "price": 0
+    },
+    "sableye": {
+      "name": "Sableye",
+      "pac_description": "Sableye proposes synergy gems that increase your synergies levels",
+      "description": "Gain a synergy gem: Pokémon of your most common type gain +30 HP, +3 ATK and +10 AP.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "gems",
+          "count": 1,
+          "hp": 30,
+          "atk": 3,
+          "ap": 10
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/sableye.png",
+      "price": 0
+    },
+    "celebi": {
+      "name": "Celebi",
+      "pac_description": "Celebi gives an EMERA to all players",
+      "description": "Gain 1 Emera.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "emera",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/celebi.png",
+      "price": 0
+    },
+    "makuhita": {
+      "name": "Makuhita",
+      "pac_description": "Makuhita trains one of your Pokémon for several stages to improve their stats",
+      "description": "Train a random Pokémon for 3 stages. The reward increases at stages 10 and 15.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "dojo"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/makuhita.png",
+      "price": 0
+    },
+    "wigglytuff": {
+      "name": "Wigglytuff",
+      "pac_description": "Complete missions for Wigglytuff Guild to earn rewards",
+      "description": "Accept a mission: win 2 fights to receive 30 gold.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "mission"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/wigglytuff.png",
+      "price": 0
+    },
+    "cinccino": {
+      "name": "Cinccino",
+      "pac_description": "Cinccino offers elegant SILK_SCARF",
+      "description": "Receive a Silk Scarf.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "item",
+          "id": "silk_scarf"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/cinccino.png",
+      "price": 0
+    },
+    "magnezone": {
+      "name": "Magnezone",
+      "pac_description": "Magnezone is looking for an outlaw and offers a reward to find them",
+      "description": "An outlaw will appear between stages 5 and 15. Catch Drowzee for 10 gold.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "outlaw"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/magnezone.png",
+      "price": 0
+    },
+    "kingambit": {
+      "name": "Kingambit",
+      "pac_description": "Kingambit has given the player in first place the LEADERS_CREST. Beat them in battle to earn extra GOLD!",
+      "description": "Gain 4 gold after winning your next fight.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "leader"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/kingambit.png",
+      "price": 0
+    },
+    "lapras": {
+      "name": "Lapras",
+      "pac_description": "Lapras offers a ride to go to a different region.",
+      "description": "Receive a Lapras Travel Pass to travel to another region.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "ticket",
+          "ticket": "passport",
+          "count": 1
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/lapras.png",
+      "price": 0
+    },
+    "chimecho": {
+      "name": "Chimecho",
+      "pac_description": "Chimecho can convene an assembly with the SOOTHE_BELL",
+      "description": "Refresh the shop with Pokémon sharing a type with your team.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "refresh_type"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/chimecho.png",
+      "price": 0
+    },
+    "grovyle": {
+      "name": "Grovyle",
+      "pac_description": "Grovyle stole the Time Gears ! The next two stages are skipped.",
+      "description": "Skip the next two stages. You will continue at stage 20.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "skip",
+          "count": 2
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/grovyle.png",
+      "price": 0
+    },
+    "dusknoir": {
+      "name": "Dusknoir",
+      "pac_description": "Dusknoir claims all the EMERA you earn over the next 2 stages.",
+      "description": "Dusknoir takes the Emera you earn over the next 2 stages.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "dusknoir"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/dusknoir.png",
+      "price": 0
+    },
+    "omanyte": {
+      "name": "Omanyte",
+      "pac_description": "Omanyte dug up some old fossils",
+      "description": "Choose one fossil item.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/omanyte.png",
+      "price": 0,
+      "pool": "fossils"
+    },
+    "ampharos": {
+      "name": "Ampharos",
+      "pac_description": "Where has everyone gone? Ampharos gives you the Connection Orb to help you find your friends.",
+      "description": "Use the Connection Orb to receive another copy of a Pokémon on your team.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "copy"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/ampharos.png",
+      "price": 0
+    },
+    "azurill": {
+      "name": "Azurill",
+      "pac_description": "Azurill's has a big brother to take care of him. When picking your starter, also get its evolution.",
+      "description": "Receive a 2★ Common Pokémon, preferably Azurill when it is available.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "unit",
+          "tier": "Common",
+          "stars": 2
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/azurill.png",
+      "price": 0
+    },
+    "bidoof": {
+      "name": "Bidoof",
+      "pac_description": "Yup yup! Bidoof brings Uncommon starters to the game !",
+      "description": "Choose one of three Uncommon starter Pokémon.",
+      "mode": "units",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/bidoof.png",
+      "price": 0,
+      "pool": "Uncommon"
+    },
+    "loudred": {
+      "name": "Loudred",
+      "pac_description": "WAKE UP! Starter Pokémon are Rare this game.",
+      "description": "Choose one of three Rare starter Pokémon.",
+      "mode": "units",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/loudred.png",
+      "price": 0,
+      "pool": "Rare"
+    },
+    "spoink": {
+      "name": "Spoink",
+      "pac_description": "Spoink lost their pearl ! Find it in a shop reroll to claim the 20 GOLD reward.",
+      "description": "Search for Spoink's pearl by rerolling the shop. Each reroll has a 1 in 3 chance to earn 20 gold.",
+      "mode": "claim",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "spoink"
+        }
+      ],
+      "icon": "res://assets/emeras/encounters/spoink.png",
+      "price": 0
+    },
+    "ludicolo": {
+      "name": "Ludicolo",
+      "pac_description": "Ludicolo celebrates the carnival and offers instruments to join in the festivities.",
+      "description": "Choose one instrument-like reward item for your team.",
+      "mode": "items",
+      "effects": [],
+      "icon": "res://assets/emeras/encounters/ludicolo.png",
+      "price": 0,
+      "pool": "instruments"
+    }
+  },
+  "encounter_order": [
+    "kecleon",
+    "chansey",
+    "electivire",
+    "xatu",
+    "kangaskhan",
+    "duskull",
+    "meowth",
+    "marowak",
+    "wobbuffet",
+    "croagunk",
+    "spinda",
+    "regirock",
+    "munchlax",
+    "sableye",
+    "celebi",
+    "makuhita",
+    "wigglytuff",
+    "cinccino",
+    "magnezone",
+    "kingambit",
+    "lapras",
+    "chimecho",
+    "grovyle",
+    "dusknoir",
+    "omanyte",
+    "ampharos",
+    "azurill",
+    "bidoof",
+    "loudred",
+    "spoink",
+    "ludicolo"
+  ],
+  "pools": {
+    "components": [
+      "miracle_seed",
+      "mystic_water",
+      "heart_scale",
+      "never_melt_ice",
+      "charcoal",
+      "magnet",
+      "black_glasses",
+      "twisted_spoon"
+    ],
+    "crafted": [
+      "old_amber",
+      "dawn_stone",
+      "water_stone",
+      "thunder_stone",
+      "fire_stone",
+      "moon_stone",
+      "dusk_stone",
+      "leaf_stone",
+      "ice_stone",
+      "choice_specs",
+      "soul_dew",
+      "upgrade",
+      "reaper_cloth",
+      "ability_shield",
+      "power_lens",
+      "pokemonomicon",
+      "heavy_duty_boots",
+      "aqua_egg",
+      "blue_orb",
+      "scope_lens",
+      "star_dust",
+      "green_orb",
+      "deep_sea_tooth",
+      "shiny_charm",
+      "xray_vision",
+      "razor_fang",
+      "gracidea_flower",
+      "loaded_dice",
+      "punching_glove",
+      "muscle_band",
+      "wonder_box",
+      "smoke_ball",
+      "wide_lens",
+      "razor_claw",
+      "safety_goggles",
+      "kings_rock",
+      "sticky_barb",
+      "protective_pads",
+      "max_revive",
+      "assault_vest",
+      "shell_bell",
+      "poke_doll",
+      "red_orb",
+      "flame_orb",
+      "rocky_helmet",
+      "friend_bow",
+      "black_belt",
+      "mach_ribbon",
+      "explosive_band",
+      "twist_band",
+      "lucky_ribbon",
+      "big_eater_belt",
+      "cover_band",
+      "efficient_bandanna"
+    ],
+    "full_items": [
+      "old_amber",
+      "choice_specs",
+      "soul_dew",
+      "upgrade",
+      "reaper_cloth",
+      "ability_shield",
+      "power_lens",
+      "pokemonomicon",
+      "heavy_duty_boots",
+      "aqua_egg",
+      "blue_orb",
+      "scope_lens",
+      "star_dust",
+      "green_orb",
+      "deep_sea_tooth",
+      "shiny_charm",
+      "xray_vision",
+      "razor_fang",
+      "gracidea_flower",
+      "loaded_dice",
+      "punching_glove",
+      "muscle_band",
+      "wonder_box",
+      "smoke_ball",
+      "wide_lens",
+      "razor_claw",
+      "safety_goggles",
+      "kings_rock",
+      "sticky_barb",
+      "protective_pads",
+      "max_revive",
+      "assault_vest",
+      "shell_bell",
+      "poke_doll",
+      "red_orb",
+      "flame_orb",
+      "rocky_helmet",
+      "friend_bow",
+      "black_belt",
+      "mach_ribbon",
+      "explosive_band",
+      "twist_band",
+      "lucky_ribbon",
+      "big_eater_belt",
+      "cover_band",
+      "efficient_bandanna"
+    ],
+    "fossils": [
+      "fossil_stone",
+      "old_amber"
+    ],
+    "synergy_items": [
+      "dawn_stone",
+      "water_stone",
+      "thunder_stone",
+      "fire_stone",
+      "moon_stone",
+      "dusk_stone",
+      "leaf_stone",
+      "ice_stone",
+      "miracle_seed",
+      "mystic_water",
+      "charcoal",
+      "magnet",
+      "never_melt_ice"
+    ],
+    "tools": [
+      "ability_shield",
+      "xray_vision",
+      "smoke_ball",
+      "wide_lens",
+      "safety_goggles",
+      "poke_doll",
+      "loaded_dice",
+      "shiny_charm"
+    ],
+    "atlas": [
+      "max_revive",
+      "red_orb",
+      "blue_orb",
+      "green_orb",
+      "shiny_charm",
+      "soul_dew"
+    ],
+    "instruments": [
+      "scope_lens",
+      "power_lens",
+      "shell_bell",
+      "lucky_ribbon",
+      "mach_ribbon"
+    ],
+    "berries": [
+      "aguav_berry",
+      "apicot_berry",
+      "aspear_berry",
+      "babiri_berry",
+      "cheri_berry",
+      "chesto_berry",
+      "ganlon_berry",
+      "jaboca_berry",
+      "lansat_berry",
+      "leppa_berry",
+      "liechi_berry",
+      "lum_berry",
+      "oran_berry",
+      "pecha_berry",
+      "persim_berry",
+      "petaya_berry",
+      "rawst_berry",
+      "rowap_berry",
+      "salac_berry",
+      "sitrus_berry",
+      "golden_razz_berry",
+      "golden_nanab_berry",
+      "golden_pinap_berry"
+    ]
+  },
+  "units": {
+    "pikachu": {
+      "tier": "Common",
+      "types": [
+        "ELECTRIC",
+        "FAIRY"
+      ],
+      "names": [
+        "Pichu",
+        "Pikachu",
+        "Raichu"
+      ],
+      "base": true
+    },
+    "charmander": {
+      "tier": "Common",
+      "types": [
+        "DRAGON",
+        "FIRE"
+      ],
+      "names": [
+        "Charmander",
+        "Charmeleon",
+        "Charizard"
+      ],
+      "base": true
+    },
+    "squirtle": {
+      "tier": "Common",
+      "types": [
+        "WATER",
+        "FIELD"
+      ],
+      "names": [
+        "Squirtle",
+        "Wartortle",
+        "Blastoise"
+      ],
+      "base": true
+    },
+    "geodude": {
+      "tier": "Common",
+      "types": [
+        "GROUND",
+        "ROCK"
+      ],
+      "names": [
+        "Geodude",
+        "Graveler",
+        "Golem"
+      ],
+      "base": true
+    },
+    "machop": {
+      "tier": "Uncommon",
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "names": [
+        "Machop",
+        "Machoke",
+        "Machamp"
+      ],
+      "base": true
+    },
+    "bulbasaur": {
+      "tier": "Rare",
+      "types": [
+        "GRASS",
+        "POISON",
+        "FLORA"
+      ],
+      "names": [
+        "Bulbasaur",
+        "Ivysaur",
+        "Venusaur"
+      ],
+      "base": true
+    },
+    "abra": {
+      "tier": "Rare",
+      "types": [
+        "PSYCHIC",
+        "HUMAN"
+      ],
+      "names": [
+        "Abra",
+        "Kadabra",
+        "Alakazam"
+      ],
+      "base": true
+    },
+    "gastly": {
+      "tier": "Ultra",
+      "types": [
+        "GHOST",
+        "POISON",
+        "AMORPHOUS"
+      ],
+      "names": [
+        "Gastly",
+        "Haunter",
+        "Gengar"
+      ],
+      "base": true
+    },
+    "eevee": {
+      "tier": "Special",
+      "types": [
+        "NORMAL",
+        "FIELD"
+      ],
+      "names": [
+        "Eevee"
+      ],
+      "base": true
+    },
+    "magikarp": {
+      "tier": "Special",
+      "types": [
+        "WATER"
+      ],
+      "names": [
+        "Magikarp"
+      ],
+      "base": true
+    },
+    "caterpie": {
+      "tier": "Common",
+      "types": [
+        "BUG",
+        "AMORPHOUS"
+      ],
+      "names": [
+        "Caterpie",
+        "Metapod",
+        "Butterfree"
+      ],
+      "base": true
+    },
+    "azurill": {
+      "tier": "Common",
+      "types": [
+        "WATER",
+        "FAIRY",
+        "BABY"
+      ],
+      "names": [
+        "Azurill",
+        "Marill",
+        "Azumarill"
+      ],
+      "base": true
+    },
+    "zubat": {
+      "tier": "Common",
+      "types": [
+        "POISON",
+        "FLYING",
+        "SOUND"
+      ],
+      "names": [
+        "Zubat",
+        "Golbat",
+        "Crobat"
+      ],
+      "base": true
+    },
+    "litwick": {
+      "tier": "Common",
+      "types": [
+        "GHOST",
+        "FIRE",
+        "LIGHT"
+      ],
+      "names": [
+        "Litwick",
+        "Lampent",
+        "Chandelure"
+      ],
+      "base": true
+    },
+    "horsea": {
+      "tier": "Uncommon",
+      "types": [
+        "DRAGON",
+        "WATER"
+      ],
+      "names": [
+        "Horsea",
+        "Seadra",
+        "Kingdra"
+      ],
+      "base": true
+    },
+    "treecko": {
+      "tier": "Uncommon",
+      "types": [
+        "GRASS",
+        "MONSTER"
+      ],
+      "names": [
+        "Treecko",
+        "Grovyle",
+        "Sceptile"
+      ],
+      "base": true
+    },
+    "omanyte": {
+      "tier": "Uncommon",
+      "types": [
+        "FOSSIL",
+        "WATER",
+        "AMORPHOUS"
+      ],
+      "names": [
+        "Omanyte",
+        "Omastar",
+        "Omastar"
+      ],
+      "base": true
+    },
+    "larvitar": {
+      "tier": "Rare",
+      "types": [
+        "DARK",
+        "MONSTER",
+        "ROCK"
+      ],
+      "names": [
+        "Larvitar",
+        "Pupitar",
+        "Tyranitar"
+      ],
+      "base": true
+    },
+    "gible": {
+      "tier": "Epic",
+      "types": [
+        "DRAGON",
+        "GROUND",
+        "MONSTER"
+      ],
+      "names": [
+        "Gible",
+        "Gabite",
+        "Garchomp"
+      ],
+      "base": true
+    },
+    "timburr": {
+      "tier": "Ultra",
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "names": [
+        "Timburr",
+        "Gurdurr",
+        "Conkeldurr"
+      ],
+      "base": true
+    },
+    "mareep": {
+      "tier": "Common",
+      "types": [
+        "ELECTRIC",
+        "FIELD",
+        "LIGHT"
+      ],
+      "names": [
+        "Mareep",
+        "Flaaffy",
+        "Ampharos"
+      ],
+      "base": false
+    },
+    "sewaddle": {
+      "tier": "Uncommon",
+      "types": [
+        "GRASS",
+        "BUG"
+      ],
+      "names": [
+        "Sewaddle",
+        "Swadloon",
+        "Leavanny"
+      ],
+      "base": false
+    },
+    "igglybuff": {
+      "tier": "Uncommon",
+      "types": [
+        "NORMAL",
+        "FAIRY",
+        "BABY"
+      ],
+      "names": [
+        "Igglybuff",
+        "Jigglypuff",
+        "Wigglytuff"
+      ],
+      "base": false
+    },
+    "duskull": {
+      "tier": "Uncommon",
+      "types": [
+        "DARK",
+        "GHOST"
+      ],
+      "names": [
+        "Duskull",
+        "Dusclops",
+        "Dusknoir"
+      ],
+      "base": false
+    },
+    "snivy": {
+      "tier": "Rare",
+      "types": [
+        "GRASS",
+        "FIELD"
+      ],
+      "names": [
+        "Snivy",
+        "Servine",
+        "Serperior"
+      ],
+      "base": false
+    },
+    "togepi": {
+      "tier": "Rare",
+      "types": [
+        "FAIRY",
+        "NORMAL",
+        "BABY"
+      ],
+      "names": [
+        "Togepi",
+        "Togetic",
+        "Togekiss"
+      ],
+      "base": false
+    },
+    "magby": {
+      "tier": "Rare",
+      "types": [
+        "FIRE",
+        "HUMAN",
+        "BABY"
+      ],
+      "names": [
+        "Magby",
+        "Magmar",
+        "Magmortar"
+      ],
+      "base": false
+    },
+    "whismur": {
+      "tier": "Rare",
+      "types": [
+        "NORMAL",
+        "SOUND"
+      ],
+      "names": [
+        "Whismur",
+        "Loudred",
+        "Exploud"
+      ],
+      "base": false
+    },
+    "budew": {
+      "tier": "Epic",
+      "types": [
+        "GRASS",
+        "POISON",
+        "BABY"
+      ],
+      "names": [
+        "Budew",
+        "Roselia",
+        "Roserade"
+      ],
+      "base": false
+    },
+    "litten": {
+      "tier": "Epic",
+      "types": [
+        "FIRE",
+        "DARK",
+        "FIELD"
+      ],
+      "names": [
+        "Litten",
+        "Torracat",
+        "Incineroar"
+      ],
+      "base": false
+    },
+    "sprigatito": {
+      "tier": "Common",
+      "types": [
+        "GRASS",
+        "FLORA",
+        "DARK"
+      ],
+      "names": [
+        "Sprigatito",
+        "Floragato",
+        "Meowscarada"
+      ],
+      "base": false
+    },
+    "solosis": {
+      "tier": "Ultra",
+      "types": [
+        "PSYCHIC",
+        "AMORPHOUS"
+      ],
+      "names": [
+        "Solosis",
+        "Duosion",
+        "Reuniclus"
+      ],
+      "base": false
+    },
+    "spearow": {
+      "tier": "Common",
+      "types": [
+        "FLYING"
+      ],
+      "names": [
+        "Spearow",
+        "Fearow",
+        "Fearow"
+      ],
+      "base": false
+    },
+    "taillow": {
+      "tier": "Rare",
+      "types": [
+        "FLYING"
+      ],
+      "names": [
+        "Taillow",
+        "Swellow",
+        "Swellow"
+      ],
+      "base": false
+    },
+    "elekid": {
+      "tier": "Epic",
+      "types": [
+        "ELECTRIC",
+        "BABY"
+      ],
+      "names": [
+        "Elekid",
+        "Electabuzz",
+        "Electivire"
+      ],
+      "base": false
+    },
+    "trapinch": {
+      "tier": "Rare",
+      "types": [
+        "BUG",
+        "GROUND"
+      ],
+      "names": [
+        "Trapinch",
+        "Vibrava",
+        "Flygon"
+      ],
+      "base": false
+    },
+    "swinub": {
+      "tier": "Common",
+      "types": [
+        "GROUND"
+      ],
+      "names": [
+        "Swinub",
+        "Piloswine",
+        "Mamoswine"
+      ],
+      "base": false
+    },
+    "aron": {
+      "tier": "Common",
+      "types": [
+        "MONSTER",
+        "ROCK"
+      ],
+      "names": [
+        "Aron",
+        "Lairon",
+        "Aggron"
+      ],
+      "base": false
+    },
+    "pawmi": {
+      "tier": "Rare",
+      "types": [
+        "ELECTRIC",
+        "FIGHTING"
+      ],
+      "names": [
+        "Pawmi",
+        "Pawmo",
+        "Pawmot"
+      ],
+      "base": false
+    },
+    "fuecoco": {
+      "tier": "Epic",
+      "types": [
+        "FIRE",
+        "SOUND",
+        "GHOST"
+      ],
+      "names": [
+        "Fuecoco",
+        "Crocalor",
+        "Skeledirge"
+      ],
+      "base": false
+    },
+    "weedle": {
+      "tier": "Common",
+      "types": [
+        "BUG",
+        "POISON"
+      ],
+      "names": [
+        "Weedle",
+        "Kakuna",
+        "Beedrill"
+      ],
+      "base": false
+    },
+    "spinarak": {
+      "tier": "Uncommon",
+      "types": [
+        "BUG",
+        "POISON",
+        "WILD"
+      ],
+      "names": [
+        "Spinarak",
+        "Ariados",
+        "Ariados"
+      ],
+      "base": false
+    },
+    "bounsweet": {
+      "tier": "Epic",
+      "types": [
+        "GRASS",
+        "FIGHTING"
+      ],
+      "names": [
+        "Bounsweet",
+        "Steenee",
+        "Tsareena"
+      ],
+      "base": false
+    },
+    "darumaka": {
+      "tier": "Epic",
+      "types": [
+        "FIRE",
+        "PSYCHIC",
+        "WILD"
+      ],
+      "names": [
+        "Darumaka",
+        "Darmanitan",
+        "Darmanitan"
+      ],
+      "base": false
+    },
+    "beldum": {
+      "tier": "Epic",
+      "types": [
+        "PSYCHIC",
+        "STEEL"
+      ],
+      "names": [
+        "Beldum",
+        "Metang",
+        "Metagross"
+      ],
+      "base": false
+    },
+    "phanpy": {
+      "tier": "Rare",
+      "types": [
+        "GROUND",
+        "BABY",
+        "WILD"
+      ],
+      "names": [
+        "Phanpy",
+        "Donphan",
+        "Donphan"
+      ],
+      "base": false
+    },
+    "quaxly": {
+      "tier": "Uncommon",
+      "types": [
+        "FIGHTING",
+        "FLYING",
+        "AQUATIC"
+      ],
+      "names": [
+        "Quaxly",
+        "Quaxwell",
+        "Quaquaval"
+      ],
+      "base": false
+    },
+    "rockruff": {
+      "tier": "Epic",
+      "types": [
+        "ROCK",
+        "WILD"
+      ],
+      "names": [
+        "Rockruff",
+        "Lycanroc",
+        "Lycanroc"
+      ],
+      "base": false
+    },
+    "grookey": {
+      "tier": "Ultra",
+      "types": [
+        "SOUND",
+        "GRASS"
+      ],
+      "names": [
+        "Grookey",
+        "Thwackey",
+        "Rillaboom"
+      ],
+      "base": false
+    },
+    "magnemite": {
+      "tier": "Uncommon",
+      "types": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "names": [
+        "Magnemite",
+        "Magneton",
+        "Magnezone"
+      ],
+      "base": false
+    },
+    "aerodactyl": {
+      "tier": "Unique",
+      "types": [
+        "ROCK",
+        "FLYING",
+        "FOSSIL"
+      ],
+      "names": [
+        "Aerodactyl"
+      ],
+      "base": false
+    },
+    "absol": {
+      "tier": "Unique",
+      "types": [
+        "DARK"
+      ],
+      "names": [
+        "Absol"
+      ],
+      "base": false
+    },
+    "farfetch_d": {
+      "tier": "Unique",
+      "types": [
+        "FLYING",
+        "NORMAL"
+      ],
+      "names": [
+        "Farfetch'd"
+      ],
+      "base": false
+    },
+    "scyther": {
+      "tier": "Unique",
+      "types": [
+        "BUG",
+        "FLYING"
+      ],
+      "names": [
+        "Scyther"
+      ],
+      "base": false
+    },
+    "zangoose": {
+      "tier": "Unique",
+      "types": [
+        "NORMAL"
+      ],
+      "names": [
+        "Zangoose"
+      ],
+      "base": false
+    },
+    "bruxish": {
+      "tier": "Unique",
+      "types": [
+        "WATER",
+        "PSYCHIC"
+      ],
+      "names": [
+        "Bruxish"
+      ],
+      "base": false
+    },
+    "heracross": {
+      "tier": "Unique",
+      "types": [
+        "BUG",
+        "FIGHTING"
+      ],
+      "names": [
+        "Heracross"
+      ],
+      "base": false
+    },
+    "seviper": {
+      "tier": "Unique",
+      "types": [
+        "POISON",
+        "MONSTER"
+      ],
+      "names": [
+        "Seviper"
+      ],
+      "base": false
+    },
+    "mimikyu": {
+      "tier": "Unique",
+      "types": [
+        "GHOST",
+        "FAIRY",
+        "AMORPHOUS"
+      ],
+      "names": [
+        "Mimikyu"
+      ],
+      "base": false
+    },
+    "tyrogue": {
+      "tier": "Unique",
+      "types": [
+        "FIGHTING",
+        "HUMAN",
+        "BABY"
+      ],
+      "names": [
+        "Tyrogue"
+      ],
+      "base": false
+    },
+    "kubfu": {
+      "tier": "Unique",
+      "types": [
+        "FIGHTING",
+        "BABY"
+      ],
+      "names": [
+        "Kubfu"
+      ],
+      "base": false
+    },
+    "carnivine": {
+      "tier": "Unique",
+      "types": [
+        "MONSTER",
+        "GRASS",
+        "FLORA"
+      ],
+      "names": [
+        "Carnivine"
+      ],
+      "base": false
+    }
+  },
+  "hatch": [
+    "abra",
+    "azurill",
+    "bulbasaur",
+    "caterpie",
+    "charmander",
+    "gastly",
+    "geodude",
+    "gible",
+    "horsea",
+    "larvitar",
+    "litwick",
+    "machop",
+    "omanyte",
+    "pikachu",
+    "squirtle",
+    "timburr",
+    "treecko",
+    "zubat"
+  ],
+  "areas": [
+    {
+      "id": "magma_cavern3",
+      "name": "Magma Cavern",
+      "synergies": [
+        "FIRE",
+        "DRAGON",
+        "MONSTER"
+      ],
+      "icon": "res://assets/backgrounds/previews/magma_cavern3.png"
+    },
+    {
+      "id": "tiny_woods",
+      "name": "Tiny Woods",
+      "synergies": [
+        "BUG",
+        "BABY",
+        "NORMAL"
+      ],
+      "icon": "res://assets/backgrounds/previews/tiny_woods.png"
+    },
+    {
+      "id": "amp_plains",
+      "name": "Amp Plains",
+      "synergies": [
+        "ELECTRIC",
+        "FIELD",
+        "SOUND"
+      ],
+      "icon": "res://assets/backgrounds/previews/amp_plains.png"
+    },
+    {
+      "id": "mt_travail",
+      "name": "Mt. Travail",
+      "synergies": [
+        "FIGHTING",
+        "HUMAN",
+        "FOSSIL"
+      ],
+      "icon": "res://assets/backgrounds/previews/mt_travail.png"
+    },
+    {
+      "id": "grass_maze",
+      "name": "Grass Maze",
+      "synergies": [
+        "GRASS",
+        "FIELD",
+        "NORMAL"
+      ],
+      "icon": "res://assets/backgrounds/previews/grass_maze.png"
+    },
+    {
+      "id": "northwind_field",
+      "name": "Northwind Field",
+      "synergies": [
+        "WATER",
+        "FIELD",
+        "SOUND"
+      ],
+      "icon": "res://assets/backgrounds/previews/northwind_field.png"
+    },
+    {
+      "id": "barren_valley",
+      "name": "Barren Valley",
+      "synergies": [
+        "ROCK",
+        "FIGHTING",
+        "GHOST"
+      ],
+      "icon": "res://assets/backgrounds/previews/barren_valley.png"
+    },
+    {
+      "id": "crystal_cave1",
+      "name": "Crystal Cave",
+      "synergies": [
+        "PSYCHIC",
+        "SOUND",
+        "FAIRY"
+      ],
+      "icon": "res://assets/backgrounds/previews/crystal_cave1.png"
+    },
+    {
+      "id": "beach_cave",
+      "name": "Beach Cave",
+      "synergies": [
+        "AQUATIC",
+        "GROUND",
+        "FOSSIL"
+      ],
+      "icon": "res://assets/backgrounds/previews/beach_cave.png"
+    },
+    {
+      "id": "mt_blaze",
+      "name": "Mt. Blaze",
+      "synergies": [
+        "FIRE",
+        "FLYING",
+        "WILD"
+      ],
+      "icon": "res://assets/backgrounds/previews/mt_blaze.png"
+    },
+    {
+      "id": "forest_path",
+      "name": "Forest Path",
+      "synergies": [
+        "GRASS",
+        "BUG",
+        "BABY"
+      ],
+      "icon": "res://assets/backgrounds/previews/forest_path.png"
+    },
+    {
+      "id": "murky_cave",
+      "name": "Murky Cave",
+      "synergies": [
+        "GHOST",
+        "GROUND",
+        "HUMAN"
+      ],
+      "icon": "res://assets/backgrounds/previews/murky_cave.png"
+    },
+    {
+      "id": "craggy_coast",
+      "name": "Craggy Coast",
+      "synergies": [
+        "WATER",
+        "FIGHTING",
+        "MONSTER"
+      ],
+      "icon": "res://assets/backgrounds/previews/craggy_coast.png"
+    },
+    {
+      "id": "waterfall_cave",
+      "name": "Waterfall Cave",
+      "synergies": [
+        "WATER",
+        "GROUND",
+        "SOUND"
+      ],
+      "icon": "res://assets/backgrounds/previews/waterfall_cave.png"
+    }
+  ],
+  "items": {
+    "miracle_seed": {
+      "name": "Miracle Seed",
+      "kind": "component",
+      "icon": "res://assets/items/miracle_seed.png",
+      "recipe": []
+    },
+    "mystic_water": {
+      "name": "Mystic Water",
+      "kind": "component",
+      "icon": "res://assets/items/mystic_water.png",
+      "recipe": []
+    },
+    "heart_scale": {
+      "name": "Heart Scale",
+      "kind": "component",
+      "icon": "res://assets/items/heart_scale.png",
+      "recipe": []
+    },
+    "never_melt_ice": {
+      "name": "Never Melt Ice",
+      "kind": "component",
+      "icon": "res://assets/items/never_melt_ice.png",
+      "recipe": []
+    },
+    "charcoal": {
+      "name": "Charcoal",
+      "kind": "component",
+      "icon": "res://assets/items/charcoal.png",
+      "recipe": []
+    },
+    "magnet": {
+      "name": "Magnet",
+      "kind": "component",
+      "icon": "res://assets/items/magnet.png",
+      "recipe": []
+    },
+    "black_glasses": {
+      "name": "Black Glasses",
+      "kind": "component",
+      "icon": "res://assets/items/black_glasses.png",
+      "recipe": []
+    },
+    "twisted_spoon": {
+      "name": "Twisted Spoon",
+      "kind": "component",
+      "icon": "res://assets/items/twisted_spoon.png",
+      "recipe": []
+    },
+    "fossil_stone": {
+      "name": "Fossil Stone",
+      "kind": "component",
+      "icon": "res://assets/items/fossil_stone.png",
+      "recipe": []
+    },
+    "silk_scarf": {
+      "name": "Silk Scarf",
+      "kind": "component",
+      "icon": "res://assets/items/silk_scarf.png",
+      "recipe": []
+    },
+    "old_amber": {
+      "name": "Old Amber",
+      "kind": "crafted",
+      "icon": "res://assets/items/old_amber.png",
+      "recipe": [
+        "fossil_stone",
+        "fossil_stone"
+      ]
+    },
+    "dawn_stone": {
+      "name": "Dawn Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/dawn_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "twisted_spoon"
+      ]
+    },
+    "water_stone": {
+      "name": "Water Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/water_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "mystic_water"
+      ]
+    },
+    "thunder_stone": {
+      "name": "Thunder Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/thunder_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "magnet"
+      ]
+    },
+    "fire_stone": {
+      "name": "Fire Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/fire_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "charcoal"
+      ]
+    },
+    "moon_stone": {
+      "name": "Moon Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/moon_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "heart_scale"
+      ]
+    },
+    "dusk_stone": {
+      "name": "Dusk Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/dusk_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "black_glasses"
+      ]
+    },
+    "leaf_stone": {
+      "name": "Leaf Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/leaf_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "miracle_seed"
+      ]
+    },
+    "ice_stone": {
+      "name": "Ice Stone",
+      "kind": "crafted",
+      "icon": "res://assets/items/ice_stone.png",
+      "recipe": [
+        "fossil_stone",
+        "never_melt_ice"
+      ]
+    },
+    "choice_specs": {
+      "name": "Choice Specs",
+      "kind": "crafted",
+      "icon": "res://assets/items/choice_specs.png",
+      "recipe": [
+        "twisted_spoon",
+        "twisted_spoon"
+      ]
+    },
+    "soul_dew": {
+      "name": "Soul Dew",
+      "kind": "crafted",
+      "icon": "res://assets/items/soul_dew.png",
+      "recipe": [
+        "twisted_spoon",
+        "mystic_water"
+      ]
+    },
+    "upgrade": {
+      "name": "Upgrade",
+      "kind": "crafted",
+      "icon": "res://assets/items/upgrade.png",
+      "recipe": [
+        "twisted_spoon",
+        "magnet"
+      ]
+    },
+    "reaper_cloth": {
+      "name": "Reaper Cloth",
+      "kind": "crafted",
+      "icon": "res://assets/items/reaper_cloth.png",
+      "recipe": [
+        "twisted_spoon",
+        "black_glasses"
+      ]
+    },
+    "ability_shield": {
+      "name": "Ability Shield",
+      "kind": "crafted",
+      "icon": "res://assets/items/ability_shield.png",
+      "recipe": [
+        "twisted_spoon",
+        "miracle_seed"
+      ]
+    },
+    "power_lens": {
+      "name": "Power Lens",
+      "kind": "crafted",
+      "icon": "res://assets/items/power_lens.png",
+      "recipe": [
+        "twisted_spoon",
+        "never_melt_ice"
+      ]
+    },
+    "pokemonomicon": {
+      "name": "Pokemonomicon",
+      "kind": "crafted",
+      "icon": "res://assets/items/pokemonomicon.png",
+      "recipe": [
+        "twisted_spoon",
+        "charcoal"
+      ]
+    },
+    "heavy_duty_boots": {
+      "name": "Heavy-Duty Boots",
+      "kind": "crafted",
+      "icon": "res://assets/items/heavy_duty_boots.png",
+      "recipe": [
+        "twisted_spoon",
+        "heart_scale"
+      ]
+    },
+    "aqua_egg": {
+      "name": "Aqua Egg",
+      "kind": "crafted",
+      "icon": "res://assets/items/aqua_egg.png",
+      "recipe": [
+        "mystic_water",
+        "mystic_water"
+      ]
+    },
+    "blue_orb": {
+      "name": "Blue Orb",
+      "kind": "crafted",
+      "icon": "res://assets/items/blue_orb.png",
+      "recipe": [
+        "mystic_water",
+        "magnet"
+      ]
+    },
+    "scope_lens": {
+      "name": "Scope Lens",
+      "kind": "crafted",
+      "icon": "res://assets/items/scope_lens.png",
+      "recipe": [
+        "mystic_water",
+        "black_glasses"
+      ]
+    },
+    "star_dust": {
+      "name": "Star Dust",
+      "kind": "crafted",
+      "icon": "res://assets/items/star_dust.png",
+      "recipe": [
+        "mystic_water",
+        "never_melt_ice"
+      ]
+    },
+    "green_orb": {
+      "name": "Green Orb",
+      "kind": "crafted",
+      "icon": "res://assets/items/green_orb.png",
+      "recipe": [
+        "mystic_water",
+        "miracle_seed"
+      ]
+    },
+    "deep_sea_tooth": {
+      "name": "Deep Sea Tooth",
+      "kind": "crafted",
+      "icon": "res://assets/items/deep_sea_tooth.png",
+      "recipe": [
+        "mystic_water",
+        "charcoal"
+      ]
+    },
+    "shiny_charm": {
+      "name": "Shiny Charm",
+      "kind": "crafted",
+      "icon": "res://assets/items/shiny_charm.png",
+      "recipe": [
+        "mystic_water",
+        "heart_scale"
+      ]
+    },
+    "xray_vision": {
+      "name": "XRay Vision",
+      "kind": "crafted",
+      "icon": "res://assets/items/xray_vision.png",
+      "recipe": [
+        "magnet",
+        "magnet"
+      ]
+    },
+    "razor_fang": {
+      "name": "Razor Fang",
+      "kind": "crafted",
+      "icon": "res://assets/items/razor_fang.png",
+      "recipe": [
+        "magnet",
+        "black_glasses"
+      ]
+    },
+    "gracidea_flower": {
+      "name": "Gracidea Flower",
+      "kind": "crafted",
+      "icon": "res://assets/items/gracidea_flower.png",
+      "recipe": [
+        "magnet",
+        "miracle_seed"
+      ]
+    },
+    "loaded_dice": {
+      "name": "Loaded Dice",
+      "kind": "crafted",
+      "icon": "res://assets/items/loaded_dice.png",
+      "recipe": [
+        "magnet",
+        "never_melt_ice"
+      ]
+    },
+    "punching_glove": {
+      "name": "Punching Glove",
+      "kind": "crafted",
+      "icon": "res://assets/items/punching_glove.png",
+      "recipe": [
+        "magnet",
+        "charcoal"
+      ]
+    },
+    "muscle_band": {
+      "name": "Muscle Band",
+      "kind": "crafted",
+      "icon": "res://assets/items/muscle_band.png",
+      "recipe": [
+        "magnet",
+        "heart_scale"
+      ]
+    },
+    "wonder_box": {
+      "name": "Wonder Box",
+      "kind": "crafted",
+      "icon": "res://assets/items/wonder_box.png",
+      "recipe": [
+        "black_glasses",
+        "black_glasses"
+      ]
+    },
+    "smoke_ball": {
+      "name": "Smoke Ball",
+      "kind": "crafted",
+      "icon": "res://assets/items/smoke_ball.png",
+      "recipe": [
+        "black_glasses",
+        "miracle_seed"
+      ]
+    },
+    "wide_lens": {
+      "name": "Wide Lens",
+      "kind": "crafted",
+      "icon": "res://assets/items/wide_lens.png",
+      "recipe": [
+        "black_glasses",
+        "never_melt_ice"
+      ]
+    },
+    "razor_claw": {
+      "name": "Razor Claw",
+      "kind": "crafted",
+      "icon": "res://assets/items/razor_claw.png",
+      "recipe": [
+        "black_glasses",
+        "charcoal"
+      ]
+    },
+    "safety_goggles": {
+      "name": "Safety Goggles",
+      "kind": "crafted",
+      "icon": "res://assets/items/safety_goggles.png",
+      "recipe": [
+        "black_glasses",
+        "heart_scale"
+      ]
+    },
+    "kings_rock": {
+      "name": "King's Rock",
+      "kind": "crafted",
+      "icon": "res://assets/items/kings_rock.png",
+      "recipe": [
+        "miracle_seed",
+        "miracle_seed"
+      ]
+    },
+    "sticky_barb": {
+      "name": "Sticky Barb",
+      "kind": "crafted",
+      "icon": "res://assets/items/sticky_barb.png",
+      "recipe": [
+        "miracle_seed",
+        "heart_scale"
+      ]
+    },
+    "protective_pads": {
+      "name": "Protective Pads",
+      "kind": "crafted",
+      "icon": "res://assets/items/protective_pads.png",
+      "recipe": [
+        "miracle_seed",
+        "charcoal"
+      ]
+    },
+    "max_revive": {
+      "name": "Max Revive",
+      "kind": "crafted",
+      "icon": "res://assets/items/max_revive.png",
+      "recipe": [
+        "miracle_seed",
+        "never_melt_ice"
+      ]
+    },
+    "assault_vest": {
+      "name": "Assault Vest",
+      "kind": "crafted",
+      "icon": "res://assets/items/assault_vest.png",
+      "recipe": [
+        "never_melt_ice",
+        "never_melt_ice"
+      ]
+    },
+    "shell_bell": {
+      "name": "Shell Bell",
+      "kind": "crafted",
+      "icon": "res://assets/items/shell_bell.png",
+      "recipe": [
+        "never_melt_ice",
+        "charcoal"
+      ]
+    },
+    "poke_doll": {
+      "name": "Poke Doll",
+      "kind": "crafted",
+      "icon": "res://assets/items/poke_doll.png",
+      "recipe": [
+        "never_melt_ice",
+        "heart_scale"
+      ]
+    },
+    "red_orb": {
+      "name": "Red Orb",
+      "kind": "crafted",
+      "icon": "res://assets/items/red_orb.png",
+      "recipe": [
+        "charcoal",
+        "charcoal"
+      ]
+    },
+    "flame_orb": {
+      "name": "Flame Orb",
+      "kind": "crafted",
+      "icon": "res://assets/items/flame_orb.png",
+      "recipe": [
+        "charcoal",
+        "heart_scale"
+      ]
+    },
+    "rocky_helmet": {
+      "name": "Rocky Helmet",
+      "kind": "crafted",
+      "icon": "res://assets/items/rocky_helmet.png",
+      "recipe": [
+        "heart_scale",
+        "heart_scale"
+      ]
+    },
+    "friend_bow": {
+      "name": "Friend Bow",
+      "kind": "crafted",
+      "icon": "res://assets/items/friend_bow.png",
+      "recipe": [
+        "silk_scarf",
+        "fossil_stone"
+      ]
+    },
+    "black_belt": {
+      "name": "Black Belt",
+      "kind": "crafted",
+      "icon": "res://assets/items/black_belt.png",
+      "recipe": [
+        "silk_scarf",
+        "black_glasses"
+      ]
+    },
+    "mach_ribbon": {
+      "name": "Mach Ribbon",
+      "kind": "crafted",
+      "icon": "res://assets/items/mach_ribbon.png",
+      "recipe": [
+        "silk_scarf",
+        "magnet"
+      ]
+    },
+    "explosive_band": {
+      "name": "Explosive Band",
+      "kind": "crafted",
+      "icon": "res://assets/items/explosive_band.png",
+      "recipe": [
+        "silk_scarf",
+        "charcoal"
+      ]
+    },
+    "twist_band": {
+      "name": "Twist Band",
+      "kind": "crafted",
+      "icon": "res://assets/items/twist_band.png",
+      "recipe": [
+        "silk_scarf",
+        "never_melt_ice"
+      ]
+    },
+    "lucky_ribbon": {
+      "name": "Lucky Ribbon",
+      "kind": "crafted",
+      "icon": "res://assets/items/lucky_ribbon.png",
+      "recipe": [
+        "silk_scarf",
+        "twisted_spoon"
+      ]
+    },
+    "big_eater_belt": {
+      "name": "Big Eater Belt",
+      "kind": "crafted",
+      "icon": "res://assets/items/big_eater_belt.png",
+      "recipe": [
+        "silk_scarf",
+        "miracle_seed"
+      ]
+    },
+    "cover_band": {
+      "name": "Cover Band",
+      "kind": "crafted",
+      "icon": "res://assets/items/cover_band.png",
+      "recipe": [
+        "silk_scarf",
+        "heart_scale"
+      ]
+    },
+    "efficient_bandanna": {
+      "name": "Efficient Bandanna",
+      "kind": "crafted",
+      "icon": "res://assets/items/efficient_bandanna.png",
+      "recipe": [
+        "silk_scarf",
+        "mystic_water"
+      ]
+    }
+  },
+  "berries": {
+    "aguav_berry": {
+      "name": "Aguav Berry",
+      "icon": "res://assets/berries/aguav_berry.png"
+    },
+    "apicot_berry": {
+      "name": "Apicot Berry",
+      "icon": "res://assets/berries/apicot_berry.png"
+    },
+    "aspear_berry": {
+      "name": "Aspear Berry",
+      "icon": "res://assets/berries/aspear_berry.png"
+    },
+    "babiri_berry": {
+      "name": "Babiri Berry",
+      "icon": "res://assets/berries/babiri_berry.png"
+    },
+    "cheri_berry": {
+      "name": "Cheri Berry",
+      "icon": "res://assets/berries/cheri_berry.png"
+    },
+    "chesto_berry": {
+      "name": "Chesto Berry",
+      "icon": "res://assets/berries/chesto_berry.png"
+    },
+    "ganlon_berry": {
+      "name": "Ganlon Berry",
+      "icon": "res://assets/berries/ganlon_berry.png"
+    },
+    "jaboca_berry": {
+      "name": "Jaboca Berry",
+      "icon": "res://assets/berries/jaboca_berry.png"
+    },
+    "lansat_berry": {
+      "name": "Lansat Berry",
+      "icon": "res://assets/berries/lansat_berry.png"
+    },
+    "leppa_berry": {
+      "name": "Leppa Berry",
+      "icon": "res://assets/berries/leppa_berry.png"
+    },
+    "liechi_berry": {
+      "name": "Liechi Berry",
+      "icon": "res://assets/berries/liechi_berry.png"
+    },
+    "lum_berry": {
+      "name": "Lum Berry",
+      "icon": "res://assets/berries/lum_berry.png"
+    },
+    "oran_berry": {
+      "name": "Oran Berry",
+      "icon": "res://assets/berries/oran_berry.png"
+    },
+    "pecha_berry": {
+      "name": "Pecha Berry",
+      "icon": "res://assets/berries/pecha_berry.png"
+    },
+    "persim_berry": {
+      "name": "Persim Berry",
+      "icon": "res://assets/berries/persim_berry.png"
+    },
+    "petaya_berry": {
+      "name": "Petaya Berry",
+      "icon": "res://assets/berries/petaya_berry.png"
+    },
+    "rawst_berry": {
+      "name": "Rawst Berry",
+      "icon": "res://assets/berries/rawst_berry.png"
+    },
+    "rowap_berry": {
+      "name": "Rowap Berry",
+      "icon": "res://assets/berries/rowap_berry.png"
+    },
+    "salac_berry": {
+      "name": "Salac Berry",
+      "icon": "res://assets/berries/salac_berry.png"
+    },
+    "sitrus_berry": {
+      "name": "Sitrus Berry",
+      "icon": "res://assets/berries/sitrus_berry.png"
+    },
+    "golden_razz_berry": {
+      "name": "Golden Razz Berry",
+      "icon": "res://assets/berries/golden_razz_berry.png"
+    },
+    "golden_nanab_berry": {
+      "name": "Golden Nanab Berry",
+      "icon": "res://assets/berries/golden_nanab_berry.png"
+    },
+    "golden_pinap_berry": {
+      "name": "Golden Pinap Berry",
+      "icon": "res://assets/berries/golden_pinap_berry.png"
+    }
+  },
+  "wanderers": {
+    "unown_chance_per_mille": 33,
+    "shiny_chance_per_mille": 50,
+    "catchable_chance_per_mille": 250,
+    "catchable_stages_min": 2,
+    "unown_shards": 50,
+    "shiny_unown_shards": 250,
+    "outlaw_gold": 10,
+    "outlaw_min": 5,
+    "outlaw_max": 15,
+    "delay_min_ms": 5000,
+    "delay_max_ms": 20000,
+    "max_active": 3,
+    "art": {
+      "drowzee": "res://assets/town_encounters/drowzee.png",
+      "chatot": "res://assets/town_encounters/chatot.png",
+      "kecleon_purple": "res://assets/town_encounters/kecleon_purple.png",
+      "unown_a": "res://assets/town_encounters/unown_a.png",
+      "unown_b": "res://assets/town_encounters/unown_b.png",
+      "unown_c": "res://assets/town_encounters/unown_c.png",
+      "unown_d": "res://assets/town_encounters/unown_d.png",
+      "unown_e": "res://assets/town_encounters/unown_e.png",
+      "unown_f": "res://assets/town_encounters/unown_f.png",
+      "unown_g": "res://assets/town_encounters/unown_g.png",
+      "unown_h": "res://assets/town_encounters/unown_h.png",
+      "unown_i": "res://assets/town_encounters/unown_i.png",
+      "unown_j": "res://assets/town_encounters/unown_j.png",
+      "unown_k": "res://assets/town_encounters/unown_k.png",
+      "unown_l": "res://assets/town_encounters/unown_l.png",
+      "unown_m": "res://assets/town_encounters/unown_m.png",
+      "unown_n": "res://assets/town_encounters/unown_n.png",
+      "unown_o": "res://assets/town_encounters/unown_o.png",
+      "unown_p": "res://assets/town_encounters/unown_p.png",
+      "unown_q": "res://assets/town_encounters/unown_q.png",
+      "unown_r": "res://assets/town_encounters/unown_r.png",
+      "unown_s": "res://assets/town_encounters/unown_s.png",
+      "unown_t": "res://assets/town_encounters/unown_t.png",
+      "unown_u": "res://assets/town_encounters/unown_u.png",
+      "unown_v": "res://assets/town_encounters/unown_v.png",
+      "unown_w": "res://assets/town_encounters/unown_w.png",
+      "unown_x": "res://assets/town_encounters/unown_x.png",
+      "unown_y": "res://assets/town_encounters/unown_y.png",
+      "unown_z": "res://assets/town_encounters/unown_z.png",
+      "magnezone": "res://assets/emeras/encounters/magnezone.png",
+      "magnemite": "res://assets/portraits/magnemite.png",
+      "xatu": "res://assets/emeras/encounters/xatu.png"
+    }
+  },
+  "rules": {
+    "treasure_life": 40,
+    "mission_wins": 2,
+    "mission_gold": 30,
+    "leader_gold": 4,
+    "marowak_hp_percent": 25,
+    "marowak_atk": 3,
+    "dojo_delay": 3,
+    "dojo": [
+      {
+        "stage": 0,
+        "hp": 50,
+        "atk": 5,
+        "ap": 15
+      },
+      {
+        "stage": 10,
+        "hp": 100,
+        "atk": 10,
+        "ap": 30
+      },
+      {
+        "stage": 15,
+        "hp": 150,
+        "atk": 15,
+        "ap": 45
+      }
+    ],
+    "star_fallback": {
+      "hp": 200,
+      "atk": 10,
+      "ap": 50,
+      "def": 5,
+      "spe_def": 5,
+      "speed": 20
+    },
+    "treasure": [
+      {
+        "id": "gold",
+        "weight": 20
+      },
+      {
+        "id": "mushrooms",
+        "weight": 10
+      },
+      {
+        "id": "sweets",
+        "weight": 10
+      },
+      {
+        "id": "itemComponents",
+        "weight": 10
+      },
+      {
+        "id": "componentsAndTickets",
+        "weight": 10
+      },
+      {
+        "id": "craftableItems",
+        "weight": 15
+      },
+      {
+        "id": "goldBow",
+        "weight": 5
+      }
+    ]
+  },
+  "palette": {
+    "text": "#f5f7ff",
+    "muted": "#c2cfe8",
+    "card": "#171f30",
+    "row": "#212b42",
+    "button": "#33425e",
+    "selected": "#2b6bad",
+    "active": "#1f635c",
+    "border": "#4f6182"
+  },
+  "layout": {
+    "viewport": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "hud": [
+      4,
+      912,
+      220,
+      56
+    ],
+    "card": [
+      160,
+      60,
+      1600,
+      960
+    ],
+    "controls": {
+      "Title": [
+        32,
+        24,
+        1120,
+        56
+      ],
+      "Close": [
+        1384,
+        24,
+        184,
+        56
+      ],
+      "Subtitle": [
+        32,
+        88,
+        1536,
+        38
+      ],
+      "Info": [
+        32,
+        216,
+        400,
+        616
+      ],
+      "Card0": [
+        456,
+        216,
+        360,
+        616
+      ],
+      "Card1": [
+        832,
+        216,
+        360,
+        616
+      ],
+      "Card2": [
+        1208,
+        216,
+        360,
+        616
+      ],
+      "Status": [
+        32,
+        848,
+        1536,
+        40
+      ],
+      "Prev": [
+        32,
+        896,
+        180,
+        48
+      ],
+      "Page": [
+        228,
+        896,
+        300,
+        48
+      ],
+      "Next": [
+        544,
+        896,
+        180,
+        48
+      ],
+      "Secondary": [
+        752,
+        896,
+        400,
+        48
+      ],
+      "Tertiary": [
+        1168,
+        896,
+        400,
+        48
+      ],
+      "TabGifts": [
+        32,
+        142,
+        296,
+        56
+      ],
+      "TabTown": [
+        342,
+        142,
+        296,
+        56
+      ],
+      "TabWanderers": [
+        652,
+        142,
+        296,
+        56
+      ],
+      "TabSupplies": [
+        962,
+        142,
+        296,
+        56
+      ],
+      "TabGuide": [
+        1272,
+        142,
+        296,
+        56
+      ]
+    },
+    "info": {
+      "Image": [
+        130,
+        20,
+        140,
+        140
+      ],
+      "Name": [
+        20,
+        176,
+        360,
+        52
+      ],
+      "Description": [
+        24,
+        240,
+        352,
+        184
+      ],
+      "Details": [
+        24,
+        436,
+        352,
+        160
+      ]
+    },
+    "offer": {
+      "Image": [
+        110,
+        24,
+        140,
+        140
+      ],
+      "Name": [
+        16,
+        180,
+        328,
+        84
+      ],
+      "Description": [
+        20,
+        276,
+        320,
+        244
+      ],
+      "Action": [
+        20,
+        536,
+        320,
+        60
+      ]
+    }
+  },
+  "art_sources": {
+    "res://assets/town_encounters/gift_berries_gift.png": "public/src/assets/item{tps}/BERRIES_GIFT.png",
+    "res://assets/town_encounters/gift_sweets_gift.png": "public/src/assets/item{tps}/SWEETS_GIFT.png",
+    "res://assets/town_encounters/gift_ditto_gift.png": "public/src/assets/item{tps}/DITTO_GIFT.png",
+    "res://assets/town_encounters/gift_ticket_bundle.png": "public/src/assets/item{tps}/TICKET_BUNDLE.png",
+    "res://assets/town_encounters/gift_hatch_bundle.png": "public/src/assets/item{tps}/HATCH_BUNDLE.png",
+    "res://assets/town_encounters/gift_regional_tour.png": "public/src/assets/item{tps}/REGIONAL_TOUR.png",
+    "res://assets/town_encounters/gift_banquet.png": "public/src/assets/item{tps}/BANQUET.png",
+    "res://assets/town_encounters/gift_small_exp_gift.png": "public/src/assets/item{tps}/SMALL_EXP_GIFT.png",
+    "res://assets/town_encounters/gift_emera.png": "public/src/assets/item{tps}/EMERA.png",
+    "res://assets/town_encounters/gift_gems_bundle.png": "public/src/assets/item{tps}/GEMS_BUNDLE.png",
+    "res://assets/town_encounters/gift_potion.png": "public/src/assets/item{tps}/POTION.png",
+    "res://assets/town_encounters/gift_forage_bag.png": "public/src/assets/item{tps}/FORAGE_BAG.png",
+    "res://assets/town_encounters/gift_pretty_box.png": "public/src/assets/item{tps}/PRETTY_BOX.png",
+    "res://assets/town_encounters/gift_collection_box.png": "public/src/assets/item{tps}/COLLECTION_BOX.png",
+    "res://assets/town_encounters/gift_large_exp_gift.png": "public/src/assets/item{tps}/LARGE_EXP_GIFT.png",
+    "res://assets/town_encounters/gift_uncommon_gift.png": "public/src/assets/item{tps}/UNCOMMON_GIFT.png",
+    "res://assets/town_encounters/gift_rare_gift.png": "public/src/assets/item{tps}/RARE_GIFT.png",
+    "res://assets/town_encounters/gift_golden_emera.png": "public/src/assets/item{tps}/GOLDEN_EMERA.png",
+    "res://assets/town_encounters/gift_common_gift.png": "public/src/assets/item{tps}/COMMON_GIFT.png",
+    "res://assets/town_encounters/gift_epic_gift.png": "public/src/assets/item{tps}/EPIC_GIFT.png",
+    "res://assets/town_encounters/gift_ultra_gift.png": "public/src/assets/item{tps}/ULTRA_GIFT.png",
+    "res://assets/town_encounters/gift_unique_gift.png": "public/src/assets/item{tps}/UNIQUE_GIFT.png",
+    "res://assets/town_encounters/gift_legendary_gift.png": "public/src/assets/item{tps}/LEGENDARY_GIFT.png",
+    "res://assets/town_encounters/gift_star_gift.png": "public/src/assets/item{tps}/STAR_GIFT.png",
+    "res://assets/town_encounters/gift_toolbox.png": "public/src/assets/item{tps}/TOOLBOX.png",
+    "res://assets/town_encounters/gift_deluxe_box.png": "public/src/assets/item{tps}/DELUXE_BOX.png",
+    "res://assets/town_encounters/drowzee.png": "public/src/assets/portraits/0096/Normal.png",
+    "res://assets/town_encounters/chatot.png": "public/src/assets/portraits/0441/Normal.png",
+    "res://assets/town_encounters/kecleon_purple.png": "public/src/assets/portraits/0352/0001/Normal.png",
+    "res://assets/town_encounters/unown_a.png": "public/src/assets/portraits/0201/Normal.png",
+    "res://assets/town_encounters/unown_b.png": "public/src/assets/portraits/0201/0001/Normal.png",
+    "res://assets/town_encounters/unown_c.png": "public/src/assets/portraits/0201/0002/Normal.png",
+    "res://assets/town_encounters/unown_d.png": "public/src/assets/portraits/0201/0003/Normal.png",
+    "res://assets/town_encounters/unown_e.png": "public/src/assets/portraits/0201/0004/Normal.png",
+    "res://assets/town_encounters/unown_f.png": "public/src/assets/portraits/0201/0005/Normal.png",
+    "res://assets/town_encounters/unown_g.png": "public/src/assets/portraits/0201/0006/Normal.png",
+    "res://assets/town_encounters/unown_h.png": "public/src/assets/portraits/0201/0007/Normal.png",
+    "res://assets/town_encounters/unown_i.png": "public/src/assets/portraits/0201/0008/Normal.png",
+    "res://assets/town_encounters/unown_j.png": "public/src/assets/portraits/0201/0009/Normal.png",
+    "res://assets/town_encounters/unown_k.png": "public/src/assets/portraits/0201/0010/Normal.png",
+    "res://assets/town_encounters/unown_l.png": "public/src/assets/portraits/0201/0011/Normal.png",
+    "res://assets/town_encounters/unown_m.png": "public/src/assets/portraits/0201/0012/Normal.png",
+    "res://assets/town_encounters/unown_n.png": "public/src/assets/portraits/0201/0013/Normal.png",
+    "res://assets/town_encounters/unown_o.png": "public/src/assets/portraits/0201/0014/Normal.png",
+    "res://assets/town_encounters/unown_p.png": "public/src/assets/portraits/0201/0015/Normal.png",
+    "res://assets/town_encounters/unown_q.png": "public/src/assets/portraits/0201/0016/Normal.png",
+    "res://assets/town_encounters/unown_r.png": "public/src/assets/portraits/0201/0017/Normal.png",
+    "res://assets/town_encounters/unown_s.png": "public/src/assets/portraits/0201/0018/Normal.png",
+    "res://assets/town_encounters/unown_t.png": "public/src/assets/portraits/0201/0019/Normal.png",
+    "res://assets/town_encounters/unown_u.png": "public/src/assets/portraits/0201/0020/Normal.png",
+    "res://assets/town_encounters/unown_v.png": "public/src/assets/portraits/0201/0021/Normal.png",
+    "res://assets/town_encounters/unown_w.png": "public/src/assets/portraits/0201/0022/Normal.png",
+    "res://assets/town_encounters/unown_x.png": "public/src/assets/portraits/0201/0023/Normal.png",
+    "res://assets/town_encounters/unown_y.png": "public/src/assets/portraits/0201/0024/Normal.png",
+    "res://assets/town_encounters/unown_z.png": "public/src/assets/portraits/0201/0025/Normal.png"
+  },
+  "art": {
+    "gift": "res://assets/town_encounters/gift_pretty_box.png",
+    "egg": "res://assets/eggs/egg_for_sell.png",
+    "ditto": "res://assets/portraits/ditto.png",
+    "melmetal": "res://assets/portraits/melmetal.png",
+    "reroll": "res://assets/emeras/encounters/spinda.png",
+    "exchange": "res://assets/emeras/encounters/croagunk.png",
+    "recycle": "res://assets/emeras/encounters/wobbuffet.png",
+    "passport": "res://assets/emeras/encounters/lapras.png",
+    "shards": "res://assets/town_encounters/unown_a.png",
+    "carousel": "res://assets/emeras/encounters/kangaskhan.png"
+  },
+  "spells": {
+    "stage_interval": 5,
+    "hp": 0,
+    "atk": 0,
+    "ap": 0,
+    "shield": 30
+  },
+  "shard_exchange": {
+    "cost": 50,
+    "gold": 2
+  },
+  "carousel": {
+    "pool": "components",
+    "count": 3
+  },
+  "portal_tiers": {
+    "1": "Common",
+    "10": "Rare",
+    "20": "Epic"
+  },
+  "meowth_gold": 2,
+  "spoink_gold": 20
+}
