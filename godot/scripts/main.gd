@@ -213,6 +213,7 @@ func _ready() -> void:
 	_setup_special_rules()
 	_setup_combat_rules()
 	_setup_town_encounters()
+	_setup_side_mechanics()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -243,6 +244,8 @@ func _on_phase_changed(_value: String) -> void:
 func start_fight() -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
 		return
+	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if team_planner_on and team_planner != null and team_planner.menu_open:
@@ -269,6 +272,8 @@ func start_fight() -> void:
 		special_rules.before_fight()
 	if town_encounters_on and town_encounters != null:
 		town_encounters.before_fight()
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.before_fight()
 	if pve != null:
 		_pve_before_fight()
 	unit_detail.close()
@@ -356,6 +361,8 @@ func start_fight() -> void:
 		_begin_combat_rules()
 	if town_encounters_on and town_encounters != null:
 		town_encounters.begin_combat()
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -373,6 +380,8 @@ func start_fight() -> void:
 
 func end_fight() -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
+	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -425,6 +434,8 @@ func end_fight() -> void:
 		special_rules.after_round(economy.round_number - 1)
 	if completed and economy != null and town_encounters_on and town_encounters != null:
 		town_encounters.after_round(economy.round_number - 1)
+	if completed and economy != null and side_mechanics_on and side_mechanics != null:
+		side_mechanics.after_round(economy.round_number - 1)
 	_pve_round_active = false
 	board.refresh()
 	combat_view.hide()
@@ -456,6 +467,8 @@ func is_fight_running() -> bool:
 func advance_fight(ms: int) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
 		return
+	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
+		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
 	if is_fight_running():
@@ -469,6 +482,8 @@ func advance_fight(ms: int) -> void:
 	_dps_meter_sync()
 	if special_rules_on and special_rules != null:
 		special_rules.sync_combat()
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.sync_combat()
 	_record_fight_result()
 	if stage_timer != null:
 		_sync_fight_timer()
@@ -484,6 +499,8 @@ func _record_fight_result() -> void:
 	_result_recorded = true
 	if special_rules_on and special_rules != null:
 		special_rules.sync_combat()
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.sync_combat()
 	if economy != null and not _pve_round_active:
 		economy.record_result(combat.result)
 	if lobby != null:
@@ -525,6 +542,8 @@ func _process(delta: float) -> void:
 		special_rules.sync()
 	if town_encounters_on and town_encounters != null:
 		town_encounters.sync(delta)
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.sync(delta)
 	_refresh_hud()
 	_update_item_hover()
 	_refresh_unit_detail()
@@ -618,6 +637,8 @@ func give_random_component() -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
+	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -765,6 +786,8 @@ func _refresh_unit_detail() -> void:
 
 func _input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
+		return
+	if side_mechanics_on and side_mechanics != null and side_mechanics.menu_open:
 		return
 	if special_rules_on and special_rules != null and special_rules.menu_open:
 		return
@@ -1044,6 +1067,8 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("special_rules", special_rules.menu_open)
 	if town_encounters_on and town_encounters != null:
 		stage_timer.set_paused("town_encounters", town_encounters.menu_open)
+	if side_mechanics_on and side_mechanics != null:
+		stage_timer.set_paused("side_mechanics", side_mechanics.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -2435,6 +2460,8 @@ func _on_offline_new_game(opts: Dictionary) -> void:
 		special_rules.start_match(chosen_seed)
 	if town_encounters_on and town_encounters != null:
 		town_encounters.start_match(chosen_seed)
+	if side_mechanics_on and side_mechanics != null:
+		side_mechanics.start_match(chosen_seed)
 	_after_game_begin_match(opts)
 	_sync_timer_pauses()
 	_refresh_hud()
@@ -2964,3 +2991,31 @@ func _setup_town_encounters() -> void:
 	town_encounters = TownEncountersModel.new(town_encounters_config, self)
 	town_encounters_overlay = TownEncountersOverlay.new(town_encounters_config, town_encounters)
 	add_child(town_encounters_overlay)
+
+# ---- Side Mechanics (C6). Additive: nothing above is changed.
+var side_mechanics_mode: int = SideMechanicsData.MODE_AUTO  # C6: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var side_mechanics_on: bool = false
+var side_mechanics_config: Dictionary = {}
+var side_mechanics: SideMechanicsModel
+var side_mechanics_overlay: SideMechanicsOverlay
+
+func _side_mechanics_active() -> bool:
+	if side_mechanics_mode == SideMechanicsData.MODE_ON:
+		return true
+	if side_mechanics_mode == SideMechanicsData.MODE_OFF:
+		return false
+	var c6_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not c6_args.has("--script") and not c6_args.has("-s")
+
+func _setup_side_mechanics() -> void:
+	if not _side_mechanics_active() or side_mechanics_on:
+		return
+	if side_mechanics_config.is_empty():
+		side_mechanics_config = SideMechanicsData.load_config()
+	if side_mechanics_config.is_empty() or not SideMechanicsData.validate_config(side_mechanics_config):
+		side_mechanics_config = {}
+		return
+	side_mechanics_on = true
+	side_mechanics = SideMechanicsModel.new(side_mechanics_config, self)
+	side_mechanics_overlay = SideMechanicsOverlay.new(side_mechanics_config, side_mechanics)
+	add_child(side_mechanics_overlay)

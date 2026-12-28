@@ -148,6 +148,8 @@ func _progress(game: Object) -> Dictionary:
 func capture(game: Object = null) -> Dictionary:
 	if game == null:
 		game = host()
+	if game != null and game.get("side_mechanics_on") == true and game.get("side_mechanics") != null:
+		game.get("side_mechanics").persist()
 	if not can_save(game):
 		return {}
 	var board: Array[Dictionary] = []
@@ -216,6 +218,9 @@ func _state_compatible(obj: Object, incoming: Variant, fields: Array[String] = [
 
 # Complete preflight, before any property of the target scene is written.
 func _preflight(s: Dictionary, game: Object) -> bool:
+	if game != null and game.get("side_mechanics_on") == true and game.get("side_mechanics") != null:
+		if not game.get("side_mechanics").preflight(s):
+			return false
 	if not LocalSaveData.validate_snapshot(s) or not can_load(game):
 		return false
 	var t: Dictionary = s.toggles
@@ -499,6 +504,8 @@ func restore(snapshot: Dictionary, game: Object = null) -> bool:
 		game.offline_menu.set_seed_text(str(snapshot.lobby.seed))
 		game.offline_menu_panel.refresh()
 	_restore_views(game)
+	if game.get("side_mechanics_on") == true and game.get("side_mechanics") != null:
+		game.get("side_mechanics").after_restore(snapshot)
 	restoring = false
 	# If the Save/Load modal owns D3's paused mode, its panel closes the
 	# modal first, then resumes D3. Direct Continue needs no such handoff.

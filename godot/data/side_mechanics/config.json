@@ -1,0 +1,3694 @@
+{
+  "schema_version": 1,
+  "title": "Dojo, Garden & Kitchen",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "hotkey": "Ctrl+G",
+  "thresholds": {
+    "FLORA": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "GROUND": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "GOURMET": [
+      1,
+      2,
+      3
+    ],
+    "FAIRY": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "ARTIFICIAL": [
+      2,
+      4,
+      6
+    ],
+    "FIGHTING": [
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "dojo": {
+    "duration": 3,
+    "fighting_duration": 2,
+    "slots": 1,
+    "starting_tickets": [
+      1,
+      0,
+      0
+    ],
+    "tiers": [
+      {
+        "ticket": "BRONZE_DOJO_TICKET",
+        "cost": 2,
+        "stage": 1,
+        "bonus": {
+          "hp": 50,
+          "atk": 5,
+          "ap": 15
+        }
+      },
+      {
+        "ticket": "SILVER_DOJO_TICKET",
+        "cost": 4,
+        "stage": 8,
+        "bonus": {
+          "hp": 100,
+          "atk": 10,
+          "ap": 30
+        }
+      },
+      {
+        "ticket": "GOLD_DOJO_TICKET",
+        "cost": 6,
+        "stage": 14,
+        "bonus": {
+          "hp": 150,
+          "atk": 15,
+          "ap": 45
+        }
+      }
+    ]
+  },
+  "flowers": {
+    "pots": [
+      {
+        "color": "PINK",
+        "icon": "res://assets/side_mechanics/pot_pink.png",
+        "forms": [
+          {
+            "name": "Hoppip",
+            "icon": "res://assets/side_mechanics/flower_hoppip.png",
+            "stats": {
+              "hp": 50,
+              "atk": 5,
+              "defense": 2,
+              "special_defense": 2,
+              "speed": 60,
+              "max_pp": 100,
+              "range": 3
+            },
+            "types": [
+              "FLYING",
+              "FLORA"
+            ]
+          },
+          {
+            "name": "Skiploom",
+            "icon": "res://assets/side_mechanics/flower_skiploom.png",
+            "stats": {
+              "hp": 100,
+              "atk": 10,
+              "defense": 3,
+              "special_defense": 4,
+              "speed": 60,
+              "max_pp": 100,
+              "range": 3
+            },
+            "types": [
+              "FLYING",
+              "FLORA"
+            ]
+          },
+          {
+            "name": "Jumpluff",
+            "icon": "res://assets/side_mechanics/flower_jumpluff.png",
+            "stats": {
+              "hp": 150,
+              "atk": 15,
+              "defense": 4,
+              "special_defense": 6,
+              "speed": 60,
+              "max_pp": 100,
+              "range": 3
+            },
+            "types": [
+              "FLYING",
+              "FLORA"
+            ]
+          }
+        ],
+        "unit": "sprigatito"
+      },
+      {
+        "color": "YELLOW",
+        "icon": "res://assets/side_mechanics/pot_yellow.png",
+        "forms": [
+          {
+            "name": "Bellsprout",
+            "icon": "res://assets/side_mechanics/flower_bellsprout.png",
+            "stats": {
+              "hp": 60,
+              "atk": 6,
+              "defense": 3,
+              "special_defense": 3,
+              "speed": 47,
+              "max_pp": 100,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "POISON"
+            ]
+          },
+          {
+            "name": "Weepinbell",
+            "icon": "res://assets/side_mechanics/flower_weepinbell.png",
+            "stats": {
+              "hp": 130,
+              "atk": 12,
+              "defense": 5,
+              "special_defense": 5,
+              "speed": 47,
+              "max_pp": 100,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "POISON"
+            ]
+          },
+          {
+            "name": "Victreebel",
+            "icon": "res://assets/side_mechanics/flower_victreebel.png",
+            "stats": {
+              "hp": 200,
+              "atk": 20,
+              "defense": 7,
+              "special_defense": 7,
+              "speed": 47,
+              "max_pp": 100,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "POISON"
+            ]
+          }
+        ],
+        "unit": "bulbasaur"
+      },
+      {
+        "color": "WHITE",
+        "icon": "res://assets/side_mechanics/pot_white.png",
+        "forms": [
+          {
+            "name": "Chikorita",
+            "icon": "res://assets/side_mechanics/flower_chikorita.png",
+            "stats": {
+              "hp": 70,
+              "atk": 6,
+              "defense": 2,
+              "special_defense": 2,
+              "speed": 51,
+              "max_pp": 100,
+              "range": 2
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "FAIRY"
+            ]
+          },
+          {
+            "name": "Bayleef",
+            "icon": "res://assets/side_mechanics/flower_bayleef.png",
+            "stats": {
+              "hp": 140,
+              "atk": 10,
+              "defense": 4,
+              "special_defense": 4,
+              "speed": 51,
+              "max_pp": 100,
+              "range": 2
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "FAIRY"
+            ]
+          },
+          {
+            "name": "Meganium",
+            "icon": "res://assets/side_mechanics/flower_meganium.png",
+            "stats": {
+              "hp": 220,
+              "atk": 22,
+              "defense": 6,
+              "special_defense": 6,
+              "speed": 51,
+              "max_pp": 100,
+              "range": 2
+            },
+            "types": [
+              "FLORA",
+              "GRASS",
+              "FAIRY"
+            ]
+          }
+        ],
+        "unit": "sprigatito"
+      },
+      {
+        "color": "BLUE",
+        "icon": "res://assets/side_mechanics/pot_blue.png",
+        "forms": [
+          {
+            "name": "Oddish",
+            "icon": "res://assets/side_mechanics/flower_oddish.png",
+            "stats": {
+              "hp": 80,
+              "atk": 8,
+              "defense": 4,
+              "special_defense": 4,
+              "speed": 41,
+              "max_pp": 80,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "POISON"
+            ]
+          },
+          {
+            "name": "Gloom",
+            "icon": "res://assets/side_mechanics/flower_gloom.png",
+            "stats": {
+              "hp": 150,
+              "atk": 16,
+              "defense": 6,
+              "special_defense": 6,
+              "speed": 41,
+              "max_pp": 80,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "POISON"
+            ]
+          },
+          {
+            "name": "Vileplume",
+            "icon": "res://assets/side_mechanics/flower_vileplume.png",
+            "stats": {
+              "hp": 250,
+              "atk": 24,
+              "defense": 8,
+              "special_defense": 8,
+              "speed": 41,
+              "max_pp": 80,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "POISON"
+            ]
+          }
+        ],
+        "unit": "bulbasaur"
+      },
+      {
+        "color": "ORANGE",
+        "icon": "res://assets/side_mechanics/pot_orange.png",
+        "forms": [
+          {
+            "name": "Bellossom",
+            "icon": "res://assets/side_mechanics/flower_bellossom.png",
+            "stats": {
+              "hp": 300,
+              "atk": 30,
+              "defense": 10,
+              "special_defense": 10,
+              "speed": 41,
+              "max_pp": 10,
+              "range": 1
+            },
+            "types": [
+              "FLORA",
+              "SOUND"
+            ]
+          }
+        ],
+        "unit": "budew"
+      }
+    ],
+    "mulch_caps": [
+      5,
+      8,
+      11,
+      15,
+      20,
+      27,
+      36,
+      50
+    ],
+    "growth_per_stage": 3,
+    "amaze": {
+      "hp": 50,
+      "ap": 30
+    }
+  },
+  "buried": {
+    "cells": 24,
+    "width": 8,
+    "max_depth": 5,
+    "dig_cost": 1,
+    "gems": [
+      "FIRE_GEM",
+      "ROCK_GEM",
+      "NORMAL_GEM",
+      "BUG_GEM",
+      "FLYING_GEM",
+      "ICE_GEM",
+      "WATER_GEM",
+      "STEEL_GEM",
+      "DRAGON_GEM",
+      "POISON_GEM",
+      "GHOST_GEM",
+      "FIELD_GEM",
+      "GROUND_GEM",
+      "AMORPHOUS_GEM"
+    ],
+    "trash": [
+      "TRASH",
+      "LEFTOVERS",
+      "COIN",
+      "NUGGET",
+      "FOSSIL_STONE"
+    ],
+    "fossils": [
+      "ARMOR_FOSSIL",
+      "CLAW_FOSSIL",
+      "COVER_FOSSIL",
+      "DOME_FOSSIL",
+      "HELIX_FOSSIL",
+      "JAW_FOSSIL",
+      "PLUME_FOSSIL",
+      "ROOT_FOSSIL",
+      "SAIL_FOSSIL",
+      "SKULL_FOSSIL"
+    ],
+    "tools": [
+      "PROTECTOR",
+      "METAL_COAT",
+      "EXPLORER_KIT",
+      "SPELL_TAG",
+      "SHED_SHELL",
+      "INCENSE",
+      "ENERGY_ROOT",
+      "ELECTIRIZER",
+      "MAGMARIZER",
+      "MAX_ELIXIR",
+      "DRAGON_SCALE"
+    ],
+    "precious": [
+      "TREASURE_BOX",
+      "BIG_NUGGET"
+    ],
+    "defense": [
+      0,
+      1,
+      2,
+      3,
+      3
+    ],
+    "attack": [
+      0,
+      3,
+      5,
+      8,
+      8
+    ]
+  },
+  "treasure": {
+    "starting": 1,
+    "interval": 5,
+    "cost": 8,
+    "life_threshold": 40,
+    "weights": [
+      {
+        "id": "gold",
+        "weight": 20
+      },
+      {
+        "id": "mushrooms",
+        "weight": 10
+      },
+      {
+        "id": "sweets",
+        "weight": 10
+      },
+      {
+        "id": "itemComponents",
+        "weight": 10
+      },
+      {
+        "id": "componentsAndTickets",
+        "weight": 10
+      },
+      {
+        "id": "craftableItems",
+        "weight": 15
+      },
+      {
+        "id": "goldBow",
+        "weight": 5
+      }
+    ],
+    "components": [
+      "miracle_seed",
+      "mystic_water",
+      "heart_scale",
+      "never_melt_ice",
+      "charcoal",
+      "magnet",
+      "black_glasses",
+      "twisted_spoon"
+    ],
+    "crafted": [
+      "old_amber",
+      "choice_specs",
+      "soul_dew",
+      "upgrade",
+      "reaper_cloth",
+      "ability_shield",
+      "power_lens",
+      "pokemonomicon",
+      "heavy_duty_boots",
+      "aqua_egg",
+      "blue_orb",
+      "scope_lens",
+      "star_dust",
+      "green_orb",
+      "deep_sea_tooth",
+      "shiny_charm",
+      "xray_vision",
+      "razor_fang",
+      "gracidea_flower",
+      "loaded_dice",
+      "punching_glove",
+      "muscle_band",
+      "wonder_box",
+      "smoke_ball",
+      "wide_lens",
+      "razor_claw",
+      "safety_goggles",
+      "kings_rock",
+      "sticky_barb",
+      "protective_pads",
+      "max_revive",
+      "assault_vest",
+      "shell_bell",
+      "poke_doll",
+      "red_orb",
+      "flame_orb",
+      "rocky_helmet",
+      "friend_bow",
+      "black_belt",
+      "mach_ribbon",
+      "explosive_band",
+      "twist_band",
+      "lucky_ribbon",
+      "big_eater_belt",
+      "cover_band",
+      "efficient_bandanna"
+    ]
+  },
+  "cooking": {
+    "chefs": {
+      "LICKITUNG": "RAGE_CANDY_BAR",
+      "LICKILICKY": "RAGE_CANDY_BAR",
+      "SINISTEA": "TEA",
+      "POLTEAGEIST": "TEA",
+      "CAPSAKID": "CURRY",
+      "SCOVILLAIN": "CURRY",
+      "VANILLITE": "CASTELIACONE",
+      "VANILLISH": "CASTELIACONE",
+      "VANILLUXE": "CASTELIACONE",
+      "SWIRLIX": "WHIPPED_DREAM",
+      "SLURPUFF": "WHIPPED_DREAM",
+      "DELIBIRD": "LUCKY_EGG",
+      "APPLIN": "TART_APPLE",
+      "FLAPPLE": "TART_APPLE",
+      "APPLETUN": "SWEET_APPLE",
+      "DIPPLIN": "SIRUPY_APPLE",
+      "HYDRAPPLE": "SIRUPY_APPLE",
+      "CHERUBI": "HERBA_MYSTICA",
+      "CHERRIM": "HERBA_MYSTICA",
+      "CHERRIM_SUNLIGHT": "HERBA_MYSTICA",
+      "TROPIUS": "NANAB_BERRY",
+      "SHUCKLE": "BERRY_JUICE",
+      "COMBEE": "HONEY",
+      "VESPIQUEN": "HONEY",
+      "CHANSEY": "NUTRITIOUS_EGG",
+      "BLISSEY": "NUTRITIOUS_EGG",
+      "NACLI": "ROCK_SALT",
+      "NACLSTACK": "ROCK_SALT",
+      "GARGANACL": "ROCK_SALT",
+      "FIDOUGH": "POFFIN",
+      "DACHSBUN": "POFFIN",
+      "MUNCHLAX": "LEFTOVERS",
+      "SNORLAX": "LEFTOVERS",
+      "MILTANK": "MOOMOO_MILK",
+      "GULPIN": "BLACK_SLUDGE",
+      "SWALOT": "BLACK_SLUDGE",
+      "BOUNSWEET": "FRUIT_JUICE",
+      "STEENEE": "FRUIT_JUICE",
+      "TSAREENA": "FRUIT_JUICE",
+      "FARFETCH_D": "LEEK",
+      "GALARIAN_FARFETCH_D": "LARGE_LEEK",
+      "SPINDA": "SPINDA_COCKTAIL",
+      "MILCERY": "SWEETS",
+      "ALCREMIE_VANILLA": "SWEETS",
+      "ALCREMIE_RUBY": "SWEETS",
+      "ALCREMIE_MATCHA": "SWEETS",
+      "ALCREMIE_MINT": "SWEETS",
+      "ALCREMIE_LEMON": "SWEETS",
+      "ALCREMIE_SALTED": "SWEETS",
+      "ALCREMIE_RUBY_SWIRL": "SWEETS",
+      "ALCREMIE_CARAMEL_SWIRL": "SWEETS",
+      "ALCREMIE_RAINBOW_SWIRL": "SWEETS",
+      "PECHARUNT": "BINDING_MOCHI",
+      "VELUZA": "SMOKED_FILET",
+      "SMOLIV": "OLIVE_OIL",
+      "DOLLIV": "OLIVE_OIL",
+      "ARBOLIVA": "OLIVE_OIL",
+      "DEERLING_SUMMER": "TEA",
+      "SAWSBUCK_SUMMER": "TEA",
+      "LECHONK": "MUSHROOMS",
+      "OINKOLOGNE_MALE": "MUSHROOMS",
+      "OINKOLOGNE_FEMALE": "MUSHROOMS",
+      "DONDOZO": "RICE",
+      "TATSUGIRI_CURLY": "",
+      "TATSUGIRI_DROOPY": "",
+      "TATSUGIRI_STRETCHY": "",
+      "GUZZLORD": "",
+      "SKWOVET": "BERRIES",
+      "GREEDENT": "BERRIES"
+    },
+    "dishes": [
+      "OLIVE_OIL",
+      "RAGE_CANDY_BAR",
+      "ROCK_SALT",
+      "TEA",
+      "CURRY",
+      "POFFIN",
+      "CASTELIACONE",
+      "WHIPPED_DREAM",
+      "TART_APPLE",
+      "SWEET_APPLE",
+      "SIRUPY_APPLE",
+      "LEFTOVERS",
+      "HERBA_MYSTICA",
+      "HERBA_MYSTICA_SWEET",
+      "HERBA_MYSTICA_SPICY",
+      "HERBA_MYSTICA_SOUR",
+      "HERBA_MYSTICA_BITTER",
+      "HERBA_MYSTICA_SALTY",
+      "HONEY",
+      "BLACK_SLUDGE",
+      "FRUIT_JUICE",
+      "NUTRITIOUS_EGG",
+      "LEEK",
+      "LARGE_LEEK",
+      "MOOMOO_MILK",
+      "SMOKED_FILET",
+      "SPINDA_COCKTAIL",
+      "LUCKY_EGG",
+      "BERRY_JUICE",
+      "BINDING_MOCHI",
+      "STRAWBERRY_SWEET",
+      "LOVE_SWEET",
+      "BERRY_SWEET",
+      "CLOVER_SWEET",
+      "FLOWER_SWEET",
+      "STAR_SWEET",
+      "RIBBON_SWEET",
+      "SWEETS",
+      "SANDWICH",
+      "HEARTY_STEW",
+      "MUSHROOMS",
+      "TINY_MUSHROOM",
+      "BIG_MUSHROOM",
+      "BALM_MUSHROOM",
+      "RICE",
+      "RAINBOW_BEAN",
+      "BERRIES"
+    ],
+    "sweets": [
+      "STRAWBERRY_SWEET",
+      "LOVE_SWEET",
+      "FLOWER_SWEET",
+      "CLOVER_SWEET",
+      "BERRY_SWEET",
+      "STAR_SWEET",
+      "RIBBON_SWEET"
+    ],
+    "per_tier": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "cook_cost": 1,
+    "buy_cost": 2,
+    "menu": [
+      "SANDWICH",
+      "HEARTY_STEW",
+      "CURRY",
+      "TEA",
+      "FRUIT_JUICE",
+      "BERRY_JUICE",
+      "LEFTOVERS",
+      "RAGE_CANDY_BAR",
+      "MOOMOO_MILK",
+      "HERBA_MYSTICA",
+      "TART_APPLE",
+      "NUTRITIOUS_EGG"
+    ],
+    "rotting": {
+      "TART_APPLE": "SWEET_APPLE",
+      "SWEET_APPLE": "SIRUPY_APPLE",
+      "SIRUPY_APPLE": "LEFTOVERS"
+    },
+    "sandwich": {
+      "GRASS": {
+        "hp": 20
+      },
+      "MONSTER": {
+        "hp": 20
+      },
+      "GOURMET": {
+        "hp": 20
+      },
+      "BUG": {
+        "hp": 20
+      },
+      "AMORPHOUS": {
+        "hp": 20
+      },
+      "NORMAL": {
+        "shield": 30
+      },
+      "ARTIFICIAL": {
+        "shield": 30
+      },
+      "DRAGON": {
+        "shield": 30
+      },
+      "BABY": {
+        "shield": 30
+      },
+      "FIRE": {
+        "atk": 5
+      },
+      "STEEL": {
+        "atk": 5
+      },
+      "FOSSIL": {
+        "atk": 5
+      },
+      "FLYING": {
+        "dodge": 5
+      },
+      "GHOST": {
+        "dodge": 5
+      },
+      "ELECTRIC": {
+        "speed": 10
+      },
+      "FIELD": {
+        "speed": 10
+      },
+      "WILD": {
+        "speed": 10
+      },
+      "ICE": {
+        "spe_def": 5
+      },
+      "AQUATIC": {
+        "spe_def": 5
+      },
+      "FLORA": {
+        "spe_def": 5
+      },
+      "GROUND": {
+        "def": 5
+      },
+      "FIGHTING": {
+        "def": 5
+      },
+      "ROCK": {
+        "def": 5
+      },
+      "PSYCHIC": {
+        "ap": 20
+      },
+      "HUMAN": {
+        "ap": 20
+      },
+      "LIGHT": {
+        "ap": 20
+      },
+      "FAIRY": {
+        "crit": 5
+      },
+      "DARK": {
+        "crit": 5
+      },
+      "WATER": {
+        "pp": 20
+      },
+      "SOUND": {
+        "pp": 20
+      }
+    }
+  },
+  "fairy": {
+    "tiers": [
+      [
+        "LONG_WAND",
+        "SPIRIT_WAND",
+        "HP_SWAP_WAND",
+        "BLAST_WAND"
+      ],
+      [
+        "SLUMBER_WAND",
+        "SLOW_WAND",
+        "PETRIFY_WAND",
+        "CONFUSE_WAND"
+      ],
+      [
+        "TWO_EDGED_WAND",
+        "POUNCE_WAND",
+        "SURROUND_WAND",
+        "GUIDING_WAND"
+      ],
+      [
+        "TUNNEL_WAND",
+        "WHIRLWIND_WAND",
+        "SWITCHER_WAND",
+        "WARP_WAND"
+      ]
+    ],
+    "choices": 3,
+    "wand_cost": 6,
+    "charm_cost": 4,
+    "tool_cost": 4,
+    "artificial": [
+      "METAL_COAT",
+      "MACHO_BRACE",
+      "SPELL_TAG",
+      "SHED_SHELL",
+      "MAGMARIZER",
+      "ELECTIRIZER",
+      "POKERUS_VIAL",
+      "COOKING_POT",
+      "MAX_ELIXIR",
+      "TERRAIN_EXTENDER"
+    ]
+  },
+  "gadgets": [
+    {
+      "name": "trainer_card",
+      "icon": "profile",
+      "level_required": 0
+    },
+    {
+      "name": "bag",
+      "icon": "school-bag",
+      "level_required": 1
+    },
+    {
+      "name": "team_planner",
+      "icon": "team-builder",
+      "level_required": 2
+    },
+    {
+      "name": "jukebox",
+      "icon": "compact-disc",
+      "level_required": 3
+    },
+    {
+      "name": "palette",
+      "icon": "palette",
+      "level_required": 4
+    },
+    {
+      "name": "certificate",
+      "icon": "certificate",
+      "level_required": 5
+    },
+    {
+      "name": "recorder",
+      "icon": "recorder",
+      "level_required": 10
+    },
+    {
+      "name": "synergy_wheel",
+      "icon": "synergy-wheel",
+      "level_required": 15
+    },
+    {
+      "name": "gameboy",
+      "icon": "gameboy",
+      "level_required": 20
+    },
+    {
+      "name": "tier_list_maker",
+      "icon": "tier-list",
+      "level_required": 25
+    },
+    {
+      "name": "pokeguesser",
+      "icon": "pokeguesser",
+      "level_required": 30
+    },
+    {
+      "name": "bot_builder",
+      "icon": "bot",
+      "level_required": 40
+    },
+    {
+      "name": "sprite_tracker",
+      "icon": "pokemon-sprite",
+      "level_required": 50
+    }
+  ],
+  "catalog": {
+    "OLIVE_OIL": {
+      "name": "Olive Oil",
+      "kind": "dish",
+      "description": "Next fight: +20% dodge chance.",
+      "icon": "res://assets/side_mechanics/item_olive_oil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "dodge": 20
+      }
+    },
+    "RAGE_CANDY_BAR": {
+      "name": "Rage Candy Bar",
+      "kind": "dish",
+      "description": "Next fight: +10 ATK.",
+      "icon": "res://assets/side_mechanics/item_rage_candy_bar.png",
+      "stats": {
+        "atk": 10
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "ROCK_SALT": {
+      "name": "Rock Salt",
+      "kind": "dish",
+      "description": "Next fight: shield equal to 20% HP and Safeguard for 10 seconds.",
+      "icon": "res://assets/side_mechanics/item_rock_salt.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield_pct": 20,
+        "safeguard": 10000
+      }
+    },
+    "TEA": {
+      "name": "Tea",
+      "kind": "dish",
+      "description": "Next fight: start with +60 PP.",
+      "icon": "res://assets/side_mechanics/item_tea.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "pp": 60
+      }
+    },
+    "CURRY": {
+      "name": "Curry",
+      "kind": "dish",
+      "description": "Next fight: +5 ATK and +20 speed.",
+      "icon": "res://assets/side_mechanics/item_curry.png",
+      "stats": {
+        "atk": 5,
+        "speed": 20
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "POFFIN": {
+      "name": "Poffin",
+      "kind": "dish",
+      "description": "Next fight: +100 shield.",
+      "icon": "res://assets/side_mechanics/item_poffin.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield": 100
+      }
+    },
+    "CASTELIACONE": {
+      "name": "Casteliacone",
+      "kind": "dish",
+      "description": "Next fight: first attack, then 30% chance, delays the target by 2 seconds.",
+      "icon": "res://assets/side_mechanics/item_casteliacone.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "delay": 2000,
+        "chance": 30,
+        "first": 1
+      }
+    },
+    "WHIPPED_DREAM": {
+      "name": "Whipped Dream",
+      "kind": "dish",
+      "description": "Next fight: first attack, then 30% chance, charms the target and delays it by 2 seconds.",
+      "icon": "res://assets/side_mechanics/item_whipped_dream.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "delay": 2000,
+        "chance": 30,
+        "first": 1
+      }
+    },
+    "TART_APPLE": {
+      "name": "Tart Apple",
+      "kind": "dish",
+      "description": "Next fight: attacks reduce the target's DEF by 2.",
+      "icon": "res://assets/side_mechanics/item_tart_apple.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "hit_def": -2
+      }
+    },
+    "SWEET_APPLE": {
+      "name": "Sweet Apple",
+      "kind": "dish",
+      "description": "Next fight: attacks reduce the target's SP DEF by 2.",
+      "icon": "res://assets/side_mechanics/item_sweet_apple.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "hit_spe_def": -2
+      }
+    },
+    "SIRUPY_APPLE": {
+      "name": "Syrupy Apple",
+      "kind": "dish",
+      "description": "Next fight: 30% chance on attack to paralyze the target for 3 seconds.",
+      "icon": "res://assets/side_mechanics/item_sirupy_apple.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "paralysis": 3000,
+        "chance": 30
+      }
+    },
+    "LEFTOVERS": {
+      "name": "Leftovers",
+      "kind": "dish",
+      "description": "Next fight: restore 10 HP every 5 seconds.",
+      "icon": "res://assets/side_mechanics/item_leftovers.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "heal": 10,
+        "interval": 5000
+      }
+    },
+    "HERBA_MYSTICA": {
+      "name": "Herba Mystica",
+      "kind": "dish",
+      "description": "Becomes a flavored herb based on the eater's types.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "herb": 1
+      }
+    },
+    "HERBA_MYSTICA_SWEET": {
+      "name": "Herba Mystica (Sweet)",
+      "kind": "dish",
+      "description": "Next fight: +30 AP and +30 shield.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica_sweet.png",
+      "stats": {
+        "ap": 30
+      },
+      "permanent": {},
+      "extra": {
+        "shield": 30
+      }
+    },
+    "HERBA_MYSTICA_SPICY": {
+      "name": "Herba Mystica (Spicy)",
+      "kind": "dish",
+      "description": "Next fight: +8 ATK and +20 AP.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica_spicy.png",
+      "stats": {
+        "atk": 8,
+        "ap": 20
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "HERBA_MYSTICA_SOUR": {
+      "name": "Herba Mystica (Sour)",
+      "kind": "dish",
+      "description": "Next fight: +30 speed.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica_sour.png",
+      "stats": {
+        "speed": 30
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "HERBA_MYSTICA_BITTER": {
+      "name": "Herba Mystica (Bitter)",
+      "kind": "dish",
+      "description": "Next fight: +60 HP.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica_bitter.png",
+      "stats": {
+        "hp": 60
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "HERBA_MYSTICA_SALTY": {
+      "name": "Herba Mystica (Salty)",
+      "kind": "dish",
+      "description": "Next fight: Safeguard for 30 seconds.",
+      "icon": "res://assets/side_mechanics/item_herba_mystica_salty.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "safeguard": 30000
+      }
+    },
+    "HONEY": {
+      "name": "Honey",
+      "kind": "dish",
+      "description": "Next fight: +10 luck and +10 speed.",
+      "icon": "res://assets/side_mechanics/item_honey.png",
+      "stats": {
+        "speed": 10
+      },
+      "permanent": {},
+      "extra": {
+        "luck": 10
+      }
+    },
+    "BLACK_SLUDGE": {
+      "name": "Black Sludge",
+      "kind": "dish",
+      "description": "Next fight: poisons the first target hit. Poison Pokémon heal 5% HP every 2 seconds.",
+      "icon": "res://assets/side_mechanics/item_black_sludge.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "poison": 5000,
+        "chance": 100,
+        "first": 1,
+        "poison_heal": 5,
+        "interval": 2000
+      }
+    },
+    "FRUIT_JUICE": {
+      "name": "Fruit Juice",
+      "kind": "dish",
+      "description": "Next fight: +50 speed.",
+      "icon": "res://assets/side_mechanics/item_fruit_juice.png",
+      "stats": {
+        "speed": 50
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "NUTRITIOUS_EGG": {
+      "name": "Nutritious Egg",
+      "kind": "dish",
+      "description": "Next fight: +50% ATK, DEF, SP DEF and AP.",
+      "icon": "res://assets/side_mechanics/item_nutritious_egg.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "percent": {
+          "atk": 50,
+          "def": 50,
+          "spe_def": 50,
+          "ap": 50
+        }
+      }
+    },
+    "LEEK": {
+      "name": "Leek",
+      "kind": "dish",
+      "description": "Next fight: +50% critical chance.",
+      "icon": "res://assets/side_mechanics/item_leek.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "crit": 50
+      }
+    },
+    "LARGE_LEEK": {
+      "name": "Large Leek",
+      "kind": "dish",
+      "description": "Next fight: +100% critical damage.",
+      "icon": "res://assets/side_mechanics/item_large_leek.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "crit_power": 100
+      }
+    },
+    "MOOMOO_MILK": {
+      "name": "Moomoo Milk",
+      "kind": "dish",
+      "description": "Permanent: +15 HP.",
+      "icon": "res://assets/side_mechanics/item_moomoo_milk.png",
+      "stats": {},
+      "permanent": {
+        "hp": 15
+      },
+      "extra": {}
+    },
+    "SMOKED_FILET": {
+      "name": "Smoked Fillet",
+      "kind": "dish",
+      "description": "Permanent: +3 ATK and +10 AP.",
+      "icon": "res://assets/side_mechanics/item_smoked_filet.png",
+      "stats": {},
+      "permanent": {
+        "atk": 3,
+        "ap": 10
+      },
+      "extra": {}
+    },
+    "SPINDA_COCKTAIL": {
+      "name": "Spinda's Cocktail",
+      "kind": "dish",
+      "description": "Next fight: each of +10 ATK, +50 speed, +50 AP and +100 shield has an 80% chance.",
+      "icon": "res://assets/side_mechanics/item_spinda_cocktail.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "cocktail": 1
+      }
+    },
+    "LUCKY_EGG": {
+      "name": "Lucky Egg",
+      "kind": "dish",
+      "description": "Next fight: +30 luck and +30 AP.",
+      "icon": "res://assets/side_mechanics/item_lucky_egg.png",
+      "stats": {
+        "ap": 30
+      },
+      "permanent": {},
+      "extra": {
+        "luck": 30
+      }
+    },
+    "BERRY_JUICE": {
+      "name": "Berry Juice",
+      "kind": "dish",
+      "description": "Next fight: +100 shield.",
+      "icon": "res://assets/side_mechanics/item_berry_juice.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield": 100
+      }
+    },
+    "BINDING_MOCHI": {
+      "name": "Binding Mochi",
+      "kind": "dish",
+      "description": "Next fight: first attack delays the target by 5 seconds.",
+      "icon": "res://assets/side_mechanics/item_binding_mochi.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "delay": 5000,
+        "chance": 0,
+        "first": 1
+      }
+    },
+    "STRAWBERRY_SWEET": {
+      "name": "Strawberry Sweet",
+      "kind": "dish",
+      "description": "Permanent: +3 ATK.",
+      "icon": "res://assets/side_mechanics/item_strawberry_sweet.png",
+      "stats": {},
+      "permanent": {
+        "atk": 3
+      },
+      "extra": {}
+    },
+    "LOVE_SWEET": {
+      "name": "Love Sweet",
+      "kind": "dish",
+      "description": "Permanent: +3 DEF.",
+      "icon": "res://assets/side_mechanics/item_love_sweet.png",
+      "stats": {},
+      "permanent": {
+        "def": 3
+      },
+      "extra": {}
+    },
+    "BERRY_SWEET": {
+      "name": "Berry Sweet",
+      "kind": "dish",
+      "description": "Permanent: +15 HP.",
+      "icon": "res://assets/side_mechanics/item_berry_sweet.png",
+      "stats": {},
+      "permanent": {
+        "hp": 15
+      },
+      "extra": {}
+    },
+    "CLOVER_SWEET": {
+      "name": "Clover Sweet",
+      "kind": "dish",
+      "description": "Permanent: +10 AP.",
+      "icon": "res://assets/side_mechanics/item_clover_sweet.png",
+      "stats": {},
+      "permanent": {
+        "ap": 10
+      },
+      "extra": {}
+    },
+    "FLOWER_SWEET": {
+      "name": "Flower Sweet",
+      "kind": "dish",
+      "description": "Permanent: +10 speed.",
+      "icon": "res://assets/side_mechanics/item_flower_sweet.png",
+      "stats": {},
+      "permanent": {
+        "speed": 10
+      },
+      "extra": {}
+    },
+    "STAR_SWEET": {
+      "name": "Star Sweet",
+      "kind": "dish",
+      "description": "Permanent: +10 AP.",
+      "icon": "res://assets/side_mechanics/item_star_sweet.png",
+      "stats": {},
+      "permanent": {
+        "ap": 10
+      },
+      "extra": {}
+    },
+    "RIBBON_SWEET": {
+      "name": "Ribbon Sweet",
+      "kind": "dish",
+      "description": "Permanent: +3 SP DEF.",
+      "icon": "res://assets/side_mechanics/item_ribbon_sweet.png",
+      "stats": {},
+      "permanent": {
+        "spe_def": 3
+      },
+      "extra": {}
+    },
+    "SWEETS": {
+      "name": "Sweets",
+      "kind": "dish",
+      "description": "Resolves into a random sweet.",
+      "icon": "res://assets/side_mechanics/item_sweets.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "resolve": 1
+      }
+    },
+    "SANDWICH": {
+      "name": "Sandwich",
+      "kind": "dish",
+      "description": "Next fight: bonuses for each of the eater's types.",
+      "icon": "res://assets/side_mechanics/item_sandwich.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "sandwich": 1
+      }
+    },
+    "HEARTY_STEW": {
+      "name": "Hearty Stew",
+      "kind": "dish",
+      "description": "Next fight: +30% HP.",
+      "icon": "res://assets/side_mechanics/item_hearty_stew.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "percent": {
+          "hp": 30
+        }
+      }
+    },
+    "MUSHROOMS": {
+      "name": "Mushrooms",
+      "kind": "dish",
+      "description": "Resolves into a tiny, big or balm mushroom.",
+      "icon": "res://assets/side_mechanics/item_mushrooms.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "resolve": 1
+      }
+    },
+    "TINY_MUSHROOM": {
+      "name": "Tiny Mushroom",
+      "kind": "dish",
+      "description": "Next fight: -30% HP and +30 speed.",
+      "icon": "res://assets/side_mechanics/item_tiny_mushroom.png",
+      "stats": {
+        "speed": 30
+      },
+      "permanent": {},
+      "extra": {
+        "percent": {
+          "hp": -30
+        }
+      }
+    },
+    "BIG_MUSHROOM": {
+      "name": "Big Mushroom",
+      "kind": "dish",
+      "description": "Next fight: +30% HP.",
+      "icon": "res://assets/side_mechanics/item_big_mushroom.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "percent": {
+          "hp": 30
+        }
+      }
+    },
+    "BALM_MUSHROOM": {
+      "name": "Balm Mushroom",
+      "kind": "dish",
+      "description": "Next fight: +30 speed, Safeguard for 30 seconds, heal 10% HP every 2 seconds.",
+      "icon": "res://assets/side_mechanics/item_balm_mushroom.png",
+      "stats": {
+        "speed": 30
+      },
+      "permanent": {},
+      "extra": {
+        "safeguard": 30000,
+        "heal_pct": 10,
+        "interval": 2000
+      }
+    },
+    "RICE": {
+      "name": "Rice",
+      "kind": "dish",
+      "description": "Next fight: +50 HP.",
+      "icon": "res://assets/side_mechanics/item_rice.png",
+      "stats": {
+        "hp": 50
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "RAINBOW_BEAN": {
+      "name": "Rainbow Bean",
+      "kind": "dish",
+      "description": "Next fight: +10 HP and +2 ATK per active team synergy type, up to 6.",
+      "icon": "res://assets/side_mechanics/item_rainbow_bean.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "rainbow": 1
+      }
+    },
+    "BERRIES": {
+      "name": "Berries",
+      "kind": "dish",
+      "description": "Resolves into Berry Juice.",
+      "icon": "res://assets/side_mechanics/item_berries.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "resolve": 1
+      }
+    },
+    "NANAB_BERRY": {
+      "name": "Nanab Berry",
+      "kind": "dish",
+      "description": "Next fight: +20 speed.",
+      "icon": "res://assets/side_mechanics/item_nanab_berry.png",
+      "stats": {
+        "speed": 20
+      },
+      "permanent": {},
+      "extra": {}
+    },
+    "BLAST_WAND": {
+      "name": "Blast Wand",
+      "kind": "wand",
+      "description": "Critical hits raise this wand's bonus damage from 20% to 50% ATK. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_blast_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "HP_SWAP_WAND": {
+      "name": "HP Swap Wand",
+      "kind": "wand",
+      "description": "20% chance to steal max HP equal to the wand damage. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_hp_swap_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SPIRIT_WAND": {
+      "name": "Spirit Wand",
+      "kind": "wand",
+      "description": "+5% ATK damage per ability cast; 20% chance to gain 5 PP. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_spirit_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "LONG_WAND": {
+      "name": "Long Wand",
+      "kind": "wand",
+      "description": "Ranged Fairy allies gain +1 range and +5% critical chance. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_long_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "CONFUSE_WAND": {
+      "name": "Confuse Wand",
+      "kind": "wand",
+      "description": "5% chance to delay the target by 2 seconds and reduce SP DEF by 3. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_confuse_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "PETRIFY_WAND": {
+      "name": "Petrify Wand",
+      "kind": "wand",
+      "description": "5% chance to delay the target by 2 seconds and reduce DEF by 3. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_petrify_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SLOW_WAND": {
+      "name": "Slow Wand",
+      "kind": "wand",
+      "description": "5% chance to paralyze the target for 2 seconds and reduce speed by 10. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_slow_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SLUMBER_WAND": {
+      "name": "Slumber Wand",
+      "kind": "wand",
+      "description": "5% chance to delay the target by 2 seconds and reduce ATK by 3. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_slumber_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "GUIDING_WAND": {
+      "name": "Guiding Wand",
+      "kind": "wand",
+      "description": "50% chance to redirect wand damage to the weakest nearby enemy. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_guiding_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SURROUND_WAND": {
+      "name": "Surround Wand",
+      "kind": "wand",
+      "description": "+5% ATK damage per adjacent enemy; 10% chance to hit all adjacent enemies. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_surround_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "POUNCE_WAND": {
+      "name": "Pounce Wand",
+      "kind": "wand",
+      "description": "When a Fairy is hit in melee, 10% chance to retaliate against adjacent enemies. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_pounce_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "TWO_EDGED_WAND": {
+      "name": "Two-Edged Wand",
+      "kind": "wand",
+      "description": "+30% ATK damage; 20% chance of recoil damage to the attacker. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_two_edged_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "WARP_WAND": {
+      "name": "Warp Wand",
+      "kind": "wand",
+      "description": "5% chance to teleport the target to a distant free cell. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_warp_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SWITCHER_WAND": {
+      "name": "Switcher Wand",
+      "kind": "wand",
+      "description": "5% chance to swap the target with the farthest enemy. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_switcher_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "WHIRLWIND_WAND": {
+      "name": "Whirlwind Wand",
+      "kind": "wand",
+      "description": "5% chance to push the target away from the attacker. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_whirlwind_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "TUNNEL_WAND": {
+      "name": "Tunnel Wand",
+      "kind": "wand",
+      "description": "5% chance to also damage enemies in line behind the target. Each Fairy attack deals additional special damage.",
+      "icon": "res://assets/side_mechanics/item_tunnel_wand.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "LIGHT_BALL": {
+      "name": "Light Ball",
+      "kind": "tool",
+      "description": "+50 AP. Adds Light.",
+      "icon": "res://assets/side_mechanics/item_light_ball.png",
+      "stats": {
+        "ap": 50
+      },
+      "permanent": {},
+      "extra": {
+        "type": "LIGHT"
+      }
+    },
+    "PROTECTOR": {
+      "name": "Protector",
+      "kind": "tool",
+      "description": "+75 shield. Adds Rock.",
+      "icon": "res://assets/side_mechanics/item_protector.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield": 75,
+        "type": "ROCK"
+      }
+    },
+    "DRAGON_SCALE": {
+      "name": "Dragon Scale",
+      "kind": "tool",
+      "description": "+5 DEF, +5 SP DEF. Adds Dragon.",
+      "icon": "res://assets/side_mechanics/item_dragon_scale.png",
+      "stats": {
+        "def": 5,
+        "spe_def": 5
+      },
+      "permanent": {},
+      "extra": {
+        "type": "DRAGON"
+      }
+    },
+    "METAL_COAT": {
+      "name": "Metal Coat",
+      "kind": "tool",
+      "description": "+10 DEF, +10 SP DEF. Adds Steel.",
+      "icon": "res://assets/side_mechanics/item_metal_coat.png",
+      "stats": {
+        "def": 10,
+        "spe_def": 10
+      },
+      "permanent": {},
+      "extra": {
+        "type": "STEEL"
+      }
+    },
+    "AIR_BALLOON": {
+      "name": "Air Balloon",
+      "kind": "tool",
+      "description": "+30 speed, +10% dodge. Adds Flying.",
+      "icon": "res://assets/side_mechanics/item_air_balloon.png",
+      "stats": {
+        "speed": 30
+      },
+      "permanent": {},
+      "extra": {
+        "dodge": 10,
+        "type": "FLYING"
+      }
+    },
+    "MACHO_BRACE": {
+      "name": "Macho Brace",
+      "kind": "tool",
+      "description": "+15 ATK, -15 speed. Adds Fighting.",
+      "icon": "res://assets/side_mechanics/item_macho_brace.png",
+      "stats": {
+        "atk": 15,
+        "speed": -15
+      },
+      "permanent": {},
+      "extra": {
+        "type": "FIGHTING"
+      }
+    },
+    "METRONOME": {
+      "name": "Metronome",
+      "kind": "tool",
+      "description": "+5 PP. Adds Sound.",
+      "icon": "res://assets/side_mechanics/item_metronome.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "pp": 5,
+        "type": "SOUND"
+      }
+    },
+    "EXPLORER_KIT": {
+      "name": "Explorer Kit",
+      "kind": "tool",
+      "description": "+5 DEF, +5 SP DEF, +3 ATK. Adds Ground. Can find gold in empty cells.",
+      "icon": "res://assets/side_mechanics/item_explorer_kit.png",
+      "stats": {
+        "def": 5,
+        "spe_def": 5,
+        "atk": 3
+      },
+      "permanent": {},
+      "extra": {
+        "type": "GROUND"
+      }
+    },
+    "SPELL_TAG": {
+      "name": "Spell Tag",
+      "kind": "tool",
+      "description": "+20 AP. Adds Ghost.",
+      "icon": "res://assets/side_mechanics/item_spell_tag.png",
+      "stats": {
+        "ap": 20
+      },
+      "permanent": {},
+      "extra": {
+        "type": "GHOST"
+      }
+    },
+    "SHED_SHELL": {
+      "name": "Shed Shell",
+      "kind": "tool",
+      "description": "+15 speed. Adds Bug.",
+      "icon": "res://assets/side_mechanics/item_shed_shell.png",
+      "stats": {
+        "speed": 15
+      },
+      "permanent": {},
+      "extra": {
+        "type": "BUG"
+      }
+    },
+    "BERSERK_GENE": {
+      "name": "Berserk Gene",
+      "kind": "tool",
+      "description": "+10 ATK. Adds Monster.",
+      "icon": "res://assets/side_mechanics/item_berserk_gene.png",
+      "stats": {
+        "atk": 10
+      },
+      "permanent": {},
+      "extra": {
+        "type": "MONSTER"
+      }
+    },
+    "SURFBOARD": {
+      "name": "Surf Board",
+      "kind": "tool",
+      "description": "+15 speed. Adds Aquatic.",
+      "icon": "res://assets/side_mechanics/item_surfboard.png",
+      "stats": {
+        "speed": 15
+      },
+      "permanent": {},
+      "extra": {
+        "type": "AQUATIC"
+      }
+    },
+    "COOKING_POT": {
+      "name": "Cooking Pot",
+      "kind": "tool",
+      "description": "+10 DEF. Adds Gourmet. Cooks Hearty Stew.",
+      "icon": "res://assets/side_mechanics/item_cooking_pot.png",
+      "stats": {
+        "def": 10
+      },
+      "permanent": {},
+      "extra": {
+        "type": "GOURMET"
+      }
+    },
+    "RUNNING_SHOES": {
+      "name": "Running Shoes",
+      "kind": "tool",
+      "description": "+15 speed. Adds Field.",
+      "icon": "res://assets/side_mechanics/item_running_shoes.png",
+      "stats": {
+        "speed": 15
+      },
+      "permanent": {},
+      "extra": {
+        "type": "FIELD"
+      }
+    },
+    "INCENSE": {
+      "name": "Incense",
+      "kind": "tool",
+      "description": "+10 SP DEF. Adds Flora.",
+      "icon": "res://assets/side_mechanics/item_incense.png",
+      "stats": {
+        "spe_def": 10
+      },
+      "permanent": {},
+      "extra": {
+        "luck": 30,
+        "type": "FLORA"
+      }
+    },
+    "ENERGY_ROOT": {
+      "name": "Energy Root",
+      "kind": "tool",
+      "description": "+50 shield.",
+      "icon": "res://assets/side_mechanics/item_energy_root.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield": 50,
+        "type": ""
+      }
+    },
+    "ELECTIRIZER": {
+      "name": "Electirizer",
+      "kind": "tool",
+      "description": "+10 speed. Adds Electric.",
+      "icon": "res://assets/side_mechanics/item_electirizer.png",
+      "stats": {
+        "speed": 10
+      },
+      "permanent": {},
+      "extra": {
+        "type": "ELECTRIC"
+      }
+    },
+    "MAGMARIZER": {
+      "name": "Magmarizer",
+      "kind": "tool",
+      "description": "+5 ATK. Adds Fire.",
+      "icon": "res://assets/side_mechanics/item_magmarizer.png",
+      "stats": {
+        "atk": 5
+      },
+      "permanent": {},
+      "extra": {
+        "type": "FIRE"
+      }
+    },
+    "POKERUS_VIAL": {
+      "name": "Pokérus Vial",
+      "kind": "tool",
+      "description": "+3 ATK, +10 AP. Adds Poison.",
+      "icon": "res://assets/side_mechanics/item_pokerus_vial.png",
+      "stats": {
+        "atk": 3,
+        "ap": 10
+      },
+      "permanent": {},
+      "extra": {
+        "type": "POISON"
+      }
+    },
+    "MAX_ELIXIR": {
+      "name": "Max Elixir",
+      "kind": "tool",
+      "description": "+100 PP.",
+      "icon": "res://assets/side_mechanics/item_max_elixir.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "pp": 100,
+        "type": ""
+      }
+    },
+    "TERRAIN_EXTENDER": {
+      "name": "Terrain Extender",
+      "kind": "tool",
+      "description": "+50 shield, +20 PP.",
+      "icon": "res://assets/side_mechanics/item_terrain_extender.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "shield": 50,
+        "pp": 20,
+        "type": ""
+      }
+    },
+    "FIRE_GEM": {
+      "name": "Fire Gem",
+      "kind": "gem",
+      "description": "Adds Fire to your team. Fire Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_fire_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "FIRE"
+      }
+    },
+    "ROCK_GEM": {
+      "name": "Rock Gem",
+      "kind": "gem",
+      "description": "Adds Rock to your team. Rock Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_rock_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "ROCK"
+      }
+    },
+    "NORMAL_GEM": {
+      "name": "Normal Gem",
+      "kind": "gem",
+      "description": "Adds Normal to your team. Normal Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_normal_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "NORMAL"
+      }
+    },
+    "BUG_GEM": {
+      "name": "Bug Gem",
+      "kind": "gem",
+      "description": "Adds Bug to your team. Bug Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_bug_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "BUG"
+      }
+    },
+    "FLYING_GEM": {
+      "name": "Flying Gem",
+      "kind": "gem",
+      "description": "Adds Flying to your team. Flying Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_flying_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "FLYING"
+      }
+    },
+    "ICE_GEM": {
+      "name": "Ice Gem",
+      "kind": "gem",
+      "description": "Adds Ice to your team. Ice Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_ice_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "ICE"
+      }
+    },
+    "WATER_GEM": {
+      "name": "Water Gem",
+      "kind": "gem",
+      "description": "Adds Water to your team. Water Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_water_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "WATER"
+      }
+    },
+    "STEEL_GEM": {
+      "name": "Steel Gem",
+      "kind": "gem",
+      "description": "Adds Steel to your team. Steel Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_steel_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "STEEL"
+      }
+    },
+    "DRAGON_GEM": {
+      "name": "Dragon Gem",
+      "kind": "gem",
+      "description": "Adds Dragon to your team. Dragon Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_dragon_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "DRAGON"
+      }
+    },
+    "POISON_GEM": {
+      "name": "Poison Gem",
+      "kind": "gem",
+      "description": "Adds Poison to your team. Poison Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_poison_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "POISON"
+      }
+    },
+    "GHOST_GEM": {
+      "name": "Ghost Gem",
+      "kind": "gem",
+      "description": "Adds Ghost to your team. Ghost Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_ghost_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "GHOST"
+      }
+    },
+    "FIELD_GEM": {
+      "name": "Field Gem",
+      "kind": "gem",
+      "description": "Adds Field to your team. Field Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_field_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "FIELD"
+      }
+    },
+    "GROUND_GEM": {
+      "name": "Ground Gem",
+      "kind": "gem",
+      "description": "Adds Ground to your team. Ground Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_ground_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "GROUND"
+      }
+    },
+    "AMORPHOUS_GEM": {
+      "name": "Amorphous Gem",
+      "kind": "gem",
+      "description": "Adds Amorphous to your team. Amorphous Pokémon gain +20 HP and +2 ATK.",
+      "icon": "res://assets/side_mechanics/item_amorphous_gem.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "type": "AMORPHOUS"
+      }
+    },
+    "ARMOR_FOSSIL": {
+      "name": "Armor Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_armor_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "CLAW_FOSSIL": {
+      "name": "Claw Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_claw_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "COVER_FOSSIL": {
+      "name": "Cover Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_cover_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "DOME_FOSSIL": {
+      "name": "Dome Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_dome_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "HELIX_FOSSIL": {
+      "name": "Helix Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_helix_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "JAW_FOSSIL": {
+      "name": "Jaw Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_jaw_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "PLUME_FOSSIL": {
+      "name": "Plume Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_plume_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "ROOT_FOSSIL": {
+      "name": "Root Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_root_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "SAIL_FOSSIL": {
+      "name": "Sail Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_sail_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "SKULL_FOSSIL": {
+      "name": "Skull Fossil",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_skull_fossil.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "FOSSIL_STONE": {
+      "name": "Fossil Stone",
+      "kind": "fossil",
+      "description": "Converts into a Fossil Stone for your inventory.",
+      "icon": "res://assets/side_mechanics/item_fossil_stone.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "inventory": "fossil_stone"
+      }
+    },
+    "TRASH": {
+      "name": "Trash",
+      "kind": "gold",
+      "description": "Worth 1 gold when sold.",
+      "icon": "res://assets/side_mechanics/item_trash.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "gold": 1
+      }
+    },
+    "COIN": {
+      "name": "Rusty Coin",
+      "kind": "gold",
+      "description": "Receive 1 gold.",
+      "icon": "res://assets/side_mechanics/item_coin.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "gold": 1
+      }
+    },
+    "NUGGET": {
+      "name": "Nugget",
+      "kind": "gold",
+      "description": "Receive 3 gold.",
+      "icon": "res://assets/side_mechanics/item_nugget.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "gold": 3
+      }
+    },
+    "BIG_NUGGET": {
+      "name": "Big Nugget",
+      "kind": "gold",
+      "description": "Receive 10 gold.",
+      "icon": "res://assets/side_mechanics/item_big_nugget.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {
+        "gold": 10
+      }
+    },
+    "TREASURE_BOX": {
+      "name": "Treasure Box",
+      "kind": "treasure",
+      "description": "Store a treasure box to open later.",
+      "icon": "res://assets/side_mechanics/item_treasure_box.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "RICH_MULCH": {
+      "name": "Rich Mulch",
+      "kind": "mulch",
+      "description": "Advance an unlocked flower pot by one growth stage.",
+      "icon": "res://assets/side_mechanics/item_rich_mulch.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "AMAZE_MULCH": {
+      "name": "Amaze Mulch",
+      "kind": "mulch",
+      "description": "Give a flower pot +50 HP and +30 AP.",
+      "icon": "res://assets/side_mechanics/item_amaze_mulch.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SHINY_CHARM": {
+      "name": "Shiny Charm",
+      "kind": "charm",
+      "description": "Give the selected Pokémon +3 DEF. Once per fight, below 30% HP it gains a 50 shield and 50 PP.",
+      "icon": "res://assets/side_mechanics/item_shiny_charm.png",
+      "stats": {
+        "def": 3
+      },
+      "permanent": {},
+      "extra": {
+        "shield": 50,
+        "pp": 50
+      }
+    },
+    "GOLD_BOW": {
+      "name": "Gold Bow",
+      "kind": "tool",
+      "description": "+50 shield and +5 ATK.",
+      "icon": "res://assets/side_mechanics/item_gold_bow.png",
+      "stats": {
+        "atk": 5
+      },
+      "permanent": {},
+      "extra": {
+        "shield": 50
+      }
+    },
+    "BRONZE_DOJO_TICKET": {
+      "name": "Bronze Dojo Ticket",
+      "kind": "ticket",
+      "description": "Send a Pokémon to the dojo for level 1 training.",
+      "icon": "res://assets/side_mechanics/item_bronze_dojo_ticket.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "SILVER_DOJO_TICKET": {
+      "name": "Silver Dojo Ticket",
+      "kind": "ticket",
+      "description": "Send a Pokémon to the dojo for level 2 training.",
+      "icon": "res://assets/side_mechanics/item_silver_dojo_ticket.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    },
+    "GOLD_DOJO_TICKET": {
+      "name": "Gold Dojo Ticket",
+      "kind": "ticket",
+      "description": "Send a Pokémon to the dojo for level 3 training.",
+      "icon": "res://assets/side_mechanics/item_gold_dojo_ticket.png",
+      "stats": {},
+      "permanent": {},
+      "extra": {}
+    }
+  },
+  "inventory_items": {
+    "miracle_seed": {
+      "name": "Miracle Seed",
+      "icon": "res://assets/items/miracle_seed.png"
+    },
+    "mystic_water": {
+      "name": "Mystic Water",
+      "icon": "res://assets/items/mystic_water.png"
+    },
+    "heart_scale": {
+      "name": "Heart Scale",
+      "icon": "res://assets/items/heart_scale.png"
+    },
+    "never_melt_ice": {
+      "name": "Never Melt Ice",
+      "icon": "res://assets/items/never_melt_ice.png"
+    },
+    "charcoal": {
+      "name": "Charcoal",
+      "icon": "res://assets/items/charcoal.png"
+    },
+    "magnet": {
+      "name": "Magnet",
+      "icon": "res://assets/items/magnet.png"
+    },
+    "black_glasses": {
+      "name": "Black Glasses",
+      "icon": "res://assets/items/black_glasses.png"
+    },
+    "twisted_spoon": {
+      "name": "Twisted Spoon",
+      "icon": "res://assets/items/twisted_spoon.png"
+    },
+    "old_amber": {
+      "name": "Old Amber",
+      "icon": "res://assets/items/old_amber.png"
+    },
+    "choice_specs": {
+      "name": "Choice Specs",
+      "icon": "res://assets/items/choice_specs.png"
+    },
+    "soul_dew": {
+      "name": "Soul Dew",
+      "icon": "res://assets/items/soul_dew.png"
+    },
+    "upgrade": {
+      "name": "Upgrade",
+      "icon": "res://assets/items/upgrade.png"
+    },
+    "reaper_cloth": {
+      "name": "Reaper Cloth",
+      "icon": "res://assets/items/reaper_cloth.png"
+    },
+    "ability_shield": {
+      "name": "Ability Shield",
+      "icon": "res://assets/items/ability_shield.png"
+    },
+    "power_lens": {
+      "name": "Power Lens",
+      "icon": "res://assets/items/power_lens.png"
+    },
+    "pokemonomicon": {
+      "name": "Pokemonomicon",
+      "icon": "res://assets/items/pokemonomicon.png"
+    },
+    "heavy_duty_boots": {
+      "name": "Heavy-Duty Boots",
+      "icon": "res://assets/items/heavy_duty_boots.png"
+    },
+    "aqua_egg": {
+      "name": "Aqua Egg",
+      "icon": "res://assets/items/aqua_egg.png"
+    },
+    "blue_orb": {
+      "name": "Blue Orb",
+      "icon": "res://assets/items/blue_orb.png"
+    },
+    "scope_lens": {
+      "name": "Scope Lens",
+      "icon": "res://assets/items/scope_lens.png"
+    },
+    "star_dust": {
+      "name": "Star Dust",
+      "icon": "res://assets/items/star_dust.png"
+    },
+    "green_orb": {
+      "name": "Green Orb",
+      "icon": "res://assets/items/green_orb.png"
+    },
+    "deep_sea_tooth": {
+      "name": "Deep Sea Tooth",
+      "icon": "res://assets/items/deep_sea_tooth.png"
+    },
+    "shiny_charm": {
+      "name": "Shiny Charm",
+      "icon": "res://assets/items/shiny_charm.png"
+    },
+    "xray_vision": {
+      "name": "XRay Vision",
+      "icon": "res://assets/items/xray_vision.png"
+    },
+    "razor_fang": {
+      "name": "Razor Fang",
+      "icon": "res://assets/items/razor_fang.png"
+    },
+    "gracidea_flower": {
+      "name": "Gracidea Flower",
+      "icon": "res://assets/items/gracidea_flower.png"
+    },
+    "loaded_dice": {
+      "name": "Loaded Dice",
+      "icon": "res://assets/items/loaded_dice.png"
+    },
+    "punching_glove": {
+      "name": "Punching Glove",
+      "icon": "res://assets/items/punching_glove.png"
+    },
+    "muscle_band": {
+      "name": "Muscle Band",
+      "icon": "res://assets/items/muscle_band.png"
+    },
+    "wonder_box": {
+      "name": "Wonder Box",
+      "icon": "res://assets/items/wonder_box.png"
+    },
+    "smoke_ball": {
+      "name": "Smoke Ball",
+      "icon": "res://assets/items/smoke_ball.png"
+    },
+    "wide_lens": {
+      "name": "Wide Lens",
+      "icon": "res://assets/items/wide_lens.png"
+    },
+    "razor_claw": {
+      "name": "Razor Claw",
+      "icon": "res://assets/items/razor_claw.png"
+    },
+    "safety_goggles": {
+      "name": "Safety Goggles",
+      "icon": "res://assets/items/safety_goggles.png"
+    },
+    "kings_rock": {
+      "name": "King's Rock",
+      "icon": "res://assets/items/kings_rock.png"
+    },
+    "sticky_barb": {
+      "name": "Sticky Barb",
+      "icon": "res://assets/items/sticky_barb.png"
+    },
+    "protective_pads": {
+      "name": "Protective Pads",
+      "icon": "res://assets/items/protective_pads.png"
+    },
+    "max_revive": {
+      "name": "Max Revive",
+      "icon": "res://assets/items/max_revive.png"
+    },
+    "assault_vest": {
+      "name": "Assault Vest",
+      "icon": "res://assets/items/assault_vest.png"
+    },
+    "shell_bell": {
+      "name": "Shell Bell",
+      "icon": "res://assets/items/shell_bell.png"
+    },
+    "poke_doll": {
+      "name": "Poke Doll",
+      "icon": "res://assets/items/poke_doll.png"
+    },
+    "red_orb": {
+      "name": "Red Orb",
+      "icon": "res://assets/items/red_orb.png"
+    },
+    "flame_orb": {
+      "name": "Flame Orb",
+      "icon": "res://assets/items/flame_orb.png"
+    },
+    "rocky_helmet": {
+      "name": "Rocky Helmet",
+      "icon": "res://assets/items/rocky_helmet.png"
+    },
+    "friend_bow": {
+      "name": "Friend Bow",
+      "icon": "res://assets/items/friend_bow.png"
+    },
+    "black_belt": {
+      "name": "Black Belt",
+      "icon": "res://assets/items/black_belt.png"
+    },
+    "mach_ribbon": {
+      "name": "Mach Ribbon",
+      "icon": "res://assets/items/mach_ribbon.png"
+    },
+    "explosive_band": {
+      "name": "Explosive Band",
+      "icon": "res://assets/items/explosive_band.png"
+    },
+    "twist_band": {
+      "name": "Twist Band",
+      "icon": "res://assets/items/twist_band.png"
+    },
+    "lucky_ribbon": {
+      "name": "Lucky Ribbon",
+      "icon": "res://assets/items/lucky_ribbon.png"
+    },
+    "big_eater_belt": {
+      "name": "Big Eater Belt",
+      "icon": "res://assets/items/big_eater_belt.png"
+    },
+    "cover_band": {
+      "name": "Cover Band",
+      "icon": "res://assets/items/cover_band.png"
+    },
+    "efficient_bandanna": {
+      "name": "Efficient Bandanna",
+      "icon": "res://assets/items/efficient_bandanna.png"
+    },
+    "fossil_stone": {
+      "name": "Fossil Stone",
+      "icon": "res://assets/items/fossil_stone.png"
+    }
+  },
+  "units": {
+    "pikachu": {
+      "names": [
+        "Pichu",
+        "Pikachu",
+        "Raichu"
+      ],
+      "types": [
+        "ELECTRIC",
+        "FAIRY"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/pikachu.png"
+    },
+    "charmander": {
+      "names": [
+        "Charmander",
+        "Charmeleon",
+        "Charizard"
+      ],
+      "types": [
+        "DRAGON",
+        "FIRE"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/charmander.png"
+    },
+    "squirtle": {
+      "names": [
+        "Squirtle",
+        "Wartortle",
+        "Blastoise"
+      ],
+      "types": [
+        "WATER",
+        "FIELD"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/squirtle.png"
+    },
+    "geodude": {
+      "names": [
+        "Geodude",
+        "Graveler",
+        "Golem"
+      ],
+      "types": [
+        "GROUND",
+        "ROCK"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/geodude.png"
+    },
+    "machop": {
+      "names": [
+        "Machop",
+        "Machoke",
+        "Machamp"
+      ],
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/machop.png"
+    },
+    "bulbasaur": {
+      "names": [
+        "Bulbasaur",
+        "Ivysaur",
+        "Venusaur"
+      ],
+      "types": [
+        "GRASS",
+        "POISON",
+        "FLORA"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/bulbasaur.png"
+    },
+    "abra": {
+      "names": [
+        "Abra",
+        "Kadabra",
+        "Alakazam"
+      ],
+      "types": [
+        "PSYCHIC",
+        "HUMAN"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/abra.png"
+    },
+    "gastly": {
+      "names": [
+        "Gastly",
+        "Haunter",
+        "Gengar"
+      ],
+      "types": [
+        "GHOST",
+        "POISON",
+        "AMORPHOUS"
+      ],
+      "tier": "Ultra",
+      "icon": "res://assets/portraits/gastly.png"
+    },
+    "eevee": {
+      "names": [
+        "Eevee"
+      ],
+      "types": [
+        "NORMAL",
+        "FIELD"
+      ],
+      "tier": "Special",
+      "icon": "res://assets/portraits/eevee.png"
+    },
+    "magikarp": {
+      "names": [
+        "Magikarp"
+      ],
+      "types": [
+        "WATER"
+      ],
+      "tier": "Special",
+      "icon": "res://assets/portraits/magikarp.png"
+    },
+    "caterpie": {
+      "names": [
+        "Caterpie",
+        "Metapod",
+        "Butterfree"
+      ],
+      "types": [
+        "BUG",
+        "AMORPHOUS"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/caterpie.png"
+    },
+    "azurill": {
+      "names": [
+        "Azurill",
+        "Marill",
+        "Azumarill"
+      ],
+      "types": [
+        "WATER",
+        "FAIRY",
+        "BABY"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/azurill.png"
+    },
+    "zubat": {
+      "names": [
+        "Zubat",
+        "Golbat",
+        "Crobat"
+      ],
+      "types": [
+        "POISON",
+        "FLYING",
+        "SOUND"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/zubat.png"
+    },
+    "litwick": {
+      "names": [
+        "Litwick",
+        "Lampent",
+        "Chandelure"
+      ],
+      "types": [
+        "GHOST",
+        "FIRE",
+        "LIGHT"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/litwick.png"
+    },
+    "horsea": {
+      "names": [
+        "Horsea",
+        "Seadra",
+        "Kingdra"
+      ],
+      "types": [
+        "DRAGON",
+        "WATER"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/horsea.png"
+    },
+    "treecko": {
+      "names": [
+        "Treecko",
+        "Grovyle",
+        "Sceptile"
+      ],
+      "types": [
+        "GRASS",
+        "MONSTER"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/treecko.png"
+    },
+    "omanyte": {
+      "names": [
+        "Omanyte",
+        "Omastar",
+        "Omastar"
+      ],
+      "types": [
+        "FOSSIL",
+        "WATER",
+        "AMORPHOUS"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/omanyte.png"
+    },
+    "larvitar": {
+      "names": [
+        "Larvitar",
+        "Pupitar",
+        "Tyranitar"
+      ],
+      "types": [
+        "DARK",
+        "MONSTER",
+        "ROCK"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/larvitar.png"
+    },
+    "gible": {
+      "names": [
+        "Gible",
+        "Gabite",
+        "Garchomp"
+      ],
+      "types": [
+        "DRAGON",
+        "GROUND",
+        "MONSTER"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/gible.png"
+    },
+    "timburr": {
+      "names": [
+        "Timburr",
+        "Gurdurr",
+        "Conkeldurr"
+      ],
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "tier": "Ultra",
+      "icon": "res://assets/portraits/timburr.png"
+    },
+    "mareep": {
+      "names": [
+        "Mareep",
+        "Flaaffy",
+        "Ampharos"
+      ],
+      "types": [
+        "ELECTRIC",
+        "FIELD",
+        "LIGHT"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/mareep.png"
+    },
+    "sewaddle": {
+      "names": [
+        "Sewaddle",
+        "Swadloon",
+        "Leavanny"
+      ],
+      "types": [
+        "GRASS",
+        "BUG"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/sewaddle.png"
+    },
+    "igglybuff": {
+      "names": [
+        "Igglybuff",
+        "Jigglypuff",
+        "Wigglytuff"
+      ],
+      "types": [
+        "NORMAL",
+        "FAIRY",
+        "BABY"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/igglybuff.png"
+    },
+    "duskull": {
+      "names": [
+        "Duskull",
+        "Dusclops",
+        "Dusknoir"
+      ],
+      "types": [
+        "DARK",
+        "GHOST"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/duskull.png"
+    },
+    "snivy": {
+      "names": [
+        "Snivy",
+        "Servine",
+        "Serperior"
+      ],
+      "types": [
+        "GRASS",
+        "FIELD"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/snivy.png"
+    },
+    "togepi": {
+      "names": [
+        "Togepi",
+        "Togetic",
+        "Togekiss"
+      ],
+      "types": [
+        "FAIRY",
+        "NORMAL",
+        "BABY"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/togepi.png"
+    },
+    "magby": {
+      "names": [
+        "Magby",
+        "Magmar",
+        "Magmortar"
+      ],
+      "types": [
+        "FIRE",
+        "HUMAN",
+        "BABY"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/magby.png"
+    },
+    "whismur": {
+      "names": [
+        "Whismur",
+        "Loudred",
+        "Exploud"
+      ],
+      "types": [
+        "NORMAL",
+        "SOUND"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/whismur.png"
+    },
+    "budew": {
+      "names": [
+        "Budew",
+        "Roselia",
+        "Roserade"
+      ],
+      "types": [
+        "GRASS",
+        "POISON",
+        "BABY",
+        "FLORA"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/budew.png"
+    },
+    "litten": {
+      "names": [
+        "Litten",
+        "Torracat",
+        "Incineroar"
+      ],
+      "types": [
+        "FIRE",
+        "DARK",
+        "FIELD"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/litten.png"
+    },
+    "sprigatito": {
+      "names": [
+        "Sprigatito",
+        "Floragato",
+        "Meowscarada"
+      ],
+      "types": [
+        "GRASS",
+        "FLORA",
+        "DARK"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/sprigatito.png"
+    },
+    "solosis": {
+      "names": [
+        "Solosis",
+        "Duosion",
+        "Reuniclus"
+      ],
+      "types": [
+        "PSYCHIC",
+        "AMORPHOUS"
+      ],
+      "tier": "Ultra",
+      "icon": "res://assets/portraits/solosis.png"
+    },
+    "spearow": {
+      "names": [
+        "Spearow",
+        "Fearow",
+        "Fearow"
+      ],
+      "types": [
+        "FLYING"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/spearow.png"
+    },
+    "taillow": {
+      "names": [
+        "Taillow",
+        "Swellow",
+        "Swellow"
+      ],
+      "types": [
+        "FLYING"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/taillow.png"
+    },
+    "elekid": {
+      "names": [
+        "Elekid",
+        "Electabuzz",
+        "Electivire"
+      ],
+      "types": [
+        "ELECTRIC",
+        "BABY",
+        "ARTIFICIAL"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/elekid.png"
+    },
+    "trapinch": {
+      "names": [
+        "Trapinch",
+        "Vibrava",
+        "Flygon"
+      ],
+      "types": [
+        "BUG",
+        "GROUND"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/trapinch.png"
+    },
+    "swinub": {
+      "names": [
+        "Swinub",
+        "Piloswine",
+        "Mamoswine"
+      ],
+      "types": [
+        "GROUND"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/swinub.png"
+    },
+    "aron": {
+      "names": [
+        "Aron",
+        "Lairon",
+        "Aggron"
+      ],
+      "types": [
+        "MONSTER",
+        "ROCK"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/aron.png"
+    },
+    "pawmi": {
+      "names": [
+        "Pawmi",
+        "Pawmo",
+        "Pawmot"
+      ],
+      "types": [
+        "ELECTRIC",
+        "FIGHTING"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/pawmi.png"
+    },
+    "fuecoco": {
+      "names": [
+        "Fuecoco",
+        "Crocalor",
+        "Skeledirge"
+      ],
+      "types": [
+        "FIRE",
+        "SOUND",
+        "GHOST"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/fuecoco.png"
+    },
+    "weedle": {
+      "names": [
+        "Weedle",
+        "Kakuna",
+        "Beedrill"
+      ],
+      "types": [
+        "BUG",
+        "POISON"
+      ],
+      "tier": "Common",
+      "icon": "res://assets/portraits/weedle.png"
+    },
+    "spinarak": {
+      "names": [
+        "Spinarak",
+        "Ariados",
+        "Ariados"
+      ],
+      "types": [
+        "BUG",
+        "POISON",
+        "WILD"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/spinarak.png"
+    },
+    "bounsweet": {
+      "names": [
+        "Bounsweet",
+        "Steenee",
+        "Tsareena"
+      ],
+      "types": [
+        "GRASS",
+        "FIGHTING",
+        "GOURMET"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/bounsweet.png"
+    },
+    "darumaka": {
+      "names": [
+        "Darumaka",
+        "Darmanitan",
+        "Darmanitan"
+      ],
+      "types": [
+        "FIRE",
+        "PSYCHIC",
+        "WILD"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/darumaka.png"
+    },
+    "beldum": {
+      "names": [
+        "Beldum",
+        "Metang",
+        "Metagross"
+      ],
+      "types": [
+        "PSYCHIC",
+        "STEEL",
+        "ARTIFICIAL"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/beldum.png"
+    },
+    "phanpy": {
+      "names": [
+        "Phanpy",
+        "Donphan",
+        "Donphan"
+      ],
+      "types": [
+        "GROUND",
+        "BABY",
+        "WILD"
+      ],
+      "tier": "Rare",
+      "icon": "res://assets/portraits/phanpy.png"
+    },
+    "quaxly": {
+      "names": [
+        "Quaxly",
+        "Quaxwell",
+        "Quaquaval"
+      ],
+      "types": [
+        "FIGHTING",
+        "FLYING",
+        "AQUATIC"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/quaxly.png"
+    },
+    "rockruff": {
+      "names": [
+        "Rockruff",
+        "Lycanroc",
+        "Lycanroc"
+      ],
+      "types": [
+        "ROCK",
+        "WILD"
+      ],
+      "tier": "Epic",
+      "icon": "res://assets/portraits/rockruff.png"
+    },
+    "grookey": {
+      "names": [
+        "Grookey",
+        "Thwackey",
+        "Rillaboom"
+      ],
+      "types": [
+        "SOUND",
+        "GRASS"
+      ],
+      "tier": "Ultra",
+      "icon": "res://assets/portraits/grookey.png"
+    },
+    "magnemite": {
+      "names": [
+        "Magnemite",
+        "Magneton",
+        "Magnezone"
+      ],
+      "types": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "tier": "Uncommon",
+      "icon": "res://assets/portraits/magnemite.png"
+    },
+    "aerodactyl": {
+      "names": [
+        "Aerodactyl"
+      ],
+      "types": [
+        "ROCK",
+        "FLYING",
+        "FOSSIL"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/aerodactyl.png"
+    },
+    "absol": {
+      "names": [
+        "Absol"
+      ],
+      "types": [
+        "DARK"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/absol.png"
+    },
+    "farfetch_d": {
+      "names": [
+        "Farfetch'd"
+      ],
+      "types": [
+        "FLYING",
+        "NORMAL",
+        "GOURMET"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/farfetch_d.png"
+    },
+    "scyther": {
+      "names": [
+        "Scyther"
+      ],
+      "types": [
+        "BUG",
+        "FLYING"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/scyther.png"
+    },
+    "zangoose": {
+      "names": [
+        "Zangoose"
+      ],
+      "types": [
+        "NORMAL"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/zangoose.png"
+    },
+    "bruxish": {
+      "names": [
+        "Bruxish"
+      ],
+      "types": [
+        "WATER",
+        "PSYCHIC"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/bruxish.png"
+    },
+    "heracross": {
+      "names": [
+        "Heracross"
+      ],
+      "types": [
+        "BUG",
+        "FIGHTING"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/heracross.png"
+    },
+    "seviper": {
+      "names": [
+        "Seviper"
+      ],
+      "types": [
+        "POISON",
+        "MONSTER"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/seviper.png"
+    },
+    "mimikyu": {
+      "names": [
+        "Mimikyu"
+      ],
+      "types": [
+        "GHOST",
+        "FAIRY",
+        "AMORPHOUS"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/mimikyu.png"
+    },
+    "tyrogue": {
+      "names": [
+        "Tyrogue"
+      ],
+      "types": [
+        "FIGHTING",
+        "HUMAN",
+        "BABY"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/tyrogue.png"
+    },
+    "kubfu": {
+      "names": [
+        "Kubfu"
+      ],
+      "types": [
+        "FIGHTING",
+        "BABY"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/kubfu.png"
+    },
+    "carnivine": {
+      "names": [
+        "Carnivine"
+      ],
+      "types": [
+        "MONSTER",
+        "GRASS",
+        "FLORA"
+      ],
+      "tier": "Unique",
+      "icon": "res://assets/portraits/carnivine.png"
+    }
+  },
+  "art": {
+    "dojo": "res://assets/side_mechanics/training_bag.png",
+    "makuhita": "res://assets/side_mechanics/makuhita.png",
+    "ground": "res://assets/side_mechanics/ground.png",
+    "hole1": "res://assets/side_mechanics/hole1.png",
+    "hole2": "res://assets/side_mechanics/hole2.png",
+    "hole3": "res://assets/side_mechanics/hole3.png",
+    "hole4": "res://assets/side_mechanics/hole4.png",
+    "hole5": "res://assets/side_mechanics/hole5.png",
+    "cooking": "res://assets/side_mechanics/cooking_pot.png",
+    "flowers": "res://assets/side_mechanics/pot_pink.png",
+    "treasure": "res://assets/side_mechanics/item_treasure_box.png",
+    "fairy": "res://assets/side_mechanics/item_blast_wand.png"
+  },
+  "art_sources": {
+    "res://assets/side_mechanics/item_olive_oil.png": "pac-src/app/public/src/assets/item{tps}/OLIVE_OIL.png",
+    "res://assets/side_mechanics/item_rage_candy_bar.png": "pac-src/app/public/src/assets/item{tps}/RAGE_CANDY_BAR.png",
+    "res://assets/side_mechanics/item_rock_salt.png": "pac-src/app/public/src/assets/item{tps}/ROCK_SALT.png",
+    "res://assets/side_mechanics/item_tea.png": "pac-src/app/public/src/assets/item{tps}/TEA.png",
+    "res://assets/side_mechanics/item_curry.png": "pac-src/app/public/src/assets/item{tps}/CURRY.png",
+    "res://assets/side_mechanics/item_poffin.png": "pac-src/app/public/src/assets/item{tps}/POFFIN.png",
+    "res://assets/side_mechanics/item_casteliacone.png": "pac-src/app/public/src/assets/item{tps}/CASTELIACONE.png",
+    "res://assets/side_mechanics/item_whipped_dream.png": "pac-src/app/public/src/assets/item{tps}/WHIPPED_DREAM.png",
+    "res://assets/side_mechanics/item_tart_apple.png": "pac-src/app/public/src/assets/item{tps}/TART_APPLE.png",
+    "res://assets/side_mechanics/item_sweet_apple.png": "pac-src/app/public/src/assets/item{tps}/SWEET_APPLE.png",
+    "res://assets/side_mechanics/item_sirupy_apple.png": "pac-src/app/public/src/assets/item{tps}/SIRUPY_APPLE.png",
+    "res://assets/side_mechanics/item_leftovers.png": "pac-src/app/public/src/assets/item{tps}/LEFTOVERS.png",
+    "res://assets/side_mechanics/item_herba_mystica.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA.png",
+    "res://assets/side_mechanics/item_herba_mystica_sweet.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA_SWEET.png",
+    "res://assets/side_mechanics/item_herba_mystica_spicy.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA_SPICY.png",
+    "res://assets/side_mechanics/item_herba_mystica_sour.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA_SOUR.png",
+    "res://assets/side_mechanics/item_herba_mystica_bitter.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA_BITTER.png",
+    "res://assets/side_mechanics/item_herba_mystica_salty.png": "pac-src/app/public/src/assets/item{tps}/HERBA_MYSTICA_SALTY.png",
+    "res://assets/side_mechanics/item_honey.png": "pac-src/app/public/src/assets/item{tps}/HONEY.png",
+    "res://assets/side_mechanics/item_black_sludge.png": "pac-src/app/public/src/assets/item{tps}/BLACK_SLUDGE.png",
+    "res://assets/side_mechanics/item_fruit_juice.png": "pac-src/app/public/src/assets/item{tps}/FRUIT_JUICE.png",
+    "res://assets/side_mechanics/item_nutritious_egg.png": "pac-src/app/public/src/assets/item{tps}/NUTRITIOUS_EGG.png",
+    "res://assets/side_mechanics/item_leek.png": "pac-src/app/public/src/assets/item{tps}/LEEK.png",
+    "res://assets/side_mechanics/item_large_leek.png": "pac-src/app/public/src/assets/item{tps}/LARGE_LEEK.png",
+    "res://assets/side_mechanics/item_moomoo_milk.png": "pac-src/app/public/src/assets/item{tps}/MOOMOO_MILK.png",
+    "res://assets/side_mechanics/item_smoked_filet.png": "pac-src/app/public/src/assets/item{tps}/SMOKED_FILET.png",
+    "res://assets/side_mechanics/item_spinda_cocktail.png": "pac-src/app/public/src/assets/item{tps}/SPINDA_COCKTAIL.png",
+    "res://assets/side_mechanics/item_lucky_egg.png": "pac-src/app/public/src/assets/item{tps}/LUCKY_EGG.png",
+    "res://assets/side_mechanics/item_berry_juice.png": "pac-src/app/public/src/assets/item{tps}/BERRY_JUICE.png",
+    "res://assets/side_mechanics/item_binding_mochi.png": "pac-src/app/public/src/assets/item{tps}/BINDING_MOCHI.png",
+    "res://assets/side_mechanics/item_strawberry_sweet.png": "pac-src/app/public/src/assets/item{tps}/STRAWBERRY_SWEET.png",
+    "res://assets/side_mechanics/item_love_sweet.png": "pac-src/app/public/src/assets/item{tps}/LOVE_SWEET.png",
+    "res://assets/side_mechanics/item_berry_sweet.png": "pac-src/app/public/src/assets/item{tps}/BERRY_SWEET.png",
+    "res://assets/side_mechanics/item_clover_sweet.png": "pac-src/app/public/src/assets/item{tps}/CLOVER_SWEET.png",
+    "res://assets/side_mechanics/item_flower_sweet.png": "pac-src/app/public/src/assets/item{tps}/FLOWER_SWEET.png",
+    "res://assets/side_mechanics/item_star_sweet.png": "pac-src/app/public/src/assets/item{tps}/STAR_SWEET.png",
+    "res://assets/side_mechanics/item_ribbon_sweet.png": "pac-src/app/public/src/assets/item{tps}/RIBBON_SWEET.png",
+    "res://assets/side_mechanics/item_sweets.png": "pac-src/app/public/src/assets/item{tps}/SWEETS.png",
+    "res://assets/side_mechanics/item_sandwich.png": "pac-src/app/public/src/assets/item{tps}/SANDWICH.png",
+    "res://assets/side_mechanics/item_hearty_stew.png": "pac-src/app/public/src/assets/item{tps}/HEARTY_STEW.png",
+    "res://assets/side_mechanics/item_mushrooms.png": "pac-src/app/public/src/assets/item{tps}/MUSHROOMS.png",
+    "res://assets/side_mechanics/item_tiny_mushroom.png": "pac-src/app/public/src/assets/item{tps}/TINY_MUSHROOM.png",
+    "res://assets/side_mechanics/item_big_mushroom.png": "pac-src/app/public/src/assets/item{tps}/BIG_MUSHROOM.png",
+    "res://assets/side_mechanics/item_balm_mushroom.png": "pac-src/app/public/src/assets/item{tps}/BALM_MUSHROOM.png",
+    "res://assets/side_mechanics/item_rice.png": "pac-src/app/public/src/assets/item{tps}/RICE.png",
+    "res://assets/side_mechanics/item_rainbow_bean.png": "pac-src/app/public/src/assets/item{tps}/RAINBOW_BEAN.png",
+    "res://assets/side_mechanics/item_berries.png": "pac-src/app/public/src/assets/item{tps}/BERRIES.png",
+    "res://assets/side_mechanics/item_nanab_berry.png": "pac-src/app/public/src/assets/item{tps}/NANAB_BERRY.png",
+    "res://assets/side_mechanics/item_blast_wand.png": "pac-src/app/public/src/assets/item{tps}/BLAST_WAND.png",
+    "res://assets/side_mechanics/item_hp_swap_wand.png": "pac-src/app/public/src/assets/item{tps}/HP_SWAP_WAND.png",
+    "res://assets/side_mechanics/item_spirit_wand.png": "pac-src/app/public/src/assets/item{tps}/SPIRIT_WAND.png",
+    "res://assets/side_mechanics/item_long_wand.png": "pac-src/app/public/src/assets/item{tps}/LONG_WAND.png",
+    "res://assets/side_mechanics/item_confuse_wand.png": "pac-src/app/public/src/assets/item{tps}/CONFUSE_WAND.png",
+    "res://assets/side_mechanics/item_petrify_wand.png": "pac-src/app/public/src/assets/item{tps}/PETRIFY_WAND.png",
+    "res://assets/side_mechanics/item_slow_wand.png": "pac-src/app/public/src/assets/item{tps}/SLOW_WAND.png",
+    "res://assets/side_mechanics/item_slumber_wand.png": "pac-src/app/public/src/assets/item{tps}/SLUMBER_WAND.png",
+    "res://assets/side_mechanics/item_guiding_wand.png": "pac-src/app/public/src/assets/item{tps}/GUIDING_WAND.png",
+    "res://assets/side_mechanics/item_surround_wand.png": "pac-src/app/public/src/assets/item{tps}/SURROUND_WAND.png",
+    "res://assets/side_mechanics/item_pounce_wand.png": "pac-src/app/public/src/assets/item{tps}/POUNCE_WAND.png",
+    "res://assets/side_mechanics/item_two_edged_wand.png": "pac-src/app/public/src/assets/item{tps}/TWO_EDGED_WAND.png",
+    "res://assets/side_mechanics/item_warp_wand.png": "pac-src/app/public/src/assets/item{tps}/WARP_WAND.png",
+    "res://assets/side_mechanics/item_switcher_wand.png": "pac-src/app/public/src/assets/item{tps}/SWITCHER_WAND.png",
+    "res://assets/side_mechanics/item_whirlwind_wand.png": "pac-src/app/public/src/assets/item{tps}/WHIRLWIND_WAND.png",
+    "res://assets/side_mechanics/item_tunnel_wand.png": "pac-src/app/public/src/assets/item{tps}/TUNNEL_WAND.png",
+    "res://assets/side_mechanics/item_light_ball.png": "pac-src/app/public/src/assets/item{tps}/LIGHT_BALL.png",
+    "res://assets/side_mechanics/item_protector.png": "pac-src/app/public/src/assets/item{tps}/PROTECTOR.png",
+    "res://assets/side_mechanics/item_dragon_scale.png": "pac-src/app/public/src/assets/item{tps}/DRAGON_SCALE.png",
+    "res://assets/side_mechanics/item_metal_coat.png": "pac-src/app/public/src/assets/item{tps}/METAL_COAT.png",
+    "res://assets/side_mechanics/item_air_balloon.png": "pac-src/app/public/src/assets/item{tps}/AIR_BALLOON.png",
+    "res://assets/side_mechanics/item_macho_brace.png": "pac-src/app/public/src/assets/item{tps}/MACHO_BRACE.png",
+    "res://assets/side_mechanics/item_metronome.png": "pac-src/app/public/src/assets/item{tps}/METRONOME.png",
+    "res://assets/side_mechanics/item_explorer_kit.png": "pac-src/app/public/src/assets/item{tps}/EXPLORER_KIT.png",
+    "res://assets/side_mechanics/item_spell_tag.png": "pac-src/app/public/src/assets/item{tps}/SPELL_TAG.png",
+    "res://assets/side_mechanics/item_shed_shell.png": "pac-src/app/public/src/assets/item{tps}/SHED_SHELL.png",
+    "res://assets/side_mechanics/item_berserk_gene.png": "pac-src/app/public/src/assets/item{tps}/BERSERK_GENE.png",
+    "res://assets/side_mechanics/item_surfboard.png": "pac-src/app/public/src/assets/item{tps}/SURFBOARD.png",
+    "res://assets/side_mechanics/item_cooking_pot.png": "pac-src/app/public/src/assets/item{tps}/COOKING_POT.png",
+    "res://assets/side_mechanics/item_running_shoes.png": "pac-src/app/public/src/assets/item{tps}/RUNNING_SHOES.png",
+    "res://assets/side_mechanics/item_incense.png": "pac-src/app/public/src/assets/item{tps}/INCENSE.png",
+    "res://assets/side_mechanics/item_energy_root.png": "pac-src/app/public/src/assets/item{tps}/ENERGY_ROOT.png",
+    "res://assets/side_mechanics/item_electirizer.png": "pac-src/app/public/src/assets/item{tps}/ELECTIRIZER.png",
+    "res://assets/side_mechanics/item_magmarizer.png": "pac-src/app/public/src/assets/item{tps}/MAGMARIZER.png",
+    "res://assets/side_mechanics/item_pokerus_vial.png": "pac-src/app/public/src/assets/item{tps}/POKERUS_VIAL.png",
+    "res://assets/side_mechanics/item_max_elixir.png": "pac-src/app/public/src/assets/item{tps}/MAX_ELIXIR.png",
+    "res://assets/side_mechanics/item_terrain_extender.png": "pac-src/app/public/src/assets/item{tps}/TERRAIN_EXTENDER.png",
+    "res://assets/side_mechanics/item_fire_gem.png": "pac-src/app/public/src/assets/item{tps}/FIRE_GEM.png",
+    "res://assets/side_mechanics/item_rock_gem.png": "pac-src/app/public/src/assets/item{tps}/ROCK_GEM.png",
+    "res://assets/side_mechanics/item_normal_gem.png": "pac-src/app/public/src/assets/item{tps}/NORMAL_GEM.png",
+    "res://assets/side_mechanics/item_bug_gem.png": "pac-src/app/public/src/assets/item{tps}/BUG_GEM.png",
+    "res://assets/side_mechanics/item_flying_gem.png": "pac-src/app/public/src/assets/item{tps}/FLYING_GEM.png",
+    "res://assets/side_mechanics/item_ice_gem.png": "pac-src/app/public/src/assets/item{tps}/ICE_GEM.png",
+    "res://assets/side_mechanics/item_water_gem.png": "pac-src/app/public/src/assets/item{tps}/WATER_GEM.png",
+    "res://assets/side_mechanics/item_steel_gem.png": "pac-src/app/public/src/assets/item{tps}/STEEL_GEM.png",
+    "res://assets/side_mechanics/item_dragon_gem.png": "pac-src/app/public/src/assets/item{tps}/DRAGON_GEM.png",
+    "res://assets/side_mechanics/item_poison_gem.png": "pac-src/app/public/src/assets/item{tps}/POISON_GEM.png",
+    "res://assets/side_mechanics/item_ghost_gem.png": "pac-src/app/public/src/assets/item{tps}/GHOST_GEM.png",
+    "res://assets/side_mechanics/item_field_gem.png": "pac-src/app/public/src/assets/item{tps}/FIELD_GEM.png",
+    "res://assets/side_mechanics/item_ground_gem.png": "pac-src/app/public/src/assets/item{tps}/GROUND_GEM.png",
+    "res://assets/side_mechanics/item_amorphous_gem.png": "pac-src/app/public/src/assets/item{tps}/AMORPHOUS_GEM.png",
+    "res://assets/side_mechanics/item_armor_fossil.png": "pac-src/app/public/src/assets/item{tps}/ARMOR_FOSSIL.png",
+    "res://assets/side_mechanics/item_claw_fossil.png": "pac-src/app/public/src/assets/item{tps}/CLAW_FOSSIL.png",
+    "res://assets/side_mechanics/item_cover_fossil.png": "pac-src/app/public/src/assets/item{tps}/COVER_FOSSIL.png",
+    "res://assets/side_mechanics/item_dome_fossil.png": "pac-src/app/public/src/assets/item{tps}/DOME_FOSSIL.png",
+    "res://assets/side_mechanics/item_helix_fossil.png": "pac-src/app/public/src/assets/item{tps}/HELIX_FOSSIL.png",
+    "res://assets/side_mechanics/item_jaw_fossil.png": "pac-src/app/public/src/assets/item{tps}/JAW_FOSSIL.png",
+    "res://assets/side_mechanics/item_plume_fossil.png": "pac-src/app/public/src/assets/item{tps}/PLUME_FOSSIL.png",
+    "res://assets/side_mechanics/item_root_fossil.png": "pac-src/app/public/src/assets/item{tps}/ROOT_FOSSIL.png",
+    "res://assets/side_mechanics/item_sail_fossil.png": "pac-src/app/public/src/assets/item{tps}/SAIL_FOSSIL.png",
+    "res://assets/side_mechanics/item_skull_fossil.png": "pac-src/app/public/src/assets/item{tps}/SKULL_FOSSIL.png",
+    "res://assets/side_mechanics/item_fossil_stone.png": "pac-src/app/public/src/assets/item{tps}/FOSSIL_STONE.png",
+    "res://assets/side_mechanics/item_trash.png": "pac-src/app/public/src/assets/item{tps}/TRASH.png",
+    "res://assets/side_mechanics/item_coin.png": "pac-src/app/public/src/assets/item{tps}/COIN.png",
+    "res://assets/side_mechanics/item_nugget.png": "pac-src/app/public/src/assets/item{tps}/NUGGET.png",
+    "res://assets/side_mechanics/item_big_nugget.png": "pac-src/app/public/src/assets/item{tps}/BIG_NUGGET.png",
+    "res://assets/side_mechanics/item_treasure_box.png": "pac-src/app/public/src/assets/item{tps}/TREASURE_BOX.png",
+    "res://assets/side_mechanics/item_rich_mulch.png": "pac-src/app/public/src/assets/item{tps}/RICH_MULCH.png",
+    "res://assets/side_mechanics/item_amaze_mulch.png": "pac-src/app/public/src/assets/item{tps}/AMAZE_MULCH.png",
+    "res://assets/side_mechanics/item_shiny_charm.png": "pac-src/app/public/src/assets/item{tps}/SHINY_CHARM.png",
+    "res://assets/side_mechanics/item_gold_bow.png": "pac-src/app/public/src/assets/item{tps}/GOLD_BOW.png",
+    "res://assets/side_mechanics/item_bronze_dojo_ticket.png": "pac-src/app/public/src/assets/item{tps}/BRONZE_DOJO_TICKET.png",
+    "res://assets/side_mechanics/item_silver_dojo_ticket.png": "pac-src/app/public/src/assets/item{tps}/SILVER_DOJO_TICKET.png",
+    "res://assets/side_mechanics/item_gold_dojo_ticket.png": "pac-src/app/public/src/assets/item{tps}/GOLD_DOJO_TICKET.png",
+    "res://assets/side_mechanics/flower_hoppip.png": "pac-src/app/public/src/assets/portraits/0187/Normal.png",
+    "res://assets/side_mechanics/flower_skiploom.png": "pac-src/app/public/src/assets/portraits/0188/Normal.png",
+    "res://assets/side_mechanics/flower_jumpluff.png": "pac-src/app/public/src/assets/portraits/0189/Normal.png",
+    "res://assets/side_mechanics/pot_pink.png": "pac-src/app/public/src/assets/environment/flower_pots/pink.png",
+    "res://assets/side_mechanics/flower_bellsprout.png": "pac-src/app/public/src/assets/portraits/0069/Normal.png",
+    "res://assets/side_mechanics/flower_weepinbell.png": "pac-src/app/public/src/assets/portraits/0070/Normal.png",
+    "res://assets/side_mechanics/flower_victreebel.png": "pac-src/app/public/src/assets/portraits/0071/Normal.png",
+    "res://assets/side_mechanics/pot_yellow.png": "pac-src/app/public/src/assets/environment/flower_pots/yellow.png",
+    "res://assets/side_mechanics/flower_chikorita.png": "pac-src/app/public/src/assets/portraits/0152/Normal.png",
+    "res://assets/side_mechanics/flower_bayleef.png": "pac-src/app/public/src/assets/portraits/0153/Normal.png",
+    "res://assets/side_mechanics/flower_meganium.png": "pac-src/app/public/src/assets/portraits/0154/Normal.png",
+    "res://assets/side_mechanics/pot_white.png": "pac-src/app/public/src/assets/environment/flower_pots/white.png",
+    "res://assets/side_mechanics/flower_oddish.png": "pac-src/app/public/src/assets/portraits/0043/Normal.png",
+    "res://assets/side_mechanics/flower_gloom.png": "pac-src/app/public/src/assets/portraits/0044/Normal.png",
+    "res://assets/side_mechanics/flower_vileplume.png": "pac-src/app/public/src/assets/portraits/0045/Normal.png",
+    "res://assets/side_mechanics/pot_blue.png": "pac-src/app/public/src/assets/environment/flower_pots/blue.png",
+    "res://assets/side_mechanics/flower_bellossom.png": "pac-src/app/public/src/assets/portraits/0182/Normal.png",
+    "res://assets/side_mechanics/pot_orange.png": "pac-src/app/public/src/assets/environment/flower_pots/orange.png",
+    "res://assets/side_mechanics/training_bag.png": "pac-src/app/public/src/assets/environment/training_bag/bag.png",
+    "res://assets/side_mechanics/makuhita.png": "pac-src/app/public/src/assets/portraits/0296/Normal.png",
+    "res://assets/side_mechanics/ground.png": "pac-src/app/public/src/assets/environment/ground_holes/hole1.png",
+    "res://assets/side_mechanics/hole1.png": "pac-src/app/public/src/assets/environment/ground_holes/hole1.png",
+    "res://assets/side_mechanics/hole2.png": "pac-src/app/public/src/assets/environment/ground_holes/hole2.png",
+    "res://assets/side_mechanics/hole3.png": "pac-src/app/public/src/assets/environment/ground_holes/hole3.png",
+    "res://assets/side_mechanics/hole4.png": "pac-src/app/public/src/assets/environment/ground_holes/hole4.png",
+    "res://assets/side_mechanics/hole5.png": "pac-src/app/public/src/assets/environment/ground_holes/hole5.png",
+    "res://assets/side_mechanics/cooking_pot.png": "pac-src/app/public/src/assets/environment/cooking_pot.png"
+  },
+  "palette": {
+    "text": "#f5f7ff",
+    "muted": "#c2cfe8",
+    "card": "#171f30",
+    "row": "#212b42",
+    "button": "#33425e",
+    "selected": "#2b6bad",
+    "active": "#1f635c",
+    "border": "#4f6182"
+  },
+  "layout": {
+    "viewport": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "hud": [
+      90,
+      978,
+      140,
+      76
+    ],
+    "card": [
+      160,
+      60,
+      1600,
+      960
+    ],
+    "controls": {
+      "Title": [
+        32,
+        24,
+        1120,
+        56
+      ],
+      "Close": [
+        1384,
+        24,
+        184,
+        56
+      ],
+      "Subtitle": [
+        32,
+        88,
+        1536,
+        40
+      ],
+      "Info": [
+        32,
+        216,
+        360,
+        616
+      ],
+      "Status": [
+        32,
+        846,
+        1536,
+        40
+      ],
+      "Prev": [
+        32,
+        896,
+        180,
+        48
+      ],
+      "Page": [
+        228,
+        896,
+        180,
+        48
+      ],
+      "Next": [
+        424,
+        896,
+        180,
+        48
+      ],
+      "PrevUnit": [
+        628,
+        896,
+        220,
+        48
+      ],
+      "NextUnit": [
+        864,
+        896,
+        220,
+        48
+      ],
+      "Claim": [
+        1100,
+        896,
+        468,
+        48
+      ],
+      "TabDojo": [
+        32,
+        142,
+        246,
+        56
+      ],
+      "TabFlowers": [
+        290,
+        142,
+        246,
+        56
+      ],
+      "TabDigging": [
+        548,
+        142,
+        246,
+        56
+      ],
+      "TabTreasure": [
+        806,
+        142,
+        246,
+        56
+      ],
+      "TabCooking": [
+        1064,
+        142,
+        246,
+        56
+      ],
+      "TabFairy": [
+        1322,
+        142,
+        246,
+        56
+      ],
+      "Card0": [
+        412,
+        216,
+        372,
+        300
+      ],
+      "Card1": [
+        804,
+        216,
+        372,
+        300
+      ],
+      "Card2": [
+        1196,
+        216,
+        372,
+        300
+      ],
+      "Card3": [
+        412,
+        532,
+        372,
+        300
+      ],
+      "Card4": [
+        804,
+        532,
+        372,
+        300
+      ],
+      "Card5": [
+        1196,
+        532,
+        372,
+        300
+      ]
+    },
+    "info": {
+      "Image": [
+        120,
+        20,
+        120,
+        120
+      ],
+      "Name": [
+        20,
+        152,
+        320,
+        56
+      ],
+      "Description": [
+        20,
+        220,
+        320,
+        200
+      ],
+      "Details": [
+        20,
+        432,
+        320,
+        164
+      ]
+    },
+    "entry": {
+      "Image": [
+        16,
+        16,
+        76,
+        76
+      ],
+      "Name": [
+        104,
+        16,
+        252,
+        76
+      ],
+      "Description": [
+        16,
+        104,
+        340,
+        116
+      ],
+      "Action": [
+        16,
+        232,
+        340,
+        52
+      ]
+    }
+  }
+}
