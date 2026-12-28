@@ -143,6 +143,7 @@ jobs:
           run_test res://tests/test_local_save.gd test_local_save
           run_test res://tests/test_stage_audio.gd test_stage_audio
           run_test res://tests/test_bot_editor.gd test_bot_editor
+          run_test res://tests/test_team_planner.gd test_team_planner
 
       - name: Export Web build
         run: |

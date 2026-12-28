@@ -209,6 +209,7 @@ func _ready() -> void:
 	_refresh_hud()
 	_setup_stage_audio()
 	_setup_bot_editor()
+	_setup_team_planner()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -237,6 +238,8 @@ func _on_phase_changed(_value: String) -> void:
 		end_fight()
 
 func start_fight() -> void:
+	if team_planner_on and team_planner != null and team_planner.menu_open:
+		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
 		return
 	if local_save_on and local_save != null and local_save.menu_open:
@@ -569,6 +572,8 @@ func give_random_component() -> String:
 	return id if inventory.add(id) else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if team_planner_on and team_planner != null and team_planner.menu_open:
+		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
 		return
 	if local_save_on and local_save != null and local_save.menu_open:
@@ -710,6 +715,8 @@ func _refresh_unit_detail() -> void:
 	unit_detail.refresh()
 
 func _input(event: InputEvent) -> void:
+	if team_planner_on and team_planner != null and team_planner.menu_open:
+		return
 	if bot_editor_on and bot_editor != null and bot_editor.menu_open:
 		return
 	if local_save_on and local_save != null and local_save.menu_open:
@@ -975,6 +982,8 @@ func _sync_timer_pauses() -> void:
 		stage_timer.set_paused("additional_picks", is_additional_picks_open())
 	if bot_editor_on and bot_editor != null:
 		stage_timer.set_paused("bot_editor", bot_editor.menu_open)
+	if team_planner_on and team_planner != null:
+		stage_timer.set_paused("team_planner", team_planner.menu_open)
 
 func _sync_fight_timer() -> void:
 	if stage_timer == null or combat == null or stage_timer.phase != StageTimerModel.PHASE_FIGHT:
@@ -2762,3 +2771,31 @@ func _setup_bot_editor() -> void:
 	bot_editor.apply_initial_lobby()
 	bot_editor.sync_menu(true)
 	_refresh_hud()
+
+# ---- Team Planner (D9). Additive: nothing above is changed.
+var team_planner_mode: int = TeamPlannerData.MODE_AUTO  # D9: AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var team_planner_on: bool = false
+var team_planner_config: Dictionary = {}
+var team_planner: TeamPlannerModel
+var team_planner_panel: TeamPlannerPanel
+
+func _team_planner_active() -> bool:
+	if team_planner_mode == TeamPlannerData.MODE_ON:
+		return true
+	if team_planner_mode == TeamPlannerData.MODE_OFF:
+		return false
+	var d9_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not d9_args.has("--script") and not d9_args.has("-s")
+
+func _setup_team_planner() -> void:
+	if not _team_planner_active() or team_planner_on:
+		return
+	if team_planner_config.is_empty():
+		team_planner_config = TeamPlannerData.load_config()
+	if team_planner_config.is_empty() or not TeamPlannerData.validate_config(team_planner_config):
+		team_planner_config = {}
+		return
+	team_planner_on = true
+	team_planner = TeamPlannerModel.new(team_planner_config, self)
+	team_planner_panel = TeamPlannerPanel.new(team_planner_config, team_planner)
+	add_child(team_planner_panel)
