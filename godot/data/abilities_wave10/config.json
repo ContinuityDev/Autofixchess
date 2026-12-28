@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave10/wave10.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "CRUSH_CLAW",
+    "SHELL_SMASH",
+    "VINE_WHIP",
+    "PROTECT",
+    "SCREECH",
+    "SUPER_FANG",
+    "ICE_HAMMER",
+    "FIRE_FANG",
+    "ROLLOUT",
+    "DRAIN_PUNCH"
+  ],
+  "abilities": {
+    "CRUSH_CLAW": {
+      "species": "rufflet",
+      "name": "Crush Claw",
+      "source": "app/core/abilities/crush-claw.ts",
+      "pattern": "crush_claw",
+      "requires_target": true,
+      "description": "Lowers the target's Defense by {secondary} and hits it twice for {power} physical damage.",
+      "power": [
+        100,
+        100,
+        200
+      ],
+      "secondary": [
+        5,
+        10,
+        15
+      ],
+      "count": [
+        2,
+        2,
+        2
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "SHELL_SMASH": {
+      "species": "shellder",
+      "name": "Shell Smash",
+      "source": "app/core/abilities/shell-smash.ts",
+      "pattern": "shell_smash",
+      "requires_target": false,
+      "description": "Deals {power} special damage to adjacent enemies, then gains 20 AP, 2 Attack, and 20 Speed while losing 2 Defense and Special Defense.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "VINE_WHIP": {
+      "species": "tangela",
+      "name": "Vine Whip",
+      "source": "app/core/abilities/vine-whip.ts",
+      "pattern": "vine_whip",
+      "requires_target": true,
+      "description": "Paralyzes the target and enemies adjacent to it for {duration} s and deals {power} special damage to the target.",
+      "power": [
+        30,
+        60,
+        100
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "paralysis"
+    },
+    "PROTECT": {
+      "species": "kabuto",
+      "name": "Protect",
+      "source": "app/core/abilities/protect.ts",
+      "pattern": "protect_self",
+      "requires_target": false,
+      "description": "Protects itself for {power} s.",
+      "power": [
+        500,
+        1500,
+        2500
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "protect"
+    },
+    "SCREECH": {
+      "species": "kricketot",
+      "name": "Screech",
+      "source": "app/core/abilities/screech.ts",
+      "pattern": "screech_area",
+      "requires_target": false,
+      "description": "Lowers the Defense of nearby enemies by {power}.",
+      "power": [
+        2,
+        4,
+        8
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 2,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "SUPER_FANG": {
+      "species": "bidoof",
+      "name": "Super Fang",
+      "source": "app/core/abilities/super-fang.ts",
+      "pattern": "super_fang",
+      "requires_target": true,
+      "description": "Deals true damage equal to {power}% of the target's maximum HP.",
+      "power": [
+        10,
+        15,
+        25
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "ICE_HAMMER": {
+      "species": "crabrawler",
+      "name": "Ice Hammer",
+      "source": "app/core/abilities/ice-hammer.ts",
+      "pattern": "ice_hammer",
+      "requires_target": true,
+      "description": "Freezes the target for {duration} s, paralyzes itself for {duration} s, and deals {power} special damage.",
+      "power": [
+        50,
+        100,
+        200
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "freeze"
+    },
+    "FIRE_FANG": {
+      "species": "growlithe",
+      "name": "Fire Fang",
+      "source": "app/core/abilities/fire-fang.ts",
+      "pattern": "fire_fang",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and burns it for {duration} s.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "burn"
+    },
+    "ROLLOUT": {
+      "species": "sandshrew",
+      "name": "Rollout",
+      "source": "app/core/abilities/rollout.ts",
+      "pattern": "rollout_def",
+      "requires_target": true,
+      "description": "Gains {secondary} Defense, then deals {power} special damage based on its Defense.",
+      "power": [
+        200,
+        200,
+        200
+      ],
+      "secondary": [
+        2,
+        5,
+        10
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "DRAIN_PUNCH": {
+      "species": "mienfoo",
+      "name": "Drain Punch",
+      "source": "app/core/abilities/drain-punch.ts",
+      "pattern": "drain_punch",
+      "requires_target": true,
+      "description": "Deals {power} special damage based on Attack and heals itself for twice the damage dealt.",
+      "power": [
+        200,
+        200,
+        300
+      ],
+      "secondary": [
+        200,
+        200,
+        200
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}

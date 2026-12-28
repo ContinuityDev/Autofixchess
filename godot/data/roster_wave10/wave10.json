@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "wave": 10,
+  "title": "Roster Wave 10 — C1 roster and C2 PAC abilities",
+  "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+  "order": [
+    "rufflet",
+    "shellder",
+    "tangela",
+    "kabuto",
+    "kricketot",
+    "bidoof",
+    "crabrawler",
+    "growlithe",
+    "sandshrew",
+    "mienfoo"
+  ],
+  "species": {
+    "rufflet": {
+      "name": "Rufflet",
+      "names": [
+        "Rufflet",
+        "Braviary",
+        "Braviary"
+      ],
+      "forms": [
+        "rufflet",
+        "braviary",
+        "braviary"
+      ],
+      "pac": [
+        "RUFFLET",
+        "BRAVIARY"
+      ],
+      "dex": [
+        "0627",
+        "0628"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "WILD",
+        "FLYING"
+      ],
+      "combat": {
+        "hp": 70,
+        "atk": 7,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 51,
+        "max_pp": 80,
+        "ability": {
+          "name": "CRUSH_CLAW",
+          "type": "single",
+          "power": 100,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.29,
+          "atk": 2.14,
+          "defense": 2.0,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.29,
+          "atk": 2.14,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 70,
+          "atk": 7,
+          "def": 4,
+          "speDef": 4,
+          "speed": 51,
+          "maxPP": 80,
+          "range": 1
+        },
+        {
+          "hp": 160,
+          "atk": 15,
+          "def": 8,
+          "speDef": 8,
+          "speed": 51,
+          "maxPP": 80,
+          "range": 1
+        }
+      ],
+      "pac_ability": "CRUSH_CLAW",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L16332 (Rufflet), L16348; core/abilities/crush-claw.ts"
+    },
+    "shellder": {
+      "name": "Shellder",
+      "names": [
+        "Shellder",
+        "Cloyster",
+        "Cloyster"
+      ],
+      "forms": [
+        "shellder",
+        "cloyster",
+        "cloyster"
+      ],
+      "pac": [
+        "SHELLDER",
+        "CLOYSTER"
+      ],
+      "dex": [
+        "0090",
+        "0091"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "WATER",
+        "ICE",
+        "ROCK"
+      ],
+      "combat": {
+        "hp": 70,
+        "atk": 5,
+        "defense": 10,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 47,
+        "max_pp": 110,
+        "ability": {
+          "name": "SHELL_SMASH",
+          "type": "area",
+          "power": 15,
+          "requires_target": false,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.14,
+          "atk": 2.2,
+          "defense": 1.6,
+          "special_defense": 1.0
+        },
+        "3": {
+          "hp": 2.14,
+          "atk": 2.2,
+          "defense": 1.6,
+          "special_defense": 1.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 70,
+          "atk": 5,
+          "def": 10,
+          "speDef": 4,
+          "speed": 47,
+          "maxPP": 110,
+          "range": 1
+        },
+        {
+          "hp": 150,
+          "atk": 11,
+          "def": 16,
+          "speDef": 4,
+          "speed": 47,
+          "maxPP": 110,
+          "range": 1
+        }
+      ],
+      "pac_ability": "SHELL_SMASH",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L9460 (Shellder), L9476; core/abilities/shell-smash.ts"
+    },
+    "tangela": {
+      "name": "Tangela",
+      "names": [
+        "Tangela",
+        "Tangrowth",
+        "Tangrowth"
+      ],
+      "forms": [
+        "tangela",
+        "tangrowth",
+        "tangrowth"
+      ],
+      "pac": [
+        "TANGELA",
+        "TANGROWTH"
+      ],
+      "dex": [
+        "0114",
+        "0465"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "GRASS",
+        "MONSTER",
+        "FOSSIL"
+      ],
+      "combat": {
+        "hp": 100,
+        "atk": 4,
+        "defense": 8,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 41,
+        "max_pp": 100,
+        "ability": {
+          "name": "VINE_WHIP",
+          "type": "single",
+          "power": 30,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.9,
+          "atk": 3.5,
+          "defense": 1.5,
+          "special_defense": 1.0
+        },
+        "3": {
+          "hp": 1.9,
+          "atk": 3.5,
+          "defense": 1.5,
+          "special_defense": 1.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 100,
+          "atk": 4,
+          "def": 8,
+          "speDef": 4,
+          "speed": 41,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 190,
+          "atk": 14,
+          "def": 12,
+          "speDef": 4,
+          "speed": 41,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "VINE_WHIP",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L15929 (Tangela), L15949; core/abilities/vine-whip.ts"
+    },
+    "kabuto": {
+      "name": "Kabuto",
+      "names": [
+        "Kabuto",
+        "Kabutops",
+        "Kabutops"
+      ],
+      "forms": [
+        "kabuto",
+        "kabutops",
+        "kabutops"
+      ],
+      "pac": [
+        "KABUTO",
+        "KABUTOPS"
+      ],
+      "dex": [
+        "0140",
+        "0141"
+      ],
+      "tier": "Rare",
+      "types": [
+        "FOSSIL",
+        "WATER"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 8,
+        "defense": 6,
+        "special_defense": 6,
+        "range": 1,
+        "speed": 51,
+        "max_pp": 80,
+        "ability": {
+          "name": "PROTECT",
+          "type": "buff",
+          "power": 500,
+          "requires_target": false,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.38,
+          "atk": 2.75,
+          "defense": 1.33,
+          "special_defense": 1.33
+        },
+        "3": {
+          "hp": 2.38,
+          "atk": 2.75,
+          "defense": 1.33,
+          "special_defense": 1.33
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 8,
+          "def": 6,
+          "speDef": 6,
+          "speed": 51,
+          "maxPP": 80,
+          "range": 1
+        },
+        {
+          "hp": 190,
+          "atk": 22,
+          "def": 8,
+          "speDef": 8,
+          "speed": 51,
+          "maxPP": 80,
+          "range": 1
+        }
+      ],
+      "pac_ability": "PROTECT",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L8637 (Kabuto), L8653; core/abilities/protect.ts"
+    },
+    "kricketot": {
+      "name": "Kricketot",
+      "names": [
+        "Kricketot",
+        "Kricketune",
+        "Kricketune"
+      ],
+      "forms": [
+        "kricketot",
+        "kricketune",
+        "kricketune"
+      ],
+      "pac": [
+        "KRICKETOT",
+        "KRICKETUNE"
+      ],
+      "dex": [
+        "0401",
+        "0402"
+      ],
+      "tier": "Rare",
+      "types": [
+        "BUG",
+        "SOUND"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 7,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 46,
+        "max_pp": 60,
+        "ability": {
+          "name": "SCREECH",
+          "type": "area",
+          "power": 2,
+          "requires_target": false,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.38,
+          "atk": 2.57,
+          "defense": 2.0,
+          "special_defense": 2.0
+        },
+        "3": {
+          "hp": 2.38,
+          "atk": 2.57,
+          "defense": 2.0,
+          "special_defense": 2.0
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 7,
+          "def": 4,
+          "speDef": 4,
+          "speed": 46,
+          "maxPP": 60,
+          "range": 1
+        },
+        {
+          "hp": 190,
+          "atk": 18,
+          "def": 8,
+          "speDef": 8,
+          "speed": 46,
+          "maxPP": 60,
+          "range": 1
+        }
+      ],
+      "pac_ability": "SCREECH",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L13822 (Kricketot), L13838; core/abilities/screech.ts"
+    },
+    "bidoof": {
+      "name": "Bidoof",
+      "names": [
+        "Bidoof",
+        "Bibarel",
+        "Bibarel"
+      ],
+      "forms": [
+        "bidoof",
+        "bibarel",
+        "bibarel"
+      ],
+      "pac": [
+        "BIDOOF",
+        "BIBAREL"
+      ],
+      "dex": [
+        "0399",
+        "0400"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "NORMAL",
+        "AQUATIC"
+      ],
+      "combat": {
+        "hp": 70,
+        "atk": 7,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 48,
+        "max_pp": 90,
+        "ability": {
+          "name": "SUPER_FANG",
+          "type": "single",
+          "power": 10,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.14,
+          "atk": 2.29,
+          "defense": 1.5,
+          "special_defense": 1.5
+        },
+        "3": {
+          "hp": 2.14,
+          "atk": 2.29,
+          "defense": 1.5,
+          "special_defense": 1.5
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 70,
+          "atk": 7,
+          "def": 4,
+          "speDef": 4,
+          "speed": 48,
+          "maxPP": 90,
+          "range": 1
+        },
+        {
+          "hp": 150,
+          "atk": 16,
+          "def": 6,
+          "speDef": 6,
+          "speed": 48,
+          "maxPP": 80,
+          "range": 1
+        }
+      ],
+      "pac_ability": "SUPER_FANG",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L13316 (Bidoof), L13332; core/abilities/super-fang.ts"
+    },
+    "crabrawler": {
+      "name": "Crabrawler",
+      "names": [
+        "Crabrawler",
+        "Crabominable",
+        "Crabominable"
+      ],
+      "forms": [
+        "crabrawler",
+        "crabominable",
+        "crabominable"
+      ],
+      "pac": [
+        "CRABRAWLER",
+        "CRABOMINABLE"
+      ],
+      "dex": [
+        "0739",
+        "0740"
+      ],
+      "tier": "Rare",
+      "types": [
+        "ICE",
+        "FIGHTING",
+        "MONSTER"
+      ],
+      "combat": {
+        "hp": 90,
+        "atk": 10,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 39,
+        "max_pp": 100,
+        "ability": {
+          "name": "ICE_HAMMER",
+          "type": "single",
+          "power": 50,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.44,
+          "atk": 2.4,
+          "defense": 1.5,
+          "special_defense": 1.5
+        },
+        "3": {
+          "hp": 2.44,
+          "atk": 2.4,
+          "defense": 1.5,
+          "special_defense": 1.5
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 90,
+          "atk": 10,
+          "def": 4,
+          "speDef": 4,
+          "speed": 39,
+          "maxPP": 100,
+          "range": 1
+        },
+        {
+          "hp": 220,
+          "atk": 24,
+          "def": 6,
+          "speDef": 6,
+          "speed": 39,
+          "maxPP": 100,
+          "range": 1
+        }
+      ],
+      "pac_ability": "ICE_HAMMER",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L574 (Crabrawler), L595; core/abilities/ice-hammer.ts"
+    },
+    "growlithe": {
+      "name": "Growlithe",
+      "names": [
+        "Growlithe",
+        "Arcanine",
+        "Arcanine"
+      ],
+      "forms": [
+        "growlithe",
+        "arcanine",
+        "arcanine"
+      ],
+      "pac": [
+        "GROWLITHE",
+        "ARCANINE"
+      ],
+      "dex": [
+        "0058",
+        "0059"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "FIRE",
+        "FIELD"
+      ],
+      "combat": {
+        "hp": 75,
+        "atk": 5,
+        "defense": 4,
+        "special_defense": 4,
+        "range": 1,
+        "speed": 55,
+        "max_pp": 80,
+        "ability": {
+          "name": "FIRE_FANG",
+          "type": "single",
+          "power": 30,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 1.87,
+          "atk": 2.6,
+          "defense": 2.5,
+          "special_defense": 2.5
+        },
+        "3": {
+          "hp": 1.87,
+          "atk": 2.6,
+          "defense": 2.5,
+          "special_defense": 2.5
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 75,
+          "atk": 5,
+          "def": 4,
+          "speDef": 4,
+          "speed": 55,
+          "maxPP": 80,
+          "range": 1
+        },
+        {
+          "hp": 140,
+          "atk": 13,
+          "def": 10,
+          "speDef": 10,
+          "speed": 55,
+          "maxPP": 80,
+          "range": 1
+        }
+      ],
+      "pac_ability": "FIRE_FANG",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L9939 (Growlithe), L9955; core/abilities/fire-fang.ts"
+    },
+    "sandshrew": {
+      "name": "Sandshrew",
+      "names": [
+        "Sandshrew",
+        "Sandslash",
+        "Sandslash"
+      ],
+      "forms": [
+        "sandshrew",
+        "sandslash",
+        "sandslash"
+      ],
+      "pac": [
+        "SANDSHREW",
+        "SANDSLASH"
+      ],
+      "dex": [
+        "0027",
+        "0028"
+      ],
+      "tier": "Uncommon",
+      "types": [
+        "GROUND",
+        "NORMAL"
+      ],
+      "combat": {
+        "hp": 90,
+        "atk": 5,
+        "defense": 6,
+        "special_defense": 3,
+        "range": 1,
+        "speed": 46,
+        "max_pp": 80,
+        "ability": {
+          "name": "ROLLOUT",
+          "type": "single",
+          "power": 200,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.0,
+          "atk": 2.6,
+          "defense": 1.67,
+          "special_defense": 1.67
+        },
+        "3": {
+          "hp": 2.0,
+          "atk": 2.6,
+          "defense": 1.67,
+          "special_defense": 1.67
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 90,
+          "atk": 5,
+          "def": 6,
+          "speDef": 3,
+          "speed": 46,
+          "maxPP": 80,
+          "range": 1
+        },
+        {
+          "hp": 180,
+          "atk": 13,
+          "def": 10,
+          "speDef": 5,
+          "speed": 46,
+          "maxPP": 80,
+          "range": 1
+        }
+      ],
+      "pac_ability": "ROLLOUT",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L11414 (Sandshrew), L11430; core/abilities/rollout.ts"
+    },
+    "mienfoo": {
+      "name": "Mienfoo",
+      "names": [
+        "Mienfoo",
+        "Mienshao",
+        "Mienshao"
+      ],
+      "forms": [
+        "mienfoo",
+        "mienshao",
+        "mienshao"
+      ],
+      "pac": [
+        "MIENFOO",
+        "MIENSHAO"
+      ],
+      "dex": [
+        "0619",
+        "0620"
+      ],
+      "tier": "Rare",
+      "types": [
+        "FIGHTING",
+        "FIELD"
+      ],
+      "combat": {
+        "hp": 80,
+        "atk": 9,
+        "defense": 6,
+        "special_defense": 6,
+        "range": 1,
+        "speed": 59,
+        "max_pp": 60,
+        "ability": {
+          "name": "DRAIN_PUNCH",
+          "type": "heal",
+          "power": 200,
+          "requires_target": true,
+          "c2": true
+        }
+      },
+      "star_stats": {
+        "2": {
+          "hp": 2.19,
+          "atk": 2.0,
+          "defense": 1.33,
+          "special_defense": 1.33
+        },
+        "3": {
+          "hp": 2.19,
+          "atk": 2.0,
+          "defense": 1.33,
+          "special_defense": 1.33
+        }
+      },
+      "pac_stats": [
+        {
+          "hp": 80,
+          "atk": 9,
+          "def": 6,
+          "speDef": 6,
+          "speed": 59,
+          "maxPP": 60,
+          "range": 1
+        },
+        {
+          "hp": 175,
+          "atk": 18,
+          "def": 8,
+          "speDef": 8,
+          "speed": 59,
+          "maxPP": 60,
+          "range": 1
+        }
+      ],
+      "pac_ability": "DRAIN_PUNCH",
+      "ability_note": "C2 ability defined in data/abilities_wave10/config.json.",
+      "source": "pokemon.ts L8513 (Mienfoo), L8529; core/abilities/drain-punch.ts"
+    }
+  },
+  "hatch": true,
+  "why": {
+    "rufflet": "Adds WILD, FLYING with the PAC ability CRUSH_CLAW.",
+    "shellder": "Adds WATER, ICE, ROCK with the PAC ability SHELL_SMASH.",
+    "tangela": "Adds GRASS, MONSTER, FOSSIL with the PAC ability VINE_WHIP.",
+    "kabuto": "Adds FOSSIL, WATER with the PAC ability PROTECT.",
+    "kricketot": "Adds BUG, SOUND with the PAC ability SCREECH.",
+    "bidoof": "Adds NORMAL, AQUATIC with the PAC ability SUPER_FANG.",
+    "crabrawler": "Adds ICE, FIGHTING, MONSTER with the PAC ability ICE_HAMMER.",
+    "growlithe": "Adds FIRE, FIELD with the PAC ability FIRE_FANG.",
+    "sandshrew": "Adds GROUND, NORMAL with the PAC ability ROLLOUT.",
+    "mienfoo": "Adds FIGHTING, FIELD with the PAC ability DRAIN_PUNCH."
+  },
+  "dropped_types": {},
+  "stage_types": {},
+  "star_clamps": [],
+  "not_ported": [
+    "per-star type changes: a species keeps its 1-star types at every star",
+    "bots and lobby ghost boards do not field Wave 10 species"
+  ]
+}

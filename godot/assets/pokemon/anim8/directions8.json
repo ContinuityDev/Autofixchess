@@ -59,6 +59,10 @@
    "index": "0024",
    "pkm": "ARBOK"
   },
+  "arcanine": {
+   "index": "0059",
+   "pkm": "ARCANINE"
+  },
   "ariados": {
    "index": "0168",
    "pkm": "ARIADOS"
@@ -95,6 +99,14 @@
    "index": "0374",
    "pkm": "BELDUM"
   },
+  "bibarel": {
+   "index": "0400",
+   "pkm": "BIBAREL"
+  },
+  "bidoof": {
+   "index": "0399",
+   "pkm": "BIDOOF"
+  },
   "bisharp": {
    "index": "0625",
    "pkm": "BISHARP"
@@ -118,6 +130,10 @@
   "bounsweet": {
    "index": "0761",
    "pkm": "BOUNSWEET"
+  },
+  "braviary": {
+   "index": "0628",
+   "pkm": "BRAVIARY"
   },
   "bronzong": {
    "index": "0437",
@@ -175,6 +191,10 @@
    "index": "0005",
    "pkm": "CHARMELEON"
   },
+  "cloyster": {
+   "index": "0091",
+   "pkm": "CLOYSTER"
+  },
   "combusken": {
    "index": "0256",
    "pkm": "COMBUSKEN"
@@ -182,6 +202,14 @@
   "conkeldurr": {
    "index": "0534",
    "pkm": "CONKELDURR"
+  },
+  "crabominable": {
+   "index": "0740",
+   "pkm": "CRABOMINABLE"
+  },
+  "crabrawler": {
+   "index": "0739",
+   "pkm": "CRABRAWLER"
   },
   "crobat": {
    "index": "0169",
@@ -403,6 +431,10 @@
    "index": "0253",
    "pkm": "GROVYLE"
   },
+  "growlithe": {
+   "index": "0058",
+   "pkm": "GROWLITHE"
+  },
   "gurdurr": {
    "index": "0533",
    "pkm": "GURDURR"
@@ -511,6 +543,14 @@
    "index": "0595",
    "pkm": "JOLTIK"
   },
+  "kabuto": {
+   "index": "0140",
+   "pkm": "KABUTO"
+  },
+  "kabutops": {
+   "index": "0141",
+   "pkm": "KABUTOPS"
+  },
   "kadabra": {
    "index": "0064",
    "pkm": "KADABRA"
@@ -542,6 +582,14 @@
   "kommo_o": {
    "index": "0784",
    "pkm": "KOMMO_O"
+  },
+  "kricketot": {
+   "index": "0401",
+   "pkm": "KRICKETOT"
+  },
+  "kricketune": {
+   "index": "0402",
+   "pkm": "KRICKETUNE"
   },
   "kubfu": {
    "index": "0891",
@@ -734,6 +782,14 @@
   "metapod": {
    "index": "0011",
    "pkm": "METAPOD"
+  },
+  "mienfoo": {
+   "index": "0619",
+   "pkm": "MIENFOO"
+  },
+  "mienshao": {
+   "index": "0620",
+   "pkm": "MIENSHAO"
   },
   "mightyena": {
    "index": "0262",
@@ -967,9 +1023,21 @@
    "index": "0407",
    "pkm": "ROSERADE"
   },
+  "rufflet": {
+   "index": "0627",
+   "pkm": "RUFFLET"
+  },
   "salamence": {
    "index": "0373",
    "pkm": "SALAMENCE"
+  },
+  "sandshrew": {
+   "index": "0027",
+   "pkm": "SANDSHREW"
+  },
+  "sandslash": {
+   "index": "0028",
+   "pkm": "SANDSLASH"
   },
   "sandygast": {
    "index": "0769",
@@ -1018,6 +1086,10 @@
   "shelgon": {
    "index": "0372",
    "pkm": "SHELGON"
+  },
+  "shellder": {
+   "index": "0090",
+   "pkm": "SHELLDER"
   },
   "shellos_west_sea": {
    "index": "0422",
@@ -1126,6 +1198,14 @@
   "taillow": {
    "index": "0276",
    "pkm": "TAILLOW"
+  },
+  "tangela": {
+   "index": "0114",
+   "pkm": "TANGELA"
+  },
+  "tangrowth": {
+   "index": "0465",
+   "pkm": "TANGROWTH"
   },
   "thwackey": {
    "index": "0811",
