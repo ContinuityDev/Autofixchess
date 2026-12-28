@@ -138,6 +138,7 @@ func _ready() -> void:
 	var config := EconomyData.load_config()
 	_setup_roster(config)
 	_setup_roster_wave3(config)
+	_setup_abilities_wave4(config)
 	if not config.is_empty():
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
@@ -216,6 +217,7 @@ func _ready() -> void:
 	_setup_side_mechanics()
 	_setup_synergy_s5()
 	_setup_alt_forms()
+	_setup_abilities_wave4_late()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -377,6 +379,7 @@ func start_fight() -> void:
 		synergy_s5.begin_combat()
 	if alt_forms_on and alt_forms != null:
 		alt_forms.begin_combat()
+	_abilities_wave4_begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -619,6 +622,8 @@ func _refresh_hud() -> void:
 	if shop_view != null:
 		shop_view.refresh()
 		_roster_wave3_fix_shop()
+		if abilities_wave4_on:
+			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
 	if additional_picks_badge != null:
 		additional_picks_badge.render(additional_picks)
 	if berries_on:
@@ -840,6 +845,8 @@ func _refresh_unit_detail() -> void:
 		unit_detail.close()
 		return
 	unit_detail.refresh()
+	if abilities_wave4_on:
+		_abilities_wave4_sync()
 
 func _input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
@@ -865,6 +872,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if handle_inspect_input(event):
+		if abilities_wave4_on:
+			_abilities_wave4_sync()
 		get_viewport().set_input_as_handled()
 
 func handle_inspect_input(event: InputEvent) -> bool:
@@ -3144,3 +3153,74 @@ func _setup_alt_forms() -> void:
 	alt_forms = AltFormsModel.new(alt_forms_config, self)
 	alt_forms_overlay = AltFormsOverlay.new(alt_forms_config, alt_forms)
 	add_child(alt_forms_overlay)
+
+# ---- Roster wave 4 (C1) + PAC abilities (C2). Additive hooks only.
+var abilities_wave4_mode: int = -1  # AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var abilities_wave4_on: bool = false
+var abilities_wave4_config: Dictionary = {}
+var roster_wave4_config: Dictionary = {}
+var abilities_wave4_watcher: Node = null
+
+func _abilities_wave4_active() -> bool:
+	if abilities_wave4_mode == 1:
+		return true
+	if abilities_wave4_mode == 0:
+		return false
+	var w4_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not w4_args.has("--script") and not w4_args.has("-s")
+
+func _setup_abilities_wave4(economy_config: Dictionary) -> void:
+	if not _abilities_wave4_active() or abilities_wave4_on or not roster_on:
+		return
+	var w4_data: Script = load("res://scripts/abilities_wave4_data.gd") as Script
+	if w4_data == null:
+		return
+	var w4_abilities: Dictionary = w4_data.call("load_config")
+	var w4_roster: Dictionary = w4_data.call("load_roster")
+	if w4_abilities.is_empty() or w4_roster.is_empty():
+		return
+	for w4_id in w4_roster.order:
+		if roster_config.get("species",{}).has(w4_id):
+			return
+	abilities_wave4_config = w4_abilities
+	roster_wave4_config = w4_roster
+	abilities_wave4_on = true
+	w4_data.call("merge_into", roster_wave4_config, roster_config)
+	if not economy_config.is_empty():
+		RosterData.inject_economy(roster_wave4_config, economy_config)
+	RosterData.inject_types(roster_wave4_config, synergy_config)
+	RosterData.inject_evolution(roster_wave4_config, evolution_config)
+	RosterData.inject_caches(roster_wave4_config)
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	RosterData.inject_hatch(roster_wave4_config, eggs_config)
+
+func _setup_abilities_wave4_late() -> void:
+	if not abilities_wave4_on:
+		return
+	var w4_background: TextureRect = get_node_or_null("Background") as TextureRect
+	if w4_background != null:
+		w4_background.texture = load(str(abilities_wave4_config.background)) as Texture2D
+	var w4_detail: Script = load("res://scripts/abilities_wave4_detail.gd") as Script
+	if w4_detail != null and w4_detail.has_method("make_watcher"):
+		abilities_wave4_watcher = w4_detail.call("make_watcher",self)
+		if abilities_wave4_watcher != null:
+			add_child(abilities_wave4_watcher)
+	if shop_view != null:
+		RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+
+func _abilities_wave4_begin_combat() -> void:
+	if not abilities_wave4_on or combat == null:
+		return
+	var w4_engine: Script = load("res://scripts/abilities_wave4_engine.gd") as Script
+	if w4_engine != null:
+		w4_engine.call("attach",combat,abilities_wave4_config,roster_wave4_config)
+
+func _abilities_wave4_sync() -> void:
+	if not abilities_wave4_on or unit_detail == null:
+		return
+	var w4_detail: Script = load("res://scripts/abilities_wave4_detail.gd") as Script
+	if w4_detail != null:
+		w4_detail.call("decorate",unit_detail,abilities_wave4_config,roster_config,evolution_config,synergy_config)
+	if abilities_wave4_watcher != null:
+		abilities_wave4_watcher.call("bind",unit_detail)

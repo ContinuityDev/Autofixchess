@@ -1,0 +1,942 @@
+{
+ "version": 1,
+ "wave": 4,
+ "title": "Roster Wave 4 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "klink",
+  "spheal",
+  "nidoranm",
+  "hatenna",
+  "nacli",
+  "deino",
+  "snorunt",
+  "roggenrola",
+  "shinx",
+  "porygon"
+ ],
+ "species": {
+  "klink": {
+   "name": "Klink",
+   "names": [
+    "Klink",
+    "Klang",
+    "Klinklang"
+   ],
+   "forms": [
+    "klink",
+    "klang",
+    "klinklang"
+   ],
+   "pac": [
+    "KLINK",
+    "KLANG",
+    "KLINKLANG"
+   ],
+   "dex": [
+    "0599",
+    "0600",
+    "0601"
+   ],
+   "tier": "Common",
+   "types": [
+    "STEEL",
+    "ARTIFICIAL"
+   ],
+   "combat": {
+    "hp": 50,
+    "atk": 4,
+    "defense": 3,
+    "special_defense": 2,
+    "range": 3,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "GEAR_GRIND",
+     "type": "single",
+     "power": 13,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.75,
+     "defense": 1.67,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 3.5,
+     "defense": 3.0,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 50,
+     "atk": 4,
+     "def": 3,
+     "speDef": 2,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 100,
+     "atk": 7,
+     "def": 5,
+     "speDef": 3,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 150,
+     "atk": 14,
+     "def": 9,
+     "speDef": 6,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "GEAR_GRIND",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L20180 (Klink), L20196, L20212; core/abilities/gear-grind.ts"
+  },
+  "spheal": {
+   "name": "Spheal",
+   "names": [
+    "Spheal",
+    "Sealeo",
+    "Walrein"
+   ],
+   "forms": [
+    "spheal",
+    "sealeo",
+    "walrein"
+   ],
+   "pac": [
+    "SPHEAL",
+    "SEALEO",
+    "WALREIN"
+   ],
+   "dex": [
+    "0363",
+    "0364",
+    "0365"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "AQUATIC",
+    "ICE"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 46,
+    "max_pp": 90,
+    "ability": {
+     "name": "ICE_BALL",
+     "type": "single",
+     "power": 10,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.75,
+     "atk": 4.0,
+     "defense": 1.0,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 6,
+     "speDef": 4,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 12,
+     "def": 6,
+     "speDef": 4,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 300,
+     "atk": 24,
+     "def": 6,
+     "speDef": 6,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ICE_BALL",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L3854 (Spheal), L3869, L3884; core/abilities/ice-ball.ts"
+  },
+  "nidoranm": {
+   "name": "Nidoran♂",
+   "names": [
+    "Nidoran♂",
+    "Nidorino",
+    "Nidoking"
+   ],
+   "forms": [
+    "nidoranm",
+    "nidorino",
+    "nidoking"
+   ],
+   "pac": [
+    "NIDORANM",
+    "NIDORINO",
+    "NIDOKING"
+   ],
+   "dex": [
+    "0032",
+    "0033",
+    "0034"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "POISON",
+    "FIELD",
+    "GROUND"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 52,
+    "max_pp": 90,
+    "ability": {
+     "name": "HORN_ATTACK",
+     "type": "single",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.8,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.57,
+     "atk": 4.0,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 5,
+     "def": 4,
+     "speDef": 4,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 140,
+     "atk": 9,
+     "def": 4,
+     "speDef": 4,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 20,
+     "def": 6,
+     "speDef": 6,
+     "speed": 52,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "HORN_ATTACK",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L3969 (NidoranM), L3988, L4007; core/abilities/horn-attack.ts"
+  },
+  "hatenna": {
+   "name": "Hatenna",
+   "names": [
+    "Hatenna",
+    "Hattrem",
+    "Hatterene"
+   ],
+   "forms": [
+    "hatenna",
+    "hattrem",
+    "hatterene"
+   ],
+   "pac": [
+    "HATENNA",
+    "HATTREM",
+    "HATTERENE"
+   ],
+   "dex": [
+    "0856",
+    "0857",
+    "0858"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "FAIRY",
+    "PSYCHIC"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 34,
+    "max_pp": 100,
+    "ability": {
+     "name": "MAGIC_POWDER",
+     "type": "buff",
+     "power": 15,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.73,
+     "atk": 1.71,
+     "defense": 2.0,
+     "special_defense": 3.0
+    },
+    "3": {
+     "hp": 3.2,
+     "atk": 3.57,
+     "defense": 2.5,
+     "special_defense": 4.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 7,
+     "def": 4,
+     "speDef": 4,
+     "speed": 34,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 130,
+     "atk": 12,
+     "def": 8,
+     "speDef": 12,
+     "speed": 34,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 25,
+     "def": 10,
+     "speDef": 16,
+     "speed": 34,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "MAGIC_POWDER",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L8862 (Hatenna), L8877, L8892; core/abilities/magic-powder.ts"
+  },
+  "nacli": {
+   "name": "Nacli",
+   "names": [
+    "Nacli",
+    "Naclstack",
+    "Garganacl"
+   ],
+   "forms": [
+    "nacli",
+    "naclstack",
+    "garganacl"
+   ],
+   "pac": [
+    "NACLI",
+    "NACLSTACK",
+    "GARGANACL"
+   ],
+   "dex": [
+    "0932",
+    "0933",
+    "0934"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "ROCK",
+    "GOURMET"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 6,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 36,
+    "max_pp": 80,
+    "ability": {
+     "name": "SALT_CURE",
+     "type": "buff",
+     "power": 10,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.86,
+     "defense": 1.33,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.5,
+     "atk": 3.43,
+     "defense": 2.0,
+     "special_defense": 4.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 6,
+     "speDef": 2,
+     "speed": 36,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 160,
+     "atk": 13,
+     "def": 8,
+     "speDef": 4,
+     "speed": 36,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 280,
+     "atk": 24,
+     "def": 12,
+     "speDef": 8,
+     "speed": 36,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SALT_CURE",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L18050 (Nacli), L18065, L18080; core/abilities/salt-cure.ts"
+  },
+  "deino": {
+   "name": "Deino",
+   "names": [
+    "Deino",
+    "Zweilous",
+    "Hydreigon"
+   ],
+   "forms": [
+    "deino",
+    "zweilous",
+    "hydreigon"
+   ],
+   "pac": [
+    "DEINO",
+    "ZWEILOUS",
+    "HYDREIGON"
+   ],
+   "dex": [
+    "0633",
+    "0634",
+    "0635"
+   ],
+   "tier": "Rare",
+   "types": [
+    "DRAGON",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 5,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 2,
+    "speed": 56,
+    "max_pp": 100,
+    "ability": {
+     "name": "DARK_HARVEST",
+     "type": "area",
+     "power": 5,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.62,
+     "atk": 2.2,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.88,
+     "atk": 4.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 5,
+     "def": 4,
+     "speDef": 4,
+     "speed": 56,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 130,
+     "atk": 11,
+     "def": 6,
+     "speDef": 6,
+     "speed": 56,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 230,
+     "atk": 20,
+     "def": 8,
+     "speDef": 8,
+     "speed": 56,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "DARK_HARVEST",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L2260 (Deino), L2275, L2290; core/abilities/dark-harvest.ts"
+  },
+  "snorunt": {
+   "name": "Snorunt",
+   "names": [
+    "Snorunt",
+    "Glalie",
+    "Froslass"
+   ],
+   "forms": [
+    "snorunt",
+    "glalie",
+    "froslass"
+   ],
+   "pac": [
+    "SNORUNT",
+    "GLALIE",
+    "FROSLASS"
+   ],
+   "dex": [
+    "0361",
+    "0362",
+    "0478"
+   ],
+   "tier": "Epic",
+   "types": [
+    "GHOST",
+    "ICE"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 9,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 60,
+    "max_pp": 100,
+    "ability": {
+     "name": "ICY_WIND",
+     "type": "line",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.89,
+     "atk": 1.89,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.56,
+     "atk": 3.44,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 9,
+     "def": 4,
+     "speDef": 4,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 170,
+     "atk": 17,
+     "def": 6,
+     "speDef": 6,
+     "speed": 60,
+     "maxPP": 90,
+     "range": 3
+    },
+    {
+     "hp": 320,
+     "atk": 31,
+     "def": 8,
+     "speDef": 8,
+     "speed": 60,
+     "maxPP": 80,
+     "range": 3
+    }
+   ],
+   "pac_ability": "ICY_WIND",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L3193 (Snorunt), L3208, L3237; core/abilities/icy-wind.ts"
+  },
+  "roggenrola": {
+   "name": "Roggenrola",
+   "names": [
+    "Roggenrola",
+    "Boldore",
+    "Gigalith"
+   ],
+   "forms": [
+    "roggenrola",
+    "boldore",
+    "gigalith"
+   ],
+   "pac": [
+    "ROGGENROLA",
+    "BOLDORE",
+    "GIGALITH"
+   ],
+   "dex": [
+    "0524",
+    "0525",
+    "0526"
+   ],
+   "tier": "Epic",
+   "types": [
+    "ROCK",
+    "LIGHT"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 4,
+    "defense": 8,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 37,
+    "max_pp": 100,
+    "ability": {
+     "name": "ROCK_ARTILLERY",
+     "type": "area",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.89,
+     "atk": 1.75,
+     "defense": 1.5,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 3.11,
+     "atk": 4.25,
+     "defense": 2.0,
+     "special_defense": 2.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 4,
+     "def": 8,
+     "speDef": 6,
+     "speed": 37,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 170,
+     "atk": 7,
+     "def": 12,
+     "speDef": 10,
+     "speed": 37,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 280,
+     "atk": 17,
+     "def": 16,
+     "speDef": 14,
+     "speed": 37,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "ROCK_ARTILLERY",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L1166 (Roggenrola), L1181, L1196; core/abilities/rock-artillery.ts"
+  },
+  "shinx": {
+   "name": "Shinx",
+   "names": [
+    "Shinx",
+    "Luxio",
+    "Luxray"
+   ],
+   "forms": [
+    "shinx",
+    "luxio",
+    "luxray"
+   ],
+   "pac": [
+    "SHINX",
+    "LUXIO",
+    "LUXRAY"
+   ],
+   "dex": [
+    "0403",
+    "0404",
+    "0405"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "ELECTRIC",
+    "FIELD",
+    "LIGHT"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 13,
+    "defense": 10,
+    "special_defense": 10,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 70,
+    "ability": {
+     "name": "VOLT_SWITCH",
+     "type": "line",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.75,
+     "atk": 2.0,
+     "defense": 1.2,
+     "special_defense": 1.2
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 3.15,
+     "defense": 1.4,
+     "special_defense": 1.4
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 13,
+     "def": 10,
+     "speDef": 10,
+     "speed": 47,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 210,
+     "atk": 26,
+     "def": 12,
+     "speDef": 12,
+     "speed": 47,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 300,
+     "atk": 41,
+     "def": 14,
+     "speDef": 14,
+     "speed": 47,
+     "maxPP": 70,
+     "range": 1
+    }
+   ],
+   "pac_ability": "VOLT_SWITCH",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L2487 (Shinx), L2506, L2525; core/abilities/volt-switch.ts"
+  },
+  "porygon": {
+   "name": "Porygon",
+   "names": [
+    "Porygon",
+    "Porygon2",
+    "Porygon-Z"
+   ],
+   "forms": [
+    "porygon",
+    "porygon_2",
+    "porygon_z"
+   ],
+   "pac": [
+    "PORYGON",
+    "PORYGON_2",
+    "PORYGON_Z"
+   ],
+   "dex": [
+    "0137",
+    "0233",
+    "0474"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "NORMAL",
+    "ARTIFICIAL"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 13,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 2,
+    "speed": 54,
+    "max_pp": 100,
+    "ability": {
+     "name": "TRI_ATTACK",
+     "type": "single",
+     "power": 60,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.77,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 3.0,
+     "atk": 2.54,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 13,
+     "def": 8,
+     "speDef": 8,
+     "speed": 54,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 200,
+     "atk": 23,
+     "def": 12,
+     "speDef": 12,
+     "speed": 54,
+     "maxPP": 80,
+     "range": 2
+    },
+    {
+     "hp": 300,
+     "atk": 33,
+     "def": 12,
+     "speDef": 12,
+     "speed": 54,
+     "maxPP": 60,
+     "range": 2
+    }
+   ],
+   "pac_ability": "TRI_ATTACK",
+   "ability_note": "C2 ability defined in data/abilities_wave4/config.json.",
+   "source": "pokemon.ts L2109 (Porygon), L2125, L2141; core/abilities/tri-attack.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "klink": "Adds STEEL, ARTIFICIAL with the PAC ability GEAR_GRIND.",
+  "spheal": "Adds AQUATIC, ICE with the PAC ability ICE_BALL.",
+  "nidoranm": "Adds POISON, FIELD, GROUND with the PAC ability HORN_ATTACK.",
+  "hatenna": "Adds FAIRY, PSYCHIC with the PAC ability MAGIC_POWDER.",
+  "nacli": "Adds ROCK, GOURMET with the PAC ability SALT_CURE.",
+  "deino": "Adds DRAGON, DARK with the PAC ability DARK_HARVEST.",
+  "snorunt": "Adds GHOST, ICE with the PAC ability ICY_WIND.",
+  "roggenrola": "Adds ROCK, LIGHT with the PAC ability ROCK_ARTILLERY.",
+  "shinx": "Adds ELECTRIC, FIELD, LIGHT with the PAC ability VOLT_SWITCH.",
+  "porygon": "Adds NORMAL, ARTIFICIAL with the PAC ability TRI_ATTACK."
+ },
+ "dropped_types": {},
+ "stage_types": {},
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 4 species"
+ ]
+}

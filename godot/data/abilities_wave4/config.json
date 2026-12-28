@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave4/wave4.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "order": [
+    "GEAR_GRIND",
+    "ICE_BALL",
+    "HORN_ATTACK",
+    "MAGIC_POWDER",
+    "SALT_CURE",
+    "DARK_HARVEST",
+    "ICY_WIND",
+    "ROCK_ARTILLERY",
+    "VOLT_SWITCH",
+    "TRI_ATTACK"
+  ],
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "abilities": {
+    "GEAR_GRIND": {
+      "species": "klink",
+      "name": "Gear Grind",
+      "source": "app/core/abilities/gear-grind.ts",
+      "pattern": "double",
+      "requires_target": true,
+      "description": "Launches two gears at the target, each dealing {power} special damage ({base_percent}% of Speed).",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        2,
+        2,
+        2
+      ],
+      "radius": 0,
+      "interval_ms": 250,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "ICE_BALL": {
+      "species": "spheal",
+      "name": "Ice Ball",
+      "source": "app/core/abilities/ice-ball.ts",
+      "pattern": "ice_ball",
+      "requires_target": true,
+      "description": "Gains 10 Special Defense, then deals {power} special damage to the target, increased by Special Defense.",
+      "power": [
+        10,
+        20,
+        30
+      ],
+      "secondary": [
+        50,
+        100,
+        150
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "HORN_ATTACK": {
+      "species": "nidoranm",
+      "name": "Horn Attack",
+      "source": "app/core/abilities/horn-attack.ts",
+      "pattern": "attack_multiple",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and reduces its armor for {duration} s.",
+      "power": [
+        300,
+        400,
+        500
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 8000,
+      "status": "armor_reduction"
+    },
+    "MAGIC_POWDER": {
+      "species": "hatenna",
+      "name": "Magic Powder",
+      "source": "app/core/abilities/magic-powder.ts",
+      "pattern": "self_shield",
+      "requires_target": false,
+      "description": "Gains {power} shield and silences adjacent enemies for {duration} s.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        2000,
+        3000,
+        4000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "silence"
+    },
+    "SALT_CURE": {
+      "species": "nacli",
+      "name": "Salt Cure",
+      "source": "app/core/abilities/salt-cure.ts",
+      "pattern": "ally_shield",
+      "requires_target": false,
+      "description": "Gives other allies within 2 cells {power} shield and cleanses them. Burns nearby Water, Steel, and Ghost enemies for {duration} s.",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 2,
+      "interval_ms": 0,
+      "duration_ms": 5000,
+      "status": "burn"
+    },
+    "DARK_HARVEST": {
+      "species": "deino",
+      "name": "Dark Harvest",
+      "source": "app/core/abilities/dark-harvest.ts",
+      "pattern": "jump_drain",
+      "requires_target": false,
+      "description": "Jumps into the largest group of enemies and deals {power} special damage to adjacent enemies 3 times, healing for 30% of damage dealt.",
+      "power": [
+        5,
+        10,
+        20
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        3,
+        3,
+        3
+      ],
+      "radius": 1,
+      "interval_ms": 1000,
+      "duration_ms": 3000,
+      "status": "silence"
+    },
+    "ICY_WIND": {
+      "species": "snorunt",
+      "name": "Icy Wind",
+      "source": "app/core/abilities/icy-wind.ts",
+      "pattern": "line",
+      "requires_target": true,
+      "description": "Deals {power} special damage to enemies in a line and reduces their Speed by {secondary}.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        10,
+        20,
+        40
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "ROCK_ARTILLERY": {
+      "species": "roggenrola",
+      "name": "Rock Artillery",
+      "source": "app/core/abilities/rock-artillery.ts",
+      "pattern": "barrage",
+      "requires_target": false,
+      "description": "Drops {count} rocks on and around enemies. Each rock deals {power} special damage.",
+      "power": [
+        20,
+        30,
+        40
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        10,
+        15,
+        25
+      ],
+      "radius": 1,
+      "interval_ms": 100,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "VOLT_SWITCH": {
+      "species": "shinx",
+      "name": "Volt Switch",
+      "source": "app/core/abilities/volt-switch.ts",
+      "pattern": "dash",
+      "requires_target": true,
+      "description": "Dashes to the farthest open cell and deals {power} special damage to enemies along the way, or to the target.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "TRI_ATTACK": {
+      "species": "porygon",
+      "name": "Tri-Attack",
+      "source": "app/core/abilities/tri-attack.ts",
+      "pattern": "tri",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and freezes, burns, or paralyzes it.",
+      "power": [
+        60,
+        120,
+        250
+      ],
+      "secondary": [
+        3000,
+        5000,
+        7000
+      ],
+      "count": [
+        3,
+        3,
+        3
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}

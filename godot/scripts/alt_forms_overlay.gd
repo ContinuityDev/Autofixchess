@@ -802,10 +802,6 @@ class CollectionCombatView extends CombatView8:
 					var sparkle: Texture2D = AltFormsData.texture({"path":str(collection_model.config.art.sparkle),"frame":[]})
 					if sparkle!=null:
 						draw_texture_rect(sparkle,Rect2(p+Vector2(12,-30),Vector2(22,22)),false)
-				if e.team==0:
-					var portrait: Texture2D = AltFormsData.texture(AltFormsData.portrait(collection_model.config,str(appearance.form),bool(appearance.shiny),str(appearance.emotion)))
-					if portrait!=null:
-						draw_texture_rect(portrait,Rect2(p+Vector2(-35,-29),Vector2(26,26)),false)
 		for i in range(model.events.size()-1,-1,-1):
 			var ev: Dictionary = model.events[i]
 			var age: int = model.time_ms-int(ev.t)

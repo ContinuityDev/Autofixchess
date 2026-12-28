@@ -63,6 +63,10 @@
    "index": "0009",
    "pkm": "BLASTOISE"
   },
+  "boldore": {
+   "index": "0525",
+   "pkm": "BOLDORE"
+  },
   "bounsweet": {
    "index": "0761",
    "pkm": "BOUNSWEET"
@@ -126,6 +130,10 @@
   "darumaka": {
    "index": "0554",
    "pkm": "DARUMAKA"
+  },
+  "deino": {
+   "index": "0633",
+   "pkm": "DEINO"
   },
   "donphan": {
    "index": "0232",
@@ -195,6 +203,10 @@
    "index": "0330",
    "pkm": "FLYGON"
   },
+  "froslass": {
+   "index": "0478",
+   "pkm": "FROSLASS"
+  },
   "fuecoco": {
    "index": "0909",
    "pkm": "FUECOCO"
@@ -206,6 +218,10 @@
   "garchomp": {
    "index": "0445",
    "pkm": "GARCHOMP"
+  },
+  "garganacl": {
+   "index": "0934",
+   "pkm": "GARGANACL"
   },
   "gastly": {
    "index": "0092",
@@ -223,9 +239,17 @@
    "index": "0443",
    "pkm": "GIBLE"
   },
+  "gigalith": {
+   "index": "0526",
+   "pkm": "GIGALITH"
+  },
   "glaceon": {
    "index": "0471",
    "pkm": "GLACEON"
+  },
+  "glalie": {
+   "index": "0362",
+   "pkm": "GLALIE"
   },
   "golbat": {
    "index": "0042",
@@ -255,6 +279,18 @@
    "index": "0130",
    "pkm": "GYARADOS"
   },
+  "hatenna": {
+   "index": "0856",
+   "pkm": "HATENNA"
+  },
+  "hatterene": {
+   "index": "0858",
+   "pkm": "HATTERENE"
+  },
+  "hattrem": {
+   "index": "0857",
+   "pkm": "HATTREM"
+  },
   "haunter": {
    "index": "0093",
    "pkm": "HAUNTER"
@@ -266,6 +302,10 @@
   "horsea": {
    "index": "0116",
    "pkm": "HORSEA"
+  },
+  "hydreigon": {
+   "index": "0635",
+   "pkm": "HYDREIGON"
   },
   "igglybuff": {
    "index": "0174",
@@ -298,6 +338,18 @@
   "kingdra": {
    "index": "0230",
    "pkm": "KINGDRA"
+  },
+  "klang": {
+   "index": "0600",
+   "pkm": "KLANG"
+  },
+  "klink": {
+   "index": "0599",
+   "pkm": "KLINK"
+  },
+  "klinklang": {
+   "index": "0601",
+   "pkm": "KLINKLANG"
   },
   "kubfu": {
    "index": "0891",
@@ -334,6 +386,14 @@
   "loudred": {
    "index": "0294",
    "pkm": "LOUDRED"
+  },
+  "luxio": {
+   "index": "0404",
+   "pkm": "LUXIO"
+  },
+  "luxray": {
+   "index": "0405",
+   "pkm": "LUXRAY"
   },
   "lycanroc_day": {
    "index": "0745",
@@ -435,6 +495,26 @@
    "index": "0778",
    "pkm": "MIMIKYU"
   },
+  "nacli": {
+   "index": "0932",
+   "pkm": "NACLI"
+  },
+  "naclstack": {
+   "index": "0933",
+   "pkm": "NACLSTACK"
+  },
+  "nidoking": {
+   "index": "0034",
+   "pkm": "NIDOKING"
+  },
+  "nidoranm": {
+   "index": "0032",
+   "pkm": "NIDORANM"
+  },
+  "nidorino": {
+   "index": "0033",
+   "pkm": "NIDORINO"
+  },
   "omanyte": {
    "index": "0138",
    "pkm": "OMANYTE"
@@ -471,6 +551,18 @@
    "index": "0221",
    "pkm": "PILOSWINE"
   },
+  "porygon": {
+   "index": "0137",
+   "pkm": "PORYGON"
+  },
+  "porygon_2": {
+   "index": "0233",
+   "pkm": "PORYGON_2"
+  },
+  "porygon_z": {
+   "index": "0474",
+   "pkm": "PORYGON_Z"
+  },
   "pupitar": {
    "index": "0247",
    "pkm": "PUPITAR"
@@ -503,6 +595,10 @@
    "index": "0744",
    "pkm": "ROCKRUFF"
   },
+  "roggenrola": {
+   "index": "0524",
+   "pkm": "ROGGENROLA"
+  },
   "roselia": {
    "index": "0315",
    "pkm": "ROSELIA"
@@ -523,6 +619,10 @@
    "index": "0117",
    "pkm": "SEADRA"
   },
+  "sealeo": {
+   "index": "0364",
+   "pkm": "SEALEO"
+  },
   "serperior": {
    "index": "0497",
    "pkm": "SERPERIOR"
@@ -539,6 +639,10 @@
    "index": "0540",
    "pkm": "SEWADDLE"
   },
+  "shinx": {
+   "index": "0403",
+   "pkm": "SHINX"
+  },
   "skeledirge": {
    "index": "0911",
    "pkm": "SKELEDIRGE"
@@ -547,6 +651,10 @@
    "index": "0495",
    "pkm": "SNIVY"
   },
+  "snorunt": {
+   "index": "0361",
+   "pkm": "SNORUNT"
+  },
   "solosis": {
    "index": "0577",
    "pkm": "SOLOSIS"
@@ -554,6 +662,10 @@
   "spearow": {
    "index": "0021",
    "pkm": "SPEAROW"
+  },
+  "spheal": {
+   "index": "0363",
+   "pkm": "SPHEAL"
   },
   "spinarak": {
    "index": "0167",
@@ -651,6 +763,10 @@
    "index": "0329",
    "pkm": "VIBRAVA"
   },
+  "walrein": {
+   "index": "0365",
+   "pkm": "WALREIN"
+  },
   "wartortle": {
    "index": "0008",
    "pkm": "WARTORTLE"
@@ -674,6 +790,10 @@
   "zubat": {
    "index": "0041",
    "pkm": "ZUBAT"
+  },
+  "zweilous": {
+   "index": "0634",
+   "pkm": "ZWEILOUS"
   }
  },
  "orientation_codes": {
