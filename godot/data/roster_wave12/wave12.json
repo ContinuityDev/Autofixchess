@@ -1,0 +1,891 @@
+{
+ "version": 1,
+ "wave": 12,
+ "title": "Roster Wave 12 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "ralts",
+  "vanillite",
+  "venipede",
+  "doduo",
+  "spoink",
+  "frigibax",
+  "rookidee",
+  "fletchling",
+  "varoom",
+  "cetoddle"
+ ],
+ "species": {
+  "ralts": {
+   "name": "Ralts",
+   "names": [
+    "Ralts",
+    "Kirlia",
+    "Kirlia"
+   ],
+   "forms": [
+    "ralts",
+    "kirlia",
+    "kirlia"
+   ],
+   "pac": [
+    "RALTS",
+    "KIRLIA"
+   ],
+   "dex": [
+    "0280",
+    "0281"
+   ],
+   "tier": "Epic",
+   "types": [
+    "PSYCHIC",
+    "FAIRY",
+    "HUMAN"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 8,
+    "range": 3,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "FUTURE_SIGHT",
+     "type": "area",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.44,
+     "atk": 2.5,
+     "defense": 1.5,
+     "special_defense": 1.25
+    },
+    "3": {
+     "hp": 1.44,
+     "atk": 2.5,
+     "defense": 1.5,
+     "special_defense": 1.25
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 6,
+     "def": 4,
+     "speDef": 8,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 130,
+     "atk": 15,
+     "def": 6,
+     "speDef": 10,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "FUTURE_SIGHT",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L1377 (Ralts), L1396; core/abilities/future-sight.ts"
+  },
+  "vanillite": {
+   "name": "Vanillite",
+   "names": [
+    "Vanillite",
+    "Vanillish",
+    "Vanilluxe"
+   ],
+   "forms": [
+    "vanillite",
+    "vanillish",
+    "vanilluxe"
+   ],
+   "pac": [
+    "VANILLITE",
+    "VANILLISH",
+    "VANILLUXE"
+   ],
+   "dex": [
+    "0582",
+    "0583",
+    "0584"
+   ],
+   "tier": "Rare",
+   "types": [
+    "ICE",
+    "AMORPHOUS",
+    "GOURMET"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 50,
+    "max_pp": 100,
+    "ability": {
+     "name": "ICICLE_MISSILE",
+     "type": "area",
+     "power": 50,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.86,
+     "atk": 2.0,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 3.29,
+     "atk": 4.0,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 50,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 130,
+     "atk": 12,
+     "def": 4,
+     "speDef": 4,
+     "speed": 50,
+     "maxPP": 100,
+     "range": 3
+    },
+    {
+     "hp": 230,
+     "atk": 24,
+     "def": 4,
+     "speDef": 4,
+     "speed": 50,
+     "maxPP": 100,
+     "range": 3
+    }
+   ],
+   "pac_ability": "ICICLE_MISSILE",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L3266 (Vanillite), L3285, L3304; core/abilities/icicle-missile.ts"
+  },
+  "venipede": {
+   "name": "Venipede",
+   "names": [
+    "Venipede",
+    "Whirlipede",
+    "Scolipede"
+   ],
+   "forms": [
+    "venipede",
+    "whirlipede",
+    "scolipede"
+   ],
+   "pac": [
+    "VENIPEDE",
+    "WHIRLIPEDE",
+    "SCOLIPEDE"
+   ],
+   "dex": [
+    "0543",
+    "0544",
+    "0545"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "BUG",
+    "POISON",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 12,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 72,
+    "max_pp": 85,
+    "ability": {
+     "name": "STEAMROLLER",
+     "type": "line",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.0,
+     "defense": 1.67,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.33,
+     "atk": 3.0,
+     "defense": 2.33,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 12,
+     "def": 6,
+     "speDef": 4,
+     "speed": 72,
+     "maxPP": 85,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 24,
+     "def": 10,
+     "speDef": 8,
+     "speed": 72,
+     "maxPP": 85,
+     "range": 1
+    },
+    {
+     "hp": 300,
+     "atk": 36,
+     "def": 14,
+     "speDef": 12,
+     "speed": 72,
+     "maxPP": 85,
+     "range": 1
+    }
+   ],
+   "pac_ability": "STEAMROLLER",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L3810 (Venipede), L3825, L3840; core/abilities/steamroller.ts"
+  },
+  "doduo": {
+   "name": "Doduo",
+   "names": [
+    "Doduo",
+    "Dodrio",
+    "Dodrio"
+   ],
+   "forms": [
+    "doduo",
+    "dodrio",
+    "dodrio"
+   ],
+   "pac": [
+    "DODUO",
+    "DODRIO"
+   ],
+   "dex": [
+    "0084",
+    "0085"
+   ],
+   "tier": "Epic",
+   "types": [
+    "WILD",
+    "FLYING",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 10,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 60,
+    "max_pp": 85,
+    "ability": {
+     "name": "DRILL_PECK",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.06,
+     "atk": 2.4,
+     "defense": 1.67,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.06,
+     "atk": 2.4,
+     "defense": 1.67,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 10,
+     "def": 6,
+     "speDef": 4,
+     "speed": 60,
+     "maxPP": 85,
+     "range": 1
+    },
+    {
+     "hp": 185,
+     "atk": 24,
+     "def": 10,
+     "speDef": 6,
+     "speed": 60,
+     "maxPP": 85,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DRILL_PECK",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L13791 (Doduo), L13807; core/abilities/drill-peck.ts"
+  },
+  "spoink": {
+   "name": "Spoink",
+   "names": [
+    "Spoink",
+    "Grumpig",
+    "Grumpig"
+   ],
+   "forms": [
+    "spoink",
+    "grumpig",
+    "grumpig"
+   ],
+   "pac": [
+    "SPOINK",
+    "GRUMPIG"
+   ],
+   "dex": [
+    "0325",
+    "0326"
+   ],
+   "tier": "Rare",
+   "types": [
+    "PSYCHIC",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 5,
+    "defense": 8,
+    "special_defense": 12,
+    "range": 1,
+    "speed": 51,
+    "max_pp": 100,
+    "ability": {
+     "name": "BOUNCE",
+     "type": "area",
+     "power": 15,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.4,
+     "atk": 1.8,
+     "defense": 1.5,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.4,
+     "atk": 1.8,
+     "defense": 1.5,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 5,
+     "def": 8,
+     "speDef": 12,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 240,
+     "atk": 9,
+     "def": 12,
+     "speDef": 20,
+     "speed": 51,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "BOUNCE",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L15997 (Spoink), L16013; core/abilities/bounce.ts"
+  },
+  "frigibax": {
+   "name": "Frigibax",
+   "names": [
+    "Frigibax",
+    "Arctibax",
+    "Baxcalibur"
+   ],
+   "forms": [
+    "frigibax",
+    "arctibax",
+    "baxcalibur"
+   ],
+   "pac": [
+    "FRIGIBAX",
+    "ARCTIBAX",
+    "BAXCALIBUR"
+   ],
+   "dex": [
+    "0996",
+    "0997",
+    "0998"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "DRAGON",
+    "ICE"
+   ],
+   "combat": {
+    "hp": 150,
+    "atk": 15,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 53,
+    "max_pp": 100,
+    "ability": {
+     "name": "GLAIVE_RUSH",
+     "type": "line",
+     "power": 50,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.8,
+     "atk": 2.0,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.67,
+     "atk": 3.0,
+     "defense": 2.67,
+     "special_defense": 2.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 150,
+     "atk": 15,
+     "def": 6,
+     "speDef": 6,
+     "speed": 53,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 270,
+     "atk": 30,
+     "def": 10,
+     "speDef": 10,
+     "speed": 53,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 400,
+     "atk": 45,
+     "def": 16,
+     "speDef": 16,
+     "speed": 53,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "GLAIVE_RUSH",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L16814 (Frigibax), L16829, L16844; core/abilities/glaive-rush.ts"
+  },
+  "rookidee": {
+   "name": "Rookidee",
+   "names": [
+    "Rookidee",
+    "Corvisquire",
+    "Corviknight"
+   ],
+   "forms": [
+    "rookidee",
+    "corvisquire",
+    "corviknight"
+   ],
+   "pac": [
+    "ROOKIDEE",
+    "CORVISQUIRE",
+    "CORVIKNIGHT"
+   ],
+   "dex": [
+    "0821",
+    "0822",
+    "0823"
+   ],
+   "tier": "Rare",
+   "types": [
+    "STEEL",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 8,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 46,
+    "max_pp": 90,
+    "ability": {
+     "name": "STEEL_WING",
+     "type": "line",
+     "power": 10,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 1.75,
+     "defense": 1.62,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 3.12,
+     "atk": 3.5,
+     "defense": 2.25,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 8,
+     "speDef": 4,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 14,
+     "def": 13,
+     "speDef": 8,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 28,
+     "def": 18,
+     "speDef": 12,
+     "speed": 46,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "STEEL_WING",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L17217 (Rookidee), L17233, L17249; core/abilities/steel-wing.ts"
+  },
+  "fletchling": {
+   "name": "Fletchling",
+   "names": [
+    "Fletchling",
+    "Fletchinder",
+    "Talonflame"
+   ],
+   "forms": [
+    "fletchling",
+    "fletchinder",
+    "talonflame"
+   ],
+   "pac": [
+    "FLETCHLING",
+    "FLETCHINDER",
+    "TALONFLAME"
+   ],
+   "dex": [
+    "0661",
+    "0662",
+    "0663"
+   ],
+   "tier": "Ultra",
+   "types": [
+    "FLYING",
+    "FIRE"
+   ],
+   "combat": {
+    "hp": 120,
+    "atk": 12,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 65,
+    "max_pp": 85,
+    "ability": {
+     "name": "FIRESTARTER",
+     "type": "line",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.92,
+     "atk": 2.08,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.83,
+     "atk": 3.08,
+     "defense": 2.33,
+     "special_defense": 2.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 120,
+     "atk": 12,
+     "def": 6,
+     "speDef": 6,
+     "speed": 65,
+     "maxPP": 85,
+     "range": 2
+    },
+    {
+     "hp": 230,
+     "atk": 25,
+     "def": 10,
+     "speDef": 10,
+     "speed": 65,
+     "maxPP": 85,
+     "range": 2
+    },
+    {
+     "hp": 340,
+     "atk": 37,
+     "def": 14,
+     "speDef": 14,
+     "speed": 65,
+     "maxPP": 85,
+     "range": 2
+    }
+   ],
+   "pac_ability": "FIRESTARTER",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L17654 (Fletchling), L17670, L17686; core/abilities/firestarter.ts"
+  },
+  "varoom": {
+   "name": "Varoom",
+   "names": [
+    "Varoom",
+    "Revavroom",
+    "Revavroom"
+   ],
+   "forms": [
+    "varoom",
+    "revavroom",
+    "revavroom"
+   ],
+   "pac": [
+    "VAROOM",
+    "REVAVROOM"
+   ],
+   "dex": [
+    "0965",
+    "0966"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "STEEL",
+    "ARTIFICIAL",
+    "POISON"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 3,
+    "special_defense": 1,
+    "range": 1,
+    "speed": 40,
+    "max_pp": 80,
+    "ability": {
+     "name": "SPIN_OUT",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.14,
+     "atk": 2.33,
+     "defense": 2.33,
+     "special_defense": 3.0
+    },
+    "3": {
+     "hp": 2.14,
+     "atk": 2.33,
+     "defense": 2.33,
+     "special_defense": 3.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 3,
+     "speDef": 1,
+     "speed": 40,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 150,
+     "atk": 14,
+     "def": 7,
+     "speDef": 3,
+     "speed": 40,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SPIN_OUT",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L19353 (Varoom), L19374; core/abilities/spin-out.ts"
+  },
+  "cetoddle": {
+   "name": "Cetoddle",
+   "names": [
+    "Cetoddle",
+    "Cetitan",
+    "Cetitan"
+   ],
+   "forms": [
+    "cetoddle",
+    "cetitan",
+    "cetitan"
+   ],
+   "pac": [
+    "CETODDLE",
+    "CETITAN"
+   ],
+   "dex": [
+    "0974",
+    "0975"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "ICE",
+    "SOUND",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 5,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 48,
+    "max_pp": 90,
+    "ability": {
+     "name": "ICE_SPINNER",
+     "type": "area",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.11,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.11,
+     "atk": 2.0,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 5,
+     "def": 2,
+     "speDef": 2,
+     "speed": 48,
+     "maxPP": 90,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 10,
+     "def": 3,
+     "speDef": 3,
+     "speed": 48,
+     "maxPP": 90,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ICE_SPINNER",
+   "ability_note": "C2 ability defined in data/abilities_wave12/config.json.",
+   "source": "pokemon.ts L21149 (Cetoddle), L21165; core/abilities/ice-spinner.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "ralts": "Adds PSYCHIC, FAIRY, HUMAN with the PAC ability FUTURE_SIGHT.",
+  "vanillite": "Adds ICE, AMORPHOUS, GOURMET with the PAC ability ICICLE_MISSILE.",
+  "venipede": "Adds BUG, POISON, FIELD with the PAC ability STEAMROLLER.",
+  "doduo": "Adds WILD, FLYING, NORMAL with the PAC ability DRILL_PECK.",
+  "spoink": "Adds PSYCHIC, FIELD with the PAC ability BOUNCE.",
+  "frigibax": "Adds DRAGON, ICE with the PAC ability GLAIVE_RUSH.",
+  "rookidee": "Adds STEEL, FLYING with the PAC ability STEEL_WING.",
+  "fletchling": "Adds FLYING, FIRE with the PAC ability FIRESTARTER.",
+  "varoom": "Adds STEEL, ARTIFICIAL, POISON with the PAC ability SPIN_OUT.",
+  "cetoddle": "Adds ICE, SOUND, FIELD with the PAC ability ICE_SPINNER."
+ },
+ "dropped_types": {},
+ "stage_types": {},
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 12 species"
+ ]
+}

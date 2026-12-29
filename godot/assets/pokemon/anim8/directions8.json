@@ -67,6 +67,10 @@
    "index": "0059",
    "pkm": "ARCANINE"
   },
+  "arctibax": {
+   "index": "0997",
+   "pkm": "ARCTIBAX"
+  },
   "ariados": {
    "index": "0168",
    "pkm": "ARIADOS"
@@ -94,6 +98,10 @@
   "bastiodon": {
    "index": "0411",
    "pkm": "BASTIODON"
+  },
+  "baxcalibur": {
+   "index": "0998",
+   "pkm": "BAXCALIBUR"
   },
   "beedrill": {
    "index": "0015",
@@ -179,6 +187,14 @@
    "index": "0851",
    "pkm": "CENTISKORCH"
   },
+  "cetitan": {
+   "index": "0975",
+   "pkm": "CETITAN"
+  },
+  "cetoddle": {
+   "index": "0974",
+   "pkm": "CETODDLE"
+  },
   "chandelure": {
    "index": "0609",
    "pkm": "CHANDELURE"
@@ -218,6 +234,14 @@
   "conkeldurr": {
    "index": "0534",
    "pkm": "CONKELDURR"
+  },
+  "corviknight": {
+   "index": "0823",
+   "pkm": "CORVIKNIGHT"
+  },
+  "corvisquire": {
+   "index": "0822",
+   "pkm": "CORVISQUIRE"
   },
   "crabominable": {
    "index": "0740",
@@ -262,6 +286,14 @@
   "dewott": {
    "index": "0502",
    "pkm": "DEWOTT"
+  },
+  "dodrio": {
+   "index": "0085",
+   "pkm": "DODRIO"
+  },
+  "doduo": {
+   "index": "0084",
+   "pkm": "DODUO"
   },
   "donphan": {
    "index": "0232",
@@ -359,6 +391,14 @@
    "index": "0136",
    "pkm": "FLAREON"
   },
+  "fletchinder": {
+   "index": "0662",
+   "pkm": "FLETCHINDER"
+  },
+  "fletchling": {
+   "index": "0661",
+   "pkm": "FLETCHLING"
+  },
   "floragato": {
    "index": "0907",
    "pkm": "FLORAGATO"
@@ -366,6 +406,10 @@
   "flygon": {
    "index": "0330",
    "pkm": "FLYGON"
+  },
+  "frigibax": {
+   "index": "0996",
+   "pkm": "FRIGIBAX"
   },
   "froslass": {
    "index": "0478",
@@ -458,6 +502,10 @@
   "growlithe": {
    "index": "0058",
    "pkm": "GROWLITHE"
+  },
+  "grumpig": {
+   "index": "0326",
+   "pkm": "GRUMPIG"
   },
   "gurdurr": {
    "index": "0533",
@@ -594,6 +642,10 @@
   "kingler": {
    "index": "0099",
    "pkm": "KINGLER"
+  },
+  "kirlia": {
+   "index": "0281",
+   "pkm": "KIRLIA"
   },
   "klang": {
    "index": "0600",
@@ -1031,6 +1083,10 @@
    "index": "0026",
    "pkm": "RAICHU"
   },
+  "ralts": {
+   "index": "0280",
+   "pkm": "RALTS"
+  },
   "rampardos": {
    "index": "0409",
    "pkm": "RAMPARDOS"
@@ -1046,6 +1102,10 @@
   "reuniclus": {
    "index": "0579",
    "pkm": "REUNICLUS"
+  },
+  "revavroom": {
+   "index": "0966",
+   "pkm": "REVAVROOM"
   },
   "rhydon": {
    "index": "0112",
@@ -1074,6 +1134,10 @@
   "roggenrola": {
    "index": "0524",
    "pkm": "ROGGENROLA"
+  },
+  "rookidee": {
+   "index": "0821",
+   "pkm": "ROOKIDEE"
   },
   "roselia": {
    "index": "0315",
@@ -1106,6 +1170,10 @@
   "sceptile": {
    "index": "0254",
    "pkm": "SCEPTILE"
+  },
+  "scolipede": {
+   "index": "0545",
+   "pkm": "SCOLIPEDE"
   },
   "scyther": {
    "index": "0123",
@@ -1227,6 +1295,10 @@
    "index": "0167",
    "pkm": "SPINARAK"
   },
+  "spoink": {
+   "index": "0325",
+   "pkm": "SPOINK"
+  },
   "sprigatito": {
    "index": "0906",
    "pkm": "SPRIGATITO"
@@ -1278,6 +1350,10 @@
   "taillow": {
    "index": "0276",
    "pkm": "TAILLOW"
+  },
+  "talonflame": {
+   "index": "0663",
+   "pkm": "TALONFLAME"
   },
   "tangela": {
    "index": "0114",
@@ -1367,9 +1443,29 @@
    "index": "0217",
    "pkm": "URSARING"
   },
+  "vanillish": {
+   "index": "0583",
+   "pkm": "VANILLISH"
+  },
+  "vanillite": {
+   "index": "0582",
+   "pkm": "VANILLITE"
+  },
+  "vanilluxe": {
+   "index": "0584",
+   "pkm": "VANILLUXE"
+  },
   "vaporeon": {
    "index": "0134",
    "pkm": "VAPOREON"
+  },
+  "varoom": {
+   "index": "0965",
+   "pkm": "VAROOM"
+  },
+  "venipede": {
+   "index": "0543",
+   "pkm": "VENIPEDE"
   },
   "venusaur": {
    "index": "0003",
@@ -1402,6 +1498,10 @@
   "weedle": {
    "index": "0013",
    "pkm": "WEEDLE"
+  },
+  "whirlipede": {
+   "index": "0544",
+   "pkm": "WHIRLIPEDE"
   },
   "whismur": {
    "index": "0293",

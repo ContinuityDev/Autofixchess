@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave12/wave12.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "FUTURE_SIGHT",
+    "ICICLE_MISSILE",
+    "STEAMROLLER",
+    "DRILL_PECK",
+    "BOUNCE",
+    "GLAIVE_RUSH",
+    "STEEL_WING",
+    "FIRESTARTER",
+    "SPIN_OUT",
+    "ICE_SPINNER"
+  ],
+  "abilities": {
+    "FUTURE_SIGHT": {
+      "species": "ralts",
+      "name": "Future Sight",
+      "source": "app/core/abilities/future-sight.ts",
+      "pattern": "future_sight",
+      "requires_target": false,
+      "description": "After 2 s, the {count} closest enemies take {power} special damage, and enemies adjacent to them take 20% of that damage.",
+      "power": [
+        20,
+        30,
+        50
+      ],
+      "secondary": [
+        20,
+        20,
+        20
+      ],
+      "count": [
+        3,
+        4,
+        5
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": ""
+    },
+    "ICICLE_MISSILE": {
+      "species": "vanillite",
+      "name": "Icicle Missile",
+      "source": "app/core/abilities/icicle-missile.ts",
+      "pattern": "icicle_missile",
+      "requires_target": false,
+      "description": "After 1 s, the {count} enemies closest to the opposing back line take {power} special damage and are frozen for 2 s.",
+      "power": [
+        50,
+        50,
+        50
+      ],
+      "secondary": [
+        2000,
+        2000,
+        2000
+      ],
+      "count": [
+        1,
+        2,
+        3
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 1000,
+      "status": "freeze"
+    },
+    "STEAMROLLER": {
+      "species": "venipede",
+      "name": "Steamroller",
+      "source": "app/core/abilities/steamroller.ts",
+      "pattern": "steamroller",
+      "requires_target": true,
+      "description": "Rolls to the farthest available cell toward the target, dealing special damage equal to {power}% of Speed to enemies along the path, with a 50% chance to flinch each for 3 s.",
+      "power": [
+        40,
+        80,
+        150
+      ],
+      "secondary": [
+        50,
+        50,
+        50
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "flinch"
+    },
+    "DRILL_PECK": {
+      "species": "doduo",
+      "name": "Drill Peck",
+      "source": "app/core/abilities/drill-peck.ts",
+      "pattern": "drill_peck",
+      "requires_target": true,
+      "description": "Deals {power} special damage and moves onto the target's cell. If an enemy is directly behind the target, restores all PP.",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "BOUNCE": {
+      "species": "spoink",
+      "name": "Bounce",
+      "source": "app/core/abilities/bounce.ts",
+      "pattern": "bounce",
+      "requires_target": false,
+      "description": "Bounces {count} times, each time moving to the farthest available cell and dealing {power} special damage to adjacent enemies.",
+      "power": [
+        15,
+        20,
+        25
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        2,
+        3
+      ],
+      "radius": 1,
+      "interval_ms": 500,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "GLAIVE_RUSH": {
+      "species": "frigibax",
+      "name": "Glaive Rush",
+      "source": "app/core/abilities/glaive-rush.ts",
+      "pattern": "glaive_rush",
+      "requires_target": true,
+      "description": "Rushes to the opposite back line, dealing {power} special damage to enemies along the path and reducing their armor for 6 s. The user also has its armor reduced for 6 s.",
+      "power": [
+        50,
+        100,
+        200
+      ],
+      "secondary": [
+        6000,
+        6000,
+        6000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 6000,
+      "status": "armor_reduction"
+    },
+    "STEEL_WING": {
+      "species": "rookidee",
+      "name": "Steel Wing",
+      "source": "app/core/abilities/steel-wing.ts",
+      "pattern": "steel_wing",
+      "requires_target": true,
+      "description": "Flies to the farthest available cell, dealing {power} special damage plus twice Defense to enemies along the path, gaining 1 Defense and lowering each hit enemy's Defense by 1.",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        2,
+        2,
+        2
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": ""
+    },
+    "FIRESTARTER": {
+      "species": "fletchling",
+      "name": "Firestarter",
+      "source": "app/core/abilities/firestarter.ts",
+      "pattern": "firestarter",
+      "requires_target": true,
+      "description": "Flies away, dealing {power} special damage to enemies along the path and burning them for 2 s, then gains {secondary} Speed.",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        10,
+        20,
+        40
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 50,
+      "duration_ms": 2000,
+      "status": "burn"
+    },
+    "SPIN_OUT": {
+      "species": "varoom",
+      "name": "Spin Out",
+      "source": "app/core/abilities/spin-out.ts",
+      "pattern": "spin_out",
+      "requires_target": true,
+      "description": "Deals special damage equal to {power}% of Speed, blinds the target for 1 s, and retreats to its own back line.",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        1000,
+        1000,
+        1000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 100,
+      "duration_ms": 1000,
+      "status": "blind"
+    },
+    "ICE_SPINNER": {
+      "species": "cetoddle",
+      "name": "Ice Spinner",
+      "source": "app/core/abilities/ice-spinner.ts",
+      "pattern": "ice_spinner",
+      "requires_target": true,
+      "description": "Spins through adjacent cells, dealing {power} special damage to adjacent enemies and knocking them back.",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        500,
+        500,
+        500
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 100,
+      "duration_ms": 0,
+      "status": ""
+    }
+  }
+}
