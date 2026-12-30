@@ -1738,6 +1738,206 @@
   "zweilous": {
    "index": "0634",
    "pkm": "ZWEILOUS"
+  },
+  "fennekin": {
+   "index": "0653",
+   "pkm": "FENNEKIN"
+  },
+  "braixen": {
+   "index": "0654",
+   "pkm": "BRAIXEN"
+  },
+  "delphox": {
+   "index": "0655",
+   "pkm": "DELPHOX"
+  },
+  "cacnea": {
+   "index": "0331",
+   "pkm": "CACNEA"
+  },
+  "cacturne": {
+   "index": "0332",
+   "pkm": "CACTURNE"
+  },
+  "hippopotas": {
+   "index": "0449",
+   "pkm": "HIPPOPOTAS"
+  },
+  "hippodown": {
+   "index": "0450",
+   "pkm": "HIPPODOWN"
+  },
+  "stufful": {
+   "index": "0759",
+   "pkm": "STUFFUL"
+  },
+  "bewear": {
+   "index": "0760",
+   "pkm": "BEWEAR"
+  },
+  "glameow": {
+   "index": "0431",
+   "pkm": "GLAMEOW"
+  },
+  "purugly": {
+   "index": "0432",
+   "pkm": "PURUGLY"
+  },
+  "murkrow": {
+   "index": "0198",
+   "pkm": "MURKROW"
+  },
+  "honchkrow": {
+   "index": "0430",
+   "pkm": "HONCHKROW"
+  },
+  "smoochum": {
+   "index": "0238",
+   "pkm": "SMOOCHUM"
+  },
+  "jynx": {
+   "index": "0124",
+   "pkm": "JYNX"
+  },
+  "vulpix": {
+   "index": "0037",
+   "pkm": "VULPIX"
+  },
+  "ninetales": {
+   "index": "0038",
+   "pkm": "NINETALES"
+  },
+  "deerling_spring": {
+   "index": "0585",
+   "pkm": "DEERLING_SPRING"
+  },
+  "sawsbuck_spring": {
+   "index": "0586",
+   "pkm": "SAWSBUCK_SPRING"
+  },
+  "baltoy": {
+   "index": "0343",
+   "pkm": "BALTOY"
+  },
+  "claydol": {
+   "index": "0344",
+   "pkm": "CLAYDOL"
+  },
+  "voltorb": {
+   "index": "0100",
+   "pkm": "VOLTORB"
+  },
+  "electrode": {
+   "index": "0101",
+   "pkm": "ELECTRODE"
+  },
+  "zorua": {
+   "index": "0570",
+   "pkm": "ZORUA"
+  },
+  "zoroark": {
+   "index": "0571",
+   "pkm": "ZOROARK"
+  },
+  "silicobra": {
+   "index": "0843",
+   "pkm": "SILICOBRA"
+  },
+  "sandaconda": {
+   "index": "0844",
+   "pkm": "SANDACONDA"
+  },
+  "yamask": {
+   "index": "0562",
+   "pkm": "YAMASK"
+  },
+  "cofagrigus": {
+   "index": "0563",
+   "pkm": "COFAGRIGUS"
+  },
+  "nincada": {
+   "index": "0290",
+   "pkm": "NINCADA"
+  },
+  "ninjask": {
+   "index": "0291",
+   "pkm": "NINJASK"
+  },
+  "chewtle": {
+   "index": "0833",
+   "pkm": "CHEWTLE"
+  },
+  "drednaw": {
+   "index": "0834",
+   "pkm": "DREDNAW"
+  },
+  "cubone": {
+   "index": "0104",
+   "pkm": "CUBONE"
+  },
+  "wynaut": {
+   "index": "0360",
+   "pkm": "WYNAUT"
+  },
+  "wobbuffet": {
+   "index": "0202",
+   "pkm": "WOBBUFFET"
+  },
+  "clobbopus": {
+   "index": "0852",
+   "pkm": "CLOBBOPUS"
+  },
+  "grapploct": {
+   "index": "0853",
+   "pkm": "GRAPPLOCT"
+  },
+  "nickit": {
+   "index": "0827",
+   "pkm": "NICKIT"
+  },
+  "thievul": {
+   "index": "0828",
+   "pkm": "THIEVUL"
+  },
+  "wattrel": {
+   "index": "0940",
+   "pkm": "WATTREL"
+  },
+  "kilowattrel": {
+   "index": "0941",
+   "pkm": "KILOWATTREL"
+  },
+  "phantump": {
+   "index": "0708",
+   "pkm": "PHANTUMP"
+  },
+  "trevenant": {
+   "index": "0709",
+   "pkm": "TREVENANT"
+  },
+  "munna": {
+   "index": "0517",
+   "pkm": "MUNNA"
+  },
+  "musharna": {
+   "index": "0518",
+   "pkm": "MUSHARNA"
+  },
+  "nosepass": {
+   "index": "0299",
+   "pkm": "NOSEPASS"
+  },
+  "probopass": {
+   "index": "0476",
+   "pkm": "PROBOPASS"
+  },
+  "mudbray": {
+   "index": "0749",
+   "pkm": "MUDBRAY"
+  },
+  "mudsdale": {
+   "index": "0750",
+   "pkm": "MUDSDALE"
   }
  },
  "orientation_codes": {

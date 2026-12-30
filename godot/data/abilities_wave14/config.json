@@ -1,0 +1,716 @@
+{
+ "schema_version": 1,
+ "roster_path": "res://data/roster_wave14/wave14.json",
+ "ap_color": "#d172ff",
+ "background": "res://assets/backgrounds/crystal_cave1.png",
+ "combat": {
+  "crit_chance_percent": 12,
+  "crit_power_percent": 150,
+  "fallback_burn_percent": 5,
+  "fallback_tick_ms": 1000
+ },
+ "order": [
+  "MYSTICAL_FIRE",
+  "HEAL_BLOCK",
+  "SAND_TOMB",
+  "POWER_HUG",
+  "SWAGGER",
+  "FOUL_PLAY",
+  "LOVELY_KISS",
+  "FIRE_SPIN",
+  "HORN_LEECH",
+  "CONFUSION",
+  "EXPLOSION",
+  "NIGHT_DAZE",
+  "SAND_SPIT",
+  "SPITE",
+  "WONDER_GUARD",
+  "JAW_LOCK",
+  "BONEMERANG",
+  "COUNTER",
+  "OCTOLOCK",
+  "THIEF",
+  "SPARK",
+  "POLTERGEIST",
+  "MOON_DREAM",
+  "MAGNET_RISE",
+  "HIGH_HORSEPOWER"
+ ],
+ "abilities": {
+  "MYSTICAL_FIRE": {
+   "species": "fennekin",
+   "name": "Mystical Fire",
+   "source": "app/core/abilities/mystical-fire.ts",
+   "pattern": "mystical_fire",
+   "power": [
+    20,
+    40,
+    80
+   ],
+   "secondary": [
+    15,
+    20,
+    25
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals {power} special damage and reduces the target AP by {secondary}."
+  },
+  "HEAL_BLOCK": {
+   "species": "cacnea",
+   "name": "Heal Block",
+   "source": "app/core/abilities/heal-block.ts",
+   "pattern": "heal_block",
+   "power": [
+    20,
+    40,
+    80
+   ],
+   "secondary": [
+    5000,
+    5000,
+    5000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 5000,
+   "status": "wound",
+   "requires_target": true,
+   "description": "Deals {power} special damage to adjacent enemies and wounds them for 5 s."
+  },
+  "SAND_TOMB": {
+   "species": "hippopotas",
+   "name": "Sand Tomb",
+   "source": "app/core/abilities/sand-tomb.ts",
+   "pattern": "sand_tomb",
+   "power": [
+    10,
+    20,
+    40
+   ],
+   "secondary": [
+    3000,
+    5000,
+    8000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "paralysis",
+   "requires_target": true,
+   "description": "Paralyzes and silences the target for {secondary} ms, then deals {power} special damage."
+  },
+  "POWER_HUG": {
+   "species": "stufful",
+   "name": "Power Hug",
+   "source": "app/core/abilities/power-hug.ts",
+   "pattern": "power_hug",
+   "power": [
+    40,
+    80,
+    160
+   ],
+   "secondary": [
+    3000,
+    3000,
+    6000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "locked",
+   "requires_target": true,
+   "description": "Locks and paralyzes the target for {secondary} ms, then deals {power} special damage."
+  },
+  "SWAGGER": {
+   "species": "glameow",
+   "name": "Swagger",
+   "source": "app/core/abilities/swagger.ts",
+   "pattern": "swagger",
+   "power": [
+    1500,
+    2000,
+    3000
+   ],
+   "secondary": [
+    1500,
+    2000,
+    3000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 1500,
+   "status": "confusion",
+   "requires_target": true,
+   "description": "Confuses and enrages the target for {duration} s. Base duration {power} ms."
+  },
+  "FOUL_PLAY": {
+   "species": "murkrow",
+   "name": "Foul Play",
+   "source": "app/core/abilities/foul-play.ts",
+   "pattern": "foul_play",
+   "power": [
+    2,
+    4,
+    6
+   ],
+   "secondary": [
+    0,
+    0,
+    0
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals special damage equal to {power} times the target Attack."
+  },
+  "LOVELY_KISS": {
+   "species": "smoochum",
+   "name": "Lovely Kiss",
+   "source": "app/core/abilities/lovely-kiss.ts",
+   "pattern": "lovely_kiss",
+   "power": [
+    50,
+    100,
+    150
+   ],
+   "secondary": [
+    2000,
+    4000,
+    6000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 2000,
+   "status": "sleep",
+   "requires_target": true,
+   "description": "If the target is asleep, deals {power} special damage. Otherwise puts it to sleep for {secondary} ms."
+  },
+  "FIRE_SPIN": {
+   "species": "vulpix",
+   "name": "Fire Spin",
+   "source": "app/core/abilities/fire-spin.ts",
+   "pattern": "fire_spin",
+   "power": [
+    25,
+    50,
+    100
+   ],
+   "secondary": [
+    3000,
+    3000,
+    3000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "burn",
+   "requires_target": true,
+   "description": "Deals {power} special damage to the target and adjacent enemies, and burns them for 3 s."
+  },
+  "HORN_LEECH": {
+   "species": "deerling_spring",
+   "name": "Horn Leech",
+   "source": "app/core/abilities/horn-leech.ts",
+   "pattern": "horn_leech",
+   "power": [
+    2,
+    2,
+    3
+   ],
+   "secondary": [
+    50,
+    50,
+    50
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals special damage equal to {power} times Attack and heals half the damage dealt."
+  },
+  "CONFUSION": {
+   "species": "baltoy",
+   "name": "Confusion",
+   "source": "app/core/abilities/confusion.ts",
+   "pattern": "confusion",
+   "power": [
+    75,
+    150,
+    300
+   ],
+   "secondary": [
+    3000,
+    5000,
+    7000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "confusion",
+   "requires_target": true,
+   "description": "If the target is confused, deals {power} special damage. Otherwise silences and confuses it for {secondary} ms."
+  },
+  "EXPLOSION": {
+   "species": "voltorb",
+   "name": "Explosion",
+   "source": "app/core/abilities/explosion.ts",
+   "pattern": "explosion",
+   "power": [
+    50,
+    100,
+    200
+   ],
+   "secondary": [
+    0,
+    0,
+    0
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": false,
+   "description": "Deals {power} special damage to adjacent enemies and to itself."
+  },
+  "NIGHT_DAZE": {
+   "species": "zorua",
+   "name": "Night Daze",
+   "source": "app/core/abilities/night-daze.ts",
+   "pattern": "night_daze",
+   "power": [
+    25,
+    50,
+    100
+   ],
+   "secondary": [
+    3000,
+    3000,
+    3000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "blinded",
+   "requires_target": true,
+   "description": "Deals {power} special damage and blinds the target for 3 s."
+  },
+  "SAND_SPIT": {
+   "species": "silicobra",
+   "name": "Sand Spit",
+   "source": "app/core/abilities/sand-spit.ts",
+   "pattern": "sand_spit",
+   "power": [
+    30,
+    60,
+    120
+   ],
+   "secondary": [
+    2000,
+    2000,
+    2000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 2000,
+   "status": "blinded",
+   "requires_target": true,
+   "description": "Deals {power} special damage to enemies in front and blinds them for 2 s."
+  },
+  "SPITE": {
+   "species": "yamask",
+   "name": "Spite",
+   "source": "app/core/abilities/spite.ts",
+   "pattern": "spite",
+   "power": [
+    20,
+    40,
+    60
+   ],
+   "secondary": [
+    0,
+    0,
+    0
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Drains {power} PP from the target and splits it among adjacent allies."
+  },
+  "WONDER_GUARD": {
+   "species": "nincada",
+   "name": "Wonder Guard",
+   "source": "app/core/abilities/wonder-guard.ts",
+   "pattern": "wonder_guard",
+   "power": [
+    30,
+    60,
+    120
+   ],
+   "secondary": [
+    3000,
+    3000,
+    3000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "paralysis",
+   "requires_target": true,
+   "description": "Paralyzes adjacent enemies for 3 s and deals {power} special damage."
+  },
+  "JAW_LOCK": {
+   "species": "chewtle",
+   "name": "Jaw Lock",
+   "source": "app/core/abilities/jaw-lock.ts",
+   "pattern": "jaw_lock",
+   "power": [
+    10,
+    15,
+    20
+   ],
+   "secondary": [
+    25,
+    50,
+    100
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "locked",
+   "requires_target": true,
+   "description": "Locks the target for 3 s and deals 125% of Attack plus {power}. Heals {secondary} if the target was already locked."
+  },
+  "BONEMERANG": {
+   "species": "cubone",
+   "name": "Bonemerang",
+   "source": "app/core/abilities/bonemerang.ts",
+   "pattern": "bonemerang",
+   "power": [
+    15,
+    30,
+    60
+   ],
+   "secondary": [
+    1000,
+    1000,
+    1000
+   ],
+   "count": [
+    2,
+    2,
+    2
+   ],
+   "radius": 0,
+   "interval_ms": 1000,
+   "duration_ms": 1000,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals {power} special damage to enemies in a line, then hits that line again after 1 s."
+  },
+  "COUNTER": {
+   "species": "wynaut",
+   "name": "Counter",
+   "source": "app/core/abilities/counter.ts",
+   "pattern": "counter",
+   "power": [
+    50,
+    50,
+    50
+   ],
+   "secondary": [
+    0,
+    0,
+    0
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals special damage equal to {power}% of missing HP, at least 1, to adjacent enemies."
+  },
+  "OCTOLOCK": {
+   "species": "clobbopus",
+   "name": "Octolock",
+   "source": "app/core/abilities/octolock.ts",
+   "pattern": "octolock",
+   "power": [
+    30,
+    60,
+    90
+   ],
+   "secondary": [
+    3000,
+    3000,
+    6000
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "locked",
+   "requires_target": true,
+   "description": "Deals {power} special damage, then locks the target and reduces its armor for {secondary} ms."
+  },
+  "THIEF": {
+   "species": "nickit",
+   "name": "Thief",
+   "source": "app/core/abilities/thief.ts",
+   "pattern": "thief",
+   "power": [
+    15,
+    30,
+    60
+   ],
+   "secondary": [
+    0,
+    0,
+    0
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Steals the target items, then deals {power} special damage."
+  },
+  "SPARK": {
+   "species": "wattrel",
+   "name": "Spark",
+   "source": "app/core/abilities/spark.ts",
+   "pattern": "spark",
+   "power": [
+    30,
+    60,
+    90
+   ],
+   "secondary": [
+    250,
+    250,
+    250
+   ],
+   "count": [
+    4,
+    4,
+    4
+   ],
+   "radius": 1,
+   "interval_ms": 250,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals {power} special damage, then bounces to adjacent unhit enemies every 250 ms, halving damage each bounce."
+  },
+  "POLTERGEIST": {
+   "species": "phantump",
+   "name": "Poltergeist",
+   "source": "app/core/abilities/poltergeist.ts",
+   "pattern": "poltergeist",
+   "power": [
+    30,
+    60,
+    120
+   ],
+   "secondary": [
+    20,
+    20,
+    20
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 0,
+   "status": "",
+   "requires_target": true,
+   "description": "Deals {power} special damage, plus 20 per item on the target."
+  },
+  "MOON_DREAM": {
+   "species": "munna",
+   "name": "Moon Dream",
+   "source": "app/core/abilities/moon-dream.ts",
+   "pattern": "moon_dream",
+   "power": [
+    10,
+    20,
+    30
+   ],
+   "secondary": [
+    3000,
+    6000,
+    9000
+   ],
+   "count": [
+    3,
+    3,
+    3
+   ],
+   "radius": 0,
+   "interval_ms": 0,
+   "duration_ms": 3000,
+   "status": "sleep",
+   "requires_target": true,
+   "description": "Shields the 3 allies closest to the target for {power}, and puts the target to sleep for {secondary} ms."
+  },
+  "MAGNET_RISE": {
+   "species": "nosepass",
+   "name": "Magnet Rise",
+   "source": "app/core/abilities/magnet-rise.ts",
+   "pattern": "magnet_rise",
+   "power": [
+    10,
+    10,
+    10
+   ],
+   "secondary": [
+    2000,
+    2000,
+    2000
+   ],
+   "count": [
+    2,
+    4,
+    6
+   ],
+   "radius": 1,
+   "interval_ms": 0,
+   "duration_ms": 2000,
+   "status": "protect",
+   "requires_target": true,
+   "description": "Protects the caster and up to {count} adjacent allies for 2 s and adds {power}% dodge."
+  },
+  "HIGH_HORSEPOWER": {
+   "species": "mudbray",
+   "name": "High Horsepower",
+   "source": "app/core/abilities/high-horsepower.ts",
+   "pattern": "high_horsepower",
+   "power": [
+    15,
+    30,
+    60
+   ],
+   "secondary": [
+    300,
+    300,
+    300
+   ],
+   "count": [
+    1,
+    1,
+    1
+   ],
+   "radius": 1,
+   "interval_ms": 300,
+   "duration_ms": 300,
+   "status": "",
+   "requires_target": true,
+   "description": "Moves behind the target, then after 300 ms deals {power} special damage to adjacent enemies, doubled if only one."
+  }
+ }
+}

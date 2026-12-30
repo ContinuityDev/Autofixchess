@@ -491,7 +491,7 @@ func _pins() -> void:
 		"res://tests/test_ui_polish.gd": "5479fc89b721f02d5a51547cbb8c2fa60c7ecaf736e560ea0d1b4cdf4b5a6f4c",
 		"res://tests/test_unit_detail.gd": "acf256a9b8a659c658446da91f8bab4a7b3ac353eb9d6320d84b3d5b669932d1",
 		"res://scripts/hud_layout.gd": "bacad99888ed81e52da17576466b541269910531f3254e6c0d23dbcbcab81973",
-		"res://scripts/combat_model.gd": "e76886c95af41fb38538d315e59d2b7f17bcce2f34c4020a8f4adefb88443b58",
+		"res://scripts/combat_model.gd": "9984832935a39c8f01045691bc5c03d519c8066d72c7e94aae3bfcdf394bba94",
 		"res://scripts/combat_data.gd": "17ad5253b7256d0fe9e25742904ca60022bd5a2734b60114e6443a22aa246f03",
 		"res://scripts/board_model.gd": "430c1da916f2b2799cc4b37f49bf929b6931072b36d7572955b3e8c999075cbd",
 		"res://scripts/unit_data.gd": "2e8c45e7954a17a1feac89790db34c0b00c7a7322b596e667bd3005275be90be",

@@ -11,6 +11,7 @@ var abilities_wave10: RefCounted = null
 var abilities_wave11: RefCounted = null
 var abilities_wave12: RefCounted = null
 var abilities_wave13: RefCounted = null
+var abilities_wave14: RefCounted = null
 var emera_params: Dictionary = {}
 var emera_gold := 0
 var time_ms := 0
@@ -66,6 +67,8 @@ func setup(player_units: Array[UnitData], enemy_defs: Array) -> void:
 		abilities_wave12.reset()
 	if abilities_wave13 != null:
 		abilities_wave13.reset()
+	if abilities_wave14 != null:
+		abilities_wave14.reset()
 	emera_gold = 0
 	entities.clear()
 	events.clear()
@@ -213,6 +216,8 @@ func _finish_check() -> bool:
 		abilities_wave12.tick()
 	if abilities_wave13 != null:
 		abilities_wave13.tick()
+	if abilities_wave14 != null:
+		abilities_wave14.tick()
 	var p := false
 	var e := false
 	for u in entities:
@@ -275,6 +280,8 @@ func _can_cast(u: CombatEntity) -> bool:
 		return false
 	if abilities_wave13 != null and (abilities_wave13.has_status(u, "silence") or abilities_wave13.blocked_action(u)):
 		return false
+	if abilities_wave14 != null and (abilities_wave14.has_status(u, "silence") or abilities_wave14.blocked_action(u)):
+		return false
 	var ability_type := str(u.ability.get("type", "none"))
 	return (
 		u.max_pp > 0
@@ -303,6 +310,8 @@ func _update(u: CombatEntity) -> void:
 	if abilities_wave12 != null and abilities_wave12.blocked_action(u):
 		return
 	if abilities_wave13 != null and abilities_wave13.blocked_action(u):
+		return
+	if abilities_wave14 != null and abilities_wave14.blocked_action(u):
 		return
 	if use_synergies:
 		_tick_synergy(u)
@@ -400,6 +409,8 @@ func _move(u: CombatEntity, enemies: Array[CombatEntity]) -> void:
 		return
 	if abilities_wave13 != null and abilities_wave13.fallback_locked(u):
 		return
+	if abilities_wave14 != null and abilities_wave14.fallback_locked(u):
+		return
 	var start := u.cell()
 	var queue: Array[Vector2i] = [start]
 	var first := {start: start}
@@ -458,6 +469,8 @@ func cast(u: CombatEntity, target: CombatEntity) -> void:
 	if abilities_wave12 != null and abilities_wave12.cast(u, target):
 		return
 	if abilities_wave13 != null and abilities_wave13.cast(u, target):
+		return
+	if abilities_wave14 != null and abilities_wave14.cast(u, target):
 		return
 	u.pp = maxi(0, u.pp-u.max_pp)
 	var emit_dst := target if target != null else u
