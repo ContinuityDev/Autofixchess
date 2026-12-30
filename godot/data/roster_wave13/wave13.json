@@ -1,0 +1,2073 @@
+{
+ "version": 1,
+ "wave": 13,
+ "title": "Roster Wave 13 — C1 roster and C2 PAC abilities",
+ "source": "Pokemon Auto Chess: app/models/colyseus-models/pokemon.ts cross-checked with app/models/precomputed/pokemons-data.csv; app/models/precomputed/tracker.json; app/core/abilities/. Art: PMDCollab SpriteCollab (CC BY-NC 4.0), bundled with Pokemon Auto Chess (GPL-3.0).",
+ "order": [
+  "archen",
+  "ponyta",
+  "salandit",
+  "sneasel",
+  "croagunk",
+  "chinchou",
+  "buizel",
+  "snom",
+  "diglett",
+  "grimer",
+  "seel",
+  "bonsley",
+  "paras",
+  "sunkern",
+  "gligar",
+  "staryu",
+  "clauncher",
+  "stunky",
+  "golett",
+  "trubbish",
+  "binacle",
+  "skorupi",
+  "cubchoo",
+  "pancham",
+  "nymble"
+ ],
+ "species": {
+  "archen": {
+   "name": "Archen",
+   "names": [
+    "Archen",
+    "Archeops",
+    "Archeops"
+   ],
+   "forms": [
+    "archen",
+    "archeops",
+    "archeops"
+   ],
+   "pac": [
+    "ARCHEN",
+    "ARCHEOPS"
+   ],
+   "dex": [
+    "0566",
+    "0567"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "ROCK",
+    "FLYING",
+    "FOSSIL"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 3,
+    "special_defense": 3,
+    "range": 2,
+    "speed": 60,
+    "max_pp": 90,
+    "ability": {
+     "name": "ROCK_SMASH",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.86,
+     "atk": 2.17,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 1.86,
+     "atk": 2.17,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 3,
+     "speDef": 3,
+     "speed": 60,
+     "maxPP": 90,
+     "range": 2
+    },
+    {
+     "hp": 130,
+     "atk": 13,
+     "def": 6,
+     "speDef": 6,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "ROCK_SMASH",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L8410 (Archen), L8426; core/abilities/rock-smash.ts"
+  },
+  "ponyta": {
+   "name": "Ponyta",
+   "names": [
+    "Ponyta",
+    "Rapidash",
+    "Rapidash"
+   ],
+   "forms": [
+    "ponyta",
+    "rapidash",
+    "rapidash"
+   ],
+   "pac": [
+    "PONYTA",
+    "RAPIDASH"
+   ],
+   "dex": [
+    "0077",
+    "0078"
+   ],
+   "tier": "Epic",
+   "types": [
+    "FIRE",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 11,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 59,
+    "max_pp": 60,
+    "ability": {
+     "name": "FLAME_CHARGE",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.44,
+     "atk": 1.91,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.44,
+     "atk": 1.91,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 11,
+     "def": 6,
+     "speDef": 6,
+     "speed": 59,
+     "maxPP": 60,
+     "range": 1
+    },
+    {
+     "hp": 220,
+     "atk": 21,
+     "def": 10,
+     "speDef": 10,
+     "speed": 59,
+     "maxPP": 60,
+     "range": 1
+    }
+   ],
+   "pac_ability": "FLAME_CHARGE",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L9529 (Ponyta), L9544; core/abilities/flame-charge.ts"
+  },
+  "salandit": {
+   "name": "Salandit",
+   "names": [
+    "Salandit",
+    "Salazzle",
+    "Salazzle"
+   ],
+   "forms": [
+    "salandit",
+    "salazzle",
+    "salazzle"
+   ],
+   "pac": [
+    "SALANDIT",
+    "SALAZZLE"
+   ],
+   "dex": [
+    "0757",
+    "0758"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIRE",
+    "POISON"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 2,
+    "speed": 63,
+    "max_pp": 100,
+    "ability": {
+     "name": "FIRE_LASH",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.43,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.43,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 170,
+     "atk": 14,
+     "def": 8,
+     "speDef": 8,
+     "speed": 63,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "FIRE_LASH",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10083 (Salandit), L10099; core/abilities/fire-lash.ts"
+  },
+  "sneasel": {
+   "name": "Sneasel",
+   "names": [
+    "Sneasel",
+    "Weavile",
+    "Weavile"
+   ],
+   "forms": [
+    "sneasel",
+    "weavile",
+    "weavile"
+   ],
+   "pac": [
+    "SNEASEL",
+    "WEAVILE"
+   ],
+   "dex": [
+    "0215",
+    "0461"
+   ],
+   "tier": "Epic",
+   "types": [
+    "ICE",
+    "DARK",
+    "MONSTER"
+   ],
+   "combat": {
+    "hp": 85,
+    "atk": 8,
+    "defense": 2,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 65,
+    "max_pp": 40,
+    "ability": {
+     "name": "SLASHING_CLAW",
+     "type": "single",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.35,
+     "atk": 2.75,
+     "defense": 2.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 2.35,
+     "atk": 2.75,
+     "defense": 2.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 85,
+     "atk": 8,
+     "def": 2,
+     "speDef": 6,
+     "speed": 65,
+     "maxPP": 40,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 22,
+     "def": 4,
+     "speDef": 6,
+     "speed": 65,
+     "maxPP": 40,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SLASHING_CLAW",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10272 (Sneasel), L10288; core/abilities/slashing-claw.ts"
+  },
+  "croagunk": {
+   "name": "Croagunk",
+   "names": [
+    "Croagunk",
+    "Toxicroak",
+    "Toxicroak"
+   ],
+   "forms": [
+    "croagunk",
+    "toxicroak",
+    "toxicroak"
+   ],
+   "pac": [
+    "CROAGUNK",
+    "TOXICROAK"
+   ],
+   "dex": [
+    "0453",
+    "0454"
+   ],
+   "tier": "Rare",
+   "types": [
+    "POISON",
+    "FIGHTING",
+    "AQUATIC"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 52,
+    "max_pp": 85,
+    "ability": {
+     "name": "CROSS_POISON",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.53,
+     "atk": 2.17,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.53,
+     "atk": 2.17,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 6,
+     "def": 4,
+     "speDef": 4,
+     "speed": 52,
+     "maxPP": 85,
+     "range": 1
+    },
+    {
+     "hp": 190,
+     "atk": 13,
+     "def": 8,
+     "speDef": 8,
+     "speed": 52,
+     "maxPP": 85,
+     "range": 1
+    }
+   ],
+   "pac_ability": "CROSS_POISON",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10391 (Croagunk), L10411; core/abilities/cross-poison.ts"
+  },
+  "chinchou": {
+   "name": "Chinchou",
+   "names": [
+    "Chinchou",
+    "Lanturn",
+    "Lanturn"
+   ],
+   "forms": [
+    "chinchou",
+    "lanturn",
+    "lanturn"
+   ],
+   "pac": [
+    "CHINCHOU",
+    "LANTURN"
+   ],
+   "dex": [
+    "0170",
+    "0171"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "WATER",
+    "ELECTRIC",
+    "LIGHT"
+   ],
+   "combat": {
+    "hp": 60,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 43,
+    "max_pp": 100,
+    "ability": {
+     "name": "ELECTRO_BALL",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.17,
+     "atk": 2.29,
+     "defense": 1.5,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.17,
+     "atk": 2.29,
+     "defense": 1.5,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 60,
+     "atk": 7,
+     "def": 4,
+     "speDef": 6,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 130,
+     "atk": 16,
+     "def": 6,
+     "speDef": 10,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "ELECTRO_BALL",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10429 (Chinchou), L10449; core/abilities/electro-ball.ts"
+  },
+  "buizel": {
+   "name": "Buizel",
+   "names": [
+    "Buizel",
+    "Floatzel",
+    "Floatzel"
+   ],
+   "forms": [
+    "buizel",
+    "floatzel",
+    "floatzel"
+   ],
+   "pac": [
+    "BUIZEL",
+    "FLOATZEL"
+   ],
+   "dex": [
+    "0418",
+    "0419"
+   ],
+   "tier": "Epic",
+   "types": [
+    "WATER",
+    "AQUATIC",
+    "FIELD"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 8,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 62,
+    "max_pp": 70,
+    "ability": {
+     "name": "AQUA_JET",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.62,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.62,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 8,
+     "def": 6,
+     "speDef": 6,
+     "speed": 62,
+     "maxPP": 70,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 21,
+     "def": 10,
+     "speDef": 10,
+     "speed": 62,
+     "maxPP": 70,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AQUA_JET",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L9491 (Buizel), L9510; core/abilities/aqua-jet.ts"
+  },
+  "snom": {
+   "name": "Snom",
+   "names": [
+    "Snom",
+    "Frosmoth",
+    "Frosmoth"
+   ],
+   "forms": [
+    "snom",
+    "frosmoth",
+    "frosmoth"
+   ],
+   "pac": [
+    "SNOM",
+    "FROSMOTH"
+   ],
+   "dex": [
+    "0872",
+    "0873"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "ICE"
+   ],
+   "combat": {
+    "hp": 70,
+    "atk": 8,
+    "defense": 2,
+    "special_defense": 4,
+    "range": 3,
+    "speed": 46,
+    "max_pp": 80,
+    "ability": {
+     "name": "POWDER_SNOW",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.57,
+     "atk": 2.5,
+     "defense": 2.0,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.57,
+     "atk": 2.5,
+     "defense": 2.0,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 70,
+     "atk": 8,
+     "def": 2,
+     "speDef": 4,
+     "speed": 46,
+     "maxPP": 80,
+     "range": 3
+    },
+    {
+     "hp": 180,
+     "atk": 20,
+     "def": 4,
+     "speDef": 6,
+     "speed": 46,
+     "maxPP": 80,
+     "range": 3
+    }
+   ],
+   "pac_ability": "POWDER_SNOW",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L11001 (Snom), L11017; core/abilities/powder-snow.ts"
+  },
+  "diglett": {
+   "name": "Diglett",
+   "names": [
+    "Diglett",
+    "Dugtrio",
+    "Dugtrio"
+   ],
+   "forms": [
+    "diglett",
+    "dugtrio",
+    "dugtrio"
+   ],
+   "pac": [
+    "DIGLETT",
+    "DUGTRIO"
+   ],
+   "dex": [
+    "0050",
+    "0051"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "GROUND",
+    "NORMAL"
+   ],
+   "combat": {
+    "hp": 75,
+    "atk": 5,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 63,
+    "max_pp": 50,
+    "ability": {
+     "name": "DIG",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.13,
+     "atk": 2.4,
+     "defense": 1.67,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.13,
+     "atk": 2.4,
+     "defense": 1.67,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 75,
+     "atk": 5,
+     "def": 6,
+     "speDef": 4,
+     "speed": 63,
+     "maxPP": 50,
+     "range": 1
+    },
+    {
+     "hp": 160,
+     "atk": 12,
+     "def": 10,
+     "speDef": 8,
+     "speed": 63,
+     "maxPP": 50,
+     "range": 1
+    }
+   ],
+   "pac_ability": "DIG",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L12030 (Diglett), L12046; core/abilities/dig.ts"
+  },
+  "grimer": {
+   "name": "Grimer",
+   "names": [
+    "Grimer",
+    "Muk",
+    "Muk"
+   ],
+   "forms": [
+    "grimer",
+    "muk",
+    "muk"
+   ],
+   "pac": [
+    "GRIMER",
+    "MUK"
+   ],
+   "dex": [
+    "0088",
+    "0089"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "POISON",
+    "MONSTER",
+    "AMORPHOUS"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 4,
+    "defense": 6,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 100,
+    "ability": {
+     "name": "SLUDGE",
+     "type": "single",
+     "power": 2,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.12,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.12,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 4,
+     "def": 6,
+     "speDef": 4,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 9,
+     "def": 12,
+     "speDef": 8,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SLUDGE",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L12269 (Grimer), L12289; core/abilities/sludge.ts"
+  },
+  "seel": {
+   "name": "Seel",
+   "names": [
+    "Seel",
+    "Dewgong",
+    "Dewgong"
+   ],
+   "forms": [
+    "seel",
+    "dewgong",
+    "dewgong"
+   ],
+   "pac": [
+    "SEEL",
+    "DEWGONG"
+   ],
+   "dex": [
+    "0086",
+    "0087"
+   ],
+   "tier": "Uncommon",
+   "types": [
+    "ICE",
+    "AQUATIC"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 8,
+    "special_defense": 8,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 100,
+    "ability": {
+     "name": "AURORA_BEAM",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.12,
+     "atk": 2.29,
+     "defense": 1.0,
+     "special_defense": 1.0
+    },
+    "3": {
+     "hp": 2.12,
+     "atk": 2.29,
+     "defense": 1.0,
+     "special_defense": 1.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 8,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 16,
+     "def": 8,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AURORA_BEAM",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10360 (Seel), L10376; core/abilities/aurora-beam.ts"
+  },
+  "bonsley": {
+   "name": "Bonsly",
+   "names": [
+    "Bonsly",
+    "Sudowoodo",
+    "Sudowoodo"
+   ],
+   "forms": [
+    "bonsley",
+    "sudowoodo",
+    "sudowoodo"
+   ],
+   "pac": [
+    "BONSLEY",
+    "SUDOWOODO"
+   ],
+   "dex": [
+    "0438",
+    "0185"
+   ],
+   "tier": "Epic",
+   "types": [
+    "ROCK",
+    "FLORA",
+    "BABY"
+   ],
+   "combat": {
+    "hp": 125,
+    "atk": 9,
+    "defense": 10,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "WOOD_HAMMER",
+     "type": "single",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.44,
+     "defense": 1.2,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.44,
+     "defense": 1.2,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 125,
+     "atk": 9,
+     "def": 10,
+     "speDef": 4,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 250,
+     "atk": 22,
+     "def": 12,
+     "speDef": 6,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "WOOD_HAMMER",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L12650 (Bonsley), L12667; core/abilities/wood-hammer.ts"
+  },
+  "paras": {
+   "name": "Paras",
+   "names": [
+    "Paras",
+    "Parasect",
+    "Parasect"
+   ],
+   "forms": [
+    "paras",
+    "parasect",
+    "parasect"
+   ],
+   "pac": [
+    "PARAS",
+    "PARASECT"
+   ],
+   "dex": [
+    "0046",
+    "0047"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "POISON",
+    "GRASS"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "TOXIC_SPORE",
+     "type": "single",
+     "power": 20,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.57,
+     "defense": 1.5,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.57,
+     "defense": 1.5,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 7,
+     "def": 4,
+     "speDef": 4,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 18,
+     "def": 6,
+     "speDef": 6,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "TOXIC_SPORE",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L9697 (Paras), L9713; core/abilities/toxic-spore.ts"
+  },
+  "sunkern": {
+   "name": "Sunkern",
+   "names": [
+    "Sunkern",
+    "Sunflora",
+    "Sunflora"
+   ],
+   "forms": [
+    "sunkern",
+    "sunflora",
+    "sunflora"
+   ],
+   "pac": [
+    "SUNKERN",
+    "SUNFLORA"
+   ],
+   "dex": [
+    "0191",
+    "0192"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GRASS",
+    "LIGHT",
+    "FLORA"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 9,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 35,
+    "max_pp": 100,
+    "ability": {
+     "name": "SOLAR_BEAM",
+     "type": "single",
+     "power": 40,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 2.22,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 2.22,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 9,
+     "def": 6,
+     "speDef": 6,
+     "speed": 35,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 160,
+     "atk": 20,
+     "def": 10,
+     "speDef": 10,
+     "speed": 35,
+     "maxPP": 80,
+     "range": 2
+    }
+   ],
+   "pac_ability": "SOLAR_BEAM",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L8215 (Sunkern), L8231; core/abilities/solar-beam.ts"
+  },
+  "gligar": {
+   "name": "Gligar",
+   "names": [
+    "Gligar",
+    "Gliscor",
+    "Gliscor"
+   ],
+   "forms": [
+    "gligar",
+    "gliscor",
+    "gliscor"
+   ],
+   "pac": [
+    "GLIGAR",
+    "GLISCOR"
+   ],
+   "dex": [
+    "0207",
+    "0472"
+   ],
+   "tier": "Epic",
+   "types": [
+    "GROUND",
+    "POISON",
+    "FLYING"
+   ],
+   "combat": {
+    "hp": 100,
+    "atk": 11,
+    "defense": 6,
+    "special_defense": 3,
+    "range": 1,
+    "speed": 55,
+    "max_pp": 100,
+    "ability": {
+     "name": "POISON_JAB",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.7,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.33
+    },
+    "3": {
+     "hp": 1.7,
+     "atk": 2.0,
+     "defense": 2.0,
+     "special_defense": 2.33
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 100,
+     "atk": 11,
+     "def": 6,
+     "speDef": 3,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 170,
+     "atk": 22,
+     "def": 12,
+     "speDef": 7,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "POISON_JAB",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L8441 (Gligar), L8462; core/abilities/poison-jab.ts"
+  },
+  "staryu": {
+   "name": "Staryu",
+   "names": [
+    "Staryu",
+    "Starmie",
+    "Starmie"
+   ],
+   "forms": [
+    "staryu",
+    "starmie",
+    "starmie"
+   ],
+   "pac": [
+    "STARYU",
+    "STARMIE"
+   ],
+   "dex": [
+    "0120",
+    "0121"
+   ],
+   "tier": "Rare",
+   "types": [
+    "WATER",
+    "PSYCHIC"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 6,
+    "defense": 4,
+    "special_defense": 6,
+    "range": 2,
+    "speed": 62,
+    "max_pp": 100,
+    "ability": {
+     "name": "PSYBEAM",
+     "type": "single",
+     "power": 30,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 2.83,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 2.83,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 6,
+     "def": 4,
+     "speDef": 6,
+     "speed": 62,
+     "maxPP": 100,
+     "range": 2
+    },
+    {
+     "hp": 180,
+     "atk": 17,
+     "def": 8,
+     "speDef": 12,
+     "speed": 62,
+     "maxPP": 100,
+     "range": 2
+    }
+   ],
+   "pac_ability": "PSYBEAM",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L10890 (Staryu), L10906; core/abilities/psybeam.ts"
+  },
+  "clauncher": {
+   "name": "Clauncher",
+   "names": [
+    "Clauncher",
+    "Clawitzer",
+    "Clawitzer"
+   ],
+   "forms": [
+    "clauncher",
+    "clawitzer",
+    "clawitzer"
+   ],
+   "pac": [
+    "CLAUNCHER",
+    "CLAWITZER"
+   ],
+   "dex": [
+    "0692",
+    "0693"
+   ],
+   "tier": "Rare",
+   "types": [
+    "WATER",
+    "SOUND"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 2,
+    "special_defense": 2,
+    "range": 4,
+    "speed": 44,
+    "max_pp": 180,
+    "ability": {
+     "name": "WATER_PULSE",
+     "type": "single",
+     "power": 70,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 1.88,
+     "atk": 2.71,
+     "defense": 3.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 1.88,
+     "atk": 2.71,
+     "defense": 3.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 2,
+     "speDef": 2,
+     "speed": 44,
+     "maxPP": 180,
+     "range": 4
+    },
+    {
+     "hp": 150,
+     "atk": 19,
+     "def": 6,
+     "speDef": 4,
+     "speed": 44,
+     "maxPP": 180,
+     "range": 4
+    }
+   ],
+   "pac_ability": "WATER_PULSE",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L13142 (Clauncher), L13159; core/abilities/water-pulse.ts"
+  },
+  "stunky": {
+   "name": "Stunky",
+   "names": [
+    "Stunky",
+    "Skuntank",
+    "Skuntank"
+   ],
+   "forms": [
+    "stunky",
+    "skuntank",
+    "skuntank"
+   ],
+   "pac": [
+    "STUNKY",
+    "SKUNTANK"
+   ],
+   "dex": [
+    "0434",
+    "0435"
+   ],
+   "tier": "Epic",
+   "types": [
+    "DARK",
+    "POISON"
+   ],
+   "combat": {
+    "hp": 125,
+    "atk": 9,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 52,
+    "max_pp": 80,
+    "ability": {
+     "name": "POISON_GAS",
+     "type": "single",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.24,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.24,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 125,
+     "atk": 9,
+     "def": 4,
+     "speDef": 4,
+     "speed": 52,
+     "maxPP": 80,
+     "range": 1
+    },
+    {
+     "hp": 280,
+     "atk": 21,
+     "def": 8,
+     "speDef": 8,
+     "speed": 52,
+     "maxPP": 80,
+     "range": 1
+    }
+   ],
+   "pac_ability": "POISON_GAS",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L13580 (Stunky), L13597; core/abilities/poison-gas.ts"
+  },
+  "golett": {
+   "name": "Golett",
+   "names": [
+    "Golett",
+    "Golurk",
+    "Golurk"
+   ],
+   "forms": [
+    "golett",
+    "golurk",
+    "golurk"
+   ],
+   "pac": [
+    "GOLETT",
+    "GOLURK"
+   ],
+   "dex": [
+    "0622",
+    "0623"
+   ],
+   "tier": "Rare",
+   "types": [
+    "GROUND",
+    "ARTIFICIAL",
+    "GHOST"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 7,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 43,
+    "max_pp": 100,
+    "ability": {
+     "name": "SHADOW_PUNCH",
+     "type": "single",
+     "power": 30,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 3.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 3.0,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 7,
+     "def": 4,
+     "speDef": 4,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 21,
+     "def": 8,
+     "speDef": 8,
+     "speed": 43,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "SHADOW_PUNCH",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L16098 (Golett), L16118; core/abilities/shadow-punch.ts"
+  },
+  "trubbish": {
+   "name": "Trubbish",
+   "names": [
+    "Trubbish",
+    "Garbodor",
+    "Garbodor"
+   ],
+   "forms": [
+    "trubbish",
+    "garbodor",
+    "garbodor"
+   ],
+   "pac": [
+    "TRUBBISH",
+    "GARBODOR"
+   ],
+   "dex": [
+    "0568",
+    "0569"
+   ],
+   "tier": "Epic",
+   "types": [
+    "POISON",
+    "ARTIFICIAL"
+   ],
+   "combat": {
+    "hp": 110,
+    "atk": 8,
+    "defense": 6,
+    "special_defense": 6,
+    "range": 1,
+    "speed": 49,
+    "max_pp": 100,
+    "ability": {
+     "name": "GUNK_SHOT",
+     "type": "single",
+     "power": 50,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.09,
+     "atk": 1.75,
+     "defense": 1.67,
+     "special_defense": 1.67
+    },
+    "3": {
+     "hp": 2.09,
+     "atk": 1.75,
+     "defense": 1.67,
+     "special_defense": 1.67
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 110,
+     "atk": 8,
+     "def": 6,
+     "speDef": 6,
+     "speed": 49,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 230,
+     "atk": 14,
+     "def": 10,
+     "speDef": 10,
+     "speed": 49,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "GUNK_SHOT",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L16137 (Trubbish), L16154; core/abilities/gunk-shot.ts"
+  },
+  "binacle": {
+   "name": "Binacle",
+   "names": [
+    "Binacle",
+    "Barbaracle",
+    "Barbaracle"
+   ],
+   "forms": [
+    "binacle",
+    "barbaracle",
+    "barbaracle"
+   ],
+   "pac": [
+    "BINACLE",
+    "BARBARACLE"
+   ],
+   "dex": [
+    "0688",
+    "0689"
+   ],
+   "tier": "Rare",
+   "types": [
+    "ROCK",
+    "WATER"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 9,
+    "defense": 8,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 47,
+    "max_pp": 65,
+    "ability": {
+     "name": "STONE_EDGE",
+     "type": "single",
+     "power": 20,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.5,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.5,
+     "atk": 2.33,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 9,
+     "def": 8,
+     "speDef": 4,
+     "speed": 47,
+     "maxPP": 65,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 21,
+     "def": 16,
+     "speDef": 8,
+     "speed": 47,
+     "maxPP": 65,
+     "range": 1
+    }
+   ],
+   "pac_ability": "STONE_EDGE",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L16918 (Binacle), L16934; core/abilities/stone-edge.ts"
+  },
+  "skorupi": {
+   "name": "Skorupi",
+   "names": [
+    "Skorupi",
+    "Drapion",
+    "Drapion"
+   ],
+   "forms": [
+    "skorupi",
+    "drapion",
+    "drapion"
+   ],
+   "pac": [
+    "SKORUPI",
+    "DRAPION"
+   ],
+   "dex": [
+    "0451",
+    "0452"
+   ],
+   "tier": "Epic",
+   "types": [
+    "DARK",
+    "BUG",
+    "POISON"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 9,
+    "defense": 10,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 55,
+    "max_pp": 100,
+    "ability": {
+     "name": "POISON_STING",
+     "type": "single",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.0,
+     "atk": 1.78,
+     "defense": 1.6,
+     "special_defense": 1.5
+    },
+    "3": {
+     "hp": 2.0,
+     "atk": 1.78,
+     "defense": 1.6,
+     "special_defense": 1.5
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 9,
+     "def": 10,
+     "speDef": 4,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 160,
+     "atk": 16,
+     "def": 16,
+     "speDef": 6,
+     "speed": 55,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "POISON_STING",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L17316 (Skorupi), L17332; core/abilities/poison-sting.ts"
+  },
+  "cubchoo": {
+   "name": "Cubchoo",
+   "names": [
+    "Cubchoo",
+    "Beartic",
+    "Beartic"
+   ],
+   "forms": [
+    "cubchoo",
+    "beartic",
+    "beartic"
+   ],
+   "pac": [
+    "CUBCHOO",
+    "BEARTIC"
+   ],
+   "dex": [
+    "0613",
+    "0614"
+   ],
+   "tier": "Epic",
+   "types": [
+    "ICE",
+    "FIELD",
+    "AQUATIC"
+   ],
+   "combat": {
+    "hp": 90,
+    "atk": 10,
+    "defense": 4,
+    "special_defense": 4,
+    "range": 1,
+    "speed": 41,
+    "max_pp": 100,
+    "ability": {
+     "name": "FROST_BREATH",
+     "type": "single",
+     "power": 25,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.22,
+     "atk": 2.6,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.22,
+     "atk": 2.6,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 90,
+     "atk": 10,
+     "def": 4,
+     "speDef": 4,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 200,
+     "atk": 26,
+     "def": 8,
+     "speDef": 8,
+     "speed": 41,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "FROST_BREATH",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L18019 (Cubchoo), L18035; core/abilities/frost-breath.ts"
+  },
+  "pancham": {
+   "name": "Pancham",
+   "names": [
+    "Pancham",
+    "Pangoro",
+    "Pangoro"
+   ],
+   "forms": [
+    "pancham",
+    "pangoro",
+    "pangoro"
+   ],
+   "pac": [
+    "PANCHAM",
+    "PANGORO"
+   ],
+   "dex": [
+    "0674",
+    "0675"
+   ],
+   "tier": "Rare",
+   "types": [
+    "FIGHTING",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 6,
+    "special_defense": 5,
+    "range": 1,
+    "speed": 42,
+    "max_pp": 100,
+    "ability": {
+     "name": "ARM_THRUST",
+     "type": "single",
+     "power": 15,
+     "requires_target": true,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.62,
+     "atk": 2.75,
+     "defense": 1.33,
+     "special_defense": 1.4
+    },
+    "3": {
+     "hp": 2.62,
+     "atk": 2.75,
+     "defense": 1.33,
+     "special_defense": 1.4
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 6,
+     "speDef": 5,
+     "speed": 42,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 210,
+     "atk": 22,
+     "def": 8,
+     "speDef": 7,
+     "speed": 42,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "ARM_THRUST",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L13432 (Pancham), L13449; core/abilities/arm-thrust.ts"
+  },
+  "nymble": {
+   "name": "Nymble",
+   "names": [
+    "Nymble",
+    "Lokix",
+    "Lokix"
+   ],
+   "forms": [
+    "nymble",
+    "lokix",
+    "lokix"
+   ],
+   "pac": [
+    "NYMBLE",
+    "LOKIX"
+   ],
+   "dex": [
+    "0919",
+    "0920"
+   ],
+   "tier": "Rare",
+   "types": [
+    "BUG",
+    "DARK"
+   ],
+   "combat": {
+    "hp": 80,
+    "atk": 8,
+    "defense": 3,
+    "special_defense": 2,
+    "range": 1,
+    "speed": 60,
+    "max_pp": 100,
+    "ability": {
+     "name": "AXE_KICK",
+     "type": "single",
+     "power": 40,
+     "requires_target": false,
+     "c2": true
+    }
+   },
+   "star_stats": {
+    "2": {
+     "hp": 2.25,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    },
+    "3": {
+     "hp": 2.25,
+     "atk": 2.25,
+     "defense": 2.0,
+     "special_defense": 2.0
+    }
+   },
+   "pac_stats": [
+    {
+     "hp": 80,
+     "atk": 8,
+     "def": 3,
+     "speDef": 2,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 1
+    },
+    {
+     "hp": 180,
+     "atk": 18,
+     "def": 6,
+     "speDef": 4,
+     "speed": 60,
+     "maxPP": 100,
+     "range": 1
+    }
+   ],
+   "pac_ability": "AXE_KICK",
+   "ability_note": "C2 ability defined in data/abilities_wave13/config.json.",
+   "source": "pokemon.ts L19743 (Nymble), L19759; core/abilities/axe-kick.ts"
+  }
+ },
+ "hatch": true,
+ "why": {
+  "archen": "Adds ROCK, FLYING, FOSSIL with the PAC ability ROCK_SMASH.",
+  "ponyta": "Adds FIRE, FIELD with the PAC ability FLAME_CHARGE.",
+  "salandit": "Adds FIRE, POISON with the PAC ability FIRE_LASH.",
+  "sneasel": "Adds ICE, DARK, MONSTER with the PAC ability SLASHING_CLAW.",
+  "croagunk": "Adds POISON, FIGHTING, AQUATIC with the PAC ability CROSS_POISON.",
+  "chinchou": "Adds WATER, ELECTRIC, LIGHT with the PAC ability ELECTRO_BALL.",
+  "buizel": "Adds WATER, AQUATIC, FIELD with the PAC ability AQUA_JET.",
+  "snom": "Adds BUG, ICE with the PAC ability POWDER_SNOW.",
+  "diglett": "Adds GROUND, NORMAL with the PAC ability DIG.",
+  "grimer": "Adds POISON, MONSTER, AMORPHOUS with the PAC ability SLUDGE.",
+  "seel": "Adds ICE, AQUATIC with the PAC ability AURORA_BEAM.",
+  "bonsley": "Adds ROCK, FLORA, BABY with the PAC ability WOOD_HAMMER.",
+  "paras": "Adds BUG, POISON, GRASS with the PAC ability TOXIC_SPORE.",
+  "sunkern": "Adds GRASS, LIGHT, FLORA with the PAC ability SOLAR_BEAM.",
+  "gligar": "Adds GROUND, POISON, FLYING with the PAC ability POISON_JAB.",
+  "staryu": "Adds WATER, PSYCHIC with the PAC ability PSYBEAM.",
+  "clauncher": "Adds WATER, SOUND with the PAC ability WATER_PULSE.",
+  "stunky": "Adds DARK, POISON with the PAC ability POISON_GAS.",
+  "golett": "Adds GROUND, ARTIFICIAL, GHOST with the PAC ability SHADOW_PUNCH.",
+  "trubbish": "Adds POISON, ARTIFICIAL with the PAC ability GUNK_SHOT.",
+  "binacle": "Adds ROCK, WATER with the PAC ability STONE_EDGE.",
+  "skorupi": "Adds DARK, BUG, POISON with the PAC ability POISON_STING.",
+  "cubchoo": "Adds ICE, FIELD, AQUATIC with the PAC ability FROST_BREATH.",
+  "pancham": "Adds FIGHTING, DARK with the PAC ability ARM_THRUST.",
+  "nymble": "Adds BUG, DARK with the PAC ability AXE_KICK."
+ },
+ "dropped_types": {},
+ "stage_types": {
+  "bonsley": {
+   "sudowoodo": [
+    "ROCK",
+    "FLORA",
+    "MONSTER"
+   ]
+  },
+  "skorupi": {
+   "drapion": [
+    "BUG",
+    "POISON",
+    "DARK"
+   ]
+  }
+ },
+ "star_clamps": [],
+ "not_ported": [
+  "per-star type changes: a species keeps its 1-star types at every star",
+  "bots and lobby ghost boards do not field Wave 13 species"
+ ]
+}

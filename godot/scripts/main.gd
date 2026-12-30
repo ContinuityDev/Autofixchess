@@ -147,6 +147,7 @@ func _ready() -> void:
 	_setup_abilities_wave10(config)
 	_setup_abilities_wave11(config)
 	_setup_abilities_wave12(config)
+	_setup_abilities_wave13(config)
 	if not config.is_empty():
 		economy = EconomyModel.new(board.model, config)
 		shop = ShopModel.new(board.model, 1, config)
@@ -234,6 +235,7 @@ func _ready() -> void:
 	_setup_abilities_wave10_late()
 	_setup_abilities_wave11_late()
 	_setup_abilities_wave12_late()
+	_setup_abilities_wave13_late()
 
 func _on_level_changed(delta: int) -> void:
 	if economy != null:
@@ -404,6 +406,7 @@ func start_fight() -> void:
 	_abilities_wave10_begin_combat()
 	_abilities_wave11_begin_combat()
 	_abilities_wave12_begin_combat()
+	_abilities_wave13_begin_combat()
 	fight_accumulator = 0.0
 	board.model.set_phase(BoardModel.PHASE_FIGHT)
 	board.refresh()
@@ -664,6 +667,8 @@ func _refresh_hud() -> void:
 			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
 		if abilities_wave12_on:
 			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+		if abilities_wave13_on:
+			RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
 	if additional_picks_badge != null:
 		additional_picks_badge.render(additional_picks)
 	if berries_on:
@@ -903,6 +908,8 @@ func _refresh_unit_detail() -> void:
 		_abilities_wave11_sync()
 	if abilities_wave12_on:
 		_abilities_wave12_sync()
+	if abilities_wave13_on:
+		_abilities_wave13_sync()
 
 func _input(event: InputEvent) -> void:
 	if town_encounters_on and town_encounters != null and town_encounters.menu_open:
@@ -946,6 +953,8 @@ func _input(event: InputEvent) -> void:
 			_abilities_wave11_sync()
 		if abilities_wave12_on:
 			_abilities_wave12_sync()
+		if abilities_wave13_on:
+			_abilities_wave13_sync()
 		get_viewport().set_input_as_handled()
 
 func handle_inspect_input(event: InputEvent) -> bool:
@@ -3766,14 +3775,19 @@ func _abilities_wave10_sync() -> void:
 # ---- Roster wave 7 (C1) + PAC abilities (C2). Additive hooks only.
 var abilities_wave11_mode: int = -1  # AUTO (-1), off (0), on (1); AUTO is off headless or under --script
 var abilities_wave12_mode: int = -1  # AUTO (-1), off (0), on (1); AUTO is off headless or under --script
+var abilities_wave13_mode: int = -1  # AUTO (-1), off (0), on (1); AUTO is off headless or under --script
 var abilities_wave11_on: bool = false
 var abilities_wave12_on: bool = false
+var abilities_wave13_on: bool = false
 var abilities_wave11_config: Dictionary = {}
 var abilities_wave12_config: Dictionary = {}
+var abilities_wave13_config: Dictionary = {}
 var roster_wave11_config: Dictionary = {}
 var roster_wave12_config: Dictionary = {}
+var roster_wave13_config: Dictionary = {}
 var abilities_wave11_watcher: Node = null
 var abilities_wave12_watcher: Node = null
+var abilities_wave13_watcher: Node = null
 
 func _abilities_wave11_active() -> bool:
 	if abilities_wave11_mode == 1:
@@ -3789,6 +3803,13 @@ func _abilities_wave12_active() -> bool:
 		return false
 	var w12_args: PackedStringArray = OS.get_cmdline_args()
 	return DisplayServer.get_name() != "headless" and not w12_args.has("--script") and not w12_args.has("-s")
+func _abilities_wave13_active() -> bool:
+	if abilities_wave13_mode == 1:
+		return true
+	if abilities_wave13_mode == 0:
+		return false
+	var w13_args: PackedStringArray = OS.get_cmdline_args()
+	return DisplayServer.get_name() != "headless" and not w13_args.has("--script") and not w13_args.has("-s")
 
 func _setup_abilities_wave11(economy_config: Dictionary) -> void:
 	if not _abilities_wave11_active() or abilities_wave11_on or not roster_on:
@@ -3840,6 +3861,31 @@ func _setup_abilities_wave12(economy_config: Dictionary) -> void:
 	if eggs_config.is_empty():
 		eggs_config = EggData.load_config()
 	RosterData.inject_hatch(roster_wave12_config, eggs_config)
+func _setup_abilities_wave13(economy_config: Dictionary) -> void:
+	if not _abilities_wave13_active() or abilities_wave13_on or not roster_on:
+		return
+	var w13_data: Script = load("res://scripts/abilities_wave13_data.gd") as Script
+	if w13_data == null:
+		return
+	var w13_abilities: Dictionary = w13_data.call("load_config")
+	var w13_roster: Dictionary = w13_data.call("load_roster")
+	if w13_abilities.is_empty() or w13_roster.is_empty():
+		return
+	for w13_id in w13_roster.order:
+		if roster_config.get("species",{}).has(w13_id):
+			return
+	abilities_wave13_config = w13_abilities
+	roster_wave13_config = w13_roster
+	abilities_wave13_on = true
+	w13_data.call("merge_into", roster_wave13_config, roster_config)
+	if not economy_config.is_empty():
+		RosterData.inject_economy(roster_wave13_config, economy_config)
+	RosterData.inject_types(roster_wave13_config, synergy_config)
+	RosterData.inject_evolution(roster_wave13_config, evolution_config)
+	RosterData.inject_caches(roster_wave13_config)
+	if eggs_config.is_empty():
+		eggs_config = EggData.load_config()
+	RosterData.inject_hatch(roster_wave13_config, eggs_config)
 
 func _setup_abilities_wave11_late() -> void:
 	if not abilities_wave11_on:
@@ -3887,6 +3933,29 @@ func _setup_abilities_wave12_late() -> void:
 							w12_target[w12_key] = w12_shiny[w12_section][w12_key]
 	if shop_view != null:
 		RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
+func _setup_abilities_wave13_late() -> void:
+	if not abilities_wave13_on:
+		return
+	var w13_background: TextureRect = get_node_or_null("Background") as TextureRect
+	if w13_background != null:
+		w13_background.texture = load(str(abilities_wave13_config.background)) as Texture2D
+	var w13_detail: Script = load("res://scripts/abilities_wave13_detail.gd") as Script
+	if w13_detail != null and w13_detail.has_method("make_watcher"):
+		abilities_wave13_watcher = w13_detail.call("make_watcher",self)
+		if abilities_wave13_watcher != null:
+			add_child(abilities_wave13_watcher)
+	if alt_forms_on and alt_forms != null:
+		var w13_parser: JSON = JSON.new()
+		if w13_parser.parse(FileAccess.get_file_as_string("res://data/roster_wave13/shiny.json")) == OK and typeof(w13_parser.data) == TYPE_DICTIONARY:
+			var w13_shiny: Dictionary = w13_parser.data
+			if typeof(w13_shiny.get("species")) == TYPE_DICTIONARY and typeof(w13_shiny.get("forms")) == TYPE_DICTIONARY:
+				for w13_section in ["species","forms"]:
+					var w13_target: Dictionary = alt_forms.config[w13_section]
+					for w13_key in w13_shiny[w13_section]:
+						if not w13_target.has(w13_key):
+							w13_target[w13_key] = w13_shiny[w13_section][w13_key]
+	if shop_view != null:
+		RosterWave3Data.fix_shop_portraits(shop_view, evolution_config)
 
 func _abilities_wave11_begin_combat() -> void:
 	if not abilities_wave11_on or combat == null:
@@ -3900,6 +3969,12 @@ func _abilities_wave12_begin_combat() -> void:
 	var w12_engine: Script = load("res://scripts/abilities_wave12_engine.gd") as Script
 	if w12_engine != null:
 		w12_engine.call("attach",combat,abilities_wave12_config,roster_wave12_config)
+func _abilities_wave13_begin_combat() -> void:
+	if not abilities_wave13_on or combat == null:
+		return
+	var w13_engine: Script = load("res://scripts/abilities_wave13_engine.gd") as Script
+	if w13_engine != null:
+		w13_engine.call("attach",combat,abilities_wave13_config,roster_wave13_config)
 
 func _abilities_wave11_sync() -> void:
 	if not abilities_wave11_on or unit_detail == null:
@@ -3917,3 +3992,11 @@ func _abilities_wave12_sync() -> void:
 		w12_detail.call("decorate",unit_detail,abilities_wave12_config,roster_config,evolution_config,synergy_config)
 	if abilities_wave12_watcher != null:
 		abilities_wave12_watcher.call("bind",unit_detail)
+func _abilities_wave13_sync() -> void:
+	if not abilities_wave13_on or unit_detail == null:
+		return
+	var w13_detail: Script = load("res://scripts/abilities_wave13_detail.gd") as Script
+	if w13_detail != null:
+		w13_detail.call("decorate",unit_detail,abilities_wave13_config,roster_config,evolution_config,synergy_config)
+	if abilities_wave13_watcher != null:
+		abilities_wave13_watcher.call("bind",unit_detail)

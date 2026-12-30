@@ -67,6 +67,14 @@
    "index": "0059",
    "pkm": "ARCANINE"
   },
+  "archen": {
+   "index": "0566",
+   "pkm": "ARCHEN"
+  },
+  "archeops": {
+   "index": "0567",
+   "pkm": "ARCHEOPS"
+  },
   "arctibax": {
    "index": "0997",
    "pkm": "ARCTIBAX"
@@ -95,6 +103,10 @@
    "index": "0371",
    "pkm": "BAGON"
   },
+  "barbaracle": {
+   "index": "0689",
+   "pkm": "BARBARACLE"
+  },
   "bastiodon": {
    "index": "0411",
    "pkm": "BASTIODON"
@@ -102,6 +114,10 @@
   "baxcalibur": {
    "index": "0998",
    "pkm": "BAXCALIBUR"
+  },
+  "beartic": {
+   "index": "0614",
+   "pkm": "BEARTIC"
   },
   "beedrill": {
    "index": "0015",
@@ -118,6 +134,10 @@
   "bidoof": {
    "index": "0399",
    "pkm": "BIDOOF"
+  },
+  "binacle": {
+   "index": "0688",
+   "pkm": "BINACLE"
   },
   "bisharp": {
    "index": "0625",
@@ -143,6 +163,10 @@
    "index": "0525",
    "pkm": "BOLDORE"
   },
+  "bonsley": {
+   "index": "0438",
+   "pkm": "BONSLEY"
+  },
   "bounsweet": {
    "index": "0761",
    "pkm": "BOUNSWEET"
@@ -166,6 +190,10 @@
   "budew": {
    "index": "0406",
    "pkm": "BUDEW"
+  },
+  "buizel": {
+   "index": "0418",
+   "pkm": "BUIZEL"
   },
   "bulbasaur": {
    "index": "0001",
@@ -223,6 +251,18 @@
    "index": "0650",
    "pkm": "CHESPIN"
   },
+  "chinchou": {
+   "index": "0170",
+   "pkm": "CHINCHOU"
+  },
+  "clauncher": {
+   "index": "0692",
+   "pkm": "CLAUNCHER"
+  },
+  "clawitzer": {
+   "index": "0693",
+   "pkm": "CLAWITZER"
+  },
   "cloyster": {
    "index": "0091",
    "pkm": "CLOYSTER"
@@ -255,6 +295,10 @@
    "index": "0408",
    "pkm": "CRANIDOS"
   },
+  "croagunk": {
+   "index": "0453",
+   "pkm": "CROAGUNK"
+  },
   "crobat": {
    "index": "0169",
    "pkm": "CROBAT"
@@ -262,6 +306,10 @@
   "crocalor": {
    "index": "0910",
    "pkm": "CROCALOR"
+  },
+  "cubchoo": {
+   "index": "0613",
+   "pkm": "CUBCHOO"
   },
   "cutiefly": {
    "index": "0742",
@@ -283,9 +331,17 @@
    "index": "0633",
    "pkm": "DEINO"
   },
+  "dewgong": {
+   "index": "0087",
+   "pkm": "DEWGONG"
+  },
   "dewott": {
    "index": "0502",
    "pkm": "DEWOTT"
+  },
+  "diglett": {
+   "index": "0050",
+   "pkm": "DIGLETT"
   },
   "dodrio": {
    "index": "0085",
@@ -307,6 +363,10 @@
    "index": "0680",
    "pkm": "DOUBLADE"
   },
+  "drapion": {
+   "index": "0452",
+   "pkm": "DRAPION"
+  },
   "drifblim": {
    "index": "0426",
    "pkm": "DRIFBLIM"
@@ -322,6 +382,10 @@
   "drowzee": {
    "index": "0096",
    "pkm": "DROWZEE"
+  },
+  "dugtrio": {
+   "index": "0051",
+   "pkm": "DUGTRIO"
   },
   "duosion": {
    "index": "0578",
@@ -399,6 +463,10 @@
    "index": "0661",
    "pkm": "FLETCHLING"
   },
+  "floatzel": {
+   "index": "0419",
+   "pkm": "FLOATZEL"
+  },
   "floragato": {
    "index": "0907",
    "pkm": "FLORAGATO"
@@ -415,6 +483,10 @@
    "index": "0478",
    "pkm": "FROSLASS"
   },
+  "frosmoth": {
+   "index": "0873",
+   "pkm": "FROSMOTH"
+  },
   "fuecoco": {
    "index": "0909",
    "pkm": "FUECOCO"
@@ -426,6 +498,10 @@
   "galvantula": {
    "index": "0596",
    "pkm": "GALVANTULA"
+  },
+  "garbodor": {
+   "index": "0569",
+   "pkm": "GARBODOR"
   },
   "garchomp": {
    "index": "0445",
@@ -467,6 +543,14 @@
    "index": "0362",
    "pkm": "GLALIE"
   },
+  "gligar": {
+   "index": "0207",
+   "pkm": "GLIGAR"
+  },
+  "gliscor": {
+   "index": "0472",
+   "pkm": "GLISCOR"
+  },
   "golbat": {
    "index": "0042",
    "pkm": "GOLBAT"
@@ -479,6 +563,14 @@
    "index": "0076",
    "pkm": "GOLEM"
   },
+  "golett": {
+   "index": "0622",
+   "pkm": "GOLETT"
+  },
+  "golurk": {
+   "index": "0623",
+   "pkm": "GOLURK"
+  },
   "gossifleur": {
    "index": "0829",
    "pkm": "GOSSIFLEUR"
@@ -486,6 +578,10 @@
   "graveler": {
    "index": "0075",
    "pkm": "GRAVELER"
+  },
+  "grimer": {
+   "index": "0088",
+   "pkm": "GRIMER"
   },
   "grimmsnarl": {
    "index": "0861",
@@ -687,6 +783,10 @@
    "index": "0608",
    "pkm": "LAMPENT"
   },
+  "lanturn": {
+   "index": "0171",
+   "pkm": "LANTURN"
+  },
   "larvesta": {
    "index": "0636",
    "pkm": "LARVESTA"
@@ -730,6 +830,10 @@
   "litwick": {
    "index": "0607",
    "pkm": "LITWICK"
+  },
+  "lokix": {
+   "index": "0920",
+   "pkm": "LOKIX"
   },
   "lombre": {
    "index": "0271",
@@ -903,6 +1007,10 @@
    "index": "0258",
    "pkm": "MUDKIP"
   },
+  "muk": {
+   "index": "0089",
+   "pkm": "MUK"
+  },
   "munchlax": {
    "index": "0446",
    "pkm": "MUNCHLAX"
@@ -935,6 +1043,10 @@
    "index": "0274",
    "pkm": "NUZLEAF"
   },
+  "nymble": {
+   "index": "0919",
+   "pkm": "NYMBLE"
+  },
   "omanyte": {
    "index": "0138",
    "pkm": "OMANYTE"
@@ -954,6 +1066,22 @@
   "palossand": {
    "index": "0770",
    "pkm": "PALOSSAND"
+  },
+  "pancham": {
+   "index": "0674",
+   "pkm": "PANCHAM"
+  },
+  "pangoro": {
+   "index": "0675",
+   "pkm": "PANGORO"
+  },
+  "paras": {
+   "index": "0046",
+   "pkm": "PARAS"
+  },
+  "parasect": {
+   "index": "0047",
+   "pkm": "PARASECT"
   },
   "patrat": {
    "index": "0504",
@@ -1023,6 +1151,10 @@
    "index": "0855",
    "pkm": "POLTEAGEIST"
   },
+  "ponyta": {
+   "index": "0077",
+   "pkm": "PONYTA"
+  },
   "poochyena": {
    "index": "0261",
    "pkm": "POOCHYENA"
@@ -1091,6 +1223,10 @@
    "index": "0409",
    "pkm": "RAMPARDOS"
   },
+  "rapidash": {
+   "index": "0078",
+   "pkm": "RAPIDASH"
+  },
   "raticate": {
    "index": "0020",
    "pkm": "RATICATE"
@@ -1155,6 +1291,14 @@
    "index": "0373",
    "pkm": "SALAMENCE"
   },
+  "salandit": {
+   "index": "0757",
+   "pkm": "SALANDIT"
+  },
+  "salazzle": {
+   "index": "0758",
+   "pkm": "SALAZZLE"
+  },
   "sandshrew": {
    "index": "0027",
    "pkm": "SANDSHREW"
@@ -1194,6 +1338,10 @@
   "seedot": {
    "index": "0273",
    "pkm": "SEEDOT"
+  },
+  "seel": {
+   "index": "0086",
+   "pkm": "SEEL"
   },
   "serperior": {
    "index": "0497",
@@ -1247,6 +1395,14 @@
    "index": "0911",
    "pkm": "SKELEDIRGE"
   },
+  "skorupi": {
+   "index": "0451",
+   "pkm": "SKORUPI"
+  },
+  "skuntank": {
+   "index": "0435",
+   "pkm": "SKUNTANK"
+  },
   "slaking": {
    "index": "0289",
    "pkm": "SLAKING"
@@ -1259,9 +1415,17 @@
    "index": "0218",
    "pkm": "SLUGMA"
   },
+  "sneasel": {
+   "index": "0215",
+   "pkm": "SNEASEL"
+  },
   "snivy": {
    "index": "0495",
    "pkm": "SNIVY"
+  },
+  "snom": {
+   "index": "0872",
+   "pkm": "SNOM"
   },
   "snorlax": {
    "index": "0143",
@@ -1319,6 +1483,14 @@
    "index": "0396",
    "pkm": "STARLY"
   },
+  "starmie": {
+   "index": "0121",
+   "pkm": "STARMIE"
+  },
+  "staryu": {
+   "index": "0120",
+   "pkm": "STARYU"
+  },
   "steenee": {
    "index": "0762",
    "pkm": "STEENEE"
@@ -1326,6 +1498,22 @@
   "stoutland": {
    "index": "0508",
    "pkm": "STOUTLAND"
+  },
+  "stunky": {
+   "index": "0434",
+   "pkm": "STUNKY"
+  },
+  "sudowoodo": {
+   "index": "0185",
+   "pkm": "SUDOWOODO"
+  },
+  "sunflora": {
+   "index": "0192",
+   "pkm": "SUNFLORA"
+  },
+  "sunkern": {
+   "index": "0191",
+   "pkm": "SUNKERN"
   },
   "swadloon": {
    "index": "0541",
@@ -1399,6 +1587,10 @@
    "index": "0848",
    "pkm": "TOXEL"
   },
+  "toxicroak": {
+   "index": "0454",
+   "pkm": "TOXICROAK"
+  },
   "toxtricity": {
    "index": "0849",
    "pkm": "TOXTRICITY"
@@ -1410,6 +1602,10 @@
   "treecko": {
    "index": "0252",
    "pkm": "TREECKO"
+  },
+  "trubbish": {
+   "index": "0568",
+   "pkm": "TRUBBISH"
   },
   "tsareena": {
    "index": "0763",
@@ -1494,6 +1690,10 @@
   "watchog": {
    "index": "0505",
    "pkm": "WATCHOG"
+  },
+  "weavile": {
+   "index": "0461",
+   "pkm": "WEAVILE"
   },
   "weedle": {
    "index": "0013",

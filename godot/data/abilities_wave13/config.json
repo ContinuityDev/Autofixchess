@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "roster_path": "res://data/roster_wave13/wave13.json",
+  "ap_color": "#d172ff",
+  "background": "res://assets/backgrounds/crystal_cave1.png",
+  "combat": {
+    "crit_chance_percent": 12,
+    "crit_power_percent": 150,
+    "fallback_burn_percent": 5,
+    "fallback_tick_ms": 1000
+  },
+  "order": [
+    "ROCK_SMASH",
+    "FLAME_CHARGE",
+    "FIRE_LASH",
+    "SLASHING_CLAW",
+    "CROSS_POISON",
+    "ELECTRO_BALL",
+    "AQUA_JET",
+    "POWDER_SNOW",
+    "DIG",
+    "SLUDGE",
+    "AURORA_BEAM",
+    "WOOD_HAMMER",
+    "TOXIC_SPORE",
+    "SOLAR_BEAM",
+    "POISON_JAB",
+    "PSYBEAM",
+    "WATER_PULSE",
+    "POISON_GAS",
+    "SHADOW_PUNCH",
+    "GUNK_SHOT",
+    "STONE_EDGE",
+    "POISON_STING",
+    "FROST_BREATH",
+    "ARM_THRUST",
+    "AXE_KICK"
+  ],
+  "abilities": {
+    "ROCK_SMASH": {
+      "species": "archen",
+      "name": "Rock Smash",
+      "source": "app/core/abilities/rock-smash.ts",
+      "pattern": "rock_smash",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        3000,
+        6000,
+        9000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "armor_reduction",
+      "requires_target": true,
+      "description": "Deals {power} special damage and reduces the target armor for {secondary} ms."
+    },
+    "FLAME_CHARGE": {
+      "species": "ponyta",
+      "name": "Flame Charge",
+      "source": "app/core/abilities/flame-charge.ts",
+      "pattern": "flame_charge",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Charges to the farthest available cell, dealing {power} special damage to enemies along the path."
+    },
+    "FIRE_LASH": {
+      "species": "salandit",
+      "name": "Fire Lash",
+      "source": "app/core/abilities/fire-lash.ts",
+      "pattern": "fire_lash",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        4000,
+        4000,
+        4000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 4000,
+      "status": "armor_reduction",
+      "requires_target": true,
+      "description": "Reduces the target armor for 4 s, then deals {power} special damage."
+    },
+    "SLASHING_CLAW": {
+      "species": "sneasel",
+      "name": "Slashing Claw",
+      "source": "app/core/abilities/slashing-claw.ts",
+      "pattern": "slashing_claw",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 5000,
+      "status": "wound",
+      "requires_target": true,
+      "description": "Deals {power} special damage, increased by 30% if the target is wounded, then wounds it for 5 s."
+    },
+    "CROSS_POISON": {
+      "species": "croagunk",
+      "name": "Cross Poison",
+      "source": "app/core/abilities/cross-poison.ts",
+      "pattern": "cross_poison",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        2000,
+        2000,
+        2000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and adjacent enemies, and poisons them for 2 s."
+    },
+    "ELECTRO_BALL": {
+      "species": "chinchou",
+      "name": "Electro Ball",
+      "source": "app/core/abilities/electro-ball.ts",
+      "pattern": "electro_ball",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 200,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Deals {power} special damage, then bounces to the nearest unhit enemy while Speed remains, spending 30 Speed per bounce."
+    },
+    "AQUA_JET": {
+      "species": "buizel",
+      "name": "Aqua Jet",
+      "source": "app/core/abilities/aqua-jet.ts",
+      "pattern": "aqua_jet",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Jets to the farthest available cell, dealing {power} special damage to enemies along the path."
+    },
+    "POWDER_SNOW": {
+      "species": "snom",
+      "name": "Powder Snow",
+      "source": "app/core/abilities/powder-snow.ts",
+      "pattern": "powder_snow",
+      "power": [
+        20,
+        40,
+        80
+      ],
+      "secondary": [
+        15,
+        30,
+        50
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "freeze",
+      "requires_target": true,
+      "description": "Deals {power} special damage to enemies in a line and has a {secondary}% chance to freeze them for 2 s."
+    },
+    "DIG": {
+      "species": "diglett",
+      "name": "Dig",
+      "source": "app/core/abilities/dig.ts",
+      "pattern": "dig",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Digs to the target and deals {power} special damage."
+    },
+    "SLUDGE": {
+      "species": "grimer",
+      "name": "Sludge",
+      "source": "app/core/abilities/sludge.ts",
+      "pattern": "sludge",
+      "power": [
+        2,
+        3,
+        4
+      ],
+      "secondary": [
+        3000,
+        3000,
+        3000
+      ],
+      "count": [
+        2,
+        3,
+        4
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Poisons enemies in front {count} times for 3 s. Base power {power}."
+    },
+    "AURORA_BEAM": {
+      "species": "seel",
+      "name": "Aurora Beam",
+      "source": "app/core/abilities/aurora-beam.ts",
+      "pattern": "aurora_beam",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        50,
+        50,
+        50
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "freeze",
+      "requires_target": true,
+      "description": "Deals {power} special damage to enemies in a line, with a 50% chance to freeze them for 2 s."
+    },
+    "WOOD_HAMMER": {
+      "species": "bonsley",
+      "name": "Wood Hammer",
+      "source": "app/core/abilities/wood-hammer.ts",
+      "pattern": "wood_hammer",
+      "power": [
+        400,
+        400,
+        800
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Deals special damage equal to {power}% of Attack."
+    },
+    "TOXIC_SPORE": {
+      "species": "paras",
+      "name": "Toxic Spore",
+      "source": "app/core/abilities/toxic-spore.ts",
+      "pattern": "toxic_spore",
+      "power": [
+        10,
+        20,
+        40
+      ],
+      "secondary": [
+        3000,
+        3000,
+        3000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Deals {power} special damage and poisons nearby enemies for 3 s."
+    },
+    "SOLAR_BEAM": {
+      "species": "sunkern",
+      "name": "Solar Beam",
+      "source": "app/core/abilities/solar-beam.ts",
+      "pattern": "solar_beam",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "burn",
+      "requires_target": true,
+      "description": "Deals {power} special damage in a line and burns those enemies for 3 s."
+    },
+    "POISON_JAB": {
+      "species": "gligar",
+      "name": "Poison Jab",
+      "source": "app/core/abilities/poison-jab.ts",
+      "pattern": "poison_jab",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        3000,
+        3000,
+        3000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Deals {power} special damage, poisons the target and itself for 3 s, and moves onto the target."
+    },
+    "PSYBEAM": {
+      "species": "staryu",
+      "name": "Psybeam",
+      "source": "app/core/abilities/psybeam.ts",
+      "pattern": "psybeam",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        50,
+        50,
+        50
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "confusion",
+      "requires_target": true,
+      "description": "Deals {power} special damage in a line, with a 50% chance to confuse for {duration} s."
+    },
+    "WATER_PULSE": {
+      "species": "clauncher",
+      "name": "Water Pulse",
+      "source": "app/core/abilities/water-pulse.ts",
+      "pattern": "water_pulse",
+      "power": [
+        70,
+        140,
+        280
+      ],
+      "secondary": [
+        30,
+        30,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "confusion",
+      "requires_target": true,
+      "description": "Deals {power} special damage to the target and adjacent allies of the target, with a 30% chance to confuse them for 2 s."
+    },
+    "POISON_GAS": {
+      "species": "stunky",
+      "name": "Poison Gas",
+      "source": "app/core/abilities/poison-gas.ts",
+      "pattern": "poison_gas",
+      "power": [
+        15,
+        30,
+        60
+      ],
+      "secondary": [
+        3000,
+        3000,
+        3000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 1,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "poison",
+      "requires_target": false,
+      "description": "Deals {power} special damage to adjacent enemies and poisons them for 3 s."
+    },
+    "SHADOW_PUNCH": {
+      "species": "golett",
+      "name": "Shadow Punch",
+      "source": "app/core/abilities/shadow-punch.ts",
+      "pattern": "shadow_punch",
+      "power": [
+        30,
+        60,
+        120
+      ],
+      "secondary": [
+        0,
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": false,
+      "description": "Punches the enemy with the lowest HP ratio for {power} special damage."
+    },
+    "GUNK_SHOT": {
+      "species": "trubbish",
+      "name": "Gunk Shot",
+      "source": "app/core/abilities/gunk-shot.ts",
+      "pattern": "gunk_shot",
+      "power": [
+        50,
+        100,
+        200
+      ],
+      "secondary": [
+        2000,
+        4000,
+        8000
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Deals {power} special damage and poisons the target for {secondary} ms."
+    },
+    "STONE_EDGE": {
+      "species": "binacle",
+      "name": "Stone Edge",
+      "source": "app/core/abilities/stone-edge.ts",
+      "pattern": "stone_edge",
+      "power": [
+        20,
+        20,
+        20
+      ],
+      "secondary": [
+        2,
+        2,
+        2
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 5000,
+      "status": "silence",
+      "requires_target": false,
+      "description": "Silences itself, gains {power} critical chance and 2 range for {duration} s."
+    },
+    "POISON_STING": {
+      "species": "skorupi",
+      "name": "Poison Sting",
+      "source": "app/core/abilities/poison-sting.ts",
+      "pattern": "poison_sting",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        4000,
+        4000,
+        4000
+      ],
+      "count": [
+        2,
+        3,
+        4
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 4000,
+      "status": "poison",
+      "requires_target": true,
+      "description": "Poisons the target {count} times for 4 s. Base power {power}."
+    },
+    "FROST_BREATH": {
+      "species": "cubchoo",
+      "name": "Frost Breath",
+      "source": "app/core/abilities/frost-breath.ts",
+      "pattern": "frost_breath",
+      "power": [
+        35,
+        70,
+        140
+      ],
+      "secondary": [
+        50,
+        50,
+        50
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 2000,
+      "status": "freeze",
+      "requires_target": true,
+      "description": "Deals {power} special damage in a line, with a 50% chance to freeze for 2 s."
+    },
+    "ARM_THRUST": {
+      "species": "pancham",
+      "name": "Arm Thrust",
+      "source": "app/core/abilities/arm-thrust.ts",
+      "pattern": "arm_thrust",
+      "power": [
+        100,
+        100,
+        200
+      ],
+      "secondary": [
+        2,
+        2,
+        2
+      ],
+      "count": [
+        2,
+        3,
+        5
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 0,
+      "status": "",
+      "requires_target": true,
+      "description": "Hits {count} times, each dealing {power}% of Attack."
+    },
+    "AXE_KICK": {
+      "species": "nymble",
+      "name": "Axe Kick",
+      "source": "app/core/abilities/axe-kick.ts",
+      "pattern": "axe_kick",
+      "power": [
+        25,
+        50,
+        100
+      ],
+      "secondary": [
+        15,
+        15,
+        30
+      ],
+      "count": [
+        1,
+        1,
+        1
+      ],
+      "radius": 0,
+      "interval_ms": 0,
+      "duration_ms": 3000,
+      "status": "confusion",
+      "requires_target": false,
+      "description": "Hits the enemy with the highest PP for {power} special damage and burns {secondary} PP, with a 30% chance to confuse it."
+    }
+  }
+}
